@@ -1,6 +1,8 @@
-# Research Hub (`rhub`)
+# Research Hub (`rhub`) · QuantLab
 
-统一的多源研报与财经资讯数据基建（Mac Studio Apple Silicon 优化，代码与业务数据物理隔离，`data/` 全量 `.gitignore`，前后端彻底分离，数据统一入库）：
+统一的多源研报与财经资讯数据基建（Mac Studio Apple Silicon 优化，前后端彻底分离，数据统一入库）：
+
+- **直接可用的因子与方法论知识快照（已随 Git 同步）**：[`knowledge_base/`](knowledge_base/README.md) —— 直接提供经 100% KaTeX 校验的 **1,031 条具体因子 + 234 条方法论**（`factors.parquet` / `factors.jsonl`、`methodologies.parquet` / `methodologies.jsonl`、`FACTORS_INDEX.md`、`METHODOLOGIES_INDEX.md`），克隆本仓库后即可在任意外部项目直接 `pd.read_parquet` / DuckDB 使用，而原始 PDF、SQLite 与登录态继续严格隔离在 `.gitignore` 的 `data/` 中。
 
 1. **模块一 · 多元采集基建 (`rhub ingest`)**：覆盖 44 个配置信源（含 **发现报告 `fxbaogao.com` 无头持久化 VIP 基建**、东财高频/量价/技术分析/择时/因子专题 `em_quant_tech_reports`、官方政策与智库 11/11、公开券商研报与公告 PDF、5 大 7×24 高频快讯、国债期货 1m/5m/日K 与中美宏观数值 5/5、本地收件箱、微信读书/B站/YouTube/DM）。
 2. **模块二 · 统一数据库与前后端分离研报台 (`rhub raw` + `rhub serve` + `frontend/`)**：不可变 `data/raw/` 分区、Quality Gate 隔离、**统一 SQLite WAL + FTS5 数据库 `data/catalog/catalog.db`**（同时承载原始层与结构化因子/方法论/来源/Prompt 运行记录全量表）、纯 REST 后端 `/api/v1/*`（零 Jinja2）与**独立可灵活嵌入的 ES Modules 前端 `frontend/`**（暖白出版级阅读、`具体因子 / 方法论` 严格双分栏、`查看原文`、静默 `批量整理`、只读 `Prompt 规范` 视图及 `?embed=1&hideNav=1` iframe 嵌入协议）。

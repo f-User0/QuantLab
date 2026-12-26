@@ -1,0 +1,118 @@
+{
+  "schema": "quantlab.knowledge_base_snapshot.v1",
+  "exported_at": "2026-12-26T12:14:33+08:00",
+  "counts": {
+    "total_main": 1265,
+    "factors": 1031,
+    "methodologies": 234
+  },
+  "factors_distribution": {
+    "by_freq_bucket": {
+      "daily": 411,
+      "tick": 249,
+      "minute": 198,
+      "hourly": 87,
+      "weekly": 44,
+      "monthly": 36,
+      "other": 6
+    },
+    "by_horizon_and_freq": {
+      "daily": 409,
+      "tick": 249,
+      "1m": 174,
+      "1h": 87,
+      "weekly": 44,
+      "monthly": 36,
+      "5m": 23,
+      "quarterly": 4,
+      "event": 4,
+      "15m": 1
+    },
+    "by_asset_class": {
+      "agnostic": 491,
+      "a_share": 448,
+      "commodity_futures": 328,
+      "rates_bond": 95,
+      "overseas_equity": 70,
+      "index_derivatives": 63,
+      "etf": 37,
+      "hk_equity": 5
+    },
+    "by_domain": {
+      "high_freq": 374,
+      "technical_analysis": 224,
+      "futures": 151,
+      "equity": 136,
+      "multi_asset": 72,
+      "rates_bond": 51,
+      "credit_bond": 15,
+      "macro": 8
+    },
+    "formula_latex_count": 1031
+  },
+  "methodologies_distribution": {
+    "by_freq_bucket": {
+      "minute": 86,
+      "tick": 65,
+      "daily": 64,
+      "weekly": 8,
+      "hourly": 8,
+      "monthly": 3
+    },
+    "by_horizon_and_freq": {
+      "1m": 84,
+      "tick": 65,
+      "daily": 64,
+      "weekly": 8,
+      "1h": 8,
+      "monthly": 3,
+      "5m": 2
+    },
+    "by_asset_class": {
+      "a_share": 122,
+      "agnostic": 91,
+      "commodity_futures": 75,
+      "rates_bond": 22,
+      "etf": 20,
+      "index_derivatives": 11,
+      "overseas_equity": 5,
+      "hk_equity": 4
+    },
+    "by_domain": {
+      "high_freq": 75,
+      "equity": 62,
+      "technical_analysis": 48,
+      "futures": 24,
+      "rates_bond": 12,
+      "multi_asset": 12,
+      "credit_bond": 1
+    },
+    "formula_latex_count": 234
+  },
+  "key_fields": [
+    "asset_id",
+    "asset_category",
+    "factor_subtype",
+    "methodology_subtype",
+    "domain",
+    "horizon_and_freq",
+    "freq_bucket",
+    "asset_classes",
+    "title",
+    "subtitle",
+    "core_hypothesis",
+    "hypothesis_rationale",
+    "method_overview",
+    "formula_latex",
+    "indicator_explanations",
+    "construction_steps",
+    "empirical_summary",
+    "empirical_metrics",
+    "target_assets",
+    "is_asset_agnostic",
+    "reproduction_data_spec",
+    "expected_direction",
+    "evidence_quotes",
+    "source_report_count"
+  ]
+}
