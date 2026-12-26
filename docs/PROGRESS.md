@@ -1,7 +1,7 @@
 # Research Hub 项目进展与架构演进记录
 
 > 远程仓库：`https://github.com/f-User0/QuantLab.git`  
-> 最后更新：2026-12-25  
+> 最后更新：2026-12-26  
 > 运行环境：Mac Studio（Apple M3 Ultra · 32 核 CPU · 80 核 GPU · 512 GB 统一内存），Python 3.13 + `uv` 独立 `.venv`
 
 ---
@@ -32,6 +32,18 @@
 - **发现报告 (`fxbaogao.com`) 浏览器基建**：支持 CDP 复用 Chrome、专属持久化 Profile（推荐）、`~/Downloads` 安全复制同步三模式，兼顾页面阅读与 VIP PDF 下载后处理。
 - **定向实采落地**：升级东财多页关键词筛选并新增 `em_quant_tech_reports`，首批实采 15 篇量化/择时/资金流/轮动/因子真研报 PDF，原始库总计 **8,566 条**。
 - **本机 MLX 大模型部署**：在 M3 Ultra 上部署 `mlx-lm 0.32.2` + `mlx-community/Qwen2.5-7B-Instruct-4bit`（GPU 加载 0.54–1.22s，生成 **80.7–101.0 tok/s**），并按五维迁移复用口径升级 `ResearchAsset`（现象/因子、可验证假设与验证方法、原研报出处与逐字核验、适用资产/是否通用无特定资产、复现所需数据清单与本地可用性标注）。当前已沉淀 **146 篇清洗文档 / 1,237 切片 / 155 条主表结构化研究资产（含 27 条 MLX 深度抽取资产、10 条 `ready_for_test`）**。
+
+### v10（已完成）：全库 1,265 条 5 并发 `Codex 6.3 Astra Medium` 深度去水精洗 + 三阶段 8 大硬门禁与方法论沉淀 + 前沿 35 篇经典/2025–2026 高频深度文献增量合流（主库达 **1,090 具体因子 + 287 方法论 = 1,377 条**）
+- **三阶段流程与方法论工程加固**：
+  - 新增纯函数质量门禁模块 [`src/research_hub/curated/quality_gates.py`](../src/research_hub/curated/quality_gates.py)，在 [`shard_merger.py`](../src/research_hub/curated/extractors/shard_merger.py) 固化 `symbol_alignment_gate`（精准识别金融大写符号 `K/T/N/rT` 并硬拦截 `x_t / x_{t-k} / n` 假符号表）、`chinese_prose_gate`（拦截纯英文描述与同分片模板刷屏）及 `compute_quality_tier`（`tier_s_empirical / tier_a_verified / tier_b_basic`）；
+  - 在 [`unified_db.py`](../src/research_hub/raw_store/unified_db.py)、[`api/app.py`](../src/research_hub/api/app.py)、[`api/schema_docs.py`](../src/research_hub/api/schema_docs.py) 与 [`scripts/export_knowledge_base.py`](../scripts/export_knowledge_base.py) 全面暴露 `quality_tier`、`symbol_alignment_score`、`has_empirical_metrics` 及筛选参数（`?quality_tier=`、`?has_empirical=`）；
+  - 沉淀完整三阶段工程与研究方法论规范 [`docs/PIPELINE_METHODOLOGY.md`](./PIPELINE_METHODOLOGY.md)，全套单测扩展至 **114 / 114 全绿通过**。
+- **零本机大模型占用 · 5 并发 `Codex 6.3 Astra Medium` 只读 JSON-Schema 全库深度精洗**：
+  - 彻底停用本机大模型推理，采用 `--sandbox read-only --output-schema` 微批次（≤8 条/批、内联源文献 Markdown 正文摘录 + 逐批 KaTeX / 符号对齐 / 反模板相似度 / 逐数字原文核验）完成 **186 / 186 批（100%，0 失败）**全量精洗；
+  - 全部历史遗留瑕疵彻底清零：通用假符号表 `104 → 0`、纯英文描述 `191 → 0`、模板水话 `789 → 0`、字段复读 `318 → 0`、20 字前缀最大重复 `117 → 4`，平均符号对齐率由 `67.6%` 跃升至 **`97.5%`（100% ≥ 0.60）**，机理直觉/构造方法/实证总结/适用环境/失效边界平均字数大幅提升 75%–215%。
+- **前沿高频深度研究筛选增补（W9 分片，35 篇经典+2025–2026 文献 → 112 条 0 退审全过）**：
+  - 模块一新采并 100% 清洗 **39 篇**高频微结构与国内实战深度语料（含 Cont-Kukanov-Stoikov OFI `1011.6402`、DeepLOB `1808.03668`、Cross-Impact OFI `2112.13213`、2025–2026 Hawkes 做市与扩散 LOB 预测、随机热力学价格冲击套利、整数关口 LOB 风险率、STR 量稳换手率、CPV 价量、全频段 27 个高频因子复现等），`raw_items` 达 **9,480**、`curated_documents` 达 **1,853**；
+  - 3 并发 `Codex 6.3 Astra Medium` 按 Tier-S 标准提炼 **112 条**（59 具体因子 + 53 方法论），经 8 大硬门禁 **112 / 112（0 退审）**全量合流，主库跃升至 **1,090 具体因子 + 287 方法论 = 1,377 条**（**1,377 / 1,377 = 100.0% Node KaTeX 零错通过**，**565 条 `tier_s_empirical` + 802 条 `tier_a_verified` = 99.3%**，**589 条（42.8%）具备 100% 原文逐字数字核验的真实实证指标**，**2,113 条**原文溯源），同步刷新 [`knowledge_base/`](../knowledge_base/README.md) 并推送 `QuantLab.git`。
 
 ### v9（已完成）：全库二次深度清洗 + 硬质量门禁锁死 + 四大缺口定向补齐，高纯度具体因子库突破 **1,031 条**，同步托管至 `QuantLab.git`
 - **铁律质量门禁永久锁死**：在 [`shard_merger.py`](../src/research_hub/curated/extractors/shard_merger.py) 固化分片内 ≥3 次克隆公式硬拦截、套话文案拦截、不足 2 步/2 符号薄卡片拦截、纯英文/截断/`... framework`/泛称大类标题拦截及正文裸 LaTeX 自动清理，全套单测扩充至 **107 / 107 全绿通过**。

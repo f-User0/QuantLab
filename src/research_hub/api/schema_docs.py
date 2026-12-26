@@ -112,6 +112,9 @@ _COLUMN_DESCRIPTIONS: dict[str, str] = {
     "audit_status": "队列与归档状态（main / approved / archived / audit_queue / review_queue / rejected）",
     "reject_reason": "拒绝或移入审核队列原因",
     "confidence": "抽取置信度（0~1）",
+    "quality_tier": "确定性质量分层（tier_s_empirical=实证充分，tier_a_verified=已核验，tier_b_basic=基础）",
+    "symbol_alignment_score": "公式变量与指标解释的符号对齐度（0~1）",
+    "has_empirical_metrics": "是否存在有效实证指标（1=是，0=否）",
     "extractor_meta_json": "抽取器元数据（模型、类型、耗时等，JSON 对象）",
     "prompt_version": "生成所用的 Prompt 版本号",
     "model_name": "生成所用的模型名称",
@@ -170,6 +173,11 @@ _ENUMS_SPEC: dict[str, list[dict[str, str]]] = {
         {"code": "verified", "label": "已验证有效", "en": "Verified"},
         {"code": "falsified", "label": "已证伪", "en": "Falsified"},
         {"code": "archived", "label": "已归档", "en": "Archived"},
+    ],
+    "quality_tier": [
+        {"code": "tier_s_empirical", "label": "实证充分", "en": "Empirical"},
+        {"code": "tier_a_verified", "label": "已核验", "en": "Verified"},
+        {"code": "tier_b_basic", "label": "基础", "en": "Basic"},
     ],
     "factor_subtype": [
         {"code": "high_freq_volume_price", "label": "高频量价", "en": "High-Freq Volume/Price"},
@@ -238,6 +246,8 @@ def _build_endpoints_catalog(base_url: str) -> list[dict[str, Any]]:
                 "asset_class (a_share|hk_equity|commodity_futures|index_derivatives|rates_bond|etf|overseas_equity|agnostic)",
                 "freq (tick|minute|hourly|daily|weekly|monthly|other 或精确值如 1m/5m)",
                 "verification_status (untested|ready_for_test|verified|falsified|archived)",
+                "quality_tier (tier_s_empirical|tier_a_verified|tier_b_basic)",
+                "has_empirical (true|false)",
                 "q (关键词：>=3字走 FTS5，1~2字中文走 LIKE)",
                 "subtype / domain / asset_type / asset_scope / target_asset / min_readiness / audit_status / extractor / sort_by / limit / offset",
             ],
@@ -501,6 +511,8 @@ def build_schema_payload(
             "freq_bucket": it["freq_bucket"],
             "horizon_and_freq": it["horizon_and_freq"],
             "verification_status": it["verification_status"],
+            "quality_tier": it["quality_tier"],
+            "has_empirical_metrics": it["has_empirical_metrics"],
         }
         for it in (*sample_factors, *sample_methods)
     ]
@@ -575,6 +587,10 @@ def build_schema_payload(
                 "methodology_with_latex": m_latex,
                 "methodology_total": m_total,
             },
+            "quality_tier_counts": kpi_all["quality_tier_counts"],
+            "empirical_coverage": kpi_all["empirical_coverage"],
+            "empirical_coverage_rate": kpi_all.get("empirical_coverage_rate", kpi_all["empirical_coverage"]),
+            "avg_symbol_alignment_score": kpi_all.get("avg_symbol_alignment_score", 0.0),
             "by_asset_class": kpi_all["by_asset_class"],
             "by_freq_bucket": kpi_all["by_freq_bucket"],
             "sample_assets": sample_assets,
@@ -613,6 +629,8 @@ def render_schema_markdown(payload: dict[str, Any]) -> str:
         f"- **数据库引擎**: `{db_info['engine']}` (`{db_info['db_file']}`)",
         f"- **活跃研究资产总数**: **{live['total_active_assets']}**（具体因子 `{live['factor_count']}` / 方法论 `{live['methodology_count']}`）",
         f"- **LaTeX 公式覆盖率**: 具体因子 `{cov['factor_with_latex']}/{cov['factor_total']}` · 方法论 `{cov['methodology_with_latex']}/{cov['methodology_total']}`",
+        f"- **实证指标覆盖率**: `{live['empirical_coverage']:.1%}`",
+        f"- **质量分层计数**: `{live['quality_tier_counts']}`",
         f"- **原始资料台账 (`raw_items`)**: `{db_info['table_counts'].get('raw_items', 0)}` 条",
         "",
     ]
@@ -679,6 +697,7 @@ def render_schema_markdown(payload: dict[str, Any]) -> str:
         "asset_class": "资产范围 (`asset_class`)",
         "freq": "频率范围 (`freq`，同时支持精确值如 `1m` / `5m`)",
         "verification_status": "验证状态 (`verification_status`)",
+        "quality_tier": "质量分层 (`quality_tier`)",
         "factor_subtype": "具体因子子类型 (`factor_subtype`)",
         "methodology_subtype": "方法论子类型 (`methodology_subtype`)",
     }

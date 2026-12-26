@@ -33,6 +33,12 @@ from research_hub.curated.extractors.report_synthesizer import (
     wrap_inline_latex_in_desc,
 )
 from research_hub.curated.features.pit_builder import refresh_duckdb_views
+from research_hub.curated.quality_gates import (
+    check_chinese_prose_gate,
+    check_symbol_alignment_gate,
+    compute_quality_tier,
+    detect_templated_overview_prefixes,
+)
 from research_hub.curated.schemas import EvidenceQuote, ResearchAsset
 
 
@@ -130,6 +136,20 @@ def _evidence_from_raw(raw: dict[str, Any], asset: ResearchAsset) -> tuple[Resea
     return asset, None
 
 
+def _quality_export_dict(asset: ResearchAsset) -> dict[str, Any]:
+    """Return a schema row plus deterministic quality stamps and diagnostics.
+
+    Quality fields intentionally live in the export layer.  Older ResearchAsset
+    rows remain loadable while JSONL/Parquet consumers and the review queue get a
+    stable, inspectable gate result.
+    """
+    d = asset.model_dump()
+    katex_valid = "katex_validation_failed" not in set(x for x in (asset.reject_reason or "").split(";") if x)
+    d.update(compute_quality_tier(asset, katex_valid=katex_valid))
+    d["quality_gate_reasons"] = [x for x in (asset.reject_reason or "").split(";") if x]
+    return d
+
+
 def validate_and_normalize_shard_asset(
     raw_dict: dict[str, Any], *, katex_check: bool = True
 ) -> tuple[ResearchAsset | None, str]:
@@ -225,6 +245,33 @@ def validate_and_normalize_shard_asset(
     if invalid_title:
         _append_reason(reasons, "generic_or_invalid_title")
 
+    # Independent ingestion-boundary gates.  These checks are deliberately
+    # fail-closed so a worker cannot bypass the report synthesizer's stricter
+    # quality policy by writing JSONL directly.
+    symbol_ok, symbol_reason, symbol_score = check_symbol_alignment_gate(
+        asset.formula_latex, asset.indicator_explanations
+    )
+    if not symbol_ok:
+        _append_reason(reasons, symbol_reason)
+    chinese_ok, chinese_reason = check_chinese_prose_gate(
+        asset.method_overview, asset.summary or asset.core_hypothesis
+    )
+    if not chinese_ok:
+        _append_reason(reasons, chinese_reason)
+    template_prefixes = detect_templated_overview_prefixes(
+        f"{asset.method_overview}\n{asset.summary}\n{asset.core_hypothesis}"
+    )
+    if template_prefixes:
+        _append_reason(reasons, "templated_overview_prefix")
+
+    # Compute a tier before deciding where the row belongs.  The candidate is
+    # considered main for this calculation only when no gate has failed yet.
+    if not reasons:
+        asset.audit_status = "main"
+    tier_stamp = compute_quality_tier(asset, katex_valid=True)
+    if tier_stamp["quality_tier"] == "tier_b_basic":
+        _append_reason(reasons, "quality_tier_b")
+
     if reasons:
         prior = [x for x in (asset.reject_reason or "").split(";") if x]
         for reason in reasons:
@@ -299,11 +346,11 @@ def _persist_assets(curated_dir: Path, assets: list[ResearchAsset]) -> None:
     cards_dir.mkdir(parents=True, exist_ok=True)
     main = [a for a in assets if a.audit_status == "main"]
     review = [a for a in assets if a.audit_status != "main"]
-    _atomic_text(assets_dir / "research_assets.jsonl", [json.dumps(a.model_dump(), ensure_ascii=False) + "\n" for a in main])
-    _atomic_text(assets_dir / "audit_queue.jsonl", [json.dumps(a.model_dump(), ensure_ascii=False) + "\n" for a in review])
+    _atomic_text(assets_dir / "research_assets.jsonl", [json.dumps(_quality_export_dict(a), ensure_ascii=False) + "\n" for a in main])
+    _atomic_text(assets_dir / "audit_queue.jsonl", [json.dumps(_quality_export_dict(a), ensure_ascii=False) + "\n" for a in review])
     rows = []
     for a in assets:
-        d = a.model_dump()
+        d = _quality_export_dict(a)
         for k in _JSON_COLS:
             d[k] = json.dumps(d[k], ensure_ascii=False)
         rows.append(d)

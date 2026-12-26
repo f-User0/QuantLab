@@ -1,94 +1,120 @@
 {
   "schema": "quantlab.knowledge_base_snapshot.v1",
-  "exported_at": "2026-12-26T12:14:33+08:00",
+  "exported_at": "2026-12-26T17:11:59+08:00",
   "counts": {
-    "total_main": 1265,
-    "factors": 1031,
-    "methodologies": 234
+    "total_main": 1377,
+    "factors": 1090,
+    "methodologies": 287
   },
   "factors_distribution": {
     "by_freq_bucket": {
-      "daily": 411,
-      "tick": 249,
-      "minute": 198,
+      "daily": 415,
+      "tick": 295,
+      "minute": 206,
       "hourly": 87,
       "weekly": 44,
-      "monthly": 36,
-      "other": 6
+      "monthly": 39,
+      "other": 4
     },
     "by_horizon_and_freq": {
-      "daily": 409,
-      "tick": 249,
-      "1m": 174,
+      "daily": 413,
+      "tick": 294,
+      "1m": 178,
       "1h": 87,
       "weekly": 44,
-      "monthly": 36,
-      "5m": 23,
+      "monthly": 39,
+      "5m": 26,
       "quarterly": 4,
       "event": 4,
       "15m": 1
     },
     "by_asset_class": {
-      "agnostic": 491,
-      "a_share": 448,
-      "commodity_futures": 328,
-      "rates_bond": 95,
-      "overseas_equity": 70,
-      "index_derivatives": 63,
-      "etf": 37,
-      "hk_equity": 5
+      "agnostic": 496,
+      "a_share": 492,
+      "commodity_futures": 260,
+      "overseas_equity": 128,
+      "rates_bond": 111,
+      "index_derivatives": 96,
+      "etf": 65,
+      "hk_equity": 8
     },
     "by_domain": {
-      "high_freq": 374,
-      "technical_analysis": 224,
+      "high_freq": 422,
+      "technical_analysis": 225,
       "futures": 151,
-      "equity": 136,
-      "multi_asset": 72,
+      "equity": 143,
+      "multi_asset": 75,
       "rates_bond": 51,
       "credit_bond": 15,
       "macro": 8
     },
-    "formula_latex_count": 1031
+    "quality_tier_counts": {
+      "tier_a_verified": 692,
+      "tier_s_empirical": 390,
+      "tier_b_basic": 8
+    },
+    "empirical_count": 411,
+    "empirical_coverage": 0.377064,
+    "empirical_coverage_rate": 0.377064,
+    "avg_symbol_alignment_score": 0.970771,
+    "formula_latex_count": 1090
   },
   "methodologies_distribution": {
     "by_freq_bucket": {
-      "minute": 86,
-      "tick": 65,
-      "daily": 64,
-      "weekly": 8,
-      "hourly": 8,
+      "tick": 102,
+      "minute": 89,
+      "daily": 75,
+      "weekly": 9,
+      "hourly": 9,
       "monthly": 3
     },
     "by_horizon_and_freq": {
-      "1m": 84,
-      "tick": 65,
-      "daily": 64,
-      "weekly": 8,
-      "1h": 8,
-      "monthly": 3,
-      "5m": 2
+      "tick": 102,
+      "1m": 85,
+      "daily": 75,
+      "weekly": 9,
+      "1h": 9,
+      "5m": 4,
+      "monthly": 3
     },
     "by_asset_class": {
-      "a_share": 122,
-      "agnostic": 91,
-      "commodity_futures": 75,
-      "rates_bond": 22,
-      "etf": 20,
-      "index_derivatives": 11,
-      "overseas_equity": 5,
-      "hk_equity": 4
+      "a_share": 155,
+      "agnostic": 124,
+      "commodity_futures": 64,
+      "overseas_equity": 29,
+      "rates_bond": 27,
+      "etf": 24,
+      "index_derivatives": 17,
+      "hk_equity": 5
     },
     "by_domain": {
-      "high_freq": 75,
-      "equity": 62,
+      "high_freq": 114,
+      "equity": 65,
       "technical_analysis": 48,
       "futures": 24,
+      "multi_asset": 23,
       "rates_bond": 12,
-      "multi_asset": 12,
       "credit_bond": 1
     },
-    "formula_latex_count": 234
+    "quality_tier_counts": {
+      "tier_s_empirical": 175,
+      "tier_a_verified": 110,
+      "tier_b_basic": 2
+    },
+    "empirical_count": 178,
+    "empirical_coverage": 0.620209,
+    "empirical_coverage_rate": 0.620209,
+    "avg_symbol_alignment_score": 0.988779,
+    "formula_latex_count": 287
   },
+  "quality_tier_counts": {
+    "tier_a_verified": 802,
+    "tier_s_empirical": 565,
+    "tier_b_basic": 10
+  },
+  "empirical_coverage": 0.427741,
+  "empirical_coverage_rate": 0.427741,
+  "avg_symbol_alignment_score": 0.974524,
   "key_fields": [
     "asset_id",
     "asset_category",
@@ -113,6 +139,9 @@
     "reproduction_data_spec",
     "expected_direction",
     "evidence_quotes",
-    "source_report_count"
+    "source_report_count",
+    "quality_tier",
+    "symbol_alignment_score",
+    "has_empirical_metrics"
   ]
 }

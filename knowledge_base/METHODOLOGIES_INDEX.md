@@ -1,276 +1,329 @@
 # QuantLab · 研究与构造方法论目录
 
-> 共收录 234 条量化建模、因子挖掘、特征筛选、回测评估与技术分析方法论。
+> 共收录 287 条量化建模、因子挖掘、特征筛选、回测评估与技术分析方法论。
 
 ## 按数据频率导航
 
-- **逐笔 / Tick**：65 条
-- **分钟频 (1m~30m)**：86 条
-- **小时频 (1h~4h)**：8 条
-- **日频 (Daily)**：64 条
-- **周频 (Weekly)**：8 条
+- **逐笔 / Tick**：102 条
+- **分钟频 (1m~30m)**：89 条
+- **小时频 (1h~4h)**：9 条
+- **日频 (Daily)**：75 条
+- **周频 (Weekly)**：9 条
 - **月频 (Monthly)**：3 条
 
-## 逐笔 / Tick（65 条）
+## 逐笔 / Tick（102 条）
 
 | # | 名称 | 资产范围 | 核心公式 (LaTeX) | 核心假设 |
 |---:|---|---|---|---|
-| 1 | 151策略：股票做市构造 | A股 / 股票 | `\mathrm{Rule}=\begin{cases}\mathrm{buy},&\mathrm{trade}=\mathrm{bid}\\\mathrm{sell},&\mathrm{trade}=\mathrm{as` | 151策略：股票做市构造通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 2 | AI赋能因子改进全流程 | A股 / 股票 | `\text{AI赋能因子改进过程涉及以下步骤：} \text{第一步：输入特征/张量构造与样本滚动切分防前视口径：} \text{输入特征包括分钟行情数据、逐笔成交数据、逐笔委托数据与盘口数据。} \text{样本滚动切` | 通过AI技术改进量化因子，能够从大量市场微观结构知识中筛选出有效交易信号，辅助因子代码编写、参数化族设计及多版本变体生成，并结合回测结果持续迭代优化。 |
-| 3 | Alpha与情绪融合 Alpha-sentiment blend | A股 / 股票 / 商品期货 / CTA | `\widehat y_t=\sum_iw_i\alpha_{i,t}+\sum_jv_js_{j,t}` | Alpha与情绪融合能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 4 | DAgger 训练与影响加权损失函数 | 海外股票 / 期货 | `\min_{\theta} \sum_{i=1}^{N} w_i (\hat{A}_i - A_i)^2` | 通过DAgger训练和影响加权损失函数，可以有效减少模型预测误差，提高高频交易中的取消订单位置预测精度。 |
-| 5 | Hawkes事件强度 Hawkes event intensity | 通用 / 跨资产 | `\lambda_i(t)=\mu_i(t)+\sum_j\int_0^t\phi_{ij}(t-s)dN_j(s)` | Hawkes事件强度能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 6 | Hawkes过程模型在订单簿事件和状态变量动态中的应用 | 通用 / 跨资产 | `\eta_{\text{IS}} \sim \Pi_\eta(\hat{\eta}_{\text{IS}}) \quad \kappa_{\text{IS}} \sim \Pi_\kappa(\hat{\kappa}_{` | 引入Hawkes过程模型能够更准确地模拟订单簿事件和状态变量的动态变化，从而提高高频交易策略的预测精度。 |
-| 7 | KeyPeriod逐笔改进分钟因子流程 | 通用 / 跨资产 | `F_t = g(\{trade_i\}_{i\in KeyPeriod_t})` | 先按量价阈值识别日内重点时段，再用逐笔订单聚合构造Level 2因子。 |
-| 8 | Level-2订单流重建流程 | 通用 / 跨资产 | `OF_t=\sum_{i=1}^{N_t} sign_i\,v_i` | 依据逐笔成交方向重建订单流并累加成交量得到净压力序列。 |
-| 9 | Level2逐笔委托三维图像编码方法 | A股 / 股票 / 商品期货 / CTA | `Z_t=\operatorname{ViT}(I_t^{\mathrm{trade}},I_t^{\mathrm{order}})` | 对微观成交、盘口或技术状态进行结构化编码，可以提高短周期预测信号的可复现性。 |
-| 10 | PAR-FM动作残差 PAR-FM action residual | 通用 / 跨资产 | `Y=Y_0+R(x, a, \epsilon)` | PAR-FM动作残差能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 11 | 买卖价差自激动态建模框架 | A股 / 股票 / 商品期货 / CTA | `S_t=S_0+\sum_{k=1}^{K}k\,S_t^{+k}-\sum_{k=1}^{K}k\,S_t^{-k}` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 12 | 分钟至逐笔高频因子分层构建方法 | 通用 / 跨资产 | `Q_{m}=\sum_{r\in\{1m,tick\}}\omega_{r}Q_{r}` | 分钟至逐笔高频因子分层构建方法能够将来源文档中的综合因子、层级权重、层级信号信息转化为可回测信号。 |
-| 13 | 加密货币微结构SHAP特征重要性解释框架 | 债券 / 利率 / 通用 / 跨资产 | `\text{SHAP}(f, x) = \sum_{S \subseteq \mathcal{F}} \phi_S(x) \cdot \mathbb{I}(S \subseteq x)` | The hypothesis is that a compact set of features engineered from tick-level order book an… |
-| 14 | 加密货币微结构特征CatBoost探索性建模框架 | 债券 / 利率 / 通用 / 跨资产 | `\min_{\theta} \mathcal{L}(\theta) + \lambda \sum_{i} \mathcal{R}(f_i)` | The introduction of CatBoost allows for robust feature selection in cryptocurrency micros… |
-| 15 | 加权信号可信度指数 Weighted SCI | 通用 / 跨资产 | `SCI(\alpha)=P^\alpha F^{1-\alpha}` | 加权信号可信度指数能够压缩1m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 16 | 动态窗口法与固定窗口法的对比 | A股 / 股票 | `1. \text{瞬时委托强度} = \frac{\text{短期滚动观测窗口内的总委托量}}{\text{窗口时长}} \\ 2. \mu = \frac{1}{N} \sum_{i=1}^{N} \text{瞬时委托` | 动态窗口法通过双阈值状态机实现相对异常检测，能够有效克服固定窗口法的统计偏差，提供更公平的订单聚集事件识别 |
-| 17 | 动态竞争风险框架下的填单时机优化 | 海外股票 / 期货 | `L_{total} = L_1 + \alpha L_2 + \beta L_3` | 通过动态竞争风险框架下的填单时机优化方法，可以有效解决填单时机选择中的不利选择问题，提高交易效率和收益。 |
-| 18 | 动态规划储能策略 Dynamic-programming storage policy | 通用 / 跨资产 | `V_t(s)=max_a[r(s,a)+V_{t+1}(s)]` | 动态规划储能策略能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 19 | 国债期货盘口事件流重建方法 | 债券 / 利率 | `OF_t=\sum_{e\in E_t}sign_e\,size_e\,\mathbf1_{price_e\in L_t}` | 将限价簿更新按新增、撤单和成交事件分类，保留价格档位与方向后聚合成可回放的订单流事件序列。 |
-| 20 | 基于Level 2数据的跳跃因子构建逻辑 | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{t=1}^{T} (y_t - \hat{y}_t)^2 + \lambda \sum_{i=1}^{N} \|w_i\|` | 通过高频Level 2数据中的逐笔成交数据，构建股价跳跃相关因子，可以有效捕捉股价跳跃带来的信息冲击，从而提高选股效果。 |
-| 21 | 基于Level-2订单簿的在线队列位置估计 | A股 / 股票 / 海外股票 / 期货 | `\Delta \text{error} = \text{error}_{\text{full}} - \text{error}_{\text{without feature}}` | 通过重新训练模型来评估各个特征的重要性，可以有效提高高频交易中队列位置估计的准确性。 |
-| 22 | 基于局部时间的PropAMM与CFMM对比 | 通用 / 跨资产 | `\int \sqrt{L} \psi(h/\sigma \sqrt{L})` | 通过局部时间比较PropAMM与CFMM的LVR，可以更精确地评估流动性提供者的流动性价值。 |
-| 23 | 基于撤单行为的机构交易识别 | A股 / 股票 | `ACVR = \frac{\text{算法交易撤单量}}{\text{全部撤单量}} \quad \text{和} \quad ACCR = \frac{\text{算法交易撤单笔数}}{\text{全部撤单笔数}}` | 通过特定时间点的撤单行为识别算法交易，提高机构行为特征的可识别性，相比传统基于订单量或价格变动的特征挖掘方法，该方法论利用了撤单行为的规律性，以增强因子挖掘的准确性。 |
-| 24 | 基于时间依赖Brier分数的预测模型 | A股 / 股票 / 海外股票 / 期货 | `\int_{0}^{Tmax} IBS_k = \frac{1}{Tmax} \sum_{i=1}^{M} w_i \left( \frac{\sum_{t=1}^{Tmax} BS_{td_k}(t) \left( \` | 引入时间依赖Brier分数可以提高模型在高频交易环境中的预测性能，特别是在毒性检测和填单时机预测方面。 |
-| 25 | 基于相对订单簿表示的模型性能评估框架 | 通用 / 跨资产 | `\min_{\theta} \mathcal{L}(\theta) = -\frac{1}{Ntrain} \sum_{t=1}^{Ntrain} \log \hat{p}_{t,Y_t}` | 引入相对订单簿表示能够提高模型在不同市场状态下的预测准确性与稳定性。 |
-| 26 | 基于订单流不平衡的预测性能评估 | 通用 / 跨资产 | `\text{corr}(\mu_h, r) = \text{corr}(\text{prediction}, \text{forward mid return})` | 该模型在高频交易中的预测性能优于传统线性模型和非线性模型，特别是在较短时间窗口内表现更佳。 |
-| 27 | 基于订单流特征的可解释回测框架 | 商品期货 / CTA / 通用 / 跨资产 | `\text{SHAP}(f, x) = \sum_{S \subseteq \mathcal{F}} \phi_S(x) \cdot \mathbb{I}(S \subseteq x)` | 通过保守的交易执行框架，短期预测的经济意义得以验证，表明预测信号在合理阈值下具有可交易性。 |
-| 28 | 基于订单簿数据的特征生成与探索性数据分析 | 商品期货 / CTA | `\text{VWM} = \frac{\sum_{i=1}^{n} (p_i \cdot v_i)}{\sum_{i=1}^{n} v_i}` | 通过生成成交量加权平均价格（VWM）等特征，并排除潜在的跳跃性移动和市场休市期间的价格差异，可以提高高频金融时间序列的预测能力。 |
-| 29 | 基于订单簿数据的自适应学习模型 | 通用 / 跨资产 | `yt+1\|t = ct + g1,t(p, d)yt + g2,t(q)\hat{\varepsilon}_t(h) + g3,t(xt)` | 通过自适应调整模型参数和特征选择，可以有效提高高频金融时间序列的预测精度。 |
-| 30 | 基于订单簿数据的高频交易回测评估 | 通用 / 跨资产 | `\text{SR} = \frac{\text{mean}(\text{PLday}_d)}{\text{sd}(\text{PLday}_d)}` | 通过夏普比率等指标评估模型的交易性能，可以有效识别模型的盈利能力与风险控制能力 |
-| 31 | 基于高频率交易数据的特征重要性评估 | A股 / 股票 | `\text{MDA} = \frac{AO - AP}{3}` | 通过计算特征重要性指标（如MDA），可以有效评估模型的预测能力，特别是在高频率交易数据中的市场微观结构变量的有效性。 |
-| 32 | 基于高频资金流数据的ETF轮动策略特征筛选 | ETF / 基金 | `\text{ETF}_{\text{资金流}} = \sum_{i=1}^{N} w_i \cdot \text{个股}_{i,\text{资金流}}` | 高频资金流数据能够有效捕捉市场资金流动的细微变化，通过构建多维度资金流指标并进行截面与时序变换，可以挖掘出有效的ETF轮动因子。 |
-| 33 | 多变量仿真预测 Multivariate simulation forecasting | 通用 / 跨资产 | `Y_{t+h}=F(X_t)` | 多变量仿真预测能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 34 | 多时间尺度订单流连续时间扫描预测框架 | 通用 / 跨资产 | `\Delta eff_i = \text{softplus}(W\Delta \tilde{x_i} + w_t \log(1 + \Delta t_i/\tau_0)), \quad a_i = \exp(-\Delt` | 通过融合连续时间扫描技术，可以实现更精确的多时间尺度订单流预测，相比传统线性模型或基线权重，能够显著提升预测精度与稳定性。 |
-| 35 | 小时级CTA信号标准化方法 | 商品期货 / CTA | `z_t=\frac{x_t-\operatorname{EWMA}_{L}(x_t)}{\operatorname{EWMA}_{L}(\|x_t-\operatorname{EWMA}_{L}(x_t)\|)+\eps` | 先以小时行情构造快慢趋势、盘口和波动信号，再用因果EWMA估计尺度并标准化，最后按横截面排序执行CTA组合。 |
-| 36 | 平方根冲击、订单不平衡与波动率统一分析框架 | A股 / 股票 / 商品期货 / CTA | `I(V)=Y\sigma\sqrt{V/V_D}` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 37 | 强化学习做市方法 | 商品期货 / CTA | `a_t∈{bid limit, ask limit, none}; state=(inventory,volatility,spread,OBI,ΔInvValue)` | Build tick-level state from LOB and inventory, train RL policy with execution and invento… |
-| 38 | 微价格预测LoRA微调方法 | 通用 / 跨资产 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} \text{cross-entropy}(y_i, \hat{y}_i)` | 通过LoRA技术对预训练的生成模型进行微调，可以提高预测未来微价格及其波动性的准确性。 |
-| 39 | 日内GARCH模型处理不规则观测时间与同时交易 | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{n} \left[ \pi + (1 - \pi) \exp(-\|\mu_i\| - \delta_i) I_0 \lef` | 通过引入零膨胀Skellam分布和时间序列平滑样条模型，该模型能够更准确地捕捉交易持续时间和价格波动之间的关系，并且能够处理零交易持续时间的问题。 |
-| 40 | 日内技术信号摩擦后评估方法 | 通用 / 跨资产 | `R_{net}=\sum_{t=1}^{T}(r_ts_t-c\|s_t-s_{t-1}\|)_{m7}` | 统一的数据处理与验证流程能够把论文中的高频机制稳定转化为可复现实验接口。 |
-| 41 | 时间混合模型权重 Temporal mixture weighting | 通用 / 跨资产 | `\hat p(y)=\sum_{m=1}^M\pi_m(t)p_m(y)` | 时间混合模型权重能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 42 | 沪深300股指期货订单流冲击随机价格动力学框架 | A股 / 股票 / 股指期货 / 期权 | `I_k=\sum_{n=N(t_{k-1})+1}^{N(t_k)}e_n` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 43 | 流动性冲击事件识别与因子筛选流程 | A股 / 股票 | `定义流动性冲击事件如下： \begin{cases} \text{委托量事件} & \text{若某笔委托单的委托量大于当日该股所有买入或卖出挂单量的90分位数} \\ \text{撤单事件} & \text{若某笔撤单` | 引入流动性冲击事件识别机制，能够有效挖掘出与传统因子低相关的高频量价因子，提高选股模型的预测能力。 |
-| 44 | 相对订单簿表示下的概率中间价预测模型 | A股 / 股票 / 海外股票 / 期货 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{t} \left( \log \left( \frac{p_t}{1 - p_t} \right) - y_t \log p_t - (` | 通过相对订单簿表示（Rrel）和活动-方向NLL分解，可以提高模型在不同市场和股票上的泛化能力。 |
-| 45 | 相对订单簿表示下的特征选择与模型结构优化 | A股 / 股票 | `\text{Rrel} = \frac{qs_{u,k}}{median_u(D_u)}` | 引入相对订单簿表示Rrel可以有效优化特征选择，提高模型预测性能。 |
-| 46 | 策略梯度更新 Policy-gradient update | A股 / 股票 / 商品期货 / CTA | `\theta\leftarrow\theta+\eta\nabla_\theta J(\theta)` | 策略梯度更新能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 47 | 自演化因子挖掘 Self-evolving factor mining | A股 / 股票 / 商品期货 / CTA | `\alpha_t=Program(OHLCV_{t-\tau:t})` | 自演化因子挖掘能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 48 | 订单流信息传输检验方法 | 通用 / 跨资产 | `TE_{X\to Y}=I(Y_{t+1};X_t\mid Y_t)_{m9}` | 统一的数据处理与验证流程能够把论文中的高频机制稳定转化为可复现实验接口。 |
-| 49 | 订单簿多层队列状态建模方法 | 通用 / 跨资产 | `s_t=(q^{bid}_{1:J,t},q^{ask}_{1:J,t})_{m2}` | 统一的数据处理与验证流程能够把论文中的高频机制稳定转化为可复现实验接口。 |
-| 50 | 订单簿深度与交易成本联合测算方法 | 通用 / 跨资产 | `Cost_t=\frac{A_t-B_t}{M_t}+\gamma\frac{1}{D_t+\epsilon}` | 订单簿深度与交易成本联合测算方法能够将来源文档中的成本指标、卖一价、买一价信息转化为可回测信号。 |
-| 51 | 订单规模驱动的队列反应模型框架 | A股 / 股票 / 商品期货 / CTA | `q_t=(q_t^b,q_t^a)` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 52 | 语义因子门控 Semantic factor gate | A股 / 股票 / 商品期货 / CTA | `g_i=\sigma(\phi_{i,context,t})` | 语义因子门控能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 53 | 逐笔做市马尔可夫决策方法（MDP） | A股 / 股票 / 商品期货 / CTA | `Q(s_{t,a,t})\leftarrow Q(s_{t,a,t})+\alpha[r_{t+1}+\gamma\max_aQ(s_{t+1},a)-Q(s_{t,a,t})]` | 逐笔做市马尔可夫决策方法（MDP）通过公式刻画Integrating Tick-level Data and Periodical Signal for High-frequen… |
-| 54 | 逐笔成交资金流与事件特征Transformer构建方法 | A股 / 股票 / 商品期货 / CTA | `\hat r_{t+1}=\operatorname{Transformer}(X_{t-L+1:t})` | 对微观成交、盘口或技术状态进行结构化编码，可以提高短周期预测信号的可复现性。 |
-| 55 | 逐笔数据清洗与时间键物化方法 | 通用 / 跨资产 | `\operatorname{key}(x_t)=\lfloor t/\Delta t\rfloor_{m1}` | 统一的数据处理与验证流程能够把论文中的高频机制稳定转化为可复现实验接口。 |
-| 56 | 量价指纹模型的迭代与协同建模 | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} \left( \log \mathbb{P}(Y_i \| X_i; \theta) \right)` | 通过分离行为表征与收益预测职责，提高模型在不同市场环境下的适应能力。 |
-| 57 | 队列反应神经点过程方法 | 通用 / 跨资产 | `\lambda_i(t)=\exp(\beta_i^\top s_t)_{m6}` | 统一的数据处理与验证流程能够把论文中的高频机制稳定转化为可复现实验接口。 |
-| 58 | 队列敏感冲击传播核的被动市场冲击校准框架 | A股 / 股票 / 商品期货 / CTA | `Z_t=\int_0^t\xi(t-s)\,dD_s` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 59 | 限价订单簿价格形成分析 | 通用 / 跨资产 | `P_t = Bid_t + Ask_t + Depth_t` | 从限价订单簿报价和深度变化分析价格形成与流动性。 |
-| 60 | 验证队列位置 Verified queue position | 通用 / 跨资产 | `pos_i=\sum_{j<i}q_j` | 验证队列位置能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 61 | 高频交易中订单簿冲击统计建模 | 通用 / 跨资产 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} (y_i - \hat{y}_i)^2` | 引入订单簿冲击统计建模，能够更准确地预测高频交易中的价格变化，从而优化交易策略。 |
-| 62 | 高频交易订单转换动态的Markov链建模与G-test独立性检验 | A股 / 股票 | `G = 2 \sum_{i,j} (O_{ij} \log \frac{O_{ij}}{E_{ij}})` | 高频交易中的订单转换动态存在显著的依赖性，通过Markov链模型和G-test独立性检验可以有效识别和量化这种依赖性。 |
-| 63 | 高频价格聚类混合分布方法 | 通用 / 跨资产 | `P(P_t=p)=\sum_{k=1}^{K}\pi_k f_k(p)_{m5}` | 统一的数据处理与验证流程能够把论文中的高频机制稳定转化为可复现实验接口。 |
-| 64 | 高频收益多尺度聚合方法 | 通用 / 跨资产 | `\frac{1}{M}\sum_{m=1}^{M}w_mr_{m,t}` | 统一的数据处理与验证流程能够把论文中的高频机制稳定转化为可复现实验接口。 |
-| 65 | 高频资金流指标挖掘 | A股 / 股票 | `构建综合资金流指标 = \sum_{i=1}^{5} w_i \cdot F_i` | 引入高频资金流指标能够稳定优于传统基线方法，通过结合公募资金、ETF资金、融资融券资金、境外资金及高频订单资金等维度，构建综合资金流指标，以捕捉市场短期行为和情绪特征，为选股策略… |
+| 1 | 151策略：股票做市构造 | A股 / 股票 | `\mathrm{Rule}=\begin{cases}\mathrm{buy},&\mathrm{trade}=\mathrm{bid}\\\mathrm{sell},&\mathrm{trade}=\mathrm{as` | 若大部分成交流由信息含量低的噪声交易构成，做市商在 bid 买入、在 ask 卖出可获得正的价差收益；知情交易占优时该方向将转为亏损。 |
+| 2 | AI赋能因子改进全流程 | A股 / 股票 | `\mathcal{D}=\left(\mathcal{D}_{\mathrm{minute}},\mathcal{D}_{\mathrm{trade}},\mathcal{D}_{\mathrm{order}},\mat` | 将微观结构知识注入因子设计并批量生成参数化变体，再通过滚动样本、消融实验和基线比较筛选信号，有望提升样本外表现，但收益方向与最优结构取决于数据层级和市场状态。 |
+| 3 | Alpha与情绪融合 Alpha-sentiment blend | A股 / 股票 / 商品期货 / CTA | `\widehat{y}_t=\operatorname{Stack}\left(f_{\mathrm{LGBM}}(\boldsymbol{\alpha}_t,\mathbf{s}_t),f_{\mathrm{XGB}}` | 当技术因子组合与新闻情绪对未来方向形成一致或互补证据时，LGBM、XGBoost 与随机森林的堆叠分类应提高日频 Bitcoin 趋势预测的区分能力。 |
+| 4 | DAgger 训练与影响加权损失函数 | A股 / 股票 / 海外股票 / 期货 | `\min_{\theta}\sum_{t=1}^{T}w_t\,\ell\!\left(\widehat{A}_t(\theta),A_t\right),\qquad w_t=\frac{d_t}{\max\!\left` | 当估计器会用自身历史预测递推队列位置时，DAgger结合按撤单影响加权的损失应降低误差累积，且对大额撤单造成的队列位置偏差改善更明显。 |
+| 5 | G2U高频因子融合建模流程 | A股 / 股票 | `\widehat{p}_{i,t}=\sigma\!\left(W_{2}\,\mathrm{BN}\!\left(\mathrm{FC}\!\left(\mathrm{G2U}\!\left(\widetilde{F}` | 二十七个分钟、逐笔成交和逐笔委托因子之间存在非线性交互，经过预处理后由G2U、批归一化、全连接层和Sigmoid输出联合训练，能够提取单因子无法表达的综合信号。 |
+| 6 | Hawkes事件强度 Hawkes event intensity | 通用 / 跨资产 | `\lambda_i(t)=\mu_i(t)+\sum_{j=1}^{2}\int_0^t\phi_{ij}(t-s)\,dN_j(s),\quad i\in\{1,2\}` | 正负价格事件的历史到达会通过核函数抬升当前事件强度，强度峰值应预示盘中活动、跳跃风险与短期交易拥挤上升，方向需由正负分量差异决定。 |
+| 7 | Hawkes结构网络强化学习做市 | 通用 / 跨资产 | `\Delta_{\mathrm{HSN}}=\frac{\widehat V_{\mathrm{HSN}}-\widehat V_{\mathrm{baseline}}}{\widehat V_{\mathrm{base` | 将历史订单流编码为可学习的混合指数滤波特征，并与模型无关强化学习端到端联合训练，能够在核形式未知、存在跨资产激发或状态切换时获得高于通用网络的做市奖励。 |
+| 8 | Hawkes过程模型在订单簿事件和状态变量动态中的应用 | 海外股票 / 期货 | `\eta_{\mathrm{IS}}\sim\Pi_\eta(\hat{\eta}_{\mathrm{IS}}),\qquad\kappa_{\mathrm{IS}}\sim\Pi_\kappa(\hat{\kappa}` | 订单簿事件的自激与互激到达，以及订单位置和规模分布的状态依赖，足以机械地产生中间价动态；模型参数变化可连续控制大tick与小tick盘口特征。 |
+| 9 | KeyPeriod逐笔改进分钟因子流程 | 通用 / 跨资产 | `F_t = g\left(\left\{\mathrm{trade}_i\right\}_{i\in \mathrm{KeyPeriod}_t}\right)` | 当日内成交量、价格涨跌或量价协同达到预设分位阈值时，该时段聚集的逐笔订单包含可预测的短期信息。不同KeyPeriod状态对应不同后续收益方向，信号周期为20日换仓。 |
+| 10 | Level-2订单流重建流程 | 通用 / 跨资产 | `OF_t=\sum_{i=1}^{N_t}\operatorname{sign}_i\,v_i` | 当主动买入成交量持续超过主动卖出成交量，且卖方盘口被快速消耗时，后续短周期收益倾向为正；反向订单流压力预示负收益，信号持有期为数个至数十个tick。 |
+| 11 | Level2逐笔委托三维图像编码方法 | A股 / 股票 | `Z_t=\operatorname{ViT}(I_t^{\mathrm{trade}},I_t^{\mathrm{order}})` | 将逐笔成交与委托按订单类型、价格分位和数量分位编码为固定尺寸图像，可使模型稳定提取联合分布中的微观结构模式，并改善短中期收益排序。 |
+| 12 | PAR-FM动作残差 PAR-FM action residual | 通用 / 跨资产 | `Y=Y_0+R(x,a,\epsilon)` | 在相同市场历史与初始噪声下，外部订单引发的响应残差应随订单方向和规模系统变化，并可预测订单簿状态的条件变动，方向由动作符号决定，周期为模拟轨迹窗口。 |
+| 13 | 买卖价差自激动态建模框架 | A股 / 股票 / 商品期货 / CTA | `\begin{aligned}S_t&=S_0+\sum_{k=1}^{K}k\,S_t^{+k}-\sum_{k=1}^{K}k\,S_t^{-k},\\\lambda_t^e&=f^e(S_{t-})\left(\m` | 价差事件的到达率同时受当前价差状态与历史事件激发影响，因此在高价差和事件簇集阶段，未来价差变化概率上升；模型有效性依赖短期自激结构持续存在。 |
+| 14 | 事件真实成交约束下的深度强化学习做市仿真 | A股 / 股票 / 海外股票 / 期货 | `V_t=C_t+Q_t m(t)` | 若做市订单是否成交取决于真实盘口事件序列而非独立价格扩散，则在神经 Hawkes 事件模拟器中训练和评估深度强化学习代理，能更接近真实市场的成交完成方式与成交分布。 |
+| 15 | 冲击函数凸性与往返套利约束 | A股 / 股票 / 商品期货 / CTA | `f(v)=J(v)v,\qquad f''(v)\ge 0` | 若临时冲击成本函数关于交易速度满足凸性，则任何从零库存出发并回到零库存的交易循环，其期望利润不为正。 |
+| 16 | 分钟至逐笔高频因子分层构建方法 | 通用 / 跨资产 | `Q_{m}=\sum_{r\in\{1m,\mathrm{tick}\}}\omega_{r}Q_{r}` | 当分钟、成交笔与委托笔层级分别捕获互补的交易信息时，等权合成可降低单一频率噪声，并在下一期横截面收益中形成稳定预测方向。 |
+| 17 | 加密货币微结构SHAP特征重要性解释框架 | 债券 / 利率 / 通用 / 跨资产 | `f(x)=\phi_0+\sum_{j=1}^{M}\phi_j(x)` | 若微结构机制具有跨资产稳定性，则OFI、价差和VWAP偏离的平均绝对SHAP排名及依赖曲线应在不同市值加密资产间保持相似。 |
+| 18 | 加密货币微结构特征CatBoost探索性建模框架 | 债券 / 利率 / 通用 / 跨资产 | `\min_{\theta}\;\mathcal{L}_{\mathrm{GMADL}}(\theta)+\lambda\sum_i\mathcal{R}(f_i)` | 订单簿与成交特征对未来3秒中间价收益的影响具有非线性和交互效应；方向感知GMADL优化应比单纯平方误差更重视可交易的涨跌判断。 |
+| 19 | 加权信号可信度指数 Weighted SCI | 通用 / 跨资产 | `SCI(\boldsymbol{\alpha})=PR^{\alpha_1}\cdot\left(1-TS\right)^{\alpha_2}\cdot\left(1-HHI_{\mathrm{flow}}\right)` | 当研究目标更重视持久性、反转风险或参与广度时，调整对应Cobb-Douglas弹性权重可提高可信度分类的样本外识别能力，但权重总和应固定以保持尺度可比。 |
+| 20 | 加权损失非递归并行过滤方法 | A股 / 股票 / 商品期货 / CTA | `Q_t(\theta)=\sum_{j=0}^{t-1}w_{t,j}\{(1-\alpha)E[L(\theta,Y_{t-j})]+\alpha L(\theta,Y_{t-j})\},\quad \theta_t=` | 只要损失函数对参数凸且权重非负，基于加权观测损失与期望损失的过滤估计量可在保持全局凸优化性质的同时，通过模拟近似实现逐时点常数计算并支持全样本并行。 |
+| 21 | 动态窗口法与固定窗口法的对比 | A股 / 股票 | `I_{i,d,t}=\frac{Q_{i,d,t-\Delta:t}}{\Delta},\quad \Delta=5\,\mathrm{s};\qquad \mu_{i,d,t}=\frac{1}{N_{i,d,t}}\` | 当5秒委托强度首次超过过去600秒均值加1.5倍标准差时，订单聚集状态启动，直到强度回落至均值以下才结束，从而比固定阈值更准确捕捉盘中异常。 |
+| 22 | 动态竞争风险框架下的填单时机优化 | 海外股票 / 期货 | `\widehat{F}_k(t\mid X_{1:S})=\Pr(\tau\le t, K=k\mid X_{1:S}),\qquad k\in\{\mathrm{fav},\mathrm{tox}\},\qquad K` | 当盘口状态、队列位置与订单等待轨迹共同显示成交风险上升且毒性风险下降时，应保留被动订单；若成交概率上升伴随毒性概率抬升，则应撤单或改用更积极的执行方式。 |
+| 23 | 动态规划储能策略 Dynamic-programming storage policy | 通用 / 跨资产 | `V_t(s)=\max_{a\in\mathcal{A}(s)}\left\{r(s,a)+V_{t+1}(s)\right\}` | 在连续日内电力市场中，基于完整限价订单簿的快速动态规划能及时响应短暂价差与库存约束，较低频重优化获得更高储能交易收入。 |
+| 24 | 十档盘口状态表征与单单位市场回放评估 | A股 / 股票 / 海外股票 / 期货 | `S_\tau=\left(V^{bid}_{1:10,\tau},V^{ask}_{1:10,\tau},S_{\tau-1:\tau-9},q_\tau,R_{l/c,\tau}\right)` | 将双侧十档成交量、最近盘口历史、当前库存与交易收益联合输入，并用真实买一卖一成交规则回放，可让模型在不显式模拟多单位自冲击的条件下学习可部署的单单位交易策略。 |
+| 25 | 双向滞后波动响应测量与区块验证法 | A股 / 股票 / 海外股票 / 期货 | `\Delta_{\mathrm{rev}}(\ell)=-\Delta(-\ell),\qquad \mathrm{error\ unit}=10\ \mathrm{weeks}` | 只有同时通过正负滞后比较、区块误差估计以及无耦合模拟和打乱检验的响应，才可解释为具有时间方向的市场波动传导。 |
+| 26 | 双边Hawkes订单流与瞬时冲击半衰期校准 | 通用 / 跨资产 | `\tau_{1/2}=\frac{\ln(2)}{\beta}` | 若市场单到达具有短期自激发性，则指数衰减参数应对应可解释的秒级半衰期，且基于校准模型模拟的事件间隔分布应与经验分布统计上不可区分。 |
+| 27 | 发射—转移耦合的隐状态行为距离 | 通用 / 跨资产 | `T_{\alpha}(D)_{ij}=\alpha D^{\mathrm{em}}_{ij}+(1-\alpha)W_D(A_{i,A,j})` | 若两个隐状态的观测发射分布接近且转移到其他状态的行为也相似，则其递归行为距离应较小，距离固定点可稳定识别状态冗余并支持模型复杂度评估。 |
+| 28 | 国债期货盘口事件流重建方法 | 债券 / 利率 | `OF_t=\sum_{e\in E_t}sign_e\,size_e\,\mathbf{1}_{price_e\in L_t}` | 若逐笔盘口变化按新增流动性、撤单与主动成交正确归类，带方向的事件序列即可重建短时供需冲击，并支持后续订单流预测与模拟器校准。 |
+| 29 | 基于Level 2数据的跳跃因子构建逻辑 | A股 / 股票 | `d\log P_t=\mu_t\,dt+\sigma_t\,dW_t+J_t\,dN_t,\quad RV_t=\sum_{j=1}^{M_t}r_{t,j}^2\xrightarrow{p}\int_{t-1}^{t}` | 当逐笔成交呈现显著价格跃迁时，跳跃幅度、方向及成交活跃度将携带后续横截面收益信息，经过5日或20日平滑后可形成周频与月频选股信号。 |
+| 30 | 基于Level-2订单簿的在线队列位置估计 | A股 / 股票 / 海外股票 / 期货 | `\Delta E_k=E_{\mathrm{without}\ k}-E_{\mathrm{full}}` | 在相同训练与测试条件下，移除能刻画撤单归属或队列动态的特征会显著抬高位置误差，误差增幅可用于筛选低延迟部署所需的最小特征集。 |
+| 31 | 基于局部时间的PropAMM与CFMM对比 | 通用 / 跨资产 | `\mathbb{E}[\mathrm{LVR}_{\mathrm{PropAMM}}-h]=2\sigma\sqrt{L}\,\psi\left(\frac{h}{\sigma\sqrt{L}}\right),\quad` | 在公平价值报价、信息滞后为L且知情交易者于窗口末到达时，报价距离h越小而价格波动越高，PropAMM的每窗口LVR越大；缩短更新窗口可将损失由持续速率转为离散收费。 |
+| 32 | 基于撤单行为的机构交易识别 | A股 / 股票 | `\mathrm{ACVR}=\frac{\text{算法交易撤单量}}{\text{全部撤单量}},\qquad \mathrm{ACCR}=\frac{\text{算法交易撤单笔数}}{\text{全部撤单笔数}}` | 若买方撤单在1秒、5秒或3秒整数倍附近高频聚集，说明程序化执行参与度较高；当其占全部买方撤单比例上升时，未来约10个交易日收益倾向为正。 |
+| 33 | 基于时间依赖Brier分数的预测模型 | 海外股票 / 期货 | `\operatorname{BS}_{\mathrm{td},k}(t)=\frac{\sum_{i=1}^{M}w_i\left[\widehat{F}_k(t\mid X_i)-\mathbf{1}(\tau_i\l` | 若模型对事件发生时间与事件类型的累积概率校准良好，则其时间积分Brier分数应低于无信息基线，并在订单等待期间保持稳定，而非只在单一预测时点有效。 |
+| 34 | 基于时间重标度的霍克斯订单流拟合诊断 | 海外股票 / 期货 / 通用 / 跨资产 | `u_n=1-\exp\left(-\int_{t_{n-1}}^{t_n}\lambda(s\mid\mathcal{F}_{s^-})\,ds\right)` | 若估计的条件强度正确，逐事件强度积分后的间隔应服从单位指数分布，进一步变换后的残差应近似独立均匀，从而可识别模型遗漏的自激结构。 |
+| 35 | 基于相对订单簿表示的模型性能评估框架 | A股 / 股票 | `\min_{\theta}\mathcal{L}_{\mathrm{train}}(\theta;R)=-\frac{1}{N_{\mathrm{train}}}\sum_{t=1}^{N_{\mathrm{train}` | 在相同信息窗口与验证规则下，采用相对盘口坐标并以三分类NLL训练的模型，应较固定训练集z分数获得更低样本外概率损失，优势主要来自中间价是否变动的校准，方向增益受市场状态制约。 |
+| 36 | 基于蒙特卡洛与神经策略的做市优化 | 股指期货 / 期权 | `\widehat{J}^{\pi}(\theta)=\frac{1}{M}\sum_{m=1}^{M}J_{\pi}^{(m)}(\theta)` | 当报价、成交到达、库存更新和标的冲击形成非线性反馈时，参数化神经策略能够通过路径级目标函数联合优化报价、价差和对冲比率，并近似难以解析求解的最优控制。 |
+| 37 | 基于订单流不平衡的预测性能评估 | 通用 / 跨资产 | `\operatorname{corr}(\mu_h,r)=\operatorname{corr}(\operatorname{prediction},\operatorname{forward\ mid\ return}` | 若订单流模型真正提取了盘口动态信息，其预测值与未来中间价收益应在隔离留出样本中保持正相关，并在亚秒级窗口超过静态OBI及其动量组合。 |
+| 38 | 基于订单流特征的可解释回测框架 | 商品期货 / CTA / 通用 / 跨资产 | `s_t=\operatorname{sign}(\widehat{R}_{t,t+3\mathrm{s}})\mathbf{1}\left(\left\lvert\widehat{R}_{t,t+3\mathrm{s}}` | 当模型预测的3秒中间价收益绝对值超过对称阈值时，按预测方向执行并在不利侧盘口计价，仍应获得可重复的短线经济收益；闪崩中maker与taker表现将显著分化。 |
+| 39 | 基于订单簿数据的特征生成与探索性数据分析 | 商品期货 / CTA | `\mathrm{VWM}=\frac{\sum_{i=1}^{n}p_i v_i}{\sum_{i=1}^{n}v_i}` | 在固定时间槽内用成交量对价格加权，能够降低低成交量报价的影响，使VWM更稳定地表征真实成交重心，从而改善高频价格预测的输入质量。 |
+| 40 | 基于订单簿数据的自适应学习模型 | 通用 / 跨资产 | `yt+1\|t = ct + g1,t(p, d)yt + g2,t(q)\hat{\varepsilon}_t(h) + g3,t(xt)` | 通过自适应调整模型参数和特征选择，可以有效提高高频金融时间序列的预测精度。 |
+| 41 | 基于订单簿数据的高频交易回测评估 | 商品期货 / CTA | `\mathrm{SR}=\frac{\operatorname{mean}(\mathrm{PLday}_d)}{\operatorname{sd}(\mathrm{PLday}_d)}` | 若订单簿预测能稳定改善下一步价格判断，其交易映射应同时提高日度平均盈亏并控制日度盈亏波动，从而使滚动样本中的Sharpe优于固定基线。 |
+| 42 | 基于长短期记忆网络的非平稳微结构状态识别 | 通用 / 跨资产 | `h_t=\operatorname{LSTM}(o_{t-W:t})` | 当霍克斯聚集、漂移与执行压力或流动性结构风险跨时间传播时，将LSTM置于观察窗口之上能改善制度识别，并提高做市策略在非平稳环境中的适应性。 |
+| 43 | 基于霍克斯订单流与交易冲击的对抗式做市强化学习 | 通用 / 跨资产 | `\theta=(b,A,k,\kappa_H,\gamma_H,\xi)` | 当订单到达具有聚集性且成交会即时改变价格时，在对抗环境中联合训练报价策略，可比固定或随机环境训练更有效地控制不利市场状态下的累计损失。 |
+| 44 | 基于高频率交易数据的特征重要性评估 | A股 / 股票 | `\text{MDA}_f = \frac{AO-AP}{3}` | 若特征f包含可迁移的微结构信息，随机森林在打乱该特征后对未来市场指标变动方向的分类准确度应下降，且下降幅度在多个测试集持续为正。 |
+| 45 | 基于高频资金流数据的ETF轮动策略特征筛选 | ETF / 基金 | `\text{ETF}_{\text{资金流}} = \sum_{i=1}^{N} w_i \cdot \text{个股}_{i,\text{资金流}}` | 高频资金流数据能够有效捕捉市场资金流动的细微变化，通过构建多维度资金流指标并进行截面与时序变换，可以挖掘出有效的ETF轮动因子。 |
+| 46 | 多变量仿真预测 Multivariate simulation forecasting | 通用 / 跨资产 | `\mathbf{Y}_{d,t}\sim C_{\boldsymbol{\theta}_{d,t}}\!\left(F_{d,1,t},\ldots,F_{d,24,t}\right),\quad \boldsymbol` | 同时模拟交付小时之间的依赖结构，应比独立单产品预测更准确地刻画价格路径、联合波动和尾部情景，从而改善短期交易与风险决策。 |
+| 47 | 多尺度随机波动渐近最优交易策略 | A股 / 股票 / 股指期货 / 期权 | `\pi_t^{\star}\approx\pi_t^{(0)}+\sqrt{\varepsilon}\,\pi_t^{(f)}+\delta\,\pi_t^{(s)}` | 将快速均值回复与慢速波动因子分别展开后，基准常波动最优策略加上多尺度修正，能够比忽略随机波动的策略更准确地调整持仓和交易速率。 |
+| 48 | 多时间尺度订单流连续时间扫描预测框架 | 通用 / 跨资产 | `\Delta_{i}^{\mathrm{eff}}=\operatorname{softplus}\left(W\Delta\tilde{x}_{i}+w_t\log\left(1+\frac{\Delta t_i}{\` | 当成交到达加速、OFI偏移或价格跳变风险升高时，连续时间状态应在相应时间尺度上快速调整，并改善未来5秒至15分钟的订单流、波动率与跳跃概率预测。 |
+| 49 | 小价格冲击下的渐近交易控制与蒙特卡洛评估 | A股 / 股票 / 商品期货 / CTA | `u_t^{\star}(\lambda)=u_t^{(0)}+\lambda u_t^{(1)}+O(\lambda^2)` | 当持续价格冲击足够小时，最优交易速率可由无冲击或低阶基准策略加上冲击参数修正近似得到，且该近似应在模拟中保持可接受的PnL精度。 |
+| 50 | 小时级CTA信号标准化方法 | 商品期货 / CTA | `z_t=\frac{x_t-\operatorname{EWMA}_{L}(x_t)}{\operatorname{EWMA}_{L}\!\left(\left\|x_t-\operatorname{EWMA}_{L}(` | 经滚动EWMA中心化与绝对偏差尺度标准化后，信号绝对值应代表相对异常程度，方向保留预测符号；其收益方向取决于趋势延续、订单流冲击与市场制度状态。 |
+| 51 | 平方根冲击、订单不平衡与波动率统一分析框架 | A股 / 股票 / 商品期货 / CTA | `I(V)=Y\sigma\sqrt{V/V_D},\quad P_t=P_0+\sum_{s<t}G(t-s)\,\epsilon_s f(q_s)+\eta_t,\quad G(\tau)=\left(1+\tau/\` | 若metaorder冲击按成交量平方根形成并随时间衰减，且订单方向具有长记忆，则交易流本身可解释主要价格波动，并产生非线性的订单不平衡收益关系。 |
+| 52 | 强化学习做市方法 | 商品期货 / CTA | `a_t\in\{\text{bid limit},\text{ask limit},\text{none}\},\qquad s_t=(\mathrm{inventory}_t,\mathrm{volatility}_t` | 当库存偏离、波动率、价差、订单簿不平衡和库存市值变化共同改变时，强化学习策略应动态选择挂买、挂卖或不报价，以提升成交收益并控制库存与逆向选择风险。 |
+| 53 | 循环编码条件扩散的概率盘口预测 | 通用 / 跨资产 | `H_{t-1}=\left(y_{t-s},\ldots,y_{t-1}\right)\in\left(\mathbb{R}^{d_y}\right)^s` | 将历史LOB快照压缩为循环隐状态，再以该状态条件化DDPM，可比无编码扩散模型更准确地刻画未来队列深度与收益的条件分布，并提供具有校准性的预测区间。 |
+| 54 | 微价格预测LoRA微调方法 | 通用 / 跨资产 | `\min_{\theta}\mathcal{L}(\theta)=\sum_{i=1}^{N}\operatorname{CE}(y_i,\hat{y}_i)` | Level-3订单事件序列包含可迁移的短期价格信息，LoRA微调后的生成模型应在200毫秒和500毫秒窗口更准确预测微价格方向，并在多个评估窗口改善波动预测。 |
+| 55 | 收缩隐状态下的扩散预测风险界 | 通用 / 跨资产 | `\Delta_{\mathrm{st}}(V,L_1)^{2\beta_0}\lesssim V^{-4\gamma\beta_0/m}` | 若充分盘口摘要由收缩的m维递归状态生成，编码器逼近误差应随隐状态维度m而非展平历史维度sd_y扩展，从而减弱长回看窗口对预测风险的惩罚。 |
+| 56 | 日内GARCH模型处理不规则观测时间与同时交易 | A股 / 股票 | `\min_{\theta}\mathcal{L}(\theta)=\sum_{i=1}^{n}\left[\pi+(1-\pi)\exp\left(-\|\mu_i\|-\delta_i\right)I_0\left(\` | 将不规则交易间隔、零价格变化、离散跳动和微结构噪声同时纳入后，模型应比连续正态GARCH更准确地拟合日内价格变化并估计实现波动。 |
+| 57 | 日内技术信号摩擦后评估方法 | A股 / 股票 | `R_{net}=\sum_{t=1}^{T}\left(r_t s_t-c\lvert s_t-s_{t-1}\rvert\right)` | 只有当信号方向与下一期收益的协方差足以覆盖换手成本时，策略才具有正净收益；高换手、低价差优势或流动性恶化会使毛收益优势消失。 |
+| 58 | 时间混合模型权重 Temporal mixture weighting | 通用 / 跨资产 | `\hat p(y\mid\mathcal{F}_t)=\sum_{m=1}^{M}\pi_m(t)\,p_m(y\mid\mathcal{F}_t),\qquad \pi_m(t)\ge 0,\qquad \sum_{m` | 当订单簿、交易流和跨市场成交量的预测能力随时间变化时，动态混合权重应提高当前有效模型的占比，从而降低样本外预测误差并改善不确定度校准。 |
+| 59 | 有符号对数队列变换与极值裁剪 | 通用 / 跨资产 | `\psi(Q)=\operatorname{sign}(Q)\log\left(1+\lvert Q\rvert\right)` | 对队列体量实施有符号对数变换并裁剪极端值，可在保留供需方向的同时降低厚尾异常对高频盘口预测优化的破坏，使模型更稳定地学习队列深度与收益联合分布。 |
+| 60 | 期权库存—对冲联动的混合随机控制 | 股指期货 / 期权 | `I^{\pi}_{t_{i+1}}=I^{\pi}_{t_i}+\Delta N^{a}_{t_i}-\Delta N^{b}_{t_i}` | 做市商的期权成交会改变库存与对冲需求，而对冲交易进一步冲击标的价格，因此最优报价必须同时依赖期权库存、标的价格和冲击成本，单独优化成交概率会系统性低估库存风险。 |
+| 61 | 沪深300股指期货订单流冲击随机价格动力学框架 | A股 / 股票 / 股指期货 / 期权 | `I_k=\sum_{n=N(t_{k-1})+1}^{N(t_k)}e_n` | 若OFI是价格动力学中的外生冲击，则将其映射为具有记忆和均值回复的随机漂移，能改善短周期收益预测，并使预测效果随期限和市场状态系统变化。 |
+| 62 | 流动性冲击事件识别与因子筛选流程 | A股 / 股票 | `定义流动性冲击事件如下： \begin{cases} \text{委托量事件} & \text{若某笔委托单的委托量大于当日该股所有买入或卖出挂单量的90分位数} \\ \text{撤单事件} & \text{若某笔撤单` | 引入流动性冲击事件识别机制，能够有效挖掘出与传统因子低相关的高频量价因子，提高选股模型的预测能力。 |
+| 63 | 深度条件离场风险与队列反事实框架 | A股 / 股票 / 海外股票 / 期货 | `S_{r}=e^{-\gamma_{r}}` | 若圆整数的停留差异完全由可见队列深度造成，则在控制进入深度后其离场风险不再存在额外价位效应；剩余系数可解释为隐藏流动性、行为钉住或方向性订单流。 |
+| 64 | 生成元驱动的期望签名估计 | 通用 / 跨资产 | `\mathbb{E}[S]=\exp\!\left(T\left(b+\frac{1}{2}\Sigma\right)\right)` | 当价格或订单流驱动可由低维生成元充分描述时，先估计生成元再通过指数与shuffle重建期望签名，比直接估计全部签名矩与风险形式能以更少样本恢复组合价值。 |
+| 65 | 盘口多尺度卷积与池化编码方法 | A股 / 股票 / 通用 / 跨资产 | `\mathbf{H}_t=\operatorname{Inception}\!\left(\mathbf{X}_{t-L+1:t};\mathcal{K}_{\mathrm{multi}},\mathcal{P}_{\m` | 不同价位层级和买卖规模之间存在局部且尺度异质的互动，使用并行卷积与池化路径能够以较少手工假设提取这些结构，并改善对噪声盘口的表示。 |
+| 66 | 盘口时序记忆与跨标的迁移评估 | A股 / 股票 / 通用 / 跨资产 | `\mathbf{s}_t=\operatorname{LSTM}\!\left(\mathbf{H}_{t-L+1:t};\boldsymbol{\theta}_{\mathrm{LSTM}}\right)` | 局部盘口特征的持续演化包含超出单个观测点的信息，LSTM能够捕捉这种动态依赖，并在训练股票之外保持部分预测能力，从而检验订单簿中是否存在跨标的共性结构。 |
+| 67 | 相对订单簿表示下的概率中间价预测模型 | A股 / 股票 / 海外股票 / 期货 | `\hat{p}_{t,\mathrm{act}}=\hat{p}_{t,0}+\hat{p}_{t,2},\qquad \hat{p}_{t,j\mid\mathrm{act}}=\frac{\hat{p}_{t,j}}` | 当未来中间价变化由活动发生率与方向条件概率共同决定时，链式NLL分解应揭示相对盘口输入主要提升活动校准，而方向预测改善仅在相似训练状态或低噪声时段持续。 |
+| 68 | 相对订单簿表示下的特征选择与模型结构优化 | A股 / 股票 | `v^{\mathrm{s}}_{u,k}=\frac{q^{\mathrm{s}}_{u,k}}{\operatorname{median}_{u}(D_u)},\qquad D_u=\sum_{k\in\mathcal` | 将档位数量按当期总显示深度归一化后，模型在未训练股票与样本外日期上的概率损失应低于固定训练集z分数，因为输入保留深度份额而削弱资产规模与时段深度漂移。 |
+| 69 | 确定性限价订单簿与标记霍克斯订单流联合模拟器 | 海外股票 / 期货 / 通用 / 跨资产 | `\lambda_i(t)=\mu_i+\sum_{j=1}^{d}\sum_{t_k^{(j)}<t}m_k^{(j)}\phi_{ij}\left(t-t_k^{(j)}\right)` | 订单到达具有方向、类型与规模相关的自激性，确定性撮合规则叠加多元标记霍克斯流能够生成比独立泊松流更接近真实市场的短期聚集与盘口动态。 |
+| 70 | 神经 Hawkes 事件驱动限价订单簿模拟 | A股 / 股票 / 海外股票 / 期货 | `m(t)=m(0)+\sum_{k=1}^{N(t)}\Delta m_{e_k}` | 若盘口演化由限价单提交、市价单成交与撤单等事件共同驱动，则用神经 Hawkes 学习事件类型间的短期自激与长期依赖，能够比扩散价格模型更真实地复现价格波动及成交路径。 |
+| 71 | 策略梯度更新 Policy-gradient update | A股 / 股票 / 商品期货 / CTA | `\theta\leftarrow\theta+\eta\nabla_{\theta}J(\theta),\quad J(\theta)=\mathbb{E}_{f\sim\pi_{\theta}}[R(F\cup\{f\` | 若生成新公式能提升现有Alpha集合的下游组合表现，则其策略梯度应增加生成该类公式的概率，并在样本外持续优于逐条挖掘。 |
+| 72 | 粗糙与多重分形假设检验 | A股 / 股票 / 商品期货 / CTA | `H_0:H=0\qquad\text{versus}\qquad H_1:H\ne 0` | 检验H=0的原假设可以把接近多重分形的波动率状态与H≠0的粗糙波动率状态区分开，并为模型选择提供统计依据。 |
+| 73 | 累计方差时钟投资建模 | A股 / 股票 / 通用 / 跨资产 | `U_t=\int_0^t\sigma_s^2\,ds` | 将累计实现方差作为原始随机状态后，投资与消费策略能够在缺少现货波动率过程、存在非马尔可夫或奇异波动结构时仍被统一刻画，并随市场活动时钟而非单纯日历时间调整。 |
+| 74 | 耗散功与市场波动的盈利概率界 | A股 / 股票 / 商品期货 / CTA | `\mathbb{P}(\Pi_T\ge0)\le\exp\left(-\frac{W[v]^2}{2\sigma^2\int_0^T q_t^2\,dt}\right)` | 交易循环的冲击耗散功越大、库存波动越小，获得非负利润的概率上界越低，并按耗散功平方与波动暴露的比值指数衰减。 |
+| 75 | 股票往返交易成本下界估算 | A股 / 股票 | `C_{\mathrm{commission}}=\max\left(5,\rho V\right)` | 策略的可实现收益必须扣除卖出印花税、买卖双边佣金及最低收费约束，低金额订单会因最低五元佣金而产生非线性成本抬升。 |
+| 76 | 自演化因子挖掘 Self-evolving factor mining | A股 / 股票 / 商品期货 / CTA | `\mathcal{D}\in\mathbb{R}^{M\times T\times F},\quad \alpha:\mathcal{D}_{:,:,t}\mapsto s_t,\quad s_t^{(m)}=\alph` | 若将历史成功结构与失败区域作为搜索先验，并以未来收益IC、ICIR和库内相关性逐级筛选，因子挖掘可在相同计算预算下提高有效发现率并降低重复信号。 |
+| 77 | 行为复杂度模型阶数选择法（BCMOS） | 通用 / 跨资产 | `K_{\mathrm{BEH}}=1-\sum_{i<j}(p_i+p_j)M_{ij}` | 当新增隐状态仅获得微弱后验占用或与既有状态具有相似的发射、转移行为时，行为有效复杂度将趋于平台，平台断点比单纯似然或BIC更能识别合理模型阶数。 |
+| 78 | 订单流信息传输检验方法 | 通用 / 跨资产 | `TE_{X\to Y}=I(Y_{t+1};X_t\mid Y_t)` | 若订单流状态X_t在给定目标自身历史Y_t后仍能降低下一事件Y_{t+1}的不确定性，则X到Y存在可检验的信息传输；传输熵为零时不支持增量预测。 |
+| 79 | 订单流失衡的线性价格冲击估计 | A股 / 股票 / 通用 / 跨资产 | `\Delta P_k=\hat{\alpha}_i+\hat{\beta}_iOFI_k+\hat{\gamma}_{Q,i}Q_k+\hat{\epsilon}_k` | 短窗口价格变动可由订单流失衡和平均盘口深度的线性模型解释，OFI系数应显著为正，额外的成交量或深度控制项在多数样本中不应取代OFI的解释力。 |
+| 80 | 订单簿多层队列状态建模方法 | 通用 / 跨资产 | `s_t=\bigl(q^{\mathrm{bid}}_{j,t},q^{\mathrm{ask}}_{j,t}\bigr)_{j=1}^{J}` | 盘口多层队列的联合状态包含可用于判断短期成交可得性与价格路径的微结构信息，但其方向和收益必须由预测模型及电池约束共同决定。 |
+| 81 | 订单簿深度与交易成本联合测算方法 | 商品期货 / CTA / 海外股票 / 期货 | `Cost_t=\frac{A_t-B_t}{M_t}+\gamma\frac{1}{D_t+\epsilon}` | 在盘口价差扩大或可用深度下降时，扫单成本上升，主动交易的即时价格冲击恶化；该指标主要用于执行约束、流动性排序与风险调节，方向本身保持中性。 |
+| 82 | 订单规模驱动的队列反应模型框架 | A股 / 股票 / 债券 / 利率 | `\begin{gathered}q_t=(q_t^b,q_t^a),\\\lambda_{e,s}(q_t)=\lambda_e(q_t)\,p(s\mid e,q_t),\\q_{t+}=q_t+\Delta q(e,` | 若事件到达率、订单规模分布与队列状态共同决定盘口演化，则规模感知模型应比单位规模模型更准确复现订单流、队列分布和中间价波动，预测方向取决于状态与事件类型。 |
+| 83 | 语义因子门控 Semantic factor gate | A股 / 股票 / 商品期货 / CTA | `g_i=\sigma(\phi_{i,context,t})` | 当候选因子的语义画像与当前价格、波动和新闻共同刻画的市场状态相容时，门控值g_i应提高其入选概率并改善组合收益，状态失配因子则应被抑制。 |
+| 84 | 路径签名均值—方差组合优化 | 通用 / 跨资产 | `\hat{\ell}=(\gamma\hat{D})^{-1}\hat{\mu}` | 将价格路径映射为截断签名坐标后，均值与协方差在同一张量空间内优化，理论上的路径复杂度收益能否实现，主要取决于期望签名与风险缺陷矩阵的估计误差。 |
+| 85 | 跳跃扩散AMM区块时间优化方法 | 通用 / 跨资产 | `\ell_{0}(\Delta t)=\frac{\sigma^2V}{8}F\left(\frac{\gamma}{\sigma\sqrt{\Delta t}}\right)+\lambda V G(\gamma;m,` | 最优区块时间由扩散波动、手续费和每区块共识成本决定，而跳跃参数主要抬高LP损失水平，对边际最优区块时间的影响在分解成立的阶数上消失。 |
+| 86 | 逐笔做市马尔可夫决策方法（MDP） | A股 / 股票 / 商品期货 / CTA | `Q(s_t,a_t)\leftarrow Q(s_t,a_t)+\alpha\left[r_{t+1}+\gamma\max_{a'\in\mathcal{A}}Q(s_{t+1},a')-Q(s_t,a_t)\righ` | 当盘口、库存与成交状态发生逐笔变化时，持续更新的Q值能够选择兼顾即时价差收益与未来库存风险的报价动作，预测周期为下一逐笔事件至短期持仓期。 |
+| 87 | 逐笔成交资金流与事件特征Transformer构建方法 | A股 / 股票 | `\hat r_{t+1}=\operatorname{Transformer}(X_{t-L+1:t})` | 将资金流、tick线、成交量线和大单及顶部底部事件联合编码，并同时学习时间演变与事件交互，可提升对未来10日超额收益的预测能力。 |
+| 88 | 逐笔数据清洗与时间键物化方法 | 通用 / 跨资产 | `\operatorname{key}(x_t)=\left\lfloor\frac{t}{\Delta t}\right\rfloor` | 若事件时间键经过统一时区、排序和边界处理，逐笔数据才能稳定生成可复现的 OHLCV 与收益标签，减少错桶和前视造成的估计偏差。 |
+| 89 | 逐笔行情降频与日频因子抽取方法 | A股 / 股票 / 商品期货 / CTA | `P_{d,m}=P^{\mathrm{last}}_{d,m},\qquad \Delta A_{d,m}=A_{d,m}-A_{d,m-1}` | 先完成逐笔到分钟的时间聚合，再完成分钟到日频的特征汇总，能够在保留主要订单流信息的同时降低计算复杂度，并使高频因子可接入日频选股回测。 |
+| 90 | 量价指纹模型的迭代与协同建模 | A股 / 股票 | `h_m=f\left(x_{\le m}\right),\quad \mathbf z_{\mathrm{day}}=h_{\mathrm{CLS}}^{(4)}\in\mathbb{R}^{128},\quad \ha` | 若预训练仅学习未来订单行为、波动与流动性状态，再由AlphaHead预测收益，行为表征在风格切换时应比直接拟合收益的模型更稳定。 |
+| 91 | 队列反应神经点过程方法 | 商品期货 / CTA | `\lambda_i(t)=\exp\left(\beta_i^\top s_t\right)` | 盘口状态包含可预测的订单事件发生信息，利用状态条件强度联合预测限价单、撤单和市价单到达，可生成更接近真实队列演化的模拟路径。 |
+| 92 | 队列敏感冲击传播核的被动市场冲击校准框架 | A股 / 股票 / 债券 / 利率 | `Z_t=\int_0^t\xi(t-s)\,dD_s` | 历史签名订单流通过衰减核持续影响价格，而将队列状态加权流量加入同一回归后，应在主动流传播项之外提升短期价格与冲击曲线的样本外预测准确度。 |
+| 93 | 限价订单簿价格形成分析 | 通用 / 跨资产 | `P_t=Bid_t+Ask_t+Depth_t` | 价格变化由最优买卖报价和可承接深度共同约束，报价靠拢且深度增强时价格更稳定，深度骤降时价格对主动订单的冲击敏感度上升。 |
+| 94 | 霍克斯核函数校准与近临界订单流稳定性评估 | 海外股票 / 期货 / 通用 / 跨资产 | `\rho(K)<1,\qquad K_{ij}=\int_{0}^{\infty}\phi_{ij}(u)\,du` | 真实高频订单流处于次临界但接近不稳定的区域，较高分支比率能够增强聚集与长记忆风格事实，但必须低于稳定性边界以维持可模拟性。 |
+| 95 | 验证队列位置 Verified queue position | 通用 / 跨资产 | `pos_i=\sum_{j<i}q_j` | 同一价格层级中，订单前方剩余数量越大，被动订单等待成交的时间越长，成交概率越依赖前方订单的成交与撤单速度，而非仅依赖盘口总深度。 |
+| 96 | 高信噪订单簿快照采样与PPO主动交易训练 | 海外股票 / 期货 | `\mathcal{S}_{train}=\operatorname{TopK}_{s\in\mathcal{W}}\left\|m_{s+103}-m_s\right\|` | 只用每日中间价绝对变化最大的LOB窗口训练PPO，能提高训练样本的信噪比，使智能体在高度随机且非平稳的市场中学习到可外推的主动交易策略。 |
+| 97 | 高频交易中订单簿冲击统计建模 | 通用 / 跨资产 | `\min_{\theta}\mathcal{L}(\theta)=\sum_{i=1}^{N}\left(y_i-\hat{y}_i(\theta)\right)^2` | 给定订单流冲击后，单位成交量或单位时间内的价格响应可通过样本拟合预测，冲击方向与幅度依赖流动性状态，最优挂单位置应随响应曲线变化。 |
+| 98 | 高频交易订单转换动态的Markov链建模与G-test独立性检验 | A股 / 股票 | `G=2\sum_{i,j}O_{ij}\log\left(\frac{O_{ij}}{E_{ij}}\right)` | 若连续订单类型存在显著依赖，当前订单状态将改变下一订单状态概率，并且这种惯性随开盘、盘中和收盘时段及市值层级系统变化，可用于识别短线流动性与执行压力。 |
+| 99 | 高频价格聚类混合分布方法 | 通用 / 跨资产 | `P(P_t=p)=\sum_{k=1}^{K}\pi_k f_k(p)` | 若不同潜在交易者类型具有稳定且可区分的价格分布，混合权重的变化将揭示成交价格聚集结构与交易者构成变化，但该方法本身不预设收益方向。 |
+| 100 | 高频收益多尺度聚合方法 | 通用 / 跨资产 | `R_t^{multi}=\frac{1}{M}\sum_{m=1}^{M}w_m r_{m,t}` | 若不同时间尺度的收益包含互补信息，按预设权重聚合可降低单一尺度微观结构噪声并保留共同趋势。方法本身不预设收益方向，预测能力取决于尺度权重、持有期和市场状态的稳定性。 |
+| 101 | 高频收益标签不平衡校正训练法 | 商品期货 / CTA | `\mathcal{L}=\sum_{c=1}^{C}w_c\ell_c,\qquad w_c=\frac{1/a_c}{\sum_{j=1}^{C}1/a_j}` | 当高频收益标签存在显著类别不平衡时，按各类别平均准确率倒数动态加权的损失函数能够降低多数类对梯度的支配，改善少数类预测的训练关注度。 |
+| 102 | 高频资金流指标挖掘 | A股 / 股票 | `F_t^{\mathrm{综合}}=\sum_{i=1}^{18}w_iF_{i,t}` | 当公募、外资或理性融资资金持续流入且订单冲击未达极端时，股票未来相对收益倾向为正；若短期资金流过度集中，反转风险上升，信号周期以月度为主。 |
 
-## 分钟频 (1m~30m)（86 条）
-
-| # | 名称 | 资产范围 | 核心公式 (LaTeX) | 核心假设 |
-|---:|---|---|---|---|
-| 1 | 1D CNN与LSTM架构在股票收益预测中的增量经济价值 | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} (y_i - \hat{y}_i)^2` | 引入1D CNN和LSTM模型能够从蜡烛图、交易量和技术指标中提取更丰富的信息，从而提高预测股票收益的准确性。 |
-| 2 | 2D CNN图像表示与特征构建 | A股 / 股票 | `\text{Image}(t, x, c) = \begin{cases}   \text{OHLC}(t, x) & \text{if } c = 0 \   \text{Volume}(t, x) & \text{i` | 通过将OHLC价格、交易量和技术指标转化为九通道灰度图像，可以有效捕捉市场动态的结构性信息，从而提升技术指标在股票预测中的经济价值。 |
-| 3 | AI赋能下的商品量化择时因子回测检验框架 | 商品期货 / CTA | `\text{Sharpe} = \frac{\text{年化收益}}{\text{最大回撤}}` | 通过批量回测与参数筛选，可以有效验证商品量化择时因子的有效性，确保模型在不同市场条件下的稳健性。 |
-| 4 | AI驱动的因子挖掘与预测建模 | 商品期货 / CTA | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} (y_i - \hat{y}_i)^2 + \lambda \\|\theta\\|_2^2` | 深度学习模型能够通过自动学习高维特征交互和非线性关系，挖掘出传统线性模型难以捕捉的有效因子，从而提高因子预测的准确性和稳定性。 |
-| 5 | AI高频代码生成与滚动验证 | 通用 / 跨资产 | `F_t = f_{\theta}(X_t),\quad \theta_t = \operatorname*{arg\,min}_{\theta} L_{train,t}` | 让模型生成高频因子代码，并在滚动窗口训练验证后筛选。 |
-| 6 | CMEM乘法成交量因子 | A股 / 股票 / 商品期货 / CTA | `V_{t,j}=\eta_t\,s_{t,j}\,\mu_{t,j}\,\epsilon_{t,j}` | CMEM decomposes volume into daily, periodic, non-periodic components and iid error. |
-| 7 | DeepScalper: 风险感知强化学习框架 | 通用 / 跨资产 | `\min_{\theta_q} \mathcal{L}_q(\theta_q) = \mathbb{E}_{(s,a,r,s') \sim D} \left[ \frac{1}{N} \sum_{d \in \{p,q\` | 通过引入风险感知辅助任务和精细的二维动作空间，DeepScalper能够提高日内交易策略的长期收益和风险控制能力。 |
-| 8 | ETF 申赎非基本面冲击的VAR因果检验 | A股 / 股票 / ETF / 基金 | `\min_{\mathbf{w}} \sum_{k=0}^{W-1} w_k \text{imp}_{i,t-k} \text{ s.t. } \sum_{k=0}^{W-1} w_k = W` | 引入VAR模型与Granger因果检验，能够准确捕捉ETF申赎冲击对个股价格的影响，构建的ERFS因子能够有效衡量个股承受的ETF净申赎压力。 |
-| 9 | ETF流动性压力滚动监测方法 | ETF / 基金 | `L_t=\alpha\frac{Spread_t}{Mid_t}+\beta\frac{Vol_t}{AUM_t+\epsilon}` | ETF流动性压力滚动监测方法能够将来源文档中的压力指数、价差、中间价信息转化为可回测信号。 |
-| 10 | ETF高频资金流成分聚合方法 | ETF / 基金 | `F_{ETF,t}=\sum_{k=1}^{K}\omega_{k,t}F_{k,t}` | ETF高频资金流成分聚合方法能够将来源文档中的ETF资金流、成分权重、个股流量信息转化为可回测信号。 |
-| 11 | GRU 模型在港股中的应用 | A股 / 股票 / 港股 / 港股通 | `L = -\text{IC}(y, \hat{y}) \quad \text{其中} \quad \text{IC}(y, \hat{y}) = \frac{\text{Cov}(y, \hat{y})}{\sqrt{\` | GRU 模型通过双门控结构，能够有效捕捉量价、基本面数据的动态时序规律，相比传统线性因子模型，能够提高因子挖掘的准确性。 |
-| 12 | GRU因子 | A股 / 股票 / 港股 / 港股通 | `\text{GRU}(\mathbf{x}_t) = \text{GRU}_{\text{layer1}}(\mathbf{x}_t) \rightarrow \text{GRU}_{\text{layer2}}(\te` | 当GRU因子值较高时，预期标的在月频周期内呈正收益特征。 |
-| 13 | HAR-D波动率预测因子 | A股 / 股票 / 商品期货 / CTA | `\widehat{RV}_{t+h}=\beta_0+\beta_dRV_t^{(d)}+\beta_wRV_t^{(w)}+\beta_mRV_t^{(m)}+\beta_DD_{\tau_{t+h}}` | Intraday HAR extends heterogeneous autoregression with diurnal and intraday terms. |
-| 14 | Kronos时序基础模型的预训练与微调框架 | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} (y_i - \hat{y}_i)^2` | 通过预训练和微调的两阶段框架，Kronos模型能够深度挖掘金融市场数据特征，提高模型在金融预测任务中的表现。 |
-| 15 | OLS日内成交量预测方法 | A股 / 股票 / 商品期货 / CTA | `\widehat V_{i,t+h}=\hat\alpha_i+u_{i,t}^\top\hat\beta_i` | OLS predicts future intraday volume from HF predictors. |
-| 16 | XGBoost成交量预测方法 | A股 / 股票 / 商品期货 / CTA | `\hat f=\arg\min_{f\in\mathcal F}\sum_i\ell(V_{i,f}(u_i))+\sum_k\Omega(f_k)` | XGBoost minimizes prediction loss plus tree regularization. |
-| 17 | 信息理论度量的金融市场序列模型 | A股 / 股票 | `Hm = -\sum_{w \in A^m} p(w) \log_2 p(w)` | 引入信息理论度量可以稳定优于传统基线方法，通过比较不同序列的熵值，可以识别出哪些序列具有较高的信息效率。 |
-| 18 | 全频段量价因子合成 | A股 / 股票 | `全频段量价因子 = \text{高频量价分支} + \text{低频量价分支} \\ 高频增强全频段量价因子 = \text{全频段量价因子} + \text{可学习50头等权因子}` | 神经网络挖掘高频因子相比人工构造因子具有更高的RankIC和多头超额收益 |
-| 19 | 共同冲击多元Hawkes过程方法 | 通用 / 跨资产 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{n} \left( \sum_{k} \sum_{j} Q_{kj} \int_{0}^{t} \mu_{0,j}(s) \mu_{Lk` | 引入延迟共同冲击模型可以更准确地捕捉高频交易市场的事件数据依赖性，从而提高模型的预测精度。 |
-| 20 | 分钟收益加权跳跃因子 | A股 / 股票 / 商品期货 / CTA | `J^{ret240}_{i,t}=\sum_{m=1}^{240}w_m\log(C_{i,t,m}/C_{i,t,m-1})` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验分钟收益加权跳跃因子对后续收益、波动或流动性状态的解释能力。 |
-| 21 | 分钟资金流切割与市场中性残差方法 | A股 / 股票 / 商品期货 / CTA | `F_t^{\perp}=F_t-\hat\beta_tR_t^{\mathrm{mkt}}` | 对微观成交、盘口或技术状态进行结构化编码，可以提高短周期预测信号的可复现性。 |
-| 22 | 分钟资金流订单分层与强度指标构建方法 | A股 / 股票 / 商品期货 / CTA | `F_t^{(c)}=\frac{B_t^{(c)}-S_t^{(c)}}{B_t^{(c)}+S_t^{(c)}+\varepsilon}` | 对微观成交、盘口或技术状态进行结构化编码，可以提高短周期预测信号的可复现性。 |
-| 23 | 吸收率指标的离散化状态信号 | A股 / 股票 | `DAR_t = \frac{AR_t^{short} - AR_t^{base}}{\sigma_t} Long\ DAR_t = \frac{AR_t^{short} - AR_t^{base_{250}}}{\sig` | 通过将吸收率指标转化为离散状态信号，可以更有效地识别市场系统性风险的变化，特别是在极端回撤预警和行业配置应用中。 |
-| 24 | 因子收益清洗与特征选择 | A股 / 股票 / 商品期货 / CTA | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i} (y_i - \hat{y}_i)^2` | 通过特征选择和清洗提高因子的预测能力，特别关注时序特征的平稳性与收益率序列的稳定性。 |
-| 25 | 固定Value+GRUWeight挖掘因子 | A股 / 股票 | `L_t = L_{agg,t} + A_{head}L_{head,t} + A_{decorr}L_{decorr,t}\\ L_{agg,t} = -\text{Corr}(Fit, Y_t)\\ L_{head,t` | 当固定Value模块和GRUWeight模块结合时，预期因子在日频数据上呈正向收益特征。 |
-| 26 | 固定Value+TransformerWeight挖掘因子 | A股 / 股票 | `\text{因子} = \sum_{i=1}^{240} \text{Value}(i) \times \text{TransformerWeight}(i)` | 当固定Value模块和TransformerWeight模块结合时，预期标的在日频周期呈正向收益特征。 |
-| 27 | 均值场内幕交易Kalman-Bucy滤波估计框架 | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \min_{\theta} \left( \sum_{i=1}^{N} (P_i - U_i)^2 + c \sum_{i=1}^{N} (U_i ` | 通过Kalman-Bucy滤波技术估计基本面价值和价格动态，能够有效地筛选出与价格相关的特征，并在有限玩家游戏中实现近似纳什均衡。 |
-| 28 | 基于CNN+GRU的筹码分层结构端到端建模 | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} (y_i - f(x_i; \theta))^2` | 通过端到端建模，能够从高维、非线性的筹码特征中挖掘潜在的Alpha信号，相比传统量价指标，能够更好地捕捉市场参与者在不同成本区间上的存量持仓结构。 |
-| 29 | 基于GRU的K线技术分析专家模型 | A股 / 股票 | `-\text{IC}(\mathbf{y}, \mathbf{\hat{y}}) = -\frac{\sum_{i=1}^{n} (y_i - \bar{y})(\hat{y}_i - \bar{\hat{y}})}{\` | 通过引入GRU神经网络，模型能够自动学习并提取K线序列中的高阶形态特征，实现截面选股与时序择时的双重能力。相较于传统技术指标的线性组合，GRU模型的非线性变换能力使其表征能力远超… |
-| 30 | 基于吸收率的系统性风险识别框架 | A股 / 股票 | `K 是用于计算的特征向量数量。N 是资产总数。\sigma_Ei^2 是第 i 个特征向量的方差。\sigma_Aj^2 是第 j 个资产的方差。` | 通过主成分分析（PCA）识别行业与风格层面的风险共振，能够有效刻画市场脆弱性，相比传统线性模型或基线权重，能够提供更有效的风险识别与择时策略。 |
-| 31 | 基于回归排序的DINO模型优化 | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} \sum_{j \in \mathcal{N}_K(i, t)} e^{-\lambda s_{j, \tau}} (` | 通过回归排序调整预训练的DINO模型，使得具有相似后续收益的图表成为更接近的邻居，从而提高预测的准确性。 |
-| 32 | 基于场论的隐含波动率表面模型 | A股 / 股票 / 股指期货 / 期权 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i,j} (\sigma_{\theta_{i,x,j}}(t) - \sigma_{\theta_{i,x,j}}(t-\Delta ` | 该模型的核心假设是，通过场论模型描述期权隐含波动率的协方差，能够更准确地捕捉期权隐含波动率的协方差结构。 |
-| 33 | 基于多层级智能体的商品期货因子挖掘与组合优化 | 商品期货 / CTA | `\text{综合得分} = \frac{1}{4} (IC + \text{Rank IC} + ICIR + \text{Rank ICIR})` | 通过多层级智能体生成因子代码，并结合多角色审查修复与时序截断检验来控制代码质量，提高因子库的整体表现。 |
-| 34 | 基于成交量的动量因子改造方法 | A股 / 股票 | `\text{日内因子} = \text{P5} - \text{P1}, \quad \text{隔夜因子} = \text{P1} - \text{P5}` | 引入成交量信息可以增强动量因子的预测能力，特别是在高换手率的情况下，因子的反转信号会更加强烈。 |
-| 35 | 基于日内收益曲线的半参数条件VaR和ES预测 | A股 / 股票 / ETF / 基金 | `Y_t = m(X_t) + \sigma(X_t) \varepsilon_t` | 引入局部线性估计方法可以有效捕捉日内收益曲线的非线性关系，提高极端风险预测的准确性。 |
-| 36 | 基于时序特征的因子挖掘框架 | A股 / 股票 / 商品期货 / CTA | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} (y_i - \hat{y}_i(\theta))^2` | 引入机器学习模型能够自动挖掘因子特征，相比传统线性模型或手动特征工程，能够更好地捕捉复杂的市场动态。 |
-| 37 | 基于时点动量的热点概念选股策略 | A股 / 股票 | `\mathcal{L}(\mathbf{w}) = \sum_{i=1}^{N} w_i \cdot \text{Rank}(M_i) \cdot 2^{-\frac{n_i}{H}}` | 引入时间衰减加权融合不同类型的时点动量因子，能够稳定优于传统线性模型或基线权重。 |
-| 38 | 基于机构观点的一致预期因子构造逻辑 | 商品期货 / CTA | `\text{net\_sentiment} = \text{bull\_ratio} - \text{bear\_ratio}` | 通过不同聚合视角和数学变换，从原始评级数据中提取出机构群体在不同信息维度上的状态，能够稳定优于传统基线方法。 |
-| 39 | 基于滚动阈值的Zscore框架 | 商品期货 / CTA / 债券 / 利率 | `\text{Zscore} = \frac{x - \mu}{\sigma}` | 通过滚动阈值的Zscore框架构建多周期的综合压力指数，能够有效识别流动性风险的异常突变点，从而提前预警流动性风险，规避资产普跌时期。 |
-| 40 | 基于衍生品指标的宽基指数择时框架 | A股 / 股票 / 股指期货 / 期权 | `z_t = \frac{1}{126} \sum_{i=t-126}^{t-1} \mathbb{I}(x_i \leq x_t) \times 100` | 通过引入衍生品指标，该框架能够提供更具前瞻性和解释力的择时信号，相比传统基于现货价格的择时方法，能够更有效地捕捉市场风险与机会窗口。 |
-| 41 | 基于高频交易数据的随机森林模型 | 通用 / 跨资产 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{n} \left( y_i - \hat{y}_i(\theta) \right)^2` | 引入随机森林模型可以有效挖掘高频交易数据中的微结构变量，从而提高预测市场指标的准确性。 |
-| 42 | 多因子MLP模型的市场状态重塑 | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} (y_i - \hat{y}_i)^2 + \lambda \\|\theta\\|_2^2` | 引入四指数状态能够通过非线性映射，使得多因子MLP模型更好地适应不同市场状态下的变化，提高预测精度。 |
-| 43 | 多因子回归分析下的季节性因子挖掘 | A股 / 股票 / 债券 / 利率 | `R(t)_{Season} = \alpha + \beta_{Carry} \cdot R(t)_{Carry} + \beta_{Momentum} \cdot R(t)_{Momentum} + \beta_{Sk` | 引入多因子回归分析可以挖掘出具有预测能力的季节性因子，通过等权重组合多个季节性因子可以实现较高的净收益和与现有时间序列因子低相关性的回报。 |
-| 44 | 多因子策略模型构建 | 商品期货 / CTA | `\rho_{ij} = \frac{\sum_{t=1}^{T}(x_{it} - \bar{x}_i)(y_{jt} - \bar{y}_j)}{\sqrt{\sum_{t=1}^{T}(x_{it} - \bar{x` | 引入多维度相关性因子能够稳定优于传统线性模型，提高策略的预测精度和稳定性。 |
-| 45 | 多维打分模型的分层与不分层对比 | A股 / 股票 | `\text{Score} = \frac{1}{N} \sum_{i=1}^{N} \text{signal}_i` | 通过直接对子维度等权均值合成，可以提高模型在极端行情下的表现，避免传统多维择时体系在极端行情下表现不佳的问题。 |
-| 46 | 多维打分模型的路径优选合成 | A股 / 股票 | `\text{Score} = \sum_{i=1}^{12} \text{Weight}_i \cdot \text{Signal}_i` | 通过路径优选机制，限制指标仅在其擅长场景发挥作用，可以显著提升模型在拐点和趋势识别上的表现。 |
-| 47 | 多维打分模型的降频后业绩表现 | A股 / 股票 | `\text{夏普比} = \frac{\text{平均收益} - \text{无风险利率}}{\text{标准差}}` | 通过降低调仓频率，可以优化多维打分模型的长期收益和稳定性，避免频繁交易带来的磨损。 |
-| 48 | 大模型生成交易规则与选股组合构造 | A股 / 股票 | `第一步：生成交易规则集合 R = \{r_1, r_2, \ldots, r_n\}，其中每个交易规则 r_i 通过大语言模型生成，并按卡玛比率 K_i 筛选，取 K_i 前若干名。第二步：统计股票池内股票的得票数，选取` | 引入大语言模型生成交易规则，并按卡玛比率筛选规则集，可以提高选股组合的均衡性和有效性。 |
-| 49 | 季节性因子集成构建方法（Seasonality Ensemble） | A股 / 股票 / 债券 / 利率 | `\text{R}(t)_{\text{Season}} = \alpha + \beta_{\text{Carry}} \cdot \text{R}(t)_{\text{Carry}} + \beta_{\text{Mo` | 通过组合多个季节性因子，可以提高投资组合的收益风险比，因为综合季节性因子在不同资产类别中的表现优于单独的季节性因子。 |
-| 50 | 季节性特征Nadaraya-Watson核回归方法 | A股 / 股票 / 商品期货 / CTA | `\hat{s}(t) = \frac{\sum_{j=1}^{T} \kappa_b(x_k(j) - x_k(t)) s_k(j)}{\sum_{j=1}^{T} \kappa_b(x_k(j) - x_k(t))}` | 引入 Nadaraya-Watson 核回归模型可以更准确地估计季节性特征的响应函数，从而提高因子挖掘和组合构建的精度。 |
-| 51 | 实体比例跳跃方向因子 | A股 / 股票 / 商品期货 / CTA | `J^{body}_{i,t}=\frac{\|C_{i,t}-O_{i,t}\|}{H_{i,t}-L_{i,t}+\epsilon}\operatorname{sgn}(C_{i,t}-O_{i,t})` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验实体比例跳跃方向因子对后续收益、波动或流动性状态的解释能力。 |
-| 52 | 实时盯盘的量化模型 | 债券 / 利率 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} (y_i - f(x_i; \theta))^2` | 引入实时盯盘的量化模型能够通过自动化交易系统，消除人工交易中的错误风险，提高交易效率。 |
-| 53 | 微观结构与量价研究指标（Quarter-hour opening order imbalance methodolog… | 通用 / 跨资产 | `OF_t=\sum_{k\in t}V_kD_k,\qquad OI_t=\frac{OF_t}{\sum_{k\in t}V_k}\in[-1,1]` | 微观结构与量价研究指标（Quarter-hour opening order imbalance methodology）通过公式刻画The Quarter-Hour Effec… |
-| 54 | 批量回测与参数筛选 | 商品期货 / CTA | `\text{Net Sharpe} = \frac{\text{Mean Return}}{\text{Standard Deviation}}` | 通过批量回测筛选出最优因子参数，可以提高量化择时模型的性能。 |
-| 55 | 技术择时价量指标滚动集成方法 | A股 / 股票 / 商品期货 / CTA | `S_t=\sum_{k=1}^{K}\omega_k z_{k,t}` | 对微观成交、盘口或技术状态进行结构化编码，可以提高短周期预测信号的可复现性。 |
-| 56 | 换月跳空对齐与预测评估方法（Roll-Jump） | 商品期货 / CTA | `E[Ut,q \| Ft] = 0, \Delta \text{price}(\hat{y}_{t,q}) = -E[\hat{y}_{t,q}^2] + 2E[\hat{y}_{t,q}R_{t,q}] - E[R_{` | 引入滚动跳跃对预测误差的影响，修正预测基准，使得模型预测误差更准确，从而提高模型预测的准确性。 |
-| 57 | 收盘位置跳跃过滤因子 | A股 / 股票 / 商品期货 / CTA | `J^{pos}_{i,t}=\frac{C_{i,t}-L_{i,t}}{H_{i,t}-L_{i,t}+\epsilon}\,\mathbf{1}_{jump}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验收盘位置跳跃过滤因子对后续收益、波动或流动性状态的解释能力。 |
-| 58 | 日内交易增强策略下的风险平价组合优化 | A股 / 股票 / 商品期货 / CTA | `R_{\text{enhanced}} = \sum_{i=1}^{n} w_i \cdot R_i \quad \text{subject to} \quad \sum_{i=1}^{n} w_i = 1 \quad ` | 通过日内交易增强策略改善股票和商品ETF的风险收益特征，可以提升风险平价组合的表现。 |
-| 59 | 日内开盘动量信号交易统计 | A股 / 股票 / 商品期货 / CTA | `R_{\text{enhanced}} = \begin{cases} R_{\text{open}} + R_{\text{close}} & \text{if } R_{\text{open}} > 0 \\ \ma` | 通过日内开盘动量效应设计增强交易方案，结合隔夜收益方向过滤信号，可以有效提升ETF配置组合的收益表现。 |
-| 60 | 日内走前扩展窗口验证方法 | 通用 / 跨资产 | `\hat\theta_t=\arg\min_{\theta}L_{1:t-1}(\theta)_{m3}` | 统一的数据处理与验证流程能够把论文中的高频机制稳定转化为可复现实验接口。 |
-| 61 | 日内跳跃多指标机器学习预测流程 | A股 / 股票 / 商品期货 / CTA | `\hat y_{t+1}=f(J_t+L_t+T_t;\theta)` | 该方法论从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验日内跳跃多指标机器学习预测流程对后续收益、波动或流动性状态的解释能力。 |
-| 62 | 最优交易速度的数学建模 | 通用 / 跨资产 | `\min_{\nu_t} J_I(\nu; \delta, \kappa) = \mathbb{E} \left[ \int_0^T \left( -\tilde{\delta}_t + \kappa \nu_t + \` | 引入最优交易速度的数学建模方法，通过求解前向后向随机微分方程（FBSDE），可以更精确地捕捉交易速度的动态变化，相比传统线性模型或基线权重，该模型能更精确地捕捉交易速度的动态变化。 |
-| 63 | 条件归一化流发射因子 | A股 / 股票 / 商品期货 / CTA | `x_t=f_{\theta,z_t}(u_t),\quad \log p(x_t\mid z_{t,c,t})=\log p(u_t)-\log\|\det J_f\|` | Conditional flow emissions model non-Gaussian observations. |
-| 64 | 波动率成交量跳空联合分类方法 | 通用 / 跨资产 | `z_t=\mathbf{1}(R_t>q_R)\mathbf{1}(G_t>q_G)\mathbf{1}(V_t>q_V)_{m4}` | 统一的数据处理与验证流程能够把论文中的高频机制稳定转化为可复现实验接口。 |
-| 65 | 波动率自适应HMM转移方法 | A股 / 股票 / 商品期货 / CTA | `p(z_t=j\mid z_{t-1}=i,c_t)=\operatorname{softmax}_j(W_{ij}c_t+b_{ij})` | 波动率自适应HMM转移方法通过公式刻画Neural Hidden Markov Model with Adaptive Granularity Attention for Hig… |
-| 66 | 深度学习赋能因子挖掘框架 | A股 / 股票 | `公式原文中并未直接给出单一的数学公式，而是描述了模型构建与训练的流程。因此，无法直接形式化为单一的数学公式。但是，可以给出模型训练过程中的关键指标计算公式，例如RankIC的计算公式如下： \text{RankIC} =` | 通过引入TCN、XGBoost、GP遗传算法、jumpvar跳跃分解、spectral频域特征、basisfp基函数特征以及HiMAE、PhaseFormer、FSQ、PLanT… |
-| 67 | 状态回归框架下的特征筛选与因子合成 | A股 / 股票 | `y_t = \alpha + \beta X_t + \epsilon_t \\ \text{其中} \\ \epsilon_t = y_t - (\alpha + \beta X_t) \\ \text{反转因子} =` | 引入状态回归框架可以稳定优于传统因子，通过回归估计指标在给定价格状态下的通常水平，并从实际值与拟合值的偏离中提取相对优势，以提高因子的选股能力。 |
-| 68 | 状态回归模型改进量价因子 | A股 / 股票 / 债券 / 利率 | `\tilde{R}_{20,i,t} = \alpha_t + \beta_t \tilde{E}_{20,i,t} + \epsilon_{i,t}` | 状态回归模型通过回归残差衡量收益相对其路径水平的偏离，能够有效提高因子的选股能力。 |
-| 69 | 神经网络波动率预测方法 | A股 / 股票 / 商品期货 / CTA | `\mathbf{h}_t=\phi(W_1\mathbf{u}_t+\mathbf{b}_1),\quad \hat y_t=W_2\mathbf{h}_t+b_2` | Neural networks model nonlinear interactions in volatility forecasting. |
-| 70 | 端到端因子的指数增强组合优化 | A股 / 股票 | `\min_{\mathbf{w}} \mathbf{w}^\top \Sigma \mathbf{w} \text{ s.t. } \mathbf{w}^\top \mathbf{1} = 1, \mathbf{w}^\` | 通过结合端到端因子与PureAlpha因子，优化选股能力，提高指数增强组合的表现。通过控制市值和行业暴露，确保因子在不同市场环境下保持稳定选股能力，同时提高组合的超额收益和信息比… |
-| 71 | 筹码龄分层端到端因子 | A股 / 股票 | `A_t(a,p) = \begin{cases} D_t(p) & \text{若 } a = 1 \\ A_{t-1}(a-1,p) & \text{若 } a > 1 \end{cases}` | 不同持有周期的筹码在成本分布上的差异能够反映市场参与者在不同成本区间上的存量持仓结构，进而影响短期供需变化、交易摩擦和市场博弈状态。 |
-| 72 | 维度匹配因子挖掘方法论 | A股 / 股票 | `\text{IC} = \frac{\sum_{i=1}^{N} (r_i - \bar{r}) (f_i - \bar{f})}{\sqrt{\sum_{i=1}^{N} (r_i - \bar{r})^2 \sum_` | 通过残差波动率算子聚合每笔成交额和成交量占比，可以挖掘出更有效的因子，提高因子的IC和超额收益。 |
-| 73 | 综合资金流视角的选股策略 | A股 / 股票 | `EtfNetCreationPressure = \frac{\sum_{i=1}^{n} (ETF_{i}^{买入} - ETF_{i}^{卖出}) \cdot Weight_{i}}{MarketCap_{i}}` | 通过标准化处理提高资金流指标的选股能力，特别是通过ETF净申赎压力因子、高频订单资金流、融资融券资金流及外资资金流等多维度资金流指标的综合运用，以增强因子的选股效果。 |
-| 74 | 行业高频资金流横截面排序方法 | 通用 / 跨资产 | `S_{j,t}=\frac{Rank(F_{j,t})-1}{N_t-1}` | 行业高频资金流横截面排序方法能够将来源文档中的行业得分、资金流排名、行业数信息转化为可回测信号。 |
-| 75 | 路径合并技术：消除回测路径依赖偏差 | A股 / 股票 | `R_t = \frac{1}{N} \sum_{i=1}^{N} \left( \frac{V_t^{(i)}}{V_0^{(i)}} \right)^{\frac{1}{T}} - 1` | 路径合并技术通过归一化处理不同调仓起点的净值曲线并计算每日收益率的算术平均值，消除了路径依赖偏差，确保策略表现的稳健性。 |
-| 76 | 连续时间线性均衡模型构建 | 通用 / 跨资产 | `pt = \bar{v}_t + \frac{1}{\gamma_\Sigma(t)} dwt` | 通过直接使用随机工具构建连续时间线性均衡模型，可以克服在不完全竞争条件下价格过程定义的难题，从而构建出数学上合理的问题模型。 |
-| 77 | 量价指纹模型的构建与应用 | A股 / 股票 | `f: \mathbb{R}^{T \times D} \rightarrow \mathbb{R}^{d}, \quad e = f(x), \quad x \in \mathbb{R}^{T \times D}, \q` | 量价指纹模型通过因果Transformer架构与双任务自监督学习，理解市场动态背后的因果机制与结构关系，提取日内量价行为中蕴含的特征。 |
-| 78 | 量价指纹模型的迭代：行为选股与条件风格收益的协同建模 | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \mathcal{L}_{T1} + 0.3\mathcal{L}_{cons} + 0.01\mathcal{L}_{ortho}` | 通过多任务梯度和房间正交约束，优化指纹空间的结构化信息，提高模型的预测能力。 |
-| 79 | 量价深度学习因子多频融合方法 | A股 / 股票 / 商品期货 / CTA | `\hat r_{t+1}=\sum_{f\in\mathcal{F}}\omega_f\,g_f(X_t)` | 对微观成交、盘口或技术状态进行结构化编码，可以提高短周期预测信号的可复现性。 |
-| 80 | 隐藏层FiLM调制多因子MLP | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} (y_i - \hat{y}_i)^2 + \lambda \\|\theta\\|_2^2` | 通过FiLM机制调节隐藏层表示，使模型在不同市场环境下调整股票特征的表示，从而提高因子轮动的灵活性和适应性。 |
-| 81 | 难做指数 | A股 / 股票 | `HHI + \text{头部占比} + \text{离散度} = \text{难做指数} \\ \text{难做指数} = \frac{HHI + \text{头部占比} + \text{离散度}}{3} \\ \tex` | 在高市场状态指标（如高成交额集中度、高正收益贡献头部占比）的市场环境下，因子的有效性较低；而在低市场状态指标的环境下，因子的有效性较高。 |
-| 82 | 高频交易数据的PCA与DBSCAN聚类分析 | A股 / 股票 | `\mathbf{Y} = \mathbf{P} - \mathbf{P}_t, \quad \mathbf{P}_t = \frac{1}{l} \sum_{i=1}^{l} (\mathbf{P}_{ti} - \ma` | 通过PCA和DBSCAN技术，可以有效提取高频交易数据中的关键特征，识别不同市值股票的交易行为模式。 |
-| 83 | 高频特征参数化：分钟级可解释因子挖掘框架 | A股 / 股票 | `Euc_Dist(A, B)` | 通过引入高频交易数据中的分钟级信号，可以有效提升指数增强策略的表现，尤其是在中小市值股票中捕捉风格收益。 |
-| 84 | 高频状态识别与风险平价切换方法 | A股 / 股票 / 商品期货 / CTA | `\omega_t=\operatorname{RP}(\Sigma_t\mid S_t)` | 对微观成交、盘口或技术状态进行结构化编码，可以提高短周期预测信号的可复现性。 |
-| 85 | 高频资金流因子择时策略构建 | A股 / 股票 | `\text{策略收益} = \begin{cases} \text{行业指数收益} & \text{因子值} \geq 1 \\ \text{空仓} & \text{因子值} \leq 0 \\ \text{维持上期仓位` | 高频资金流因子能够有效捕捉行业中的买卖信号，通过双阈值规则，实现稳健或激进的多头策略，从而获得超额收益。 |
-| 86 | 高频量价因子低频化处理 | 港股 / 港股通 | `z_{i,t}^{(k)} = \frac{f_{i,t}^{(k)} - \mu_t^{(k)}}{\sigma_t^{(k)}}, \quad \tilde{f}_{i,t}^{(k)} = \frac{1}{W}\` | 高频量价因子的低频化处理结合GRU时序模型能够稳定优于传统线性模型或基线权重，提升港股通选股效果。 |
-
-## 小时频 (1h~4h)（8 条）
+## 分钟频 (1m~30m)（89 条）
 
 | # | 名称 | 资产范围 | 核心公式 (LaTeX) | 核心假设 |
 |---:|---|---|---|---|
-| 1 | K线行情与研究观点对齐方法 | 通用 / 跨资产 | `C_t=K_t+V_t+\delta_t` | K线行情与研究观点对齐方法能够将来源文档中的对齐结论、K线序列、历史观点信息转化为可回测信号。 |
-| 2 | 事件前后冲击响应估计方法 | 通用 / 跨资产 | `IRF(k)=\mathbb{E}[r_{t+k}-r_t\mid e_t=1]_{m10}` | 统一的数据处理与验证流程能够把论文中的高频机制稳定转化为可复现实验接口。 |
-| 3 | 小时比特币预测决策层流程 | A股 / 股票 / 商品期货 / CTA | `\pi_t=\operatorname{clip}(\hat r_t,[-1,1])\mathbf{1}\{\|\hat r_t\|>c_t\}` | 该方法论从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验小时比特币预测决策层流程对后续收益、波动或流动性状态的解释能力。 |
-| 4 | 日内期货序列LSTM与梯度提升对比框架 | 商品期货 / CTA | `\min_{\theta} \mathcal{L}(\theta) = -\sum_{i=1}^{N} \left[y_i \log(h_\theta(x_i)) + (1-y_i) \log(1-h_\theta(x_` | 引入LSTM模型可以更好地捕捉序列信息，从而在预测未来60分钟内价格方向上优于梯度提升模型。 |
-| 5 | 未平仓量成交量一致性审计流程 | A股 / 股票 / 商品期货 / CTA | `Q_t=\frac{\|\Delta OI_t\|-\|V_t-2\|}{\|V_t\|+\epsilon}` | 该方法论从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验未平仓量成交量一致性审计流程对后续收益、波动或流动性状态的解释能力。 |
-| 6 | 永续合约资金费率基差套利流程 | A股 / 股票 / 商品期货 / CTA | `\pi_t=\operatorname{sgn}\left(FR_t-\operatorname{ann}(P^{perp}_t/P^{spot}_t-1)\right)` | 该方法论从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验永续合约资金费率基差套利流程对后续收益、波动或流动性状态的解释能力。 |
-| 7 | 贝叶斯图模型CTA分解方法 | 商品期货 / CTA | `r_t=β_t·r_{m,t}+f_{ST,t}·β_{ST,t}+f_{LT,t}·β_{LT,t}+ε_t` | Create horizon-specific lookback-straddle factors, specify latent time-varying exposures… |
-| 8 | 高频小波多尺度信号流程 | A股 / 股票 / 商品期货 / CTA | `r_t=A_{J,t}+\sum_{j=1}^{J}D_{j,t}` | 该方法论从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验高频小波多尺度信号流程对后续收益、波动或流动性状态的解释能力。 |
+| 1 | 1D CNN与LSTM架构在股票收益预测中的增量经济价值 | A股 / 股票 | `\hat{p}_i=\sigma\!\left(f_{\theta}(X_i)\right),\qquad \mathcal{L}(\theta)=-\sum_{i=1}^{N}\left[y_i\log\hat{p}_` | 若价格、成交量和指标之间存在非线性交互与时间依赖，1D CNN或LSTM应能从同一输入序列提取可交易排序信息，但额外指标只有在提供独立信息时才改善收益。 |
+| 2 | 2D CNN图像表示与特征构建 | A股 / 股票 | `\operatorname{Image}(t,x,c)=\begin{cases}\operatorname{OHLC}(t,x),&c=0\\\operatorname{Volume}(t,x),&c=1\\\oper` | 若不同市场维度的同步形态包含互补信息，九通道图像应改善收益排序；若技术指标只是OHLC的冗余变换，加入通道后高减低收益不应系统性提升。 |
+| 3 | AI赋能下的商品量化择时因子回测检验框架 | 商品期货 / CTA | `\mathrm{Signal}_t=-z_{26}\!\left(\Delta_4\mathrm{Inventory}_t\right)` | 只有在信息可得时点、交易规则和成本口径冻结后，商品择时因子在验证期仍保持收益与风险优势，才可视为具有可复现的预测能力。 |
+| 4 | AI驱动的因子挖掘与预测建模 | 商品期货 / CTA | `\mathrm{Signal}_t=-z_{26}\!\left(\Delta_4\mathrm{Inventory}_t\right)` | 当价格、成交量、持仓量、库存和基差之间存在稳定的非线性交互时，受多重检验和边缘测试约束的自动挖掘可提升预测稳定性，但优势必须在净成本样本外保留。 |
+| 5 | AI高频代码生成与滚动验证 | 通用 / 跨资产 | `F_t=f_{\theta}(X_t),\quad \theta_t=\operatorname*{arg\,min}_{\theta}L_{\mathrm{train},t}` | 若分钟行情中存在人工规则难以覆盖的非线性模式，AI生成的候选代码经滚动训练验证后应能形成稳定样本外信号，并对经典高频因子提供增量Alpha。 |
+| 6 | CMEM乘法成交量因子 | A股 / 股票 / 商品期货 / CTA | `x_{tj}=\eta_t\,s_j\,\mu_{tj}\,\epsilon_{tj}` | 若日总成交量具有持续性且盘中存在稳定的开收盘高峰，三部分乘法分解应能改善下一时段成交量预测，并降低执行计划偏离，预测周期为日内15分钟区间。 |
+| 7 | DeepScalper: 风险感知强化学习框架 | 通用 / 跨资产 | `\min_{\theta_q}\mathcal{L}_q(\theta_q)=\mathbb{E}_{(s,a,r,s')\sim D}\left[\frac{1}{N}\sum_{d\in\{p,q\}}\left(y` | 若微观盘口、宏观价格状态和风险辅助任务能共同识别短暂机会，带动作分支的风险感知Q网络应较固定规则更有效地选择买卖与持仓动作，并改善风险调整收益。 |
+| 8 | ETF 申赎非基本面冲击的VAR因果检验 | A股 / 股票 / ETF / 基金 | `\begin{bmatrix}imp_{i,t}\\ r_{i,t}\end{bmatrix}=\mathbf{c}+\sum_{\ell=1}^{p}\mathbf{A}_{\ell}\begin{bmatrix}im` | 若流量冲击方程位于收益方程之前且流量显著解释后续收益，则ETF申赎可被视为个股价格的外生短期驱动，并支持反转因子使用。 |
+| 9 | ETF流动性压力滚动监测方法 | A股 / 股票 / ETF / 基金 | `L_t=\alpha\frac{Spread_t}{Mid_t}+\beta\frac{Vol_t}{AUM_t+\epsilon}` | 当相对价差扩大且成交量相对ETF资产规模同步上升时，市场承接能力恶化，综合指数应预示更高的交易成本、冲击风险与短期价格失稳。 |
+| 10 | ETF高频资金流成分聚合方法 | A股 / 股票 / ETF / 基金 | `F_{ETF,t}=\sum_{k=1}^{K}\omega_{k,t}F_{k,t}` | 当ETF成分股的主买、挂单或撤单流量在权重调整后呈现一致方向时，ETF层面资金偏好将在未来数日延续，适合用于周度轮动排序。 |
+| 11 | GRU 模型在港股中的应用 | A股 / 股票 / 港股 / 港股通 | `L=-\mathrm{IC}(y,\hat y),\qquad \mathrm{IC}(y,\hat y)=\frac{\mathrm{Cov}(y,\hat y)}{\sqrt{\mathrm{Var}(y)\math` | 过去120个交易日的开高低收、成交量、成交额与VWAP包含稳定的序列信息，GRU可在跳过1日后预测未来20日收益排序，并形成正向选股动量。 |
+| 12 | GRU因子 | A股 / 股票 / 港股 / 港股通 | `\mathbf{x}_t=\left[\frac{\mathrm{Open}_t}{\mathrm{Close}_t},\frac{\mathrm{High}_t}{\mathrm{Close}_t},\frac{\ma` | 当GRU输出因子在截面上升高时，股票未来月度收益排名应随之提高；该关系依赖量价状态的持续性而非单日价格变化。 |
+| 13 | HAR-D波动率预测因子 | A股 / 股票 / 商品期货 / CTA | `\widehat{RV}_{i,t+h}^{(h)}=\alpha_i+\beta_i^{(d)}RV_{i,t}^{(d)}+\beta_i^{(w)}RV_{i,t}^{(w)}+\beta_i^{(m)}RV_{i` | 当近期日、周、月实现波动率抬升，且目标时段具有较高历史波动基准时，未来日内RV将同步上升，预测关系在不同股票间具有一定可迁移性。 |
+| 14 | Kronos时序基础模型的预训练与微调框架 | A股 / 股票 | `\widehat{\mathbf{Y}}_{t+1:t+5}=\operatorname{Kronos}_{\theta}\left(\mathbf{X}_{t-399:t}\right),\quad \mathbf{X` | 以过去400个交易日OHLCV为输入预测未来5个交易日，经过金融领域预训练、指数微调和滚动推理调整后，Kronos应提高价格预测一致性并改善趋势切换期择时收益。 |
+| 15 | OLS日内成交量预测方法 | A股 / 股票 / 商品期货 / CTA | `\widehat V_{i,t+h}=\hat\alpha_i+u_{i,t}^{\top}\hat\beta_i` | 若历史成交量、交易笔数、买卖成交额与时间位置对未来成交量的边际作用近似稳定且可加，OLS应提供可解释的下一日内区间预测基准。 |
+| 16 | XGBoost成交量预测方法 | A股 / 股票 / 商品期货 / CTA | `\hat f=\arg\min_{f\in\mathcal F}\sum_i\ell\!\left(V_{i,f}(u_i)\right)+\sum_k\Omega(f_k)` | 当盘口、时间位置和历史成交量对未来成交量存在阈值效应与交互关系时，带复杂度惩罚的XGBoost应较线性模型获得更低的样本外预测误差。 |
+| 17 | 代理市场模拟器中的执行策略评估 | 通用 / 跨资产 | `\mathrm{IS}=C_{\mathrm{exec}}-C_{\mathrm{bench}}` | 若执行策略显式约束预期现金消耗，其样本外表现应以较低峰值现金回撤换取有限或可忽略的实施短缺变化，从而提升资金可行性而不显著牺牲执行效率。 |
+| 18 | 信息理论度量的金融市场序列模型 | A股 / 股票 | `H_m=-\sum_{w\in A^m}p(w)\log_2 p(w)` | 在相同编码规则和样本规模下，符号序列熵越低，路径依赖和可预测结构越强，越可能存在可利用的时序规律；高熵则接近随机过程。 |
+| 19 | 全频段量价因子合成 | A股 / 股票 | `F^{all}_t=0.25F^{HF}_t+0.75F^{LF}_t,\qquad F^{enh}_t=0.40F^{HF,learn}_t+0.60F^{LF}_t,\qquad F^{HF,learn}_t=\fr` | 若分钟级价格路径包含独立于日频和周月频量价信号的选股信息，将可学习高频分支加入全频段模型应提高横截面排序、超额收益与风险调整表现。 |
+| 20 | 共同冲击多元Hawkes过程方法 | 通用 / 跨资产 | `N^0(dt,dz,dy,dl)=\sum_{n\ge1}\mathbf{1}_{\{\tau_n^0<\infty\}}\delta_{(\tau_n^0,Z_n^0,Y_n^0,L_n^0)}(dt,dz,dy,dl` | 若多资产事件相关性主要源于同一外部冲击的随机延迟传导，则加入延迟共同冲击项应比仅含自激发与交叉激发的Hawkes模型更好解释多尺度协方差。 |
+| 21 | 分钟收益加权跳跃因子 | 通用 / 跨资产 | `J^{ret240}_{i,t}=\sum_{m=1}^{240}w_m\log\left(\frac{C_{i,t,m}}{C_{i,t,m-1}}\right)` | 当单日价格变化由少数高信息分钟主导时，正向加权分钟收益应预示短期价格延续，负向冲击则对应反向风险，信号方向取决于权重是否识别可持续而非噪声跳跃。 |
+| 22 | 分钟资金流切割与市场中性残差方法 | A股 / 股票 | `F_t^{\perp}=F_t-\hat\beta_tR_t^{\mathrm{mkt}}` | 当机构性大单净流入集中于高价或高振幅分钟，后续收益偏正且呈动量延续；当小单流主导同类时段，后续收益更易反转，效果依赖市场状态。 |
+| 23 | 分钟资金流订单分层与强度指标构建方法 | A股 / 股票 | `F_t^{(c)}=\frac{B_t^{(c)}-S_t^{(c)}}{B_t^{(c)}+S_t^{(c)}+\varepsilon}` | 大单主动买卖失衡越强，短期价格受到的信息冲击或库存调整压力越大，净流入指标偏正对应后续相对收益偏强，净流出则偏弱。 |
+| 24 | 吸收率指标的离散化状态信号 | A股 / 股票 | `DAR_t=\frac{AR_t^{short}-AR_t^{base}}{\sigma_t},\qquad Long\ DAR_t=\frac{AR_t^{short}-AR_t^{base_{250}}}{\sigm` | 短期AR相对125日或250日基准显著上穿且达到尖峰阈值时，市场进入高共振风险状态，未来一周至一月尾部回撤概率上升；下穿则表示风险集中缓解。 |
+| 25 | 因子收益清洗与特征选择 | A股 / 股票 / 商品期货 / CTA | `\min_{\theta}\mathcal{L}(\theta)=\sum_i\left(y_i-\hat{y}_i\right)^2` | 经过时序特征和收益序列清洗后，只有在不同窗口、阈值与市场阶段均保持预测方向的因子才应入选，其样本外收益稳定性将高于未经筛选的候选集合。 |
+| 26 | 固定Value+GRUWeight挖掘因子 | A股 / 股票 | `L_t=L_{agg,t}+A_{head}L_{head,t}+A_{decorr}L_{decorr,t},\qquad L_{agg,t}=-\operatorname{Corr}(Fit,Y_t),\qquad ` | 当分钟量价信息沿时间顺序呈现可重复的状态转移时，GRU生成的时序权重应使固定Value信号对下一期股票收益保持正向排序，并由多头组合实现稳定超额。 |
+| 27 | 固定Value+TransformerWeight挖掘因子 | A股 / 股票 | `Z_{t,h}=\sum_{i=1}^{240}\pi_{t,h,i}V_{t,i},\qquad \pi_{t,h,i}=\operatorname{softmax}_{i}(s_{t,h,i})=\frac{\exp` | 当固定价格形态或成交表达在日内不同阶段的信息含量发生变化时，Transformer应提高关键分钟权重，使下一交易日横截面收益排序与多头超额收益在日频上为正。 |
+| 28 | 均值场内幕交易Kalman-Bucy滤波估计框架 | A股 / 股票 | `\alpha_t^{*}=\frac{k^{*}(t)}{c}\left(V-P_t^{*}\right),\qquad P_t^{*}=P_0^{*}+\int_{0}^{t}K(t,s)\,dX_s^{*}` | 在相关私人信号、噪声需求和二次交易成本共同作用下，内幕交易者按私人信号与价格偏离线性调节交易，终点价格应完全揭示基本面价值。 |
+| 29 | 基于CNN+GRU的筹码分层结构端到端建模 | A股 / 股票 | `C_t(p)=(1-r_t)C_{t-1}(p)+r_tD_t(p),\quad A_t(a,p)=\begin{cases}D_t(p),&a=1\\A_{t-1}(a-1,p),&a>1\end{cases},\qu` | 当不同成本区间的筹码峰、盈亏分布及其时间迁移形成稳定结构时，CNN提取的价格形态与GRU识别的演化路径将共同预测未来横截面收益，持有周期以日频至中短期为主。 |
+| 30 | 基于GRU的K线技术分析专家模型 | A股 / 股票 / ETF / 基金 | `-\operatorname{IC}(\mathbf{y},\hat{\mathbf{y}})=-\frac{\sum_{i=1}^{n}(y_i-\bar y)(\hat y_i-\bar{\hat y})}{\sqr` | 保留原始收益率并以Panel IC训练后，GRU应在未来收益截面排序与市场方向判断上同时有效，且日频与周频信号在数周至数月持有期内呈现互补超额收益。 |
+| 31 | 基于吸收率的系统性风险识别框架 | A股 / 股票 | `AR_t=\frac{\sum_{i=1}^{K}\sigma_{E_i,t}^{2}}{\sum_{j=1}^{N}\sigma_{A_j,t}^{2}},\qquad DAR_t=\frac{AR_t^{short}` | 当前K个主成分对行业收益方差的解释比例及其短期跃升超过历史基准时，市场分散化保护减弱，未来阶段性极端回撤风险上升；AR高本身不直接规定当日涨跌。 |
+| 32 | 基于回归排序的DINO模型优化 | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} \sum_{j \in \mathcal{N}_K(i, t)} e^{-\lambda s_{j, \tau}} (` | 通过回归排序调整预训练的DINO模型，使得具有相似后续收益的图表成为更接近的邻居，从而提高预测的准确性。 |
+| 33 | 基于场论的隐含波动率表面模型 | A股 / 股票 / 股指期货 / 期权 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i,j} (\sigma_{\theta_{i,x,j}}(t) - \sigma_{\theta_{i,x,j}}(t-\Delta ` | 该模型的核心假设是，通过场论模型描述期权隐含波动率的协方差，能够更准确地捕捉期权隐含波动率的协方差结构。 |
+| 34 | 基于多层级智能体的商品期货因子挖掘与组合优化 | 商品期货 / CTA | `\operatorname{Score}(f)=\frac{1}{4}\left(\operatorname{IC}(f)+\operatorname{RankIC}(f)+\operatorname{ICIR}(f)+` | 将期货特征、风险调整目标、代码审查、时序截断和相关性去重同时纳入搜索流程，应提高样本外因子库的排序预测力与组合可交易性，并减少参数微调造成的重复信号。 |
+| 35 | 基于成交量的动量因子改造方法 | A股 / 股票 | `F_{\mathrm{intra},t}=Z\!\left(P_{5,t}^{\mathrm{intra}}\right)-Z\!\left(P_{1,t}^{\mathrm{intra}}\right),\qquad ` | 当成交活跃度改变价格信息的形成场景时，日内高换手收益更易反转，而隔夜价格更受前一日成交信息影响，分别采用高换手反向与低换手相对方向，月度调仓可提升胜率并降低回撤。 |
+| 36 | 基于日内收益曲线的半参数条件VaR和ES预测 | A股 / 股票 / ETF / 基金 | `Y_t=m(X_t)+\sigma(X_t)\varepsilon_t` | 日内收益曲线的形状变化应非线性地改变次日收益位置与尺度，局部线性函数回归结合重尾残差外推将在极端置信水平下改善VaR和ES的时序校准。 |
+| 37 | 基于时序特征的因子挖掘框架 | A股 / 股票 / 商品期货 / CTA | `\min_{\theta}\mathcal{L}(\theta)=\sum_{i=1}^{N}\left(y_i-\hat{y}_i(\theta)\right)^2` | 若历史量价、仓单及产业链特征包含稳定的非线性交互，时序模型或遗传规划在严格样本外约束下应提升下一期收益预测；优势需跨品种和窗口保持。 |
+| 38 | 基于时点动量的热点概念选股策略 | A股 / 股票 | `M_t^{\mathrm{blend}}=\sum_{i=1}^{K}\operatorname{Rank}(M_i)\,2^{-\frac{n_i}{H}},\quad H=10` | 多个关键时点信号在10日内共同出现时，按距离当前的半衰权重融合可保留近期信息、降低重复调仓，并提升行业与热点概念股票池的收益预测稳定性。 |
+| 39 | 基于机构观点的一致预期因子构造逻辑 | 商品期货 / CTA | `\mathrm{net\_sentiment}_t=\mathrm{bull\_ratio}_t-\mathrm{bear\_ratio}_t` | 将同一评级池分别投影到方向、强度、分歧、稳定性、极端、交互和条件化维度，可捕捉单一净情绪遗漏的状态依赖信息，并提升截面组合的稳健性。 |
+| 40 | 基于滚动阈值的Zscore框架 | 商品期货 / CTA / 债券 / 利率 | `\mathrm{Zscore}_t=\frac{x_t-\mu_t}{\sigma_t}` | 当观测指标相对其历史滚动分布显著偏离并持续越过阈值时，流动性压力将由局部异常扩散为资产普跌，防御信号应在日度至月度周期降低风险暴露。 |
+| 41 | 基于衍生品指标的宽基指数择时框架 | A股 / 股票 / 股指期货 / 期权 | `z_t=\frac{1}{126}\sum_{i=t-126}^{t-1}\mathbf{1}(x_i\leq x_t)\times100` | 当VIX、SKEW、PCR或基差结构在低位后显示风险释放，宽基指数未来约20日更易修复；高位保护需求升温或期货期权定价分裂时，应降低仓位并预期收益走弱。 |
+| 42 | 基于高频交易数据的随机森林模型 | 通用 / 跨资产 | `\widehat{y}_{j,t+h}=\operatorname{RF}_{\theta}\!\left(\mathbf{x}_{i,t}\right),\qquad y_{j,t+h}=\operatorname{s` | 若公司i的高频微结构状态能够先行传递至公司j，随机森林应能利用其非线性与交互效应，提高对j未来实现波动率或收益峰度变动方向的分类能力。 |
+| 43 | 多因子MLP模型的市场状态重塑 | A股 / 股票 | `\mathbf{s}_t=\left[p_t^{(j)},\tau_t^{(j)}\right]_{j=1}^{4},\qquad \hat{y}_{i,t}=f_{\theta}\left(\mathbf{x}_{i,` | 四指数位置与趋势共同刻画市场状态后，非线性映射应在不同环境中重构股票特征到收益的关系，从而提升全A截面RankIC与多头超额，而非简单叠加指数暴露。 |
+| 44 | 多因子回归分析下的季节性因子挖掘 | A股 / 股票 / 债券 / 利率 | `R(t)_{Season} = \alpha + \beta_{Carry} \cdot R(t)_{Carry} + \beta_{Momentum} \cdot R(t)_{Momentum} + \beta_{Sk` | 引入多因子回归分析可以挖掘出具有预测能力的季节性因子，通过等权重组合多个季节性因子可以实现较高的净收益和与现有时间序列因子低相关性的回报。 |
+| 45 | 多因子策略模型构建 | 商品期货 / CTA | `\rho_{ij}=\frac{\sum_{t=1}^{T}(x_{it}-\bar{x}_i)(y_{jt}-\bar{y}_j)}{\sqrt{\sum_{t=1}^{T}(x_{it}-\bar{x}_i)^2\s` | 若多个席位净持仓与品种价格的相关结构及动量方向共同指向同一侧，品种间的趋势与资金信息可形成可交易的中长期风险溢价。 |
+| 46 | 多维打分模型的分层与不分层对比 | A股 / 股票 | `\text{Score} = \frac{1}{N} \sum_{i=1}^{N} \text{signal}_i` | 通过直接对子维度等权均值合成，可以提高模型在极端行情下的表现，避免传统多维择时体系在极端行情下表现不佳的问题。 |
+| 47 | 多维打分模型的路径优选合成 | A股 / 股票 | `\mathrm{Score}_{p,t}=\sum_{i\in\mathcal{S}_p}w_{p,i}\,s_{i,t},\quad p\in\{\mathrm{追高},\mathrm{抄底},\mathrm{追空},` | 若各子维度仅在历史擅长的子路径中参与合成，模型将减少场景错配造成的信号稀释，在日频上提升拐点识别与趋势跟随能力，但样本内路径筛选越多，过拟合风险越高。 |
+| 48 | 多维打分模型的降频后业绩表现 | A股 / 股票 | `\text{夏普比} = \frac{\text{平均收益} - \text{无风险利率}}{\text{标准差}}` | 通过降低调仓频率，可以优化多维打分模型的长期收益和稳定性，避免频繁交易带来的磨损。 |
+| 49 | 大模型生成交易规则与选股组合构造 | A股 / 股票 | `R=\{r_1,r_2,\ldots,r_n\},\quad R^{\ast}=\bigcup_{g\in\mathcal{G}}\operatorname{TopK}_{K_i}(R_g),\quad \mathrm{` | 若多条经历史风险调整筛选的规则同时命中某股票，趋势、反转、突破或低波行为得到交叉确认，该股票未来一个月相对基准上涨概率更高；类别失衡会削弱稳健性。 |
+| 50 | 季节性因子集成构建方法（Seasonality Ensemble） | A股 / 股票 / 商品期货 / CTA | `R_{\mathrm{Season},t}=\frac{1}{K}\sum_{k=1}^{K}R_{k,t},\qquad R_{\mathrm{Season},t}=\alpha+\beta_{\mathrm{Carr` | 将日周、月度、季度、半年和年度季节性预测等权集成，可分散单一周期失效风险，并在样本外提高全球因子组合Sharpe，收益与carry、momentum、skewness保持较低相关。 |
+| 51 | 季节性特征Nadaraya-Watson核回归方法 | A股 / 股票 / 商品期货 / CTA | `\hat{s}(t) = \frac{\sum_{j=1}^{T} \kappa_b(x_k(j) - x_k(t)) s_k(j)}{\sum_{j=1}^{T} \kappa_b(x_k(j) - x_k(t))}` | 引入 Nadaraya-Watson 核回归模型可以更准确地估计季节性特征的响应函数，从而提高因子挖掘和组合构建的精度。 |
+| 52 | 实体比例跳跃方向因子 | 通用 / 跨资产 | `J^{body}_{i,t}=\frac{\lvert C_{i,t}-O_{i,t}\rvert}{H_{i,t}-L_{i,t}+\varepsilon}\operatorname{sgn}(C_{i,t}-O_{i` | 实体占振幅比例较高的阳线分钟代表买方主导，后续收益倾向延续为正，比例较高的阴线则预示负向延续，信号强度随实体相对振幅扩大而增加。 |
+| 53 | 实时盯盘的量化模型 | 债券 / 利率 | `\min_{\theta}\mathcal{L}(\theta)=\sum_{i=1}^{N}\left(y_i-f(x_i;\theta)\right)^2` | 在国债期货高波动和信息快速传导阶段，实时量化模型若持续接收行情并自动执行，可降低人工延迟与操作错误，改善交易一致性。 |
+| 54 | 微观结构与量价研究指标（Quarter-hour opening order imbalance methodolog… | 通用 / 跨资产 | `OF_t=\sum_{k\in t}V_kD_k,\qquad OI_t=\frac{OF_t}{\sum_{k\in t}V_k}\in[-1,1]` | 在每个整15分钟边界，若买方或卖方主动成交集中出现，OI_t将显著偏离零，并在随后4至12小时对收益方向形成可检验预测。 |
+| 55 | 批量回测与参数筛选 | 商品期货 / CTA | `\mathrm{Signal}_t=-z_{26}\!\left(\Delta_4\mathrm{Inventory}_t\right)` | 若某组回看窗口和阈值参数代表真实机制，其净风险调整收益应在相邻参数和多个市场区间保持接近，而非只在训练样本的单点达到高值。 |
+| 56 | 技术择时价量指标滚动集成方法 | A股 / 股票 | `S_t=\operatorname{MA}_{20}\left(\sum_{k=1}^{K}s_{k,t}\right),\qquad s_{k,t}\in\{-1,0,1\}` | 当多数价量、动能与资金分项同时指向同一方向且位于布林轨道的强化区间时，市场状态信号应更稳定；分项分歧扩大或总分从高位回落时，未来风险偏好趋弱。 |
+| 57 | 换月跳空对齐与预测评估方法（Roll-Jump） | 商品期货 / CTA | `E[U_{t,q}\mid\mathcal F_t]=0,\qquad \Delta \mathrm{price}(\hat y_{t,q})=-E[\hat y_{t,q}^{2}]+2E[\hat y_{t,q}R_` | 只有在预测目标、连续价格构造和换月信息严格因果一致时，模型比较才反映真实价格预测；跨换月的未调整报价会系统性夸大曲线感知模型的经济价值。 |
+| 58 | 收盘位置跳跃过滤因子 | 通用 / 跨资产 | `J^{pos}_{i,t}=\frac{C_{i,t}-L_{i,t}}{H_{i,t}-L_{i,t}+\varepsilon}\,\mathbf{1}_{\mathrm{jump}}` | 在被识别为跳跃的分钟内，收盘越接近最高价，后续收益越偏正，越接近最低价则越偏负，且该方向性主要存在于跳跃过滤器开启的样本。 |
+| 59 | 日内交易增强策略下的风险平价组合优化 | A股 / 股票 / 商品期货 / CTA | `R_{\mathrm{enhanced},t}=\sum_{i=1}^{n}w_{i,t}R_{i,t},\qquad\sum_{i=1}^{n}w_{i,t}=1,\qquad w_{i,t}\sigma_{i,t}=` | 若日内增强能降低股票和商品ETF的波动回撤并提升收益，再将增强后的子策略纳入风险平价，组合Sharpe和收益弹性应优于直接配置原ETF。 |
+| 60 | 日内开盘动量信号交易统计 | A股 / 股票 / 商品期货 / CTA | `R_{\mathrm{enhanced},t}=\begin{cases}R_{\mathrm{open},t}+R_{\mathrm{close},t},&R_{\mathrm{open},t}>0\\\mathbf{` | 早盘收益为正的做多信号在不同隔夜状态下均具有效性，早盘收益为负的做空信号仅在隔夜下跌或持平时保留，隔夜上涨时应空过。 |
+| 61 | 日内走前扩展窗口验证方法 | A股 / 股票 | `\hat{\theta}_t=\arg\min_{\theta}L_{1:t-1}(\theta)` | 若训练、单位估计与评估均遵守时间顺序，策略在未见标的上的成本表现应接近已见标的；一旦测试价差制度超出训练覆盖，迁移优势将消失。 |
+| 62 | 日内跳跃多指标机器学习预测流程 | A股 / 股票 | `\hat y_{t+1}=f\left(J_t+L_t+T_t;\theta\right)` | 在每个5分钟区间结束时，Level-2流动性异常与价格技术形态的联合特征能够预测下一5分钟跳跃是否到达及其方向，随机森林的非线性划分应优于单一线性信号。 |
+| 63 | 最优交易速度的数学建模 | 通用 / 跨资产 | `\min_{\nu_t}J_I(\nu;\delta,\kappa)=\mathbb{E}\left[\int_0^T\left(-\tilde{\delta}_t+\kappa\nu_t+\alpha_tQ_I(t)-` | 知情交易者面对更强信号时会提高交易速度，但市场冲击、线性成本和库存风险会抑制仓位积累，最优速度因此随库存状态呈非线性变化。 |
+| 64 | 条件归一化流发射因子 | A股 / 股票 / 商品期货 / CTA | `x_t=f_{\theta,z_t}(u_t),\quad \log p(x_t\mid z_t)=\log p(u_t)-\log\left\lvert\det J_{f_{\theta,z_t}}(u_t)\righ` | 在给定隐状态时，订单流观测的非线性和厚尾分布可由条件归一化流更准确拟合，从而改善状态后验、流动性冲击识别与方向预测。 |
+| 65 | 波动率成交量跳空联合分类方法 | 通用 / 跨资产 | `z_t=\mathbf{1}(R_t>q_R)\mathbf{1}(G_t>q_G)\mathbf{1}(V_t>q_V)_{m4}` | 只有首段收益、隔夜跳空和首柱成交量同时越过各自阈值时，开盘信息冲击才足够集中，随后方向更可能延续；该分类本身不预设多空方向。 |
+| 66 | 波动率自适应HMM转移方法 | A股 / 股票 / 商品期货 / CTA | `p(z_t=j\mid z_{t-1}=i,c_t)=\operatorname{softmax}_j\!\left(W_{ij}c_t+b_{ij}\right),\quad c_t=[\sigma_t;\lambda` | 当局部波动率或交易频率显著上升时，市场隐状态的转移概率会发生非线性重配，模型应更快识别流动性冲击并改善未来500ms中间价方向预测。 |
+| 67 | 深度学习赋能因子挖掘框架 | A股 / 股票 | `\operatorname{RankIC}_t=\operatorname{corr}_{\mathrm{Spearman}}\!\left(\operatorname{rank}(F_t),\operatorname{` | 对5日分钟量价序列同时引入TCN、非线性合成、遗传表达式、新特征和自监督表示，可提升未来收益排序能力，并在与日度因子融合后获得增量信息。 |
+| 68 | 滞后跨资产订单流冲击预测方法 | A股 / 股票 / 海外股票 / 期货 | `r_{i,t+1}=\alpha_i+\beta_i OF^{\mathrm{int}}_{i,t}+\sum_{j\ne i}\gamma_{ij}OF^{\mathrm{int}}_{j,t-\ell}+\varep` | 目标股票未来收益可由其他股票已实现的滞后集成OFI解释，跨资产预测系数在极短期显著，随后随时间快速衰减。 |
+| 69 | 状态回归框架下的特征筛选与因子合成 | A股 / 股票 | `X_{i,t}=m_t\!\left(Z_{i,t}\right)+u_{i,t},\qquad S_{i,t}=\frac{A^{\mathrm{rev}}_{i,t}+A^{\mathrm{mom}}_{i,t}+A` | 分别提取三类因子在价格状态下的异常偏离并统一为高分多头方向，等权合成应降低单一信号噪声，提升跨市场环境的选股稳定性。 |
+| 70 | 状态回归模型改进量价因子 | A股 / 股票 / 债券 / 利率 | `X_{i,t}=m_t\!\left(Z_{i,t}\right)+u_{i,t},\qquad m_t\!\left(Z_{i,t}\right)=a_t+b_tZ_{i,t}` | 同一量价指标在不同价格状态下含义不同，利用状态变量解释其正常水平后，残差偏离应比原始指标更能预测未来截面收益。 |
+| 71 | 现金约束下的多资产最优执行 | 通用 / 跨资产 | `\mathbb{E}[C_k]\leq \bar{c}_k,\quad k=1,\ldots,K` | 当组合执行受到逐期累计现金预算约束时，越严格的资金限制越会推迟买入、提前卖出，使现金流入更早覆盖现金流出，并降低执行路径失去财务可行性的概率。 |
+| 72 | 神经网络波动率预测方法 | A股 / 股票 / 商品期货 / CTA | `\mathbf{h}_t=\phi\!\left(W_1\mathbf{u}_t+\mathbf{b}_1\right),\quad \widehat{y}_t=W_2\mathbf{h}_t+b_2` | 当个股历史RV、市场波动代理与日内特征存在状态依赖交互时，神经网络的样本外预测误差应低于仅含线性加总关系的OLS及树模型，且可迁移至未参与训练的新股票。 |
+| 73 | 端到端因子的指数增强组合优化 | A股 / 股票 | `\mathbf w_t^{\ast}=\arg\max_{\mathbf w}\left\{\boldsymbol\alpha_t^{\top}(\mathbf w-\mathbf w_t^{\mathrm{b}})-\` | 将端到端微观量价信息与PureAlpha信号结合，并限制行业和风格偏离，可提高超额收益转化效率，同时降低单一模型在风格切换期的回撤风险。 |
+| 74 | 筹码龄分层端到端因子 | A股 / 股票 | `A_t(a,p)=\begin{cases}D_t(p),&a=1\\A_{t-1}(a-1,p),&a>1\end{cases},\quad C_{t,g}(p)=\sum_{a\in g}A_t(a,p),\quad` | 短龄与长龄筹码在成本位置上出现持续分化或迁移时，持仓稳定性与潜在供给压力将改变未来横截面收益，CNN与GRU应从年龄结构路径中提取非线性方向信号。 |
+| 75 | 维度匹配因子挖掘方法论 | A股 / 股票 | `\mathrm{IC}=\frac{\sum_{i=1}^{N}(r_i-\bar r)(f_i-\bar f)}{\sqrt{\sum_{i=1}^{N}(r_i-\bar r)^2\sum_{i=1}^{N}(f_i` | 将交易数据先做局部函数变换，再以匹配维度完成K线聚合，能够保留收益来源相关的微观信息，并较单维度聚合产生更稳定的横截面预测能力。 |
+| 76 | 综合资金流视角的选股策略 | A股 / 股票 / ETF / 基金 | `\mathrm{ENCP}_{j,t}=\frac{\sum_{i=1}^{n}\left(Creation_{i,t}-Redemption_{i,t}\right)\cdot Weight_{i,j,t}}{Floa` | ETF一级市场净申购向成分股传导时，相关股票短期受到机械性买入冲击，但因被动配置和追涨情绪占主导，较高申赎压力对应的后续超额收益整体偏弱。 |
+| 77 | 行业高频资金流横截面排序方法 | 通用 / 跨资产 | `S_{j,t}=\frac{\operatorname{Rank}(F_{j,t})-1}{N_t-1}` | 同一时点资金流分位越高的行业，短期相对收益越强，原因是大单交易引发的价格冲击与信息扩散尚未完成，信号周期主要覆盖日内至数个交易日。 |
+| 78 | 路径合并技术：消除回测路径依赖偏差 | A股 / 股票 | `R_t^{\mathrm{merge}}=\frac{1}{N}\sum_{i=1}^{N}\left(\frac{V_t^{(i)}}{V_{t-1}^{(i)}}-1\right),\qquad V_t^{\math` | 当同一预测策略因不同调仓起点产生多条净值路径时，对各路径逐日收益等权合并应降低起点选择造成的评价偏差，使收益与风险估计更接近策略的平均可实现表现。 |
+| 79 | 连续时间线性均衡模型构建 | 通用 / 跨资产 | `d p_t=\lambda_t\,d w_t` | 在竞争性Kyle—Back基准中，价格增量等于市场对噪声交易冲击的线性响应；在做市商不完全竞争时，必须以信念过程约束价格，且临时价格冲击与负自相关可能出现。 |
+| 80 | 量价指纹模型的构建与应用 | A股 / 股票 | `f:\mathbb{R}^{T\times D}\rightarrow\mathbb{R}^{d},\quad e=f(x),\quad x\in\mathbb{R}^{T\times D},\quad T=237,\q` | 若日内价格演化与交易行为包含稳定的可预测结构，双任务自监督生成的128维指纹应在控制常规量价信息后提升未来收益排序能力，且增量效果在样本外保持。 |
+| 81 | 量价指纹模型的迭代：行为选股与条件风格收益的协同建模 | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \mathcal{L}_{T1} + 0.3\mathcal{L}_{cons} + 0.01\mathcal{L}_{ortho}` | 通过多任务梯度和房间正交约束，优化指纹空间的结构化信息，提高模型的预测能力。 |
+| 82 | 量价深度学习因子多频融合方法 | A股 / 股票 | `\widehat r_{t+1}=\sum_{f\in\mathcal{F}}\omega_f g_f(X_t)` | 分钟、逐笔和盘口数据分别编码不同交易尺度的信息，将各频段模型输出融合后，短周期收益预测应较单一频段更稳定，但方向随市场状态切换。 |
+| 83 | 隐藏层FiLM调制多因子MLP | A股 / 股票 | `\mathbf{h}'_{i,t}=\boldsymbol{\gamma}_{\phi}(\mathbf{s}_t)\odot\mathbf{h}_{i,t}+\boldsymbol{\beta}_{\phi}(\mat` | 当四指数共同状态发生切换时，股票特征与未来收益的映射会改变。FiLM应据此调整隐藏通道权重，使模型在不同风格与风险偏好周期中提升截面排序能力。 |
+| 84 | 难做指数 | A股 / 股票 | `HHI + \text{头部占比} + \text{离散度} = \text{难做指数} \\ \text{难做指数} = \frac{HHI + \text{头部占比} + \text{离散度}}{3} \\ \tex` | 在高市场状态指标（如高成交额集中度、高正收益贡献头部占比）的市场环境下，因子的有效性较低；而在低市场状态指标的环境下，因子的有效性较高。 |
+| 85 | 高频交易数据的PCA与DBSCAN聚类分析 | A股 / 股票 | `F_i=\alpha_i^{\top}P` | 高频股票交易变量的主要共变动可由少数协方差特征向量解释，经过主成分压缩后，DBSCAN能够在不预设簇数的情况下区分具有不同方向与强度的交易日状态。 |
+| 86 | 高频特征参数化：分钟级可解释因子挖掘框架 | A股 / 股票 | `\operatorname{Euc\_Dist}(A,B)` | 将分钟级量价信号经过掩码筛选、算子降维和标准化后输入PortfolioNet，可提升宽基指数增强的预测与风险调整表现，且中小市值场景改善更明显。 |
+| 87 | 高频状态识别与风险平价切换方法 | A股 / 股票 | `\omega_t=\operatorname{RP}(\Sigma_t\mid S_t)` | 当增长与通胀状态发生切换时，依据各资产滚动协方差和状态对应的风险暴露重新分配权重，可降低单一高波动资产主导组合的概率并改善风险调整收益。 |
+| 88 | 高频资金流因子择时策略构建 | A股 / 股票 | `R_t^{\mathrm{strategy}}=\begin{cases}R_t^{\mathrm{industry}},&z_t\ge1\\0,&z_t\le0\\R_t^{\mathrm{strategy}}(t-1` | 当方向调整后的资金流因子达到1时进入行业、降至0时退出且中间区间保持仓位，迟滞规则应减少噪声换手并在行业上涨阶段保留超额收益，同时压低回撤。 |
+| 89 | 高频量价因子低频化处理 | A股 / 股票 / 港股 / 港股通 | `z_{i,t}^{(k)}=\frac{f_{i,t}^{(k)}-\mu_t^{(k)}}{\sigma_t^{(k)}},\qquad \tilde f_{i,t}^{(k)}=\frac{1}{W}\sum_{\t` | 分钟量价因子经截面标准化、约20日平滑和单调性筛选后仍保留横截面预测力，多个低相关信号等权合成可提高港股选股的稳定性。 |
 
-## 日频 (Daily)（64 条）
+## 小时频 (1h~4h)（9 条）
 
 | # | 名称 | 资产范围 | 核心公式 (LaTeX) | 核心假设 |
 |---:|---|---|---|---|
-| 1 | 151策略：三均线构造 | 通用 / 跨资产 | `\mathrm{Signal}_t=\begin{cases}1,&\mathrm{MA}_{T_1}>\mathrm{MA}_{T_2}>\mathrm{MA}_{T_3}\\-1,&\mathrm{MA}_{T_1}` | 151策略：三均线构造通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 2 | 151策略：单均线构造 | 通用 / 跨资产 | `\mathrm{SMA}_T(t)=\frac{1}{T}\sum_{k=0}^{T-1}P_{t-k},\\\mathrm{EMA}_T(t)=\frac{\sum_{k=1}^{T}\lambda^{k-1}P_{t` | 151策略：单均线构造通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 3 | 151策略：双均线交叉构造 | 通用 / 跨资产 | `\mathrm{Signal}_t=\begin{cases}1,&\mathrm{MA}_{T\prime}(t)>\mathrm{MA}_T(t)\\-1,&\mathrm{MA}_{T\prime}(t)<\mat` | 151策略：双均线交叉构造通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 4 | 151策略：期权组合到期支付分解方法 | 股指期货 / 期权 | `\Pi_t=\sum_{j=1}^{J}n_j\,\max(\eta_j(S_t-K_j),0)-D` | 系统化拆解跨式、宽跨式、价差和蝶式期权的到期支付，将每一腿的方向、执行价和净借记统一到可复核的组合表达。 |
-| 5 | 151策略：统计套利均值方差优化方法 | 通用 / 跨资产 | `\max_w\;w^\top E-\lambda w^\top Cw\quad\mathrm{s.t.}\quad\mathbf1^\top w=0` | 以预期收益减协方差风险为目标，并加入权重和约束求解美元中性统计套利组合，适合将多个反转或残差信号统一执行。 |
-| 6 | 151策略：通道突破构造 | 通用 / 跨资产 | `B_{\mathrm{top}}=\max_{1\le k\le T}P_{t-k},\\B_{\mathrm{bottom}}=\min_{1\le k\le T}P_{t-k}` | 151策略：通道突破构造通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 7 | AI因子生成优化融合流程 | 通用 / 跨资产 | `F_{final}=Fuse(Optimize(Generate(Data)))` | 用提示工程生成候选因子，迭代优化后与传统因子融合。 |
-| 8 | AI智能体在商品期货因子挖掘中的因子去重与风险调整 | 商品期货 / CTA | `\text{相关性去重约束} = \text{若} \rho_{ij} > 0.95 \text{则} \text{剔除} i \text{或} j` | 通过引入期货特色数据、风险调整预测目标和去重约束，可以有效提高因子库的稳定性和有效性。 |
-| 9 | Alpha158与Alpha360去冗余构建流程 | A股 / 股票 / 商品期货 / CTA | `Z_t=\operatorname{PCA}\left(\operatorname{rank}(X^{158}_t\cup X^{360}_t)\right)` | 该方法论从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验Alpha158与Alpha360去冗余构建流程对后续收益、波动或流动性状态的解… |
-| 10 | Alpha360 开盘价滞后比因子（Q360） | A股 / 股票 / 商品期货 / CTA | `Q^{360,O}_{t}=\frac{O_{t-1}}{C_t+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验Alpha360 开盘价滞后比因子（Q360）对后续收益、波动或流动性状态的解… |
-| 11 | Alpha360 成交量滞后比因子（Q360） | A股 / 股票 / 商品期货 / CTA | `Q^{360,V}_{t}=\frac{V_{t-5}}{C_t+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验Alpha360 成交量滞后比因子（Q360）对后续收益、波动或流动性状态的解… |
-| 12 | Alpha360 收盘价滞后比因子（Q360） | A股 / 股票 / 商品期货 / CTA | `Q^{360,C}_{t}=\frac{C_{t-4}}{C_t+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验Alpha360 收盘价滞后比因子（Q360）对后续收益、波动或流动性状态的解… |
-| 13 | Alpha360 最低价滞后比因子（Q360） | A股 / 股票 / 商品期货 / CTA | `Q^{360,L}_{t}=\frac{L_{t-3}}{C_t+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验Alpha360 最低价滞后比因子（Q360）对后续收益、波动或流动性状态的解… |
-| 14 | Alpha360 最高价滞后比因子（Q360） | A股 / 股票 / 商品期货 / CTA | `Q^{360,H}_{t}=\frac{H_{t-2}}{C_t+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验Alpha360 最高价滞后比因子（Q360）对后续收益、波动或流动性状态的解… |
-| 15 | CTA因子研究框架 | 商品期货 / CTA | `Signal_t = Trend_t + Carry_t + Vol_t` | 以趋势、期限结构和波动率等因子构建CTA信号并评估。 |
-| 16 | CTA市场状态-开仓-退出方法论 | 商品期货 / CTA | `Decision_t = Regime_t + Entry_t + Exit_t` | 先识别市场状态，再定义开仓和退出规则形成时序CTA流程。 |
-| 17 | CTA时序与截面动量动态配置 | 商品期货 / CTA | `w_t=\operatorname*{arg\,max}_{w}\left\{w^\top s_t-\lambda\lVert w-w_{t-1}\rVert_2^2\right\}` | 依据时序和截面动量信号动态配置CTA品种权重。 |
-| 18 | CTA趋势信号规则流程 | 商品期货 / CTA | `Position_t=\mathbf{1}(Break_t>0)-\mathbf{1}(Break_t<0)` | 按突破与均线规则生成方向仓位并设定退出条件。 |
-| 19 | CogAlpha 智能体因子挖掘框架 | 商品期货 / CTA | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} (y_i - f(x_i; \theta))^2` | 引入大模型生成因子代码，并结合遗传算法进行因子优化与筛选，能够有效提升因子的预测能力与稳定性。 |
-| 20 | LLMRouter-GRU 情绪路由量价模型 | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} (y_i - \hat{y}_i)^2 + \lambda \sum_{j=1}^{M} \theta_j^2` | 通过引入大语言模型（LLM）对新闻舆情的情感分析能力，改进GRU量价模型，实现情绪分域建模，提升指数增强组合表现 |
-| 21 | MACD参数自适应趋势策略流程 | A股 / 股票 / 商品期货 / CTA | `S_t=\operatorname{sgn}(MACD_t)\mathbf{1}\{ADX_t>25\}` | 该方法论从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验MACD参数自适应趋势策略流程对后续收益、波动或流动性状态的解释能力。 |
-| 22 | TR信号滚动训练验证 | 通用 / 跨资产 | `\hat{s}=\operatorname*{arg\,max}_{s\in\mathcal{S}} Perf_{train}(s),\quad Perf_{valid}(\hat{s})` | 在滚动窗口内用前段训练、后段验证筛选技术信号。 |
-| 23 | VIX波动率指数 | A股 / 股票 / 股指期货 / 期权 | `VIX_t = \sqrt{\frac{1}{30} \sum_{i=1}^{30} \left(\frac{P_t(i+1) - P_t(i)}{P_t(i)}\right)^2} \quad \text{其中} \q` | 当市场风险补偿发生变化时，VIX波动率指数能够帮助识别修复机会和防守压力。 |
-| 24 | 中国国债主成分免疫组合方法 | 商品期货 / CTA / 债券 / 利率 | `\min_{w}\;w^{\top}\Sigma_f w\quad\mathrm{s.t.}\quad D_{PC}w=0,\;\mathbf1^{\top}w=1` | 以主成分久期暴露为约束最小化因子方差，构造水平、斜率和曲率中性且满足资金约束的免疫组合。 |
-| 25 | 信用债生存曲线拟合方法 | 商品期货 / CTA / 债券 / 利率 | `\min_{\theta}\sum_{j=1}^{J}\omega_j\left(P^{mkt}_j-P^{model}_j(Q_{\theta})\right)^2` | 以债券市场价格与生存概率曲线模型价格的加权平方误差为目标拟合参数，输出可用于Carry、Rolldown和RV的信用曲线。 |
-| 26 | 动态赫斯特状态切换流程 | A股 / 股票 / 商品期货 / CTA | `S_t=\begin{cases}trend,&H_t>0.5\\revert,&H_t<0.5\end{cases}` | 该方法论从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验动态赫斯特状态切换流程对后续收益、波动或流动性状态的解释能力。 |
-| 27 | 卡尔曼无滞后趋势滤波流程 | A股 / 股票 / 商品期货 / CTA | `\hat x_{t\|t}=\hat x_{t\|t-1}+K_t(y_t-H\hat x_{t\|t-1})` | 该方法论从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验卡尔曼无滞后趋势滤波流程对后续收益、波动或流动性状态的解释能力。 |
-| 28 | 可转债回测净值斜率因子 | 债券 / 利率 | `\frac{\sum_{j=0}^{19}(j-9.5)NAV_{83,t-j}}{\sum_{j=0}^{19}(j-9.5)^2+\epsilon_{83}}` | 可转债回测净值斜率因子能够将来源文档中的历史净值、窗口索引、平滑项信息转化为可回测信号。 |
-| 29 | 可转债择时与仓位联动方法 | 债券 / 利率 | `w_t=\operatorname{clip}\left(w_0+\alpha z(Trend_t)-\beta z(Risk_t),0,1\right)` | 可转债择时与仓位联动方法能够将来源文档中的组合仓位、趋势分数、风险分数信息转化为可回测信号。 |
-| 30 | 因子调整后的绩效评估 | A股 / 股票 | `\alpha = \mathbb{E}[R_t - \mathbb{E}[R_t\|F_t]]` | 引入因子调整后的绩效评估方法，可以有效检验模型的经济价值，对比不同特征组合下的模型表现，以确定最优特征组合。 |
-| 31 | 国债期货CTD筛选与基差回测方法 | 股指期货 / 期权 / 债券 / 利率 | `j^*_t=\arg\min_{j\in\mathcal D}\left[P^{bond}_{j,t}-F^{fut}_tCF_{j,t}-AI_{j,t}\right]` | 对可交割券逐一计算现货价格减去期货转换后价值与应计利息的净基差，选择最小者作为CTD，再将CTD基差收益和切换成本纳入国债期货回测。 |
-| 32 | 基于(μ, ρ, σ)的市场状态识别框架 | A股 / 股票 / 商品期货 / CTA | `TSI = \frac{\mu}{\sigma}` | 通过收益率序列的三元分解，识别长期趋势、短期惯性与背景噪声三个统计参数，并引入趋势信噪比指标来量化趋势的可交易性，以解决趋势追踪策略的盈亏同源困境。 |
-| 33 | 基于GARCH的波动率预测模型 | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{t=1}^{T} (r_t - \mu_t)^2 + \alpha (\sigma_t - \sigma_{t-1})^2 + \bet` | 引入GARCH模型能够捕捉波动率的动态变化，相比传统线性模型，能够更好地捕捉实际市场中的波动率特征。 |
-| 34 | 基于GRU的指数技术形态预测模型 | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} (y_i - \hat{y}_i)^2` | 引入GRU模型预测指数技术形态，通过连续预测值实现因子轮动与动态Alpha映射，能够稳定优于传统固定权重的因子合成方法。 |
-| 35 | 基于历史视觉检索的股票收益预测特征筛选 | A股 / 股票 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{N} \left( y_i - \text{FT-DINO}(x_i; \theta) \right)^2` | 引入FT-DINO嵌入可以增强模型的预测能力，通过历史视觉检索增强的特征筛选方法能够稳定优于传统CNN。 |
-| 36 | 基于市场状态划分的机器学习Alpha因子构建 | A股 / 股票 | `HHIt = \frac{\sum_{k} s_{k,t}^2 - \frac{1}{K_t}}{1 - \frac{1}{K_t}}` | 通过市场状态划分样本再训练模型，可以提高因子在不同市场环境下的有效性。 |
-| 37 | 基于特征函数的VoV和Lev估计方法 | 通用 / 跨资产 | `\min_{\theta} \mathcal{L}(\theta) = \min_{\theta} \left( \sum_{i=1}^{n} (X_i - \mathbb{E}[X_i\|\theta])^2 + \l` | 通过特征函数构造VoV和Lev的估计器，并证明中心极限定理，以解决高频交易中VoV和Lev的估计问题。 |
-| 38 | 基于规则的提示词工程与大模型技术分析 | 通用 / 跨资产 | `\text{ZG} = \min(g_1, g_2, g_3) \quad \text{ZD} = \max(d_1, d_2, d_3) \quad \text{背驰面积比值条件}` | 通过规则化提示词工程，实现多级别自动识别笔、线段、中枢的技术分析框架，能够稳定优于传统基于图像识别或纯数值输入的技术分析方法。 |
-| 39 | 基于隔夜相关性的谱松弛聚类特征筛选 | A股 / 股票 | `\max_{\mathbf{X}} \text{NF}(\mathbf{X}) + \lambda \text{TF}(\mathbf{X})` | 通过谱松弛聚类算法，可以有效识别股票间的隔夜相关性特征，进而构建领先群组和滞后群组，实现更有效的投资组合构建 |
-| 40 | 多信号单因子偏最小二乘择时 | 通用 / 跨资产 | `\hat y_{t+1}=\sum_{j=1}^{k}w_j s_{j,t}` | 用偏最小二乘聚合多个择时信号预测因子下期收益。 |
-| 41 | 平台突破转折点与阻力位识别方法 | A股 / 股票 / 商品期货 / CTA | `\operatorname{Signal}_t=\mathbf{1}\{C_t>R_t\}\mathbf{1}\{\operatorname{turning}_t=1\}` | 对微观成交、盘口或技术状态进行结构化编码，可以提高短周期预测信号的可复现性。 |
-| 42 | 微观结构与量价研究指标（GP changepoint LSTM methodology） | 通用 / 跨资产 | `k(x,xp)=k1 sigma+k2 barsigma` | 微观结构与量价研究指标（GP changepoint LSTM methodology）通过公式刻画Slow Momentum with Fast Reversion: A Tr… |
-| 43 | 微观结构与量价研究指标（Graph-learned network momentum methodology） | 通用 / 跨资产 | `min_A tr(VT(D-A)V)-alpha log(A)+beta norm(A)^2; u_net=A_norm u` | 微观结构与量价研究指标（Graph-learned network momentum methodology）通过公式刻画Network Momentum across Asse… |
-| 44 | 微观结构与量价研究指标（Momentum Transformer architecture methodology） | 通用 / 跨资产 | `Att=E[v], k=exp(dot/sqrt(d))` | 微观结构与量价研究指标（Momentum Transformer architecture methodology）通过公式刻画Trading with the Momentum… |
-| 45 | 微观结构与量价研究指标（No-lag exponential moving average methodology） | 通用 / 跨资产 | `\operatorname{EMA}_{\alpha,wl}(x)=2\operatorname{EMA}_{\alpha}(x)-\operatorname{EMA}_{\alpha}^{2}(x)` | 微观结构与量价研究指标（No-lag exponential moving average methodology）通过公式刻画A bounded operator approa… |
-| 46 | 技术形态专家模型统一框架 | 通用 / 跨资产 | `Score_t=\sum_{k=1}^{K}w_k Pattern_{k,t}` | 将技术形态规则作为专家得分，统一用于选股、择时和多资产轮动。 |
-| 47 | 无套利修复风险验证方法 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathcal R=\operatorname{SD}\!\left(\{G_m,\Delta_m,\nu_m\}_{m=1}^{M}\right)` | Method captures option-surface risk robustly. |
-| 48 | 时序CTA策略中的ATR移动止损机制 | A股 / 股票 / 商品期货 / CTA | `k \cdot \text{ATR}(t) = \text{止损价位}(t) - \text{最高价}(t) \quad \text{或} \quad \text{止损价位}(t) = \text{最低价}(t) + k` | 引入ATR移动止损机制能够动态调整止损价位，提升策略的抗噪性和灵敏度，从而在趋势反转初期锁定大部分利润。 |
-| 49 | 时序CTA策略中的信号融合体系 | A股 / 股票 / 商品期货 / CTA | `TSI = \frac{\mu}{\sigma}` | 通过多层级信号融合体系，提升时序CTA策略的信号可比性和适应性，解决传统动量策略的痛点。 |
-| 50 | 期债短周期量价评分构建方法 | 债券 / 利率 | `Score_t=\sum_{i=1}^{3}\omega_i z(X_{i,t})` | 期债短周期量价评分构建方法能够将来源文档中的期债评分、指标权重、量价指标信息转化为可回测信号。 |
-| 51 | 期权曲面无套利修复与Greeks评估方法 | 股指期货 / 期权 | `\mathcal R=\operatorname{SD}\!\left(\{\sigma_m,\Delta_m,\nu_{m,VaR,m}\}_{m=1}^{M}\right)` | 先在买卖价区间内生成多组满足执行价和日历无套利的期权价格曲面，再对每组曲面计算隐含波动率、Greeks和风险度量，最后用输出离散度量化修复风险。 |
-| 52 | 期货技术指标共振筛选方法 | 商品期货 / CTA | `R_t=\mathbf{1}\{MA_t>MA_t^{long}\}\mathbf{1}\{MACD_t>0\}\mathbf{1}\{P_t>Support_t\}` | 期货技术指标共振筛选方法能够将来源文档中的共振信号、短均线、MACD值信息转化为可回测信号。 |
-| 53 | 条件VaR和ES的回测检验框架 | 通用 / 跨资产 | `\min_{\theta} \mathcal{L}(\theta) = \sum_{i=1}^{n} \left( \mu_{\tau_n}(x_i) - y_i \right)^2 + \lambda \left\| ` | 通过条件VaR和ES的估计，可以提高极端市场风险的预测准确性，特别是在高频数据中的应用。 |
-| 54 | 滚动样本外隐含波动率曲面预测方法 | 股指期货 / 期权 / 通用 / 跨资产 | `R^2_{oos}=1-\frac{\sum_t(\hat y_t-y_t)^2}{\sum_t(y_t-\bar y)^2}` | Method captures option-surface risk robustly. |
-| 55 | 神经增强卡尔曼布林带配对流程 | A股 / 股票 / 商品期货 / CTA | `\pi_t=\mathbf{1}\{\|z_t\|>b\}\operatorname{sgn}(-z_t),\quad z_t=\frac{\hat\beta_tX_t-Y_t-\mu_t}{\sigma_t}` | 该方法论从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验神经增强卡尔曼布林带配对流程对后续收益、波动或流动性状态的解释能力。 |
-| 56 | 系数收敛性证明 | 通用 / 跨资产 | `\lim_{N \to \infty} [X_N, U_N]_t \rightarrow -\sigma^2_u M_t` | 通过证明离散时间模型的系数在N趋于无穷时的收敛性，确保模型在连续时间下的有效性。 |
-| 57 | 缠论中枢与背驰技术信号构建方法 | A股 / 股票 / 商品期货 / CTA | `\operatorname{Signal}_t=\mathbf{1}\{\operatorname{divergence}_t=1\}` | 对微观成交、盘口或技术状态进行结构化编码，可以提高短周期预测信号的可复现性。 |
-| 58 | 缠论技术分析框架 | A股 / 股票 | `[ZD, ZG] = \left[\max_{j \in \{1,2,3\}} d_j,\; \min_{j \in \{1,2,3\}} g_j\right], \quad ZD < ZG \text{背驰条件: } ` | 缠论技术分析框架通过走势终完美、市场自相似性与背驰与三类买卖点三大核心理论，构建了一个基于形态识别与买卖点判定的交易系统。该框架通过严格的形态学与动力学结合，提供了精准的交易信号… |
-| 59 | 股指期货多周期择时信号构建方法 | 股指期货 / 期权 | `S_t=\sum_{h\in\{5,20,60\}}\omega_h\operatorname{sign}(R_t^h)` | 股指期货多周期择时信号构建方法能够将来源文档中的择时信号、周期权重、周期收益信息转化为可回测信号。 |
-| 60 | 行业与风格资产吸收率指标的构建 | A股 / 股票 | `S_{comb} = \frac{S_{ind} + S_{style}}{2} \quad \text{其中} \quad S_{comb} \geq 0.5 \Rightarrow \text{风险信号} \quad` | 通过扩展吸收率指标至行业与风格资产，可以更好地识别系统性风险。行业吸收率能够刻画行业内部共振程度的变化，而风格资产吸收率则反映资金偏好、估值体系和风格暴露层面的风险出清。 |
-| 61 | 资金流驱动筹码峰分布构建方法 | A股 / 股票 / 商品期货 / CTA | `P_t(p)=\sum_i w_{i,t}\mathbf{1}\{P_i\le p\}` | 对微观成交、盘口或技术状态进行结构化编码，可以提高短周期预测信号的可复现性。 |
-| 62 | 路径调整反转因子的回测检验框架 | A股 / 股票 | `\tilde{R}_{20,i,t} = \alpha_t + \beta_t \tilde{E}_{20,i,t} + \varepsilon_{i,t}` | 路径调整反转因子的回测检验框架通过路径调整技术，能够有效提升因子的预测能力，相比传统反转因子，路径调整因子在多头年化超额收益、RankIC均值、RankICIR等指标上均有显著提… |
-| 63 | 递推筹码分布构建方法 | 通用 / 跨资产 | `C_t(p)=\alpha C_{t-1}(p)+(1-\alpha)\Delta V_t(p)` | 将新成交量按价格分布递推更新筹码成本密度。 |
-| 64 | 高频量化研究方法论（Gold trend–momentum bullish regime signal methodo… | 通用 / 跨资产 | `\tilde y_t=\lambda\tilde y_{t-1}+(1-\lambda)y_t,\ z_t=(\Delta\tilde y_t-\mu_{train})/\sigma_{train},\ p_{trend` | Gold trend–momentum bullish regime signal methodology通过公式刻画Forecast-to-Fill: Benchmark-Ne… |
+| 1 | K线行情与研究观点对齐方法 | 通用 / 跨资产 | `C_t=K_t+V_t+\delta_t` | 当行情状态与最新可用研究观点在同一时间窗内一致时，联合结论应提高方向判断的可解释性与稳定性，信号主要服务于盘前至日内的研判，而非独立预测收益。 |
+| 2 | 事件前后冲击响应估计方法 | 通用 / 跨资产 | `\operatorname{IRF}(k)=\mathbb{E}\!\left[r_{t+k}-r_t\mid e_t=1\right]` | 在事件发生时刻对齐并按相同滞后步聚合收益，可检验事件是否引发持续、反转或无方向的价格响应；响应方向与持续时间由事件类型和市场状态决定。 |
+| 3 | 小时比特币预测决策层流程 | 商品期货 / CTA | `\pi_t=\operatorname{clip}\left(\hat r_t,[-1,1]\right)\mathbf{1}\left\{\lvert\hat r_t\rvert>c_t\right\}` | 只有当预测收益绝对值超过自适应阈值时才建立方向敞口，并将幅度限制在可控区间，可降低噪声交易与换手，但可能牺牲弱信号的趋势收益。 |
+| 4 | 截止日解析与GARCH动态校准的双层波动预测 | 通用 / 跨资产 | `h^2_i(K)=\left[\frac{p_{t_i}(1-p_{t_i})}{\tau_i}+K\nu(V_{t_i})\frac{s_{t_i}^2}{4}\right]\Delta_i` | 将截止日不确定性与逆向选择结构项相乘以GARCH(1,1)动态乘数，能够同时保留可解释的波动水平并降低预测区间违约的时间聚集。 |
+| 5 | 日内期货序列LSTM与梯度提升对比框架 | 商品期货 / CTA / 海外股票 / 期货 | `y_i=\mathbf{1}\!\left(C_i^{\mathrm{close}}-O_i^{10\!:\!30}>10\right),\qquad X_i=\left\{\mathrm{OHLCV}_{i,1},\l` | 若五分钟OHLCV序列包含稳定的时序依赖，LSTM应在严格走步样本外显著超过51.8%的基准准确率，并优于将序列拆成独立特征的梯度提升模型。 |
+| 6 | 未平仓量成交量一致性审计流程 | 股指期货 / 期权 | `\mathrm{mTV}_{t_{i+1}}=\lvert O_{t_{i+1}}-O_{t_i}\rvert,\quad \mathrm{mTV}_{P}=\sum_{i=1}^{N}\lvert O_{t_{i+1}` | 若观测未平仓量的绝对变动超过同期成交量可支持的最低交易需求，则数据存在漏报或错报，异常缺口应在清算密集期与高杠杆压力期扩大。 |
+| 7 | 永续合约资金费率基差套利流程 | 股指期货 / 期权 | `\pi_t=\operatorname{sgn}\left(FR_t-\operatorname{ann}\left(\frac{P^{perp}_t}{P^{spot}_t}-1\right)\right)` | 当实际资金费率高于永续相对现货基差的年化成本时，持有现货并做空永续的现金套利更具吸引力，反向偏离则支持多永续与空现货组合，价差最终趋向收敛。 |
+| 8 | 贝叶斯图模型CTA分解方法 | 商品期货 / CTA | `r_t=\beta_t r_{m,t}+\beta_{ST,t}f_{ST,t}+\beta_{LT,t}f_{LT,t}+\varepsilon_t` | 若CTA收益由短期趋势、长期趋势和市场贝塔共同驱动，时变贝叶斯后验应能识别其暴露切换，并显示长期趋势在风险调整组合中占优。 |
+| 9 | 高频小波多尺度信号流程 | 商品期货 / CTA | `r_t=A_{J,t}+\sum_{j=1}^{J}D_{j,t}` | 若某一细节层在滚动窗口内持续增强且低频近似项同步变化，价格过程存在相应投资尺度的周期持续，未来收益或波动的可预测性将随该尺度状态而改变。 |
 
-## 周频 (Weekly)（8 条）
+## 日频 (Daily)（75 条）
 
 | # | 名称 | 资产范围 | 核心公式 (LaTeX) | 核心假设 |
 |---:|---|---|---|---|
-| 1 | 151策略：指数离散交易组合方法 | 通用 / 跨资产 | `\sigma_I^2=\sum_{i,j}w_iw_j\sigma_i\sigma_j\rho_{ij}` | 先由成分权重、波动率和相关矩阵计算理论指数方差，再与指数期权隐含波动比较，构造成分多头与指数空头的离散组合。 |
-| 2 | 151策略：波动率目标风险缩放方法 | 通用 / 跨资产 | `w_t=\min\!\left(w_{max},\frac{\sigma^*}{\hat\sigma_t}\right)` | 以滚动实现波动估计风险资产权重，并设置上限，按周在风险资产与无风险资产之间再平衡。 |
-| 3 | CFTC五因子投票择时 | 通用 / 跨资产 | `Vote_t=\mathbf{1}(\sum_{j=1}^{5}\mathbf{1}(s_{j,t}>c_j)\ge 2)` | 将五类CFTC持仓信号按阈值投票决定黄金持仓。 |
-| 4 | DL_EM_Dynamic矩阵分解-LSTM-MLP | 通用 / 跨资产 | `h_t=MLP([MF(stock),LSTM(X_{1:t})])` | 从基金选股网络矩阵分解提取静态属性，与LSTM表示拼接后输入MLP形成动态因子。 |
-| 5 | Meta_Master元增量风险控制 | 通用 / 跨资产 | `\hat y_t=f_{\theta_t}(X_t),\ \theta_t=Update(\theta_{t-1},D_t)` | 以元增量学习快速更新模型参数，并在损失中加入风格暴露约束。 |
-| 6 | 基于PCA斜率因子的期限选择与交易构建 | 债券 / 利率 | `\min_{\mathbf{w}} \mathbf{w}^\top \Sigma \mathbf{w} \text{ s.t. } \mathbf{w}^\top \mathbf{PC1} = 0, \mathbf{w}` | 通过因子归因和风险控制确保策略收益主要来自目标期限利差因子，避免依赖收益率曲线整体下行或利率绝对方向的预测。 |
-| 7 | 基于主成分分析的相对价值交易策略构建 | 债券 / 利率 | `\min_{\mathbf{w}} \text{目标函数} \text{ s.t. } \text{约束条件}` | 通过主成分分析提取统计因子，并构建相对价值交易策略，能够稳定优于传统期限利差交易方法，通过控制共同水平风险后保留期限之间的相对定价信息，构建期限篮子，并以厚度选择期限结构、以Z值… |
-| 8 | 滚动Lasso因子合成 | 通用 / 跨资产 | `\hat{\beta}_t = \operatorname*{arg\,min}_{\beta}\left\{\lVert y-X\beta\rVert_2^2+\lambda\lVert\beta\rVert_1\ri` | 用滚动Lasso从候选因子中动态选择并合成复合信号。 |
+| 1 | 151策略：三均线构造 | 通用 / 跨资产 | `\mathrm{Signal}_t=\begin{cases}1,&\mathrm{MA}_{T_1}(t)>\mathrm{MA}_{T_2}(t)>\mathrm{MA}_{T_3}(t)\\-1,&\mathrm{` | 只有短、中、长周期均线严格同向排列时趋势才足够一致，排列为升序支持做多、降序支持做空，排列破坏则应退出。 |
+| 2 | 151策略：单均线构造 | 通用 / 跨资产 | `\mathrm{SMA}_T(t)=\frac{1}{T}\sum_{k=0}^{T-1}P_{t-k},\quad \mathrm{EMA}_T(t)=\frac{\sum_{k=1}^{T}\lambda^{k-1}` | 当价格持续沿单一方向运行时，当前价格相对均线的位置应延续为下一阶段方向信号，趋势越持久，均线信号的预测周期越长。 |
+| 3 | 151策略：双均线交叉构造 | 通用 / 跨资产 | `\mathrm{Signal}_t=\begin{cases}1,&\mathrm{MA}_{T'}(t)>\mathrm{MA}_T(t)\\-1,&\mathrm{MA}_{T'}(t)<\mathrm{MA}_T(` | 短周期均线向上穿越长周期均线预示未来趋势延续并建立多头，向下穿越则建立空头，交叉后的方向持续性决定收益。 |
+| 4 | 151策略：期权组合到期支付分解方法 | 股指期货 / 期权 | `\Pi_t=\sum_{j=1}^{J}n_j\,\max\left(\eta_j(S_t-K_j),0\right)-D` | 若标的到期价格相对各执行价的分段收益是主要风险来源，逐腿支付函数可准确重建组合盈亏，并据此识别盈亏平衡点、尾部暴露与方向性。 |
+| 5 | 151策略：统计套利均值方差优化方法 | 通用 / 跨资产 | `\max_{w}\;w^\top E-\lambda w^\top Cw\quad\mathrm{s.t.}\quad\mathbf{1}^\top w=0` | 当预期收益估计具有横截面信息且协方差矩阵可稳定刻画共同风险时，均值方差优化能在零净敞口约束下提高风险调整收益，效果取决于估计误差与约束强度。 |
+| 6 | 151策略：通道突破构造 | 通用 / 跨资产 | `B_{\mathrm{top}}=\max_{1\le k\le T}P_{t-k},\qquad B_{\mathrm{bottom}}=\min_{1\le k\le T}P_{t-k}` | 当当前价格突破过去 T 期最高或最低价形成的通道边界时，新趋势的条件概率上升，策略分别建立顺势多头或空头，并在反向突破时退出原方向。 |
+| 7 | AI因子生成优化融合流程 | 通用 / 跨资产 | `F_{\mathrm{final}}=\operatorname{Fuse}\left(\operatorname{Optimize}\left(\operatorname{Generate}(D)\right)\rig` | 在固定数据字段、算子集合和样本外验证约束下，提示工程驱动的迭代生成能发现相对传统因子低相关且RankIC更高的表达式，融合后改善组合收益稳定性。 |
+| 8 | AI智能体在商品期货因子挖掘中的因子去重与风险调整 | 商品期货 / CTA | `\rho_{ij}>0.95\ \Longrightarrow\ \text{剔除候选因子 }i\text{ 或 }j` | 将预测目标改为20日波动率调整收益，并剔除高度相关候选后，因子库的样本外排序方向应更稳定、重复信号占比应下降，组合有效容量随之提升。 |
+| 9 | Alpha158与Alpha360去冗余构建流程 | A股 / 股票 | `\mathcal{F}_{\mathrm{keep}}=\left\{f_j\in\mathcal{F}:\max_{k<j}\left\lvert\operatorname{corr}(f_j,f_k)\right\r` | 当Alpha360相邻滞后因子高度共线时，按相关系数大于0.8剔除冗余可压缩输入维度并保留独立信息，随后由序列模型学习非线性组合，样本外预测应优于机械使用全部因子。 |
+| 10 | Alpha360 开盘价滞后比因子（Q360） | A股 / 股票 | `Q^{360,O}_t=\frac{O_{t-1}}{C_t}` | 当昨日开盘价相对今日收盘价偏高时，短期上涨或冲高后的价格偏离更明显，未来五个交易日横截面收益倾向较弱，信号预期偏反转，主要在周频调仓中体现。 |
+| 11 | Alpha360 成交量滞后比因子（Q360） | A股 / 股票 | `Q^{360,V}_t=\frac{V_{t-5}}{V_t}` | 五日前成交量相对今日成交量的变化可反映交易活跃度状态，但原文显示成交量类横截面预测力弱，单独使用时对未来五日收益的方向判断应保持谨慎。 |
+| 12 | Alpha360 收盘价滞后比因子（Q360） | A股 / 股票 | `Q^{360,C}_t=\frac{C_{t-4}}{C_t}` | 四日前收盘价相对今日收盘价越高，表示近期价格回落幅度越大，未来五个交易日的横截面收益倾向越弱，因短期价格偏离存在反转压力。 |
+| 13 | Alpha360 最低价滞后比因子（Q360） | A股 / 股票 | `Q^{360,L}_t=\frac{L_{t-3}}{C_t}` | 当三日前最低价相对今日收盘价偏低时，股票经历下探后可能出现超跌修复，未来五个交易日横截面收益倾向较高，信号方向表现为价格反转。 |
+| 14 | Alpha360 最高价滞后比因子（Q360） | A股 / 股票 | `Q^{360,H}_t=\frac{H_{t-2}}{C_t}` | 若两日前最高价相对今日收盘价偏高，说明近期价格曾处于更高位置，未来五个交易日该股票相对收益倾向较弱，因短期冲高回落而呈现反转方向。 |
+| 15 | CTA因子研究框架 | 商品期货 / CTA | `Signal_t=Trend_t+Carry_t+Vol_t` | 当趋势方向、期限结构收益与波动状态共同支持同一风险方向时，组合信号应提高预测稳定性；若因子冲突或波动异常，合成信号应降低净暴露。 |
+| 16 | CTA市场状态-开仓-退出方法论 | 商品期货 / CTA / 债券 / 利率 | `Decision_t=\left(Regime_t,Entry_t,Exit_t\right)` | 趋势状态下顺势开仓能够提高信号延续收益，震荡状态下应减少或暂停方向暴露，并依靠退出规则限制趋势反转造成的损失。 |
+| 17 | CTA时序与截面动量动态配置 | 商品期货 / CTA | `w_t=\operatorname*{arg\,max}_{w}\left\{w^\top s_t-\lambda\lVert w-w_{t-1}\rVert_2^2\right\}` | 当品种收益方向高度协同且趋势持续时应提高时序动量权重，市场分化扩大时应提高截面动量权重，平滑惩罚可降低频繁切换造成的交易损耗。 |
+| 18 | CTA趋势信号规则流程 | 商品期货 / CTA | `\mathrm{Position}_t=\mathbf{1}(\mathrm{Break}_t>0)-\mathbf{1}(\mathrm{Break}_t<0)` | 当突破变量为正时持有多头、为负时持有空头，仓位方向应在趋势持续阶段保持稳定，并通过退出规则控制突破失败造成的尾部损失。 |
+| 19 | CogAlpha 智能体因子挖掘框架 | 商品期货 / CTA | `\operatorname{Score}(f)=\frac{1}{4}\left(\operatorname{IC}(f)+\operatorname{RankIC}(f)+\operatorname{ICIR}(f)+` | 在相同样本外评估、代码质检与时序截断约束下，多智能体生成并迭代的因子应较人工单次构造获得更高且更稳定的横截面预测力，尤其在引入期货特征后成立。 |
+| 20 | LLMRouter-GRU 情绪路由量价模型 | A股 / 股票 | `\widehat{y}_t=G_{k_t}(z_t),\quad k_t=\mathcal{Q}_3(s_t)\in\{1,2,3\}` | 当新闻情绪能区分股票所处的市场风格与信息环境时，三分位情绪路由选择专属GRU专家应较传统单一GRU提升指数增强超额，且覆盖度越高增量越明显。 |
+| 21 | Log S-fBM小间歇性广义矩校准 | A股 / 股票 / 商品期货 / CTA | `\widehat{\theta}=\underset{\theta=(H,\lambda^2,T)}{\operatorname{argmin}}\;\bigl(\widehat{m}-m(\theta)\bigr)^{` | 若观测到的对数波动率矩与Log S-fBM的小间歇性理论矩一致，则H、λ和T能够通过矩条件稳定识别，并可区分粗糙与多重分形动力学。 |
+| 22 | MACD参数自适应趋势策略流程 | 通用 / 跨资产 | `MACD_t=2\left(DIF_t-DEA_t\right),\qquad S_t=\begin{cases}1,&MACD_t>0\ \text{且}\ EMA_{S,t}>EMA_{L,t}\\-1,&MACD_` | 参数缩短后，MACD与短长EMA同向时才开仓，能够保留趋势延续收益并减少小级别震荡中的错误入场，信号周期为日频至中期。 |
+| 23 | Malliavin导数驱动的风险暴露符号识别 | A股 / 股票 / 通用 / 跨资产 | `Z_t^F=\nu\int_t^\infty e^{-\eta_0(s-t)}\psi(s-t)G_t^s\,ds` | 当驱动过程的Malliavin导数满足符号条件时，投资消费BSDE的Z分量具有可识别方向，从而可在数值求解前判断最优策略对随机方差冲击的正负暴露。 |
+| 24 | TR信号滚动训练验证 | A股 / 股票 / 港股 / 港股通 | `\hat{s}=\operatorname*{arg\,max}_{s\in\mathcal{S}}\operatorname{Perf}_{\mathrm{train}}(s),\qquad \operatorname` | 若某TR、动量或综合信号在滚动训练段胜率和收益占优，并在随后未参与筛选的验证段仍保持优势，则其预测关系具备阶段外稳定性；训练优势在验证段衰减则提示过拟合。 |
+| 25 | VIX波动率指数 | A股 / 股票 / 股指期货 / 期权 | `VIX_t` | VIX在指数低位阶段快速冲高并随后回落时，未来宽基指数修复概率上升；在指数高位同步冲高时，信号更多指向防守而非立即做空。 |
+| 26 | Volterra Heston粗糙度下的最优配置比较 | A股 / 股票 / 通用 / 跨资产 | `K_h(t)=\frac{t^{h-\frac12}}{\Gamma\left(h+\frac12\right)}` | 在Volterra Heston模型中，波动率Hurst参数越低、路径越粗糙时，最优初始投资配置越低，且该变化可通过Riccati-Volterra方程的响应函数传递到价值过程和… |
+| 27 | 中国国债主成分免疫组合方法 | 债券 / 利率 | `\min_{w}\;w^{\top}\Sigma_f w\quad\mathrm{s.t.}\quad D_{PC}w=0,\;\mathbf{1}^{\top}w=1` | 若组合的主成分久期暴露同时为零，则水平、斜率和曲率的小幅收益率冲击对组合一阶价值影响被消除，剩余风险主要来自凸性和模型误差。 |
+| 28 | 信用债生存曲线拟合方法 | 债券 / 利率 | `\min_{\theta}\sum_{j=1}^{J}\omega_j\left(P^{mkt}_j-P^{model}_j(Q_{\theta})\right)^2` | 若同一信用主体的债券价格共享一条低维生存曲线，则通过加权最小化模型价与市场价误差，可获得稳定的信用期限结构并提升后续Rolldown与相对价值信号的可比性。 |
+| 29 | 共同目标风险分解与组合评估方法 | A股 / 股票 / ETF / 基金 | `\lVert s_{w,t}-y_t\rVert_t^2=(1-w^{\prime}\gamma_t)^2+w^{\prime}K_tw` | 组合相对评分风险由加权预测对目标的错配和正交残差风险共同决定，因此仅比较预测误差相关性不足，任何组合改进必须同时降低目标错配或正交风险。 |
+| 30 | 动态赫斯特状态切换流程 | A股 / 股票 | `S_t=\begin{cases}\mathrm{trend},&H_t>0.5\\\mathrm{revert},&H_t<0.5\end{cases}` | 当滚动Hurst指数越过0.5时，策略在趋势跟随与均值回复之间切换，分别利用正持续性与反持续性，阈值附近则应降低仓位以控制误判。 |
+| 31 | 卡尔曼无滞后趋势滤波流程 | 商品期货 / CTA / 海外股票 / 期货 | `\hat x_{t\|t}=\hat x_{t\|t-1}+K_t(y_t-H\hat x_{t\|t-1})` | 若价格包含可预测的动态趋势，预测状态与当期观测的加权更新能比固定均线更早确认方向，从而提高趋势交易的净收益；该优势依赖噪声参数估计稳定。 |
+| 32 | 可转债回测净值斜率因子 | 债券 / 利率 | `\frac{\sum_{j=0}^{19}(j-9.5)NAV_{83,t-j}}{\sum_{j=0}^{19}(j-9.5)^2+\epsilon_{83}}` | 过去20个交易日净值斜率为正时，组合近期收益惯性可能延续，未来短周期表现偏强；斜率转负则提示动量衰减或趋势反转风险。 |
+| 33 | 可转债择时与仓位联动方法 | 债券 / 利率 | `w_t=\operatorname{clip}\left(w_0+\alpha z(Trend_t)-\beta z(Risk_t),0,1\right)` | 当定价模型转强且价量趋势改善时提高转债仓位，当趋势转弱或凸性风险升高时主动降仓，信号以日频更新并服务于择时与风险预算。 |
+| 34 | 因子调整后的绩效评估 | A股 / 股票 | `R_{p,t}-R_{f,t}=\alpha_p+\beta_{p,M}(R_{M,t}-R_{f,t})+\beta_{p,S}\mathrm{SMB}_t+\beta_{p,V}\mathrm{HML}_t+\var` | 若模型排序组合的收益来自独立预测信息，则控制市场、规模、价值及扩展因子后仍应保留显著正alpha，且FF3与FF5估计应保持相近。 |
+| 35 | 国债期货CTD筛选与基差回测方法 | 股指期货 / 期权 / 债券 / 利率 | `j^*_t=\arg\min_{j\in\mathcal{D}}\left[P^{bond}_{j,t}-F^{fut}_tCF_{j,t}-AI_{j,t}\right]` | 在每个交易日选择净基差最低的可交割券可近似复现空头最优交割决策；CTD稳定时基差回测更接近理论收益，券间排序频繁变化时收益将被换券与交易成本侵蚀。 |
+| 36 | 基于(μ, ρ, σ)的市场状态识别框架 | A股 / 股票 / 商品期货 / CTA | `r_t=\mu+\rho\left(r_{t-1}-\mu\right)+\sigma\varepsilon_t,\qquad \operatorname{TSI}_{t}(T)=\frac{\mu_{t}(T)}{\s` | 当μ显著偏离零、ρ>0且σ未吞没趋势时判为趋势状态并采用动量；当ρ<0或TSI不显著时判为震荡，停止趋势追踪或切换反转逻辑。 |
+| 37 | 基于GARCH的波动率预测模型 | A股 / 股票 / 商品期货 / CTA | `\bigl(1-\beta(L)\bigr)\sigma_t^2=\omega+\bigl[1-\beta(L)-\phi(L)(1-L)^d\bigr]\varepsilon_t^2` | 波动冲击会以持续且非线性的方式影响未来条件方差，FIGARCH通过分数阶记忆参数捕捉长记忆，使高波动阶段的风险预测相较无条件波动率更具动态响应。 |
+| 38 | 基于GRU的指数技术形态预测模型 | A股 / 股票 | `\mathbf{h}_t=\operatorname{GRU}_{\theta}(\mathbf{x}_t,\mathbf{h}_{t-1}),\qquad \hat{y}_t=g_{\theta}(\mathbf{h}` | 个股日K线中学习到的短期形态与中期趋势模式可迁移至指数。GRU输出越强的方向评分，未来指数收益方向与强度越可能向同侧延续，预测周期为日频。 |
+| 39 | 基于历史视觉检索的股票收益预测特征筛选 | A股 / 股票 | `\widehat{r}_{i,t+5}=\frac{1}{K}\sum_{j\in\mathcal{N}_{K}(X_{i,t})}r_{j,\tau_j+5},\qquad K=1000` | 若当前图表在FT-DINO表示空间中接近后续收益排序相似的历史图表，则其近邻未来收益均值可预测当前股票的五日横截面收益。该关系具有非线性和样本依赖性。 |
+| 40 | 基于市场状态划分的机器学习Alpha因子构建 | A股 / 股票 | `HHI_t=\frac{\sum_{k=1}^{K_t}s_{k,t}^{2}-\frac{1}{K_t}}{1-\frac{1}{K_t}}` | 行业成交越集中、正收益越由少数股票贡献、个股收益越趋同，截面Alpha越难提取，应切换至难做状态模型并降低预测收益预期。 |
+| 41 | 基于特征函数的VoV和Lev估计方法 | 通用 / 跨资产 | `\text{rate}_{\mathrm{VoV},\mathrm{Lev}}=n^{-1/4}\vee n^{-(2-\beta)/4},\quad \mathrm{VoV}=\langle c,c\rangle_{1` | 在高频样本含无限变差跳跃时，VoV与Lev的最优估计误差由n^{-1/4}与n^{-(2-\beta)/4}共同决定，跳跃指数越高，估计收敛越慢；补偿子足够平滑时该惩罚减弱。 |
+| 42 | 基于规则的提示词工程与大模型技术分析 | A股 / 股票 / ETF / 基金 | `\mathrm{ZG}=\min(g_1,g_2,g_3),\quad \mathrm{ZD}=\max(d_1,d_2,d_3)` | 将最近笔、线段、中枢及买卖点按确定规则格式化后输入大模型，可减少数字误读和结构递归错误，提升技术分析输出的一致性，但不直接保证预测收益。 |
+| 43 | 基于隔夜相关性的谱松弛聚类特征筛选 | A股 / 股票 | `\max_{\mathbf{X}}\;\operatorname{NF}(\mathbf{X})+\lambda\operatorname{TF}(\mathbf{X}),\qquad \mathbf{A}=\left\` | 当股票间隔夜至日间的有向关联同时具备较强净流量和足够连通性时，谱松弛可稳定分离领先簇与滞后簇，领先簇信号应在滞后簇中产生条件化收益，但方向随市场状态切换。 |
+| 44 | 多信号单因子偏最小二乘择时 | 通用 / 跨资产 | `\hat y_{t+1}=\sum_{j=1}^{k}w_j s_{j,t}` | 当多个择时信号共同指向某因子未来多头收益时，偏最小二乘提取的潜变量应提高择时胜率，并在因子有效性时变的市场中改善风险收益比。 |
+| 45 | 平台突破转折点与阻力位识别方法 | A股 / 股票 | `\operatorname{Signal}_t=\mathbf{1}\{C_t>R_t\}\mathbf{1}\{\operatorname{turning}_t=1\}` | 当价格在平台整理后有效越过算法识别的阻力位且转折点状态确认时，后续45个交易日的收益分布应优于普通突破信号，技术信息筛选可进一步提高胜率。 |
+| 46 | 微观结构与量价研究指标（GP changepoint LSTM methodology） | 商品期货 / CTA / 通用 / 跨资产 | `X_t=(1-w)\operatorname{sgn}(r_{t-252,t})+w\operatorname{sgn}(r_{t-21,t}),\quad \nu_t=1-\left(1+e^{-({\rm nlml}` | 当在线GP变点信号显示市场由平稳趋势转入显著非平稳状态时，LSTM应降低慢动量暴露并提高快速反转响应，变点结束后再恢复趋势跟随，以改善转折期收益与风险。 |
+| 47 | 微观结构与量价研究指标（Graph-learned network momentum methodology） | A股 / 股票 / 商品期货 / CTA | `min_A tr(VT(D-A)V)-alpha log(A)+beta norm(A)^2; u_net=A_norm u` | 若资产间存在稳定的动量溢出关系，则由历史动量特征学习的网络邻接结构能够预测下一交易日的波动率调整收益，并在跨资产组合中形成持续正向动量。 |
+| 48 | 微观结构与量价研究指标（Momentum Transformer architecture methodology） | 商品期货 / CTA / 通用 / 跨资产 | `\operatorname{Att}(x_q)=\sum_{k=1}^{K}\alpha_{qk}v_k,\qquad \alpha_{qk}=\frac{\exp\!\left(\langle W_qx_q,W_kx_` | 当当前动量特征与历史某类趋势状态相似时，注意力权重会集中于对应时点，并改善未来收益预测与交易后Sharpe；21日与126日尺度分别响应短期转折和中期 regime。 |
+| 49 | 微观结构与量价研究指标（No-lag exponential moving average methodology） | 海外股票 / 期货 / 通用 / 跨资产 | `\operatorname{EMA}_{\alpha,\mathrm{wl}}(x)=2\operatorname{EMA}_{\alpha}(x)-\operatorname{EMA}_{\alpha}^{2}(x),` | 当价格趋势持续且传统EMA存在可估计延迟时，二阶算子校正应更早反映方向变化，提升趋势系统收益；震荡市中优势减弱，持有周期取决于EMA参数。 |
+| 50 | 技术形态专家模型统一框架 | A股 / 股票 / ETF / 基金 | `h_t^{(d)}=\operatorname{GRU}_{d}(X_{t-39:t}^{(d)}),\qquad h_t^{(w)}=\operatorname{GRU}_{w}(X_{t}^{(w)}),\qquad` | 若价格路径、成交量价配合与波动率变化包含可迁移形态，日K与周K独立GRU融合后的输出应同时提升截面选股和绝对收益择时。 |
+| 51 | 投资消费的IVC-BSDE求解框架 | A股 / 股票 / 通用 / 跨资产 | `F_t=\int_t^\infty e^{-\eta_0(s-t)}G_t^s\,ds` | 价值过程与最优投资消费策略可由同时受日历时间和累计方差时钟驱动的无限期非线性BSDE表示，子解与超解方法能够在非Lipschitz驱动下建立存在性、唯一性与稳定性。 |
+| 52 | 无套利修复风险验证方法 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathcal{R}=\operatorname{SD}\left(\left\{G_m,\Delta_m,\nu_m,\operatorname{VaR}_m\right\}_{m=1}^{M}\right)` | 若同一报价面存在多个满足买卖价与无套利约束的修复，且其Greeks、对冲量或风险度量显著分散，则下游风险判断不可由原始报价唯一确定，修复风险应被单独报告。 |
+| 53 | 时序CTA策略中的ATR移动止损机制 | A股 / 股票 / 商品期货 / CTA | `\operatorname{Stop}_{t}^{\mathrm{long}}=\operatorname{High}_{t}^{\max}-k\operatorname{ATR}_{t},\qquad \operato` | 持仓期间价格创新高或新低时，止损线应沿有利方向移动而不回撤；当反向波动超过k倍ATR时离场，以截断趋势反转造成的左尾损失。 |
+| 54 | 时序CTA策略中的信号融合体系 | A股 / 股票 / 商品期货 / CTA | `\operatorname{TSI}_{t}(T)=\frac{\mu_{t}(T)}{\sigma_{t}(T)},\qquad S_{t}=\operatorname{Combine}\left(\operatorn` | 当市场状态变化时，依据μ、ρ、σ选择不同窗口和权重结构，并通过多指标共振确认方向，应较单一指标减少假突破与反复交易，改善风险调整收益。 |
+| 55 | 期债短周期量价评分构建方法 | 股指期货 / 期权 / 债券 / 利率 | `Score_t=\sum_{i=1}^{3}\omega_i z(X_{i,t})` | 当量价、资金面和市场风格指标的标准化方向一致时，综合评分应偏离中性并预示期债短周期趋势；指标分歧扩大时，评分接近中性且不应强行交易。 |
+| 56 | 期权曲面无套利修复与Greeks评估方法 | 股指期货 / 期权 | `\mathcal{R}=\operatorname{SD}\left(\left\{\sigma_m,\Delta_m,\nu_m,\operatorname{VaR}_m\right\}_{m=1}^{M}\right` | 先约束曲面可行性再比较多种修复输出，能够识别由报价修复选择引起的Greeks、对冲和VaR分歧，其有效性随价差、网格稀疏度和曲面曲率状态变化。 |
+| 57 | 期货技术指标共振筛选方法 | 商品期货 / CTA | `R_t=\mathbf{1}\{MA_t>MA_t^{long}\}\mathbf{1}\{MACD_t>0\}\mathbf{1}\{P_t>Support_t\}` | 当短均线高于长均线、MACD位于零轴上方且价格守住支撑时，期货后续若获得成交与趋势延续，未来数日偏向上涨；任一条件破坏则多头信号撤销。 |
+| 58 | 条件VaR和ES的回测检验框架 | ETF / 基金 / 海外股票 / 期货 | `Y_t=m(X_t)+\sigma(X_t)\varepsilon_t` | 当日内收益曲线包含波动聚集、方向压力或尾盘流动性收缩时，基于该曲线的条件VaR与ES应比仅用日频统计量更准确地定位次日极端损失，优势主要出现在压力期。 |
+| 59 | 滚动样本外隐含波动率曲面预测方法 | 股指期货 / 期权 / 通用 / 跨资产 | `R^2_{oos}=1-\frac{\sum_t(\hat{y}_t-y_t)^2}{\sum_t(y_t-\bar{y})^2}` | 若滚动样本外模型在控制多重比较后持续优于基准，期限结构与虚实值信息对未来隐含波动率具有可复制预测力，否则预测优势应被视为样本内过拟合。 |
+| 60 | 神经增强卡尔曼布林带配对流程 | 通用 / 跨资产 | `\pi_t=\mathbf{1}\{\|z_t\|>b\}\operatorname{sgn}(-z_t),\quad z_t=\frac{\hat\beta_tX_t-Y_t-\mu_t}{\sigma_t}` | 当神经增强滤波识别的标准化价差超过布林带阈值时，策略应反向建立配对头寸，并通过收益目标训练状态跟踪，使交易信号优于固定线性卡尔曼滤波。 |
+| 61 | 稀有压力状态残差重放校准 | A股 / 股票 / ETF / 基金 | `\mathcal{A}^{\mathrm{Rare}}_t=\mathcal{Q}^{\mathrm{recent}}_t\cup\mathcal{B}_{G_t}` | 在固定校准记忆预算下，将近期残差与当前压力状态银行中的历史残差联合激活，可降低压力期区间评分并提高高VIX覆盖率，相比等容量近期窗口更稳定。 |
+| 62 | 稀释感知的三分决策筛选规则 | A股 / 股票 / ETF / 基金 | `C_t=\gamma_t\gamma_t^{\prime}+K_t` | 候选预测只有在控制组合尺度错配、增量风险和HAC不确定性后仍显示明确改善时才应纳入组合，无法区分改善与稀释的候选应保持未决。 |
+| 63 | 系数收敛性证明 | 通用 / 跨资产 | `\lim_{N\to\infty}\left[X_N,U_N\right]_t\rightarrow-\sigma_u^2M_t` | 当交易期数N趋于无穷且离散策略满足模型均衡条件时，关键二次协变收敛到连续时间极限，从而支持由离散寡头Kyle模型构造连续时间均衡。 |
+| 64 | 缠论中枢与背驰技术信号构建方法 | A股 / 股票 | `\operatorname{Center}_j=[\max(L_{j,1},L_{j,2},L_{j,3}),\min(H_{j,1},H_{j,2},H_{j,3})],\quad \operatorname{Dive` | 当价格创出趋势新高或新低，且后一同向走势经两个同级别中枢后出现斜率、幅度及MACD或RSI动能衰减时，趋势反转概率上升，信号作用于日线级别拐点。 |
+| 65 | 缠论技术分析框架 | A股 / 股票 | `[ZD,ZG]=\left[\max_{j\in\{1,2,3\}}d_j,\min_{j\in\{1,2,3\}}g_j\right],\quad ZD<ZG;\qquad (P_{\mathrm{new}}>P_{\` | 当价格创出新高或新低而离开段MACD面积收缩，并在中枢结构外形成相应买卖点时，原趋势动能已衰竭，随后数个交易周期内更易转入反向走势或盘整。 |
+| 66 | 股指期货多周期择时信号构建方法 | A股 / 股票 / 股指期货 / 期权 | `S_t=\sum_{h\in\{5,20,60\}}\omega_h\operatorname{sign}(R_t^h)` | 当5日、20日与60日收益方向多数一致时，指数趋势信息具有较高持续性，下一交易日沿多数方向持仓可获得正向择时收益；方向分歧则降低暴露。 |
+| 67 | 行业与风格资产吸收率指标的构建 | A股 / 股票 | `S_{comb}=\frac{S_{ind}+S_{style}}{2},\qquad S_{comb}\geq 0.5\Rightarrow\text{风险信号},\qquad S_{comb}\leq -0.5\Ri` | 当行业与风格风险信号的均值达到0.5或更高时，市场系统性风险暴露应收缩；均值不高于-0.5时风险释放更充分，组合可提高权益暴露，其余状态维持中性。 |
+| 68 | 调仓频率—手续费净收益评估 | A股 / 股票 | `\Delta R_{\mathrm{net}}(f)=R_{\mathrm{net}}(f)-R_{\mathrm{net}}(f_{0})` | 提高基本面因子的调仓频率可能增加手续费与换手成本，但在信息更新足够快的阶段，新增信息收益可以覆盖额外成本，净收益优势取决于信息到达密度。 |
+| 69 | 资金流驱动筹码峰分布构建方法 | A股 / 股票 | `P_t(p)=\sum_i w_{i,t}\mathbf{1}\{P_i\le p\}` | 量差驱动的筹码成本若能区分机构与散户的进入退出，其成本峰偏离和集中度应提供传统成交量衰减成本之外的低相关选股信息。 |
+| 70 | 路径调整反转因子的回测检验框架 | A股 / 股票 | `E_{20,i,t}=\frac{\sum_{k=0}^{19}\Delta C_{i,t-k}}{\sum_{k=0}^{19}\lvert\Delta C_{i,t-k}\rvert},\qquad \tilde{R` | 若路径动量能够解释部分20日收益差异，则以截面残差排序应比单纯按累计收益排序更稳定，并在多头端改善反转预测与组合收益。 |
+| 71 | 递推筹码分布构建方法 | 通用 / 跨资产 | `C_t(p)=\alpha C_{t-1}(p)+(1-\alpha)\Delta V_t(p)` | 若新增成交持续集中于少数价格区间且衰减参数较小，筹码成本密度会形成稳定峰值，价格接近密集区时支撑阻力效应增强，远离密集区时更易出现回归或穿透。 |
+| 72 | 随机双视图一致性训练 | ETF / 基金 / 通用 / 跨资产 | `\mathcal{L}_{\mathrm{cons}}=\frac{1}{2}\left(\left\|f_\theta(I_a)-y\right\|+\left\|f_\theta(I_b)-y\right\|\rig` | 若模型同时观察同一OHLCV窗口的随机风格视图并惩罚预测分歧，其跨渲染预测变化将显著下降，同时保持原始风格上的预测准确度近似不变。 |
+| 73 | 面向最坏市场状态的左尾收益评估协议 | 通用 / 跨资产 | `\operatorname{CVaR}_{10\%}(R),\quad \operatorname{CVaR}_{30\%}(R)` | 当训练过程主动选择不利市场回合时，低分位条件收益比夏普比率更能识别策略是否真正降低最坏状态下的损失，因此应将左尾条件风险价值作为鲁棒性主评估指标。 |
+| 74 | 高频量化研究方法论（Gold trend–momentum bullish regime signal methodo… | 商品期货 / CTA / 通用 / 跨资产 | `\tilde y_t=\lambda\tilde y_{t-1}+(1-\lambda)y_t,\quad z_t=\frac{\Delta\tilde y_t-\mu_{train}}{\sigma_{train}},` | 当平滑价格斜率显著为正且过去50日价格上升时，黄金期货未来一段时期更可能延续上涨，信号应在日频至数周周期产生正向收益；反向状态则降低多头暴露。 |
+| 75 | 高频金融压力状态下的条件覆盖诊断 | A股 / 股票 / ETF / 基金 | `G_t=\begin{cases}L,&VIX_{t-1}<20\\M,&20\le VIX_{t-1}<30\\H,&VIX_{t-1}\ge30\end{cases}` | 近期FIFO校准即使达到总体名义覆盖率，在高波动状态重返时仍会因历史压力残差被逐出而显著低于目标覆盖率。 |
+
+## 周频 (Weekly)（9 条）
+
+| # | 名称 | 资产范围 | 核心公式 (LaTeX) | 核心假设 |
+|---:|---|---|---|---|
+| 1 | 151策略：指数离散交易组合方法 | 通用 / 跨资产 | `\sigma_I^2=\sum_{i,j}w_iw_j\sigma_i\sigma_j\rho_{ij}` | 当成分波动率加权组合的理论方差高于指数隐含波动所对应的方差时，做多成分波动并做空指数波动预期获得离散化溢价，收益取决于相关性回落。 |
+| 2 | 151策略：波动率目标风险缩放方法 | 通用 / 跨资产 | `w_t=\min\!\left(w_{\max},\frac{\sigma^*}{\hat{\sigma}_t}\right)` | 当估计波动率升高时，风险资产仓位应按目标波动率比例下降，当波动率回落时仓位恢复，借此使组合风险接近固定水平并缓和高波动期回撤。 |
+| 3 | CFTC五因子投票择时 | 商品期货 / CTA | `Vote_t=\mathbf{1}\left(\sum_{j=1}^{5}\mathbf{1}\left(s_{j,t}>c_j\right)\ge 2\right)` | 当五类CFTC持仓因子中至少两项同时超过各自阈值时，黄金持有状态切换为多头；信号不足则空仓，依靠参与者结构共振过滤单一持仓噪声。 |
+| 4 | DL_EM_Dynamic矩阵分解-LSTM-MLP | A股 / 股票 | `h_t=\operatorname{MLP}\left([\operatorname{MF}(\mathrm{stock}),\operatorname{LSTM}(X_{1:t})]\right)` | 基金与股票网络中的稳定关联若能与股票近期时序表示互补，矩阵分解属性和LSTM状态联合输入MLP应提升股票未来收益的截面排序能力。 |
+| 5 | Meta_Master元增量风险控制 | A股 / 股票 | `\hat y_t=f_{\theta_t}(X_t),\quad \theta_t=\operatorname{Update}(\theta_{t-1},D_t)` | 当近期强势股票的风格结构发生变化时，Meta_Master通过市场状态特征和在线元增量更新快速改变模型参数，并在多头端保持更高的预测准确度。 |
+| 6 | 基于PCA斜率因子的期限选择与交易构建 | 债券 / 利率 | `\min_{\mathbf{w}}\mathbf{w}^{\top}\Sigma\mathbf{w}\quad\mathrm{s.t.}\quad\mathbf{w}^{\top}\mathbf{PC1}=0,\quad` | 在PC1和PC3暴露被约束为零且PC2表达充分时，组合收益应主要来自期限斜率相对回归，而非收益率曲线整体移动或局部曲率变化，方向取决于PC2偏离后的回归确认。 |
+| 7 | 基于主成分分析的相对价值交易策略构建 | 债券 / 利率 | `\mathrm{Z}_{65,t}=\frac{\mathrm{PC2}_t-\overline{\mathrm{PC2}}_{65,t}}{\mathrm{sd}_{65,t}}` | 当PC2的65日Z值达到偏离阈值且随后首次向均值移动时，持有方向相反的长短端篮子可捕捉斜率收敛，交易收益来自相对回归而非利率绝对方向，周期为中低频。 |
+| 8 | 日周月多频量价样本构建方法 | A股 / 股票 | `Y_{i,t}^{(10)}=\frac{P_{i,t+10}}{P_{i,t}}-1,\qquad VWAP_{i,g}=\frac{\sum_{d\in g}P_{i,d}V_{i,d}}{\sum_{d\in g}` | 将日频、周频和月频的统一量价序列按股票与时点对齐，并以未来十个交易日收益作为标签，可形成适用于多任务低频预测的无前视样本。 |
+| 9 | 滚动Lasso因子合成 | 通用 / 跨资产 | `\hat{\beta}_t=\operatorname*{arg\,min}_{\beta}\left\{\lVert y-X\beta\rVert_2^2+\lambda\lVert\beta\rVert_1\righ` | 若候选因子在过去5个自然年对未来周度VWAP收益具有持续解释力，滚动Lasso将保留其有效暴露并压缩冗余项，使复合信号在下一年度延续正向选股能力。 |
 
 ## 月频 (Monthly)（3 条）
 
 | # | 名称 | 资产范围 | 核心公式 (LaTeX) | 核心假设 |
 |---:|---|---|---|---|
-| 1 | 151策略：收益率曲线蝶式构造方法 | 债券 / 利率 | `P_1+P_3=P_2,\qquad P_1D_1+P_3D_3=P_2D_2` | 先用零成本约束，再用久期美元中性约束求解两端持仓，得到隔离平行移动而暴露曲率的国债蝶式组合。 |
-| 2 | GRU-高频量价因子合成：优化组合构建 | 港股 / 港股通 | `Z_t = \frac{1}{2} \left( G_t + H_t \right)` | 引入GRU因子与高频量价因子的等权合成，利用两者的差异化信息特征，可以稳定优于传统单一因子的组合构建。 |
-| 3 | 基于因子协方差估计的约束债券对冲优化 | 债券 / 利率 | `\min_h v(h)^\top C_0 v(h) + h^\top Ph` | 引入因子协方差估计误差的约束债券对冲优化方法能够稳定优于传统基线方法，提高债券对冲策略的准确性。 |
+| 1 | 151策略：收益率曲线蝶式构造方法 | 债券 / 利率 | `P_1+P_3=P_2,\qquad P_1D_1+P_3D_3=P_2D_2` | 若短、中、长三段债券满足零成本与久期美元中性，平行曲线移动的一阶收益应被抵消，组合收益主要由曲率和非平行形变驱动。 |
+| 2 | GRU-高频量价因子合成：优化组合构建 | A股 / 股票 / 港股 / 港股通 | `Z_t=\frac{1}{2}\left(G_t+H_t\right)` | 当GRU预测与分钟价量信号同时偏强时，个股未来月度收益排名应更高；两类低相关信号叠加可提升多空收益与组合稳定性。 |
+| 3 | 基于因子协方差估计的约束债券对冲优化 | 债券 / 利率 | `\min_h\;v(h)^{\top}C_0v(h)+h^{\top}Ph` | 当协方差误差改变对冲组合在参考对冲后的剩余风险时，使用约束二次优化和损失选择应改善实现风险；改善幅度取决于样本长度、工具维度与正则化。 |

@@ -18,6 +18,11 @@ from typing import Any
 import yaml
 
 from research_hub.common.db_schema import ensure_unified_curated_tables
+
+try:
+    from research_hub.curated.quality_gates import compute_quality_tier
+except ImportError:  # pragma: no cover - compatibility with older checkouts
+    compute_quality_tier = None  # type: ignore[assignment]
 from research_hub.common.utils import new_ulid, now_iso
 from research_hub.raw_store.assets import (
     VALID_ASSET_CATEGORIES,
@@ -264,6 +269,39 @@ def _json_loads(raw: Any, default: Any) -> Any:
         return default
 
 
+def _quality_fields(raw_item: dict[str, Any], norm: dict[str, Any]) -> tuple[str, float, int]:
+    """Compute the persisted quality facets from the normalized asset payload.
+
+    ``quality_gates`` is intentionally optional so old installations can still
+    open their catalog.  The helper currently returns a mapping, while the
+    fallback accepts a plain tier string for compatibility with early versions.
+    """
+    metrics = norm.get("empirical_metrics")
+    has_empirical = int(bool(metrics and isinstance(metrics, list)))
+    payload = dict(raw_item)
+    payload.update(norm)
+    tier = ""
+    alignment = 0.0
+    if compute_quality_tier is not None:
+        try:
+            result = compute_quality_tier(payload, katex_valid=True)
+            if isinstance(result, dict):
+                tier = str(result.get("quality_tier") or result.get("tier") or "").strip()
+                tier = {"S": "tier_s_empirical", "A": "tier_a_verified", "B": "tier_b_basic"}.get(tier, tier)
+                score = result.get("symbol_alignment_score", result.get("alignment_score", result.get("symbol_score")))
+                if score is not None:
+                    alignment = float(score)
+                if result.get("has_empirical_metrics") is not None:
+                    has_empirical = int(bool(result.get("has_empirical_metrics")))
+            elif result is not None:
+                tier = str(result).strip()
+                tier = {"S": "tier_s_empirical", "A": "tier_a_verified", "B": "tier_b_basic"}.get(tier, tier)
+        except Exception:
+            # Quality metadata must never prevent the core DB sync.
+            tier = ""
+    return tier, max(0.0, min(1.0, alignment)), has_empirical
+
+
 def _build_fts_indicators_text(norm: dict[str, Any]) -> str:
     """Aggregate searchable non-prose tokens into the FTS5 `indicators_text` column."""
     parts: list[str] = [
@@ -325,6 +363,19 @@ class UnifiedResearchDB:
     def ensure_tables(self) -> None:
         with self.store.catalog.connect() as conn:
             ensure_unified_curated_tables(conn)
+            # Quality columns were added after the original unified schema.  Keep
+            # this migration local to the repository so existing catalog.db files
+            # are upgraded in place and a cold start remains idempotent.
+            columns = {str(row["name"]) for row in conn.execute("PRAGMA table_info(research_assets)").fetchall()}
+            migrations = (
+                ("quality_tier", "TEXT NOT NULL DEFAULT ''"),
+                ("symbol_alignment_score", "REAL NOT NULL DEFAULT 0.0"),
+                ("has_empirical_metrics", "INTEGER NOT NULL DEFAULT 0 CHECK (has_empirical_metrics IN (0, 1))"),
+            )
+            for name, ddl in migrations:
+                if name not in columns:
+                    conn.execute(f"ALTER TABLE research_assets ADD COLUMN {name} {ddl}")
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_assets_quality_tier ON research_assets(quality_tier)")
 
     # =========================================================================
     # Cold Sync: Curated JSONL / Parquet -> SQLite Unified Tables
@@ -496,6 +547,7 @@ class UnifiedResearchDB:
         member_titles = [str(x).strip() for x in (raw_item.get("member_titles") or []) if str(x).strip()]
         reject_reason = str(raw_item.get("reject_reason") or "")
         confidence = float(norm["confidence"]) if norm.get("confidence") is not None else 0.0
+        quality_tier, symbol_alignment_score, has_empirical_metrics = _quality_fields(raw_item, norm)
         created_at = norm.get("created_at") or now
         updated_at = norm.get("updated_at") or now
 
@@ -516,7 +568,8 @@ class UnifiedResearchDB:
                 reject_reason, confidence, extractor_meta_json, prompt_version, model_name,
                 verification_status, verification_note, data_readiness_score,
                 merged_from_ids_json, member_titles_json, source_report_count,
-                tags_json, backtest_refs_json, created_at, updated_at
+                tags_json, backtest_refs_json, created_at, updated_at,
+                quality_tier, symbol_alignment_score, has_empirical_metrics
             ) VALUES (
                 ?, ?, ?, ?,
                 ?, ?, ?, ?, ?,
@@ -532,7 +585,8 @@ class UnifiedResearchDB:
                 ?, ?, ?, ?, ?,
                 ?, ?, ?,
                 ?, ?, ?,
-                ?, ?, ?, ?
+                ?, ?, ?, ?,
+                ?, ?, ?
             )
             """,
             (
@@ -590,6 +644,9 @@ class UnifiedResearchDB:
                 _json_dumps(norm["backtest_refs"]),
                 created_at,
                 updated_at,
+                quality_tier,
+                symbol_alignment_score,
+                has_empirical_metrics,
             ),
         )
 
@@ -816,6 +873,9 @@ class UnifiedResearchDB:
             "backtest_refs": backtest_refs,
             "tags": tags,
             "confidence": float(row["confidence"] or 0.0),
+            "quality_tier": str(row["quality_tier"] or ""),
+            "symbol_alignment_score": float(row["symbol_alignment_score"] or 0.0),
+            "has_empirical_metrics": bool(row["has_empirical_metrics"]),
             "extractor_type": extractor_type,
             "extractor_model": model_name,
             "extractor_meta": ext_meta,
@@ -933,6 +993,22 @@ class UnifiedResearchDB:
             ).fetchall()
         ]
 
+        quality_tier_counts = {
+            str(r["quality_tier"] or ""): int(r["cnt"])
+            for r in conn.execute(
+                f"SELECT quality_tier, COUNT(*) AS cnt FROM research_assets WHERE {scope_where} GROUP BY quality_tier ORDER BY cnt DESC, quality_tier ASC"
+            ).fetchall()
+        }
+        empirical_row = conn.execute(
+            f"SELECT SUM(CASE WHEN has_empirical_metrics = 1 THEN 1 ELSE 0 END) AS cnt FROM research_assets WHERE {scope_where}"
+        ).fetchone()
+        empirical_count = int(empirical_row["cnt"] or 0) if empirical_row else 0
+        empirical_coverage = round(empirical_count / total_assets, 6) if total_assets else 0.0
+        alignment_row = conn.execute(
+            f"SELECT AVG(symbol_alignment_score) AS score FROM research_assets WHERE {scope_where}"
+        ).fetchone()
+        avg_symbol_alignment_score = round(float(alignment_row["score"] or 0.0), 6) if alignment_row else 0.0
+
         # Category-scoped standardized facets: by_asset_class & by_freq_bucket
         cat_clean = (category or "").strip().lower()
         facet_where = scope_where
@@ -1010,6 +1086,11 @@ class UnifiedResearchDB:
             "archived_count": archived_count,
             "mlx_count": mlx_count,
             "rule_count": max(0, total_assets - mlx_count),
+            "quality_tier_counts": quality_tier_counts,
+            "empirical_coverage": empirical_coverage,
+            "empirical_coverage_rate": empirical_coverage,
+            "empirical_count": empirical_count,
+            "avg_symbol_alignment_score": avg_symbol_alignment_score,
             "by_domain": by_domain,
             "by_subtype": by_subtype,
             "by_type": by_type,
@@ -1033,6 +1114,9 @@ class UnifiedResearchDB:
         target_asset: str | None = None,
         verification_status: str | None = None,
         min_readiness: float | None = None,
+        quality_tier: str | None = None,
+        has_empirical: bool | None = None,
+        has_empirical_metrics: bool | None = None,
         audit_status: str | None = "main",
         extractor: str | None = None,
         include_audit_queue: bool = False,
@@ -1091,6 +1175,15 @@ class UnifiedResearchDB:
         if min_readiness is not None:
             clauses.append("data_readiness_score >= ?")
             params.append(float(min_readiness))
+
+        if quality_tier and quality_tier.strip().lower() != "all":
+            clauses.append("quality_tier = ?")
+            params.append(quality_tier.strip())
+
+        effective_empirical = has_empirical if has_empirical is not None else has_empirical_metrics
+        if effective_empirical is not None:
+            clauses.append("has_empirical_metrics = ?")
+            params.append(1 if effective_empirical else 0)
 
         if extractor and extractor != "all":
             if extractor in ("local_mlx", "llm"):
@@ -1213,6 +1306,10 @@ class UnifiedResearchDB:
             "summary": kpi,
             "items": items,
         }
+
+    def list_assets(self, **kwargs: Any) -> dict[str, Any]:
+        """Backward-compatible alias for :meth:`query_assets`."""
+        return self.query_assets(**kwargs)
 
     def get_asset(self, asset_id: str) -> dict[str, Any] | None:
         self.ensure_synced()

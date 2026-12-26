@@ -1,1079 +1,1138 @@
 # QuantLab · 具体因子全量目录
 
-> 共收录 1031 条经 100% KaTeX 校验的原子级具体因子（按底层数据频率分组）。
+> 共收录 1090 条经 100% KaTeX 校验的原子级具体因子（按底层数据频率分组）。
 
 ## 按数据频率导航
 
-- **逐笔 / Tick**：249 条
-- **分钟频 (1m~30m)**：198 条
+- **逐笔 / Tick**：295 条
+- **分钟频 (1m~30m)**：206 条
 - **小时频 (1h~4h)**：87 条
-- **日频 (Daily)**：411 条
+- **日频 (Daily)**：415 条
 - **周频 (Weekly)**：44 条
-- **月频 (Monthly)**：36 条
-- **季频 / 事件 / 其他**：6 条
+- **月频 (Monthly)**：39 条
+- **季频 / 事件 / 其他**：4 条
 
-## 逐笔 / Tick（249 条）
-
-| # | 名称 | 资产范围 | 核心公式 (LaTeX) | 核心假设 |
-|---:|---|---|---|---|
-| 1 | 50笔波动率状态 | 商品期货 / CTA | `Vol_t=std(last 50 tick returns)` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 2 | 5分钟盘口不平衡 | 商品期货 / CTA | `Ibook=Σ_s(Vbid_{i,s}−Vask_{i,s})/V_{i,t}` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 3 | Alpha互信息系数 Mutual information coefficient | A股 / 股票 / 商品期货 / CTA | `MIC_{ij,t}=I(\alpha_i;\alpha_j)` | Alpha互信息系数能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 4 | Alpha信息系数 Information coefficient | A股 / 股票 / 商品期货 / CTA | `IC=Corr(a,b)` | Alpha信息系数能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 5 | Alpha协同评分 Synergy score | A股 / 股票 / 商品期货 / CTA | `S(F)=\sum_i IC_i-\eta\sum_{i\\ne j}MIC_{ij}` | Alpha协同评分能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 6 | Alpha组合权重 Alpha combination weights | A股 / 股票 / 商品期货 / CTA | `w=\operatorname{softmax}(u)` | Alpha组合权重能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 7 | CRIX收益相关性 Return correlation to CRIX | 通用 / 跨资产 | `\rho(r, r_{\mathrm{CRIX}})` | CRIX收益相关性能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 8 | DOM 买卖差 | 通用 / 跨资产 | `ΔDOM=BidSize-AskSize` | 盘口可见买量减卖量，衡量即时供需倾斜。 |
-| 9 | DOM 流动性地图 | 通用 / 跨资产 | `L(p,t)=Σ displayed_size(p,t)` | 按价格和时间聚合盘口挂单，识别流动性墙和支撑阻力。 |
-| 10 | DPIN_base_total_std因子 | A股 / 股票 | `DPIN_{base_total_std} = std(DPIN_{base})` | 当市场被某一方向的知情资金强势主导时，DPIN_base_total_std因子的数值会显著放大，指示出强烈的非对称交易行为。 |
-| 11 | DPIN_big_am_std因子 | A股 / 股票 | `DPIN_{big_am_std} = \sigma\left(\left\{DPIN_{big}(t) \mid t \in [09:30, 10:00]\right\}\right)` | 当市场被某一方向的知情资金强势主导时，DPIN_big_am_std因子的数值会显著放大，指示出强烈的非对称交易行为。 |
-| 12 | DPIN_small_am_mean因子 | A股 / 股票 | `DPIN_{small_am_mean} = \frac{1}{N} \sum_{i=1}^{N} \mathbb{I}(\text{成交量} \leq \text{全天5分钟成交量中位数}) \cdot \text{主` | 当收益率小于0时，认为下跌是由非知情交易的流动性冲击造成，此时的“主买”行为代表了知情交易者的反转套利；反之，收益率大于0时，此时的“主卖”行为代表知情交易。 |
-| 13 | EMA偏离度 EMA deviation | A股 / 股票 / 商品期货 / CTA | `D_t=P_t-EMA_{w,t},\quad EMA_{w,t}=\alpha P_t+(1-\alpha)EMA_{w,t-1},\quad \alpha=\frac{2}{w+1}` | EMA偏离度能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 14 | JSR2_drop 跳跃累计值因子 | A股 / 股票 | `\text{JSR2\_drop} = \sum_{i=1}^{N} \mathbb{I}(\text{跳跃订单}) \cdot \frac{\text{跳跃订单成交额}}{\text{总成交额}}` | 股价跳跃可以反映信息冲击，JSR2_drop因子通过统计有跳跃的订单的成交额相对该股票的所有成交额的占比信息，结合跳跃的相对大小值，捕捉股价跳跃带来的收益特征。 |
-| 15 | L3 冰山补单率 | 通用 / 跨资产 | `IR=V_replenish/V_executed` | 成交后同价位快速补单量占成交量比例，持续高值提示冰山隐藏流动性。 |
-| 16 | L3 订单生命周期 | 通用 / 跨资产 | `life=t_cancel-t_add` | 逐笔订单从挂单到撤单的存续时间，短生命周期反映虚假流动性。 |
-| 17 | L3 队列优先级 | 通用 / 跨资产 | `Q_rank=Σ ahead_size` | 按价格优先、时间优先累计前方委托量，估计成交等待。 |
-| 18 | Level-2 委买委卖不平衡 | 通用 / 跨资产 | `OBI=(B-A)/(B+A)` | 以盘口买卖委托量构造[-1,1]不平衡因子，正值表示买方深度更强。 |
-| 19 | Level-2 逐笔主动方向 | 通用 / 跨资产 | `signed_trade=+v(买盘成交),-v(卖盘成交)` | 逐笔成交按主动买卖方向赋符号，聚合得到订单流方向。 |
-| 20 | Level2三维成交图像因子 | A股 / 股票 | `\operatorname{ViT}(X_{t-L+1:t})` | Level2三维成交图像因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 21 | Level2主动成交占比因子 | A股 / 股票 | `\frac{V^{\mathrm{buy,act}}_t}{V^{\mathrm{buy,act}}_t+V^{\mathrm{sell,act}}_t+\varepsilon}` | Level2主动成交占比因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 22 | Level2买卖盘熵因子 | A股 / 股票 | `-\sum_{k=1}^{K}p_{k,t}\ln p_{k,t}` | Level2买卖盘熵因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 23 | Level2撤单压力因子 | A股 / 股票 | `\frac{C^{\mathrm{sell}}_t-C^{\mathrm{buy}}_t}{C^{\mathrm{sell}}_t+C^{\mathrm{buy}}_t+\varepsilon}` | Level2撤单压力因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 24 | Level2盘口不平衡因子 | A股 / 股票 | `\frac{\sum_{k=1}^{5}B_{k,t}-\sum_{k=1}^{5}A_{k,t}}{\sum_{k=1}^{5}B_{k,t}+\sum_{k=1}^{5}A_{k,t}+\varepsilon}` | Level2盘口不平衡因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 25 | OU均值回复冲击因子 | A股 / 股票 / 商品期货 / CTA | `dX_t=-\theta(X_t-\mu)dt+\sigma dL_t` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 26 | PAR-FM动作门控 PAR-FM action gate | 通用 / 跨资产 | `g(a)=\mathbf{1}_{a\ne0}` | PAR-FM动作门控能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 27 | SCI持续性比率 SCI persistence ratio | 通用 / 跨资产 | `PR(t,w)=\frac{\|\bar z_t-\bar z_{t-w}\|}{\sum_{j=0}^{w-1}\|z_{t-j}-z_{t-j-1}\|}` | SCI持续性比率能够压缩1m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 28 | SCI订单流集中度 SCI flow concentration | 通用 / 跨资产 | `HHI_{flow}=\sum_i s_i^2` | SCI订单流集中度能够压缩1m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 29 | SDSH事件强度因子 | A股 / 股票 / 商品期货 / CTA | `\lambda_t^e=f^e(S_{t-})\left(\mu_e+\sum_{e'\in E}\int_0^t\phi_{e,e'}(t-u)\,dS_u^{e'}\right)` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 30 | Samuelson期限波动效应 Samuelson volatility effect | 通用 / 跨资产 | `\sigma(T)\uparrow T` | Samuelson期限波动效应能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 31 | VPIN_vol因子 | A股 / 股票 | `VPIN = \frac{\sum_{i=1}^{n} (V_{buy,i} - V_{sell,i})}{\sum_{i=1}^{n} (V_{buy,i} + V_{sell,i})}` | VPIN_vol因子捕捉知情交易者通过集中交易导致的买卖订单流不平衡，这种不平衡反映了知情交易者的交易行为。 |
-| 32 | VWAP相对中间价偏离因子 | 通用 / 跨资产 | `\text{VWAP-to-mid deviation} = \text{VWAP} - \text{mid} \quad \text{where} \quad \text{VWAP} = \frac{\sum_{i=1` | VWAP-to-mid deviations 的预测能力来源于买卖盘加权平均价格与中间价的偏离，这种偏离反映了市场中的短期压力和微结构的反转。 |
-| 33 | XBID交易制度状态指标 XBID regime indicator | 通用 / 跨资产 | `\mathbf{1}_{\mathrm{XBID}}` | XBID交易制度状态指标能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 34 | 一级盘口不平衡因子 | A股 / 股票 / 商品期货 / CTA | `L^{I1}_t=\frac{Q^{bid}_{1,t}-Q^{ask}_{1,t}}{Q^{bid}_{1,t}+Q^{ask}_{1,t}+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验一级盘口不平衡因子对后续收益、波动或流动性状态的解释能力。 |
-| 35 | 下午时段撤单占比 | A股 / 股票 | `V_{afternoon} / V_{total}` | 下午时段撤单占比高的股票可能反映出市场参与者在该时段内频繁撤单，表明市场情绪较为谨慎或不确定性较高。 |
-| 36 | 不平衡指标维度因子 | A股 / 股票 | `L_t = \begin{cases}   \frac{1}{N} \sum_{i=1}^{N} V_{t,i} & \text{绝对值降频} \   \frac{\sum_{i=1}^{N} V_{t,i} - \mu` | 流动性冲击事件中的不平衡指标能够捕捉市场参与者的行为偏差，导致流动性冲击事件发生后，市场参与者跟随交易的行为。 |
-| 37 | 中间价跳变因子（Mid-price Move） | A股 / 股票 / 商品期货 / CTA | `\Delta m_t=\frac{1}{2}(p_t^a-p_t^b)-\frac{1}{2}(p_{t-}^a-p_{t-}^b)` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 38 | 主买-主卖成交额 | ETF / 基金 | `\text{主买-主卖成交额} = \sum_{i=1}^{n} (\text{主买成交额}_i - \text{主卖成交额}_i)` | 主买与主卖成交额的差值能够反映市场资金流的买卖方向差异，当主买成交额大于主卖成交额时，预期标的在日度周期呈正向收益特征。 |
-| 39 | 主笔羊群效应因子 | A股 / 股票 | `L_i = \begin{cases} \text{订单量} & \text{若订单量大于当日该股所有买入或卖出挂单量的百分之九十分位数} \\ \text{价格变动} & \text{若价格变动大于当日该股所有成交价格` | 流动性冲击事件发生后，市场参与者会跟随大单交易，导致羊群效应。 |
-| 40 | 买单算法交易撤单占比因子 | A股 / 股票 | `\frac{\text{买单算法交易撤单笔数}}{\text{全部买单撤单笔数}}` | 算法交易撤单行为越活跃的股票，预期收益率也越高。若买入方向上的算法撤单占比高，则机构投资者建仓意愿强烈，表明其对该股票持有积极态度。 |
-| 41 | 买卖三档影响 | 商品期货 / CTA | `失衡程度 = \frac{\text{买一订单量} - \text{卖一订单量}}{\text{买一订单量} + \text{卖一订单量}}` | 买卖三档订单的失衡程度能够有效预测价格的即时变化。 |
-| 42 | 买卖价差基点因子 | A股 / 股票 / 商品期货 / CTA | `L^{spread}_t=10^4\frac{a_t-b_t}{(a_t+b_t)/2+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验买卖价差基点因子对后续收益、波动或流动性状态的解释能力。 |
-| 43 | 买卖价差自激强度因子（Bid-Ask Spread） | 通用 / 跨资产 | `S = \text{max}(B) - \text{min}(A)` | Wider bid-ask spreads are associated with diminished predictability and higher adverse se… |
-| 44 | 买卖价差跳变因子（Spread Jump） | A股 / 股票 / 商品期货 / CTA | `S_t=S_0+\sum_{k=1}^{K}k\,S_t^{+k}-\sum_{k=1}^{K}k\,S_t^{-k}` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 45 | 买卖盘异向跳价因子 | 通用 / 跨资产 | `\frac{\Delta tick^{bid}_t-\Delta tick^{ask}_t}{\Delta tick^{bid}_t+\Delta tick^{ask}_t+1}_{29}` | 买卖盘异向跳价因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 46 | 买方tick尺度因子 | 通用 / 跨资产 | `\frac{tick^{bid}_t}{P_t}_{30}` | 买方tick尺度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 47 | 五分钱倍数集中度因子 | 通用 / 跨资产 | `\frac{1}{K}\sum_{k=1}^{K}p_{5k\delta}` | 五分钱倍数集中度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 48 | 五档累计盘口不平衡因子 | A股 / 股票 / 商品期货 / CTA | `L^{I5}_t=\frac{\sum_{i=1}^{5}Q^{bid}_{i,t}-\sum_{i=1}^{5}Q^{ask}_{i,t}}{\sum_{i=1}^{5}Q^{bid}_{i,t}+\sum_{i=1}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验五档累计盘口不平衡因子对后续收益、波动或流动性状态的解释能力。 |
-| 49 | 交割时限紧迫度 Time-to-delivery urgency | 通用 / 跨资产 | `s_{2,t}=\operatorname{value}(x_t)` | 交割时限紧迫度能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 50 | 交易强度因子（TI） | A股 / 股票 / 商品期货 / CTA | `\mathrm{TI}_k=\sum_n\omega_n` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 51 | 交易持续时间 | A股 / 股票 | `d_i = t_i - t_{i-1}` | 交易持续时间较短时，市场活跃度较高，交易频繁，价格波动较大；交易持续时间较长时，市场相对平静，价格波动较小。 |
-| 52 | 交易时间样条 Trading-time spline | 通用 / 跨资产 | `s_{76,t}=\operatorname{value}(x_t)` | 交易时间样条能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 53 | 交易者日内预测能力 Trader forecasting ability | 通用 / 跨资产 | `FA_i=\mathrm{Corr}(\hat r_{i,r})` | 交易者日内预测能力能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 54 | 代理类型比例因子 | 通用 / 跨资产 | `\frac{n_{round,t}}{n_{all,t}}_{40}` | 代理类型比例因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 55 | 价差半衰速度因子 | 通用 / 跨资产 | `\frac{S_{t+1}-S_t}{S_t}_{20}` | 价差半衰速度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 56 | 价格冲击分解因子（Price Decomposition） | A股 / 股票 / 商品期货 / CTA | `P_t=P_0+\bar\kappa Z_t+R_t` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 57 | 价格冲击系数 Price-impact coefficient | A股 / 股票 / 商品期货 / CTA | `s_{38,t}=\operatorname{value}(x_t)` | 价格冲击系数能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 58 | 价格动量 Price momentum | A股 / 股票 / 商品期货 / CTA | `MOM_{w,t}=\ln(P_t)-\ln(P_{t-w})=\ln\left(\frac{P_t}{P_{t-w}}\right)` | 价格动量能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 59 | 价格响应比率因子（Response Ratio） | A股 / 股票 / 商品期货 / CTA | `R_h=\frac{\mathbb E[\Delta\log P_{t,t+h}]}{\sqrt{\operatorname{Var}(\Delta\log P_{t,t+h})}}` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 60 | 价格效率偏离因子 | 通用 / 跨资产 | `\frac{\|P_t-\mathbb{E}[P_t\|I_{t-1}]\|}{P_t}_{74}` | 价格效率偏离因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 61 | 价格标准化偏离 Price z-score | A股 / 股票 / 商品期货 / CTA | `(p_t-\mu_p)/\sigma_p` | 价格标准化偏离能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 62 | 价格跳跃可信度 Price-jump credibility | 通用 / 跨资产 | `C_{jump}=P\times F\times(1-HHI)` | 价格跳跃可信度能够压缩1m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 63 | 价格随机微分方程因子（Price SDE） | A股 / 股票 / 商品期货 / CTA | `d\log P_t=(r+X_t)dt+\sigma_PdW_t` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 64 | 价量交互项 Price-volume interaction | A股 / 股票 / 商品期货 / CTA | `(close-open)\\thetaimes volume` | 价量交互项能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 65 | 低波主笔参与度因子 | 通用 / 跨资产 | `\frac{N_{3,t}^{\mathrm{lowSD}}}{N_{3,t}^{\mathrm{all}}}\left(1-\sigma_{3,t}\right)` | 低波主笔参与度因子能够将来源文档中的低波笔数、总笔数、波动率信息转化为可回测信号。 |
-| 66 | 信息不对称差分因子 | 通用 / 跨资产 | `\|p^{buy}_t-p^{sell}_t\|_{79}` | 信息不对称差分因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 67 | 偏离报价补充强度因子 | 通用 / 跨资产 | `\frac{R_t}{D_t+1}_{19}` | 偏离报价补充强度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 68 | 公式化Alpha短期收益 Formulaic alpha return | A股 / 股票 / 商品期货 / CTA | `\alpha_t=f(OHLCV_{t-\tau:t})` | 公式化Alpha短期收益能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 69 | 共享噪声配对响应 Shared-noise paired response | 通用 / 跨资产 | `\epsilon^{(1)}=\epsilon^{(2)}` | 共享噪声配对响应能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 70 | 关键交易成本阈值因子 | 通用 / 跨资产 | `\frac{c_t}{c^*}_{82}` | 关键交易成本阈值因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 71 | 内部成交占比因子 | 通用 / 跨资产 | `\frac{V^{internal}_t}{V^{total}_t}_{64}` | 内部成交占比因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 72 | 冲击累计响应因子 | 通用 / 跨资产 | `\frac{1}{K+1}\sum_{k=0}^{K}g_k^2` | 冲击累计响应因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 73 | 冲击衰减核加权流因子 | 通用 / 跨资产 | `\frac{1}{K+1}\sum_{k=0}^{K}g_k` | 冲击衰减核加权流因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 74 | 冲击衰减核因子（Decay Kernel） | A股 / 股票 / 商品期货 / CTA | `G(\tau)=\left(1+\tau/\tau_0\right)^{-\gamma}` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 75 | 凸衰减斜率因子 | 通用 / 跨资产 | `\\frac{g_{k+1}-g_k}{g_k+1}_{83}` | 凸衰减斜率因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 76 | 分钟收持平因子 | A股 / 股票 | `\text{收持平} = \frac{\text{收盘价} - \text{开盘价}}{\text{开盘价}}` | 该因子捕捉高频交易中的价格稳定性和波动性，预期在价格稳定时产生正向收益特征。 |
-| 77 | 到达顺序时间优先级 Arrival-order time priority | 通用 / 跨资产 | `priority_i<priority_j\iff t_i<t_j` | 到达顺序时间优先级能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 78 | 前后五十笔委托方向差因子 | 通用 / 跨资产 | `\frac{\sum_{j=1}^{50} b_{4,t-j}-\sum_{j=1}^{50}b_{4,t+j}}{\sum_{j=1}^{50}\|b_{4,t-j}\|+\sum_{j=1}^{50}\|b_{4,t` | 前后五十笔委托方向差因子能够将来源文档中的前序方向、后序方向、平滑项信息转化为可回测信号。 |
-| 79 | 加权失衡 | A股 / 股票 / 海外股票 / 期货 | `\text{加权失衡} = \frac{\sum_{i=1}^{n} q_i(b) - \sum_{i=1}^{n} q_i(a)}{\sum_{i=1}^{n} q_i(b) + \sum_{i=1}^{n} q_i(` | 当市场盘口失衡时，加权失衡指标能够有效预测填单时机，从而提高交易质量。 |
-| 80 | 动态波动状态因子 | 通用 / 跨资产 | `\frac{\sigma_t}{\bar\sigma_{20,t}}_{39}` | 动态波动状态因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 81 | 匹配仓位盈亏 Matched-position P&L | 通用 / 跨资产 | `P\&L=p_{\mathrm{exit}}-p_{\mathrm{entry}}` | 匹配仓位盈亏能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 82 | 单笔成交回归截距因子 | 通用 / 跨资产 | `y = \alpha + \beta x + \epsilon` | 单笔成交回归截距因子剥离大盘系统性波动影响，提纯出标的内生交易规模信号，预期标的在日度周期呈正向收益特征。 |
-| 83 | 卖方tick尺度因子 | 通用 / 跨资产 | `\frac{tick^{ask}_t}{P_t}_{31}` | 卖方tick尺度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 84 | 双边tick不对称因子 | 通用 / 跨资产 | `\frac{tick^{bid}_t-tick^{ask}_t}{tick^{bid}_t+tick^{ask}_t}_{32}` | 双边tick不对称因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 85 | 因子合成预期收益 Factor synthesis return | A股 / 股票 / 商品期货 / CTA | `\widehat r_{t+1}=\sum_i\beta_i\alpha_{i,t}` | 因子合成预期收益能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 86 | 固定窗口法订单聚集识别 | A股 / 股票 | `\text{若某10秒窗口内的订单量大于当日所有10秒窗口订单量的90\%分位数，则标记为聚集事件}` | 当订单量在固定窗口内高于全局90%分位数时，预期该标的在该时间段内呈高活跃度特征。 |
-| 87 | 基于Level 2数据的股价跳跃波动率因子 | A股 / 股票 | `RJV_t = \sum_{i=1}^{N_t} \left( \log \left( \frac{p_i}{p_{i-1}} \right) - \log \left( \frac{p_{i-1}}{p_{i-2}} ` | 股价跳跃波动率因子捕捉股价跳跃事件，反映了市场中的跳跃性变化，预期在跳跃事件发生时，股价将出现显著的波动。 |
-| 88 | 基线活跃度增长率 Increasing baseline activity | 通用 / 跨资产 | `d\mu(t)/dt>0` | 基线活跃度增长率能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 89 | 外汇买卖报价距离因子 | 通用 / 跨资产 | `\frac{A_t-B_t}{M_t}_{63}` | 外汇买卖报价距离因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 90 | 外汇做市库存偏离因子 | 通用 / 跨资产 | `\frac{I_t-I^*_t}{I^*_t+1}_{62}` | 外汇做市库存偏离因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 91 | 外汇内部流动性覆盖因子 | 通用 / 跨资产 | `\frac{L^{internal}_t}{L^{external}_t+1}_{61}` | 外汇内部流动性覆盖因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 92 | 大宗订单方向因子（Metaorder Sign） | A股 / 股票 / 商品期货 / CTA | `\epsilon\in\{-1,+1\}` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 93 | 太阳能发电预测 Solar forecast | 通用 / 跨资产 | `s_{77,t}=\operatorname{value}(x_t)` | 太阳能发电预测能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 94 | 对数订单流不平衡因子（log-OFI） | A股 / 股票 / 商品期货 / CTA | `\mathrm{logOFI}=\sum_n \operatorname{sign}(e_n)\log(1+\|e_n\|)` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 95 | 局部价格整合速度因子 | 通用 / 跨资产 | `\frac{\Delta e_t}{e_t}_{72}` | 局部价格整合速度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 96 | 平均中间价变化 | 通用 / 跨资产 | `\langle r_{mid} \rangle := E_{trades} \Delta p_{mid}(t_{trade})` | 市场订单驱动的中间价变化与相对tick大小成反比，大tick资产的中间价变化基本恒定为1/2 tick，而小tick资产的中间价变化则与相对tick大小呈幂律关系。 |
-| 97 | 平方根冲击诊断因子 | A股 / 股票 / 商品期货 / CTA | `\log M_j=a+b\log V_j+\varepsilon_j` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 98 | 平方根市场冲击因子（Square-root Impact） | A股 / 股票 / 商品期货 / CTA | `I(V)=Y\sigma\sqrt{V/V_D}` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 99 | 开盘撤单占比因子 | A股 / 股票 | `\text{OpenCancelRatio}_{i,t} = \frac{C_{i,t}^{\text{open}}}{C_{i,t}^{\text{total}}}, \quad F_{i,t} = \text{ZSc` | 开盘时段的高频撤单行为反映了市场参与者在开盘时的交易意图和情绪，高撤单占比可能预示着市场参与者对开盘价格的不确定性。 |
-| 100 | 微价格偏离因子 | A股 / 股票 / 商品期货 / CTA | `L^{micro}_t=\frac{a_tQ^{bid}_t+b_tQ^{ask}_t}{Q^{bid}_t+Q^{ask}_t+\epsilon}-\frac{a_t+b_t}{2}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验微价格偏离因子对后续收益、波动或流动性状态的解释能力。 |
-| 101 | 微观价格加权中间价因子 | 通用 / 跨资产 | `\frac{P^{ask}_{98,t}V^{bid}_{98,t}+P^{bid}_{98,t}V^{ask}_{98,t}}{V^{bid}_{98,t}+V^{ask}_{98,t}+\epsilon_{98}}` | 微观价格加权中间价因子能够将来源文档中的卖一价、买一价、买量信息转化为可回测信号。 |
-| 102 | 微观流动性缺口因子 | A股 / 股票 | `\frac{D^{\mathrm{sell}}_t-D^{\mathrm{buy}}_t}{V_t+\varepsilon}` | 微观流动性缺口因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 103 | 微观结构与量价研究指标（Cancel Size / Queue） | A股 / 股票 / 海外股票 / 期货 | `\text{Cancel Size / Queue} = \frac{\text{Cancel Size}}{\text{Queue Size}}` | 当取消订单大小与队列大小的比值较高时，表明取消订单位于队列的较前位置，反之则位于较后位置。 |
-| 104 | 微观结构噪声特征 Microstructure noise signature | 通用 / 跨资产 | `RV(\Delta)=\sum_k r_{k,\Delta}^2` | 微观结构噪声特征能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 105 | 微观结构尺度归一化成交量因子 | 通用 / 跨资产 | `\frac{V_t}{\sqrt{\Delta t}}_{9}` | 微观结构尺度归一化成交量因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 106 | 微观结构趋势反馈检验 | 商品期货 / CTA | `Ibook/Itrade on volume-weighted 5-minute bars and regress normalized returns on imbalance` | Construct causal trend portfolios, compute book/trade imbalance and volatility-normalized… |
-| 107 | 德国国债期货市场活跃度因子 | 债券 / 利率 | `Q^{7}_t=\log(1+Volume_t)-\log(1+OpenInterest_t)` | 把成交量和未平仓量取对数后作差，刻画当日换手相对存量仓位的活跃程度，适用于事件驱动的流动性筛选。 |
-| 108 | 德国国债期货盘口价差压力因子 | 债券 / 利率 | `Q^{4}_t=\frac{Ask_t-Bid_t}{(Ask_t+Bid_t)/2}` | 用最优卖价与买价的相对差值衡量盘口即时交易成本，价差扩大预示微观结构恶化和后续收益承压。 |
-| 109 | 德国国债期货订单到达间隔因子 | 债券 / 利率 | `Q^{3}_t=\operatorname{median}_{i\in W_t}(\tau_i-\tau_{i-1})` | 从订单时间戳提取滚动窗口内的中位到达间隔，间隔缩短代表交易活动加速和盘口拥挤。 |
-| 110 | 德国国债期货订单流现实度因子 | 债券 / 利率 | `Q^{8}_t=\frac{\|\widehat{ACF}_{sim,t}-\widehat{ACF}_{real,t}\|}{1+\|\widehat{ACF}_{real,t}\|}` | 比较模拟市场与真实盘口订单流自相关的归一化偏差，作为微观结构现实度指标和模型筛选因子。 |
-| 111 | 德国国债期货订单流自相关因子 | 债券 / 利率 | `Q^{2}_t=\operatorname{Corr}(\Delta OF_t,\Delta OF_{t-1})` | 按买卖方向标记的订单流变化计算一阶自相关，正值表示连续同向订单聚集，适合识别短线价格延续。 |
-| 112 | 德国国债期货订单簿深度不平衡因子 | 债券 / 利率 | `Q^{5}_t=\frac{\sum_{l=1}^{L}V^{bid}_{l,t}-\sum_{l=1}^{L}V^{ask}_{l,t}}{\sum_{l=1}^{L}V^{bid}_{l,t}+\sum_{l=1}^` | 在买卖两侧前L档累计限价量后计算深度不平衡，正值代表买方支撑更强并可能带来下一笔价格上行。 |
-| 113 | 德国国债期货订单规模尾部因子 | 债券 / 利率 | `Q^{1}_t=-\log\!\left(1-F_{size,t}(q_{0.99})\right)` | 用逐笔订单规模分布的99%分位尾部概率衡量德国国债期货的大单冲击，尾部越厚代表流动性承压和价格跳跃风险越高。 |
-| 114 | 德国国债期货限价单撤单冲击因子 | 债券 / 利率 | `Q^{6}_t=\frac{Cancel^{bid}_t-Cancel^{ask}_t}{Add^{bid}_t+Add^{ask}_t+\epsilon}` | 将买卖撤单差除以同期新增限价单规模，识别盘口流动性撤出方向，极端值对应短时冲击风险。 |
-| 115 | 总加权成交量 | A股 / 股票 / 海外股票 / 期货 | `\log(1 + \tilde{Q}(b) + \tilde{Q}(a))` | 总加权成交量因子通过衡量买卖盘口的加权成交量，捕捉了市场深度和流动性变化，从而预测最佳填单时机。 |
-| 116 | 情绪指标回落速度因子 | A股 / 股票 | `\Delta E_t=E_t-E_{t-1}` | 情绪指标回落速度因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 117 | 成交方向熵因子 | 通用 / 跨资产 | `-\sum_{d=1}^{2}p_{d,t}p_{d,t}` | 成交方向熵因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 118 | 成交量幂指数因子 | A股 / 股票 / 商品期货 / CTA | `f(q)=q^{\delta}` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 119 | 成交量点预测 Volume point forecast | 通用 / 跨资产 | `\hat V_{t+h}=E[V_{t+h}\|\mathcal F_t]` | 成交量点预测能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 120 | 成交量维度流动性冲击事件因子 | A股 / 股票 | `第一步：\text{提取每日交易数据中的成交量字段，并设定未来窗口为固定笔数或固定时间。} 第二步：\text{计算未来窗口内成交量的统计量，如总成交量、单笔成交量等。} 第三步：\text{将统计量降频为日度因子值，通` | 流动性冲击事件发生后，市场参与者会跟随交易，导致成交量较大的交易事件后，市场反应会表现出羊群效应。 |
-| 121 | 成交量预测不确定度 Volume forecast uncertainty | 通用 / 跨资产 | `s_{t+h}=\sqrt{Var(V_{t+h}\|\mathcal F_t)}` | 成交量预测不确定度能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 122 | 成交额稳定度 Amount stability | A股 / 股票 / 商品期货 / CTA | `-\operatorname{std}(amount)` | 成交额稳定度能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 123 | 执行策略单位冲击因子 | 通用 / 跨资产 | `\frac{\|\Delta P_t\|}{Q_t}_{10}` | 执行策略单位冲击因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 124 | 执行轨迹成本 Execution trajectory cost | 通用 / 跨资产 | `C=\sum_t q_t p_t` | 执行轨迹成本能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 125 | 报价补充延迟因子 | 通用 / 跨资产 | `\frac{\tau^{refill}_t-\tau^{quote}_t}{\tau^{quote}_t}_{17}` | 报价补充延迟因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 126 | 拆单强度 Order-splitting intensity | 通用 / 跨资产 | `N_{\mathrm{child}}/Q` | 拆单强度能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 127 | 挂单入队时长因子（Time Since Joining） | 海外股票 / 期货 | `\text{Time Since Joining} = t_j` | 订单加入时间越长，其在队列中的位置越靠后，从而影响其成交概率。 |
-| 128 | 挂单超大单卖出笔数 | ETF / 基金 | `\text{超大单卖出笔数} = \sum_{i=1}^{N} \mathbb{I}(\text{笔数} > \text{超大单阈值})` | 高频交易中的超大单卖出挂单笔数可以反映市场资金流出的强度，预期该因子在ETF轮动策略中有正向收益特征。 |
-| 129 | 指数衰减冲击核因子 | A股 / 股票 / 商品期货 / CTA | `\phi_{e,e'}(t)=\sum_{l=1}^{L}\alpha_{e,e'}^l\beta_l e^{-\beta_l t}` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 130 | 撤单率因子 | A股 / 股票 | `F_{i,t}^{(W)} = \frac{\sum_{\tau=t-W+1}^{t} U_{i,\tau}}{\sum_{\tau=t-W+1}^{t} D_{i,\tau}}, \quad W \in \{5, 10` | 高频数据中的撤单行为反映了交易执行方式的差异，通过统计特定存续时长附近的集中撤单数量与整体撤单数量的比值，可以刻画机构交易的活跃程度。 |
-| 131 | 收益率最低5%分钟线类因子 | 通用 / 跨资产 | `R_{\text{low5\%}} = \frac{1}{N} \sum_{i=1}^{N} r_i \mathbb{I}(r_i \leq r_{\text{quantile5\%}})` | 收益率最低5%分钟线类因子捕捉市场中的低成交量或低波动率时段，预期在这些时段内标的资产将呈现正向收益特征。 |
-| 132 | 收益预测信号（Forecast） | A股 / 股票 / 商品期货 / CTA | `\widehat S_{t+h}=\mathbb E[S_{t+h}\mid\mathcal F_t]` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 133 | 无动作漂移 No-action drift | 通用 / 跨资产 | `D_0=E[\|Y(a=0)-Y_0\|]=0` | 无动作漂移能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 134 | 日内买卖价差 Intraday spread | 通用 / 跨资产 | `p^{sell}_t-p^{buy}_t` | 日内买卖价差能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 135 | 日内价格区间 Price range | A股 / 股票 / 商品期货 / CTA | `s_{59,t}=\operatorname{value}(x_t)` | 日内价格区间能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 136 | 日内收益率 Intraday return | 通用 / 跨资产 | `r_t=\ln(P_t/P_{t-1})` | 日内收益率能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 137 | 时变信号可信度指数 Time-varying SCI | 通用 / 跨资产 | `SCI_t(w)=P_t(w)^\alpha F_t(w)^{1-\alpha}` | 时变信号可信度指数能够压缩1m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 138 | 时序标准化后的资金流指标 | ETF / 基金 | `\text{标准化后的资金流指标} = \frac{\text{每日的“挂单超大单卖出笔数”} - \text{过去5个交易日的均值}}{\text{过去5个交易日的标准差}}` | 该因子捕捉ETF内头部股票是否相对对头部股票出现了更多的超大单卖出挂单，预期该因子在ETF轮动策略中有较高的预测能力。 |
-| 139 | 有限买卖价差因子 | 通用 / 跨资产 | `\\frac{A_t-B_t}{1}_{18}` | 有限买卖价差因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 140 | 期权盘口操纵不对称因子 | 股指期货 / 期权 | `\frac{Q^{bid}_t-Q^{ask}_t}{Q^{bid}_t+Q^{ask}_t}_{59}` | 期权盘口操纵不对称因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 141 | 期货盘口买卖价差冲击因子 | 商品期货 / CTA | `\frac{A_{17,t}-B_{17,t}}{M_{17,t}}\cdot\frac{V_{17,t}}{\operatorname{median}_{20}(V_{17})+\epsilon_{17}}` | 期货盘口买卖价差冲击因子能够将来源文档中的卖一价、买一价、中间价信息转化为可回测信号。 |
-| 142 | 期货隐含交易成本因子 | 商品期货 / CTA | `\frac{2\left(P^{ask}_{19,t}-P^{bid}_{19,t}\right)}{P^{ask}_{19,t}+P^{bid}_{19,t}}+\lambda_{19}\frac{1}{D_{19,t` | 期货隐含交易成本因子能够将来源文档中的卖价、买价、盘口深度信息转化为可回测信号。 |
-| 143 | 标记跳跃强度 Marked jump intensity | A股 / 股票 / 商品期货 / CTA | `s_{43,t}=\operatorname{value}(x_t)` | 标记跳跃强度能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 144 | 正面情绪占比 Positive sentiment ratio | A股 / 股票 / 商品期货 / CTA | `s_{56,t}=\operatorname{value}(x_t)` | 正面情绪占比能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 145 | 波动率周期性 Volatility periodicity | 通用 / 跨资产 | `\mathrm{Vol}_t=\sqrt{\sum_{i=1}^n r_{t,i}^2}` | 波动率周期性能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 146 | 流动性代理成交量 Liquidity proxy volume | 通用 / 跨资产 | `s_{15,t}=\operatorname{value}(x_t)` | 流动性代理成交量能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 147 | 流动性供给强度 Liquidity-provision intensity | 通用 / 跨资产 | `I_{LP}=N_{\mathrm{passive}}/N_{\mathrm{exec}}` | 流动性供给强度能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 148 | 流动性冲击下主笔羊群效应因子 | A股 / 股票 | `L_i = \begin{cases}   \frac{1}{N} \sum_{j=1}^{N} \left\| V_{ij} - \bar{V}_i \right\| & \text{绝对值降频} \   \frac{` | 流动性冲击事件发生后，市场参与者倾向于跟随交易，导致价格和成交量的异常变化。 |
-| 149 | 深度加权盘口不平衡因子 | A股 / 股票 / 商品期货 / CTA | `L^{Iw}_t=\frac{\sum_{i=1}^{5}w_iQ^{bid}_{i,t}-\sum_{i=1}^{5}w_iQ^{ask}_{i,t}}{\sum_iw_i(Q^{bid}_{i,t}+Q^{ask}_` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验深度加权盘口不平衡因子对后续收益、波动或流动性状态的解释能力。 |
-| 150 | 滚动内在价值 Rolling intrinsic value | 通用 / 跨资产 | `\max_q\sum_t p_tq_t` | 滚动内在价值能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 151 | 滞后价格 Lagged price | 通用 / 跨资产 | `s_{74,t}=\operatorname{value}(x_t)` | 滞后价格能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 152 | 滞后价格绝对值 Absolute lagged price | 通用 / 跨资产 | `s_{75,t}=\operatorname{value}(x_t)` | 滞后价格绝对值能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 153 | 激进买单跳跃不平衡因子 | A股 / 股票 / 商品期货 / CTA | `J^{abuy}_{i,t}=\frac{N^{aggr\ buy}_{i,t}-N^{aggr\ sell}_{i,t}}{N^{aggr\ buy}_{i,t}+N^{aggr\ sell}_{i,t}+\epsil` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验激进买单跳跃不平衡因子对后续收益、波动或流动性状态的解释能力。 |
-| 154 | 激进挂单跳跃强度因子 | A股 / 股票 / 商品期货 / CTA | `J^{aggr}_{i,t}=N^{aggressive\ orders}_{i,t}/\Delta t` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验激进挂单跳跃强度因子对后续收益、波动或流动性状态的解释能力。 |
-| 155 | 特殊撤单占比因子 | A股 / 股票 | `spec_share = \frac{spec_count}{normal_count}` | 特殊撤单占比因子捕捉了高频交易中的撤单行为，预期在特殊撤单占比高的情况下，标的资产价格可能受到较大影响。 |
-| 156 | 现货价格过程 Spot price process | A股 / 股票 / 商品期货 / CTA | `S_t=S_0e^{X_t}` | 现货价格过程能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 157 | 电池荷电状态 State of charge | 通用 / 跨资产 | `s_{71,t}=\operatorname{value}(x_t)` | 电池荷电状态能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 158 | 盘口买卖量失衡因子 | 通用 / 跨资产 | `\frac{V^{bid}_{97,t}-V^{ask}_{97,t}}{V^{bid}_{97,t}+V^{ask}_{97,t}+\epsilon_{97}}` | 盘口买卖量失衡因子能够将来源文档中的买方量、卖方量、平滑项信息转化为可回测信号。 |
-| 159 | 盘口价差收窄因子 | A股 / 股票 | `-\frac{\operatorname{spread}_t}{\operatorname{mid}_t}` | 盘口价差收窄因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 160 | 盘口冲击后中间价漂移因子 | 通用 / 跨资产 | `\frac{M_{100,t+1}-M_{100,t}}{\left(P^{ask}_{100,t}-P^{bid}_{100,t}\right)+\epsilon_{100}}` | 盘口冲击后中间价漂移因子能够将来源文档中的下一中间价、当前中间价、卖一价信息转化为可回测信号。 |
-| 161 | 盘口多层状态熵因子 | 通用 / 跨资产 | `-\sum_{j=1}^{J}p_{j,t}p_{j,t}` | 盘口多层状态熵因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 162 | 盘口曲线失衡度因子 | 通用 / 跨资产 | `\frac{\sum_{l=1}^{10}l\left(q^{bid}_{99,l,t}-q^{ask}_{99,l,t}\right)}{\sum_{l=1}^{10}l\left(q^{bid}_{99,l,t}+q` | 盘口曲线失衡度因子能够将来源文档中的买方深度、卖方深度、档位权重信息转化为可回测信号。 |
-| 163 | 盘口深度不平衡 | 通用 / 跨资产 | `DI_t=\frac{V_t^{bid}-V_t^{ask}}{V_t^{bid}+V_t^{ask}}` | 买卖盘口挂单深度差异，刻画瞬时供需不平衡。 |
-| 164 | 盘口相对价差 | 通用 / 跨资产 | `Spread_t=\frac{Ask_t-Bid_t}{Mid_t}` | 以中间价归一化的最优买卖价差，反映流动性成本。 |
-| 165 | 盘口队列耗损速度因子 | A股 / 股票 / 商品期货 / CTA | `L^{deplete}_t=-\frac{\Delta(Q^{bid}_{1,t}-Q^{ask}_{1,t})}{\Delta t}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验盘口队列耗损速度因子对后续收益、波动或流动性状态的解释能力。 |
-| 166 | 相对tick大小 | 海外股票 / 期货 | `\epsilon := \frac{\delta}{\langle P_{\text{mid}} \rangle \times 10^{-4}}` | 相对tick大小较高的资产（大tick资产）和相对tick大小较低的资产（小tick资产）在市场微观结构特征上存在显著差异。大tick资产的bid-ask spread相对较小且… |
-| 167 | 相对盘口深度概率因子 | A股 / 股票 / 商品期货 / CTA | `L^{rel}_t=\Pr(\Delta mid_{t+1}>0\mid (p_i-mid)/mid,d_i)` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验相对盘口深度概率因子对后续收益、波动或流动性状态的解释能力。 |
-| 168 | 相对订单簿表示 (Relative Order Book Representation) | A股 / 股票 / 海外股票 / 期货 | `\text{Rrel} = \frac{\text{Buy Queue Share}}{\text{Sell Queue Share}}` | 相对订单簿表示 (Relative Order Book Representation) 能够通过标准化订单簿深度和队列份额，使得不同股票和市场条件下的预测模型能够更好地泛化。 |
-| 169 | 知情交易者占比 Informed-trader fraction | A股 / 股票 / 商品期货 / CTA | `s_{40,t}=\operatorname{value}(x_t)` | 知情交易者占比能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 170 | 短周期价格偏离 Short-horizon dislocation | A股 / 股票 / 商品期货 / CTA | `Z_t=\frac{P_t-EMA_w(P_t)}{EMA_w(\|P_t-EMA_w(P_t)\|)+\varepsilon}` | 短周期价格偏离能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 171 | 短周期均值回归 Mean-reversion factor | A股 / 股票 / 商品期货 / CTA | `s_{65,t}=\operatorname{value}(x_t)` | 短周期均值回归能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 172 | 短周期趋势差 Trend factor | A股 / 股票 / 商品期货 / CTA | `T_t=EMA_{w_1,t}(P)-EMA_{w_2,t}(P),\quad EMA_{w,t}=\alpha P_t+(1-\alpha)EMA_{w,t-1}` | 短周期趋势差能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 173 | 算法交易撤单数占比因子 | A股 / 股票 | `ACCR = \frac{\text{算法交易撤单笔数}}{\text{全部撤单笔数}}` | 算法交易撤单数占比因子捕捉了机构交易行为，通过识别特定时间点的撤单笔数，预期标的在日度周期呈正向收益特征。 |
-| 174 | 算法交易撤单量占比因子 | A股 / 股票 | `\text{ACVR} = \frac{\text{算法交易撤单量}}{\text{全部撤单量}}` | 算法交易撤单量占比高表明机构投资者的参与度高，预期未来收益较好。 |
-| 175 | 粗糙核函数 Rough kernel | A股 / 股票 / 商品期货 / CTA | `s_{46,t}=\operatorname{value}(x_t)` | 粗糙核函数能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 176 | 粗糙波动方差过程 Variance process | A股 / 股票 / 商品期货 / CTA | `s_{44,t}=\operatorname{value}(x_t)` | 粗糙波动方差过程能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 177 | 累计订单流因果 | 通用 / 跨资产 | `CFO_t = \sum_{i=1}^{N_t} F_i` | 累积主动压力作为供求的因果变量，持续上升预示价格抬高。 |
-| 178 | 经典一档订单流不平衡因子（OFI） | A股 / 股票 / 商品期货 / CTA | `\text{Order Flow Imbalance} = \text{Buy Orders} - \text{Sell Orders}` | Order flow imbalance captures liquidity-taking pressure and adverse selection risk, leadi… |
-| 179 | 缓存成交量一致性 Cached volume consistency | 通用 / 跨资产 | `V_{cache}=\sum_i q_i` | 缓存成交量一致性能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 180 | 网络收益相关性因子 | 通用 / 跨资产 | `\frac{\operatorname{Cov}(r_{i,r,j})}{\sigma_i\sigma_j}_{68}` | 网络收益相关性因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 181 | 网络边权时间衰减因子 | 通用 / 跨资产 | `w_{ij,t}e^{-\lambda\Delta t}_{67}` | 网络边权时间衰减因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 182 | 耐心执行型聪明钱因子 | 通用 / 跨资产 | `S_t = \text{单笔收益率} \times \text{成交量} \\ Q = \sum_{i \in \text{大单参与时刻}} S_t(i)` | 耐心执行型聪明钱因子捕捉那些不追求短期价格冲击、而以较大规模耐心执行的交易行为，这些交易行为背后的信息含量可能并不低。 |
-| 183 | 被动成交次数 Passive execution count | 通用 / 跨资产 | `N_{\mathrm{passive}}\in\{0,1,2\}` | 被动成交次数能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 184 | 被动成交毒性概率因子 | A股 / 股票 / 商品期货 / CTA | `L^{tox}_t=\Pr(adverse\ fill_{t+h}=1\mid fill_{t,LOB,t})` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验被动成交毒性概率因子对后续收益、波动或流动性状态的解释能力。 |
-| 185 | 被动订单市场冲击因子（Passive Impact） | A股 / 股票 / 商品期货 / CTA | `R_t=\int_0^t\kappa(Z_{s-})\,dN_s` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 186 | 被动限价单冲击传播核因子（Propagator Kernel） | A股 / 股票 / 商品期货 / CTA | `P_t=P_0+\sum_{s<t}G(t-s)\,\epsilon_s f(q_s)+\eta_t` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 187 | 规模条件事件强度因子 | A股 / 股票 / 商品期货 / CTA | `\lambda_{e,s}(q_t)=\lambda_e(q_t)\,p(s\mid e,q_t)` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 188 | 订单ID唯一性 Order-ID uniqueness | 通用 / 跨资产 | `\mathrm{unique}(id\mid price)` | 订单ID唯一性能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 189 | 订单不平衡预测 | 通用 / 跨资产 | `I=(V_bid-V_ask)/(V_bid+V_ask)` | 盘口深度不平衡作为短期价格方向特征。 |
-| 190 | 订单事件强度因子（Event Intensity） | A股 / 股票 / 商品期货 / CTA | `\lambda_e(q_t)=\lambda_e^{(0)}(q_t)` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 191 | 订单到达强度因子 | 通用 / 跨资产 | `\frac{N_t}{\Delta t}_{11}` | 订单到达强度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 192 | 订单尺寸尾部因子 | 通用 / 跨资产 | `\frac{Q_{0.95,t}}{Q_{0.5,t}}_{23}` | 订单尺寸尾部因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 193 | 订单方向条件概率因子 | 通用 / 跨资产 | `Pr(Y_{t+1}=1\mid X_t=1)_{78}` | 订单方向条件概率因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 194 | 订单流不平衡价格响应因子 | A股 / 股票 / 商品期货 / CTA | `\Delta P_k=\alpha+\beta\,\mathrm{OFI}_k+\varepsilon_k` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 195 | 订单流不平衡冲击因子（OFI Shock） | A股 / 股票 / 商品期货 / CTA | `I_k=\sum_{n=N(t_{k-1})+1}^{N(t_k)}e_n` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 196 | 订单流不平衡因子（OFI） | A股 / 股票 / 商品期货 / CTA | `L^{OFI}_t=\Delta B^{add}_t-\Delta B^{cancel}_t-\Delta A^{add}_t+\Delta A^{cancel}_t` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验订单流不平衡因子（OFI）对后续收益、波动或流动性状态的解释能力。 |
-| 197 | 订单流净压力 | 通用 / 跨资产 | `F=V_buy^aggr-V_sell^aggr` | 主动买入量减主动卖出量，正值代表买方冲击占优。 |
-| 198 | 订单流努力-结果背离 | 通用 / 跨资产 | `D=\|F\|/(\|ΔP\|+ε)` | 压力很大但价格不动表示吸收或隐藏静态力，可作为反转/风险信号。 |
-| 199 | 订单流吸收 | 通用 / 跨资产 | `A=V_aggr/(\|ΔP\|+ε)` | 主动成交量大而价格变化小，表示被动方吸收，预示突破失败概率上升。 |
-| 200 | 订单流敏感度 Order-flow sensitivity | A股 / 股票 / 商品期货 / CTA | `s_{39,t}=\operatorname{value}(x_t)` | 订单流敏感度能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 201 | 订单流跟随预测代理 Flow-following forecasting proxy | 通用 / 跨资产 | `\hat r_{t+h}=f(\mathrm{flow}_t)` | 订单流跟随预测代理能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 202 | 订单簿不平衡 | A股 / 股票 | `V_{\text{buy}} = \begin{cases} 1 & \text{if } \frac{\text{buy\_volume}}{\text{sell\_volume}} \geq 3 \\ 0 & \te` | 当买方或卖方的订单量显著高于对方时，表明市场存在不平衡。这种不平衡通常出现在价格水平之间存在300%的差异时，或当一个价格水平的交易量至少是相邻价格水平的三倍时。 |
-| 203 | 订单簿极端失衡 | 通用 / 跨资产 | `\text{OBI}_{i,t} = \frac{V_{i,t}^{\text{bid}} - V_{i,t}^{\text{ask}}}{V_{i,t}^{\text{bid}} + V_{i,t}^{\text{as` | 当市场在整数关口或关键价位出现大量挂单时，表明市场买卖力量的极端失衡，这种失衡通常预示着市场的转折点或趋势的延续。 |
-| 204 | 订单簿深度不对称因子 | 通用 / 跨资产 | `\frac{\sum_{l=1}^{5}q^{bid}_{18,l,t}-\sum_{l=1}^{5}q^{ask}_{18,l,t}}{\sum_{l=1}^{5}(q^{bid}_{18,l,t}+q^{ask}_{` | 订单簿深度不对称因子能够将来源文档中的买方深度、卖方深度、平滑项信息转化为可回测信号。 |
-| 205 | 订单簿深度成本 Order-book depth cost | 通用 / 跨资产 | `\sum_{k=1}^{K} q_k(p_k-p_0)` | 订单簿深度成本能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 206 | 订单规模信号 Order-size signal | A股 / 股票 / 商品期货 / CTA | `s_{41,t}=\operatorname{value}(x_t)` | 订单规模信号能够压缩tick级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 207 | 订单规模匹配规则（Size Match） | A股 / 股票 / 海外股票 / 期货 | `P(\text{cancel was ahead of you}) = \frac{f(F)}{f(F) + f(B)}` | 大小匹配规则能够有效估计队列位置，捕捉订单簿中的流动性分布与交易行为。 |
-| 208 | 订单队列状态因子（Queue State） | A股 / 股票 / 商品期货 / CTA | `q_t=(q_t^b,q_t^a)` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 209 | 订单队列转移因子（Queue Transition） | A股 / 股票 / 商品期货 / CTA | `q_{t+}=q_t+\Delta q(e,s)` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 210 | 贝叶斯预期价格冲击 Bayesian expected impact | A股 / 股票 / 商品期货 / CTA | `E[\Delta p\mid x]` | 贝叶斯预期价格冲击能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 211 | 负面情绪占比 Negative sentiment ratio | A股 / 股票 / 商品期货 / CTA | `s_{57,t}=\operatorname{value}(x_t)` | 负面情绪占比能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 212 | 跨产品价格影响 Cross-product price effect | 通用 / 跨资产 | `P_{d,h}=\mu_h+\sum_{h\ne h\prime}\beta_{hh\prime}P_{d,h\prime}` | 跨产品价格影响能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 213 | 跨市场成交量信号 Cross-market volume signal | 通用 / 跨资产 | `s_{11,t}=\operatorname{value}(x_t)` | 跨市场成交量信号能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 214 | 跨期价差分布因子 | A股 / 股票 / 商品期货 / CTA | `P_{cal}(S=s)=\frac{1}{T}\int_0^T\mathbf 1_{S_u=s}\,du` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 215 | 跨标的执行迁移误差因子 | 通用 / 跨资产 | `\frac{1}{K}\sum_{k=1}^{K}\|a_k-\tilde a_k\|_{12}` | 跨标的执行迁移误差因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 216 | 跳跃标记幅度 Jump mark size | A股 / 股票 / 商品期货 / CTA | `s_{45,t}=\operatorname{value}(x_t)` | 跳跃标记幅度能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 217 | 跳跃波动率因子 | A股 / 股票 | `RJV_t = \sum_{i=1}^{n} (p_t^{i+1} - p_t^i)^2 \mathbb{I}(p_t^{i+1} - p_t^i > \epsilon) + \sum_{i=1}^{n} (p_t^{i` | 股价跳跃可以反映信息冲击，跳跃波动率因子通过捕捉股价跳跃带来的波动水平，预期标的在日度周期呈正向收益特征。 |
-| 218 | 跳跃累计值因子 | A股 / 股票 | `\text{跳跃累计值} = \sum_{i=1}^{n} \|\text{跳跃收益}_i\|` | 跳跃累计值因子通过累计跳跃收益的绝对值来捕捉股价跳跃的累计效应，反映市场中的信息冲击和交易行为。 |
-| 219 | 近段与远段失衡方向组合 | A股 / 股票 | `\text{买卖失衡度} = \frac{\text{买方挂单量} - \text{卖方挂单量}}{\text{买方挂单量} + \text{卖方挂单量}} \text{近段失衡度} = \text{买卖失衡度} \te` | 当近段与远段失衡方向组合为近段买方占优而远段卖方占优时，预期标的在当日呈正向收益特征 |
-| 220 | 近段挂单骤降 | A股 / 股票 | `当近段挂单总量低于此前30分钟中位数的30\%时，标记为该侧近段挂单骤降状态` | 当某一侧近段挂单总量低于此前30分钟中位数的30%时，预期该标的在高频交易时段呈流动性减少特征 |
-| 221 | 近段极端失衡 | A股 / 股票 / 港股 / 港股通 | `\text{近段失衡度} > \text{该股过去20个交易日的95百分位} \text{或} \text{近段失衡度} < \text{该股过去20个交易日的5百分位}` | 当近段失衡度高于该股自身的95百分位或低于5百分位时，预期该股在短期内呈显著的买卖失衡特征 |
-| 222 | 逐笔主动买入强度因子 | A股 / 股票 | `\frac{V^{\mathrm{buy,act}}_t}{V^{\mathrm{buy,act}}_t+V^{\mathrm{sell,act}}_t+\varepsilon}` | 逐笔主动买入强度因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 223 | 逐笔买卖方向不平衡因子 | 通用 / 跨资产 | `\frac{V^{buy}_t-V^{sell}_t}{V^{buy}_t+V^{sell}_t}_{28}` | 逐笔买卖方向不平衡因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 224 | 逐笔大单净买入占比因子 | A股 / 股票 | `\frac{V^{\mathrm{buy,big}}_t-V^{\mathrm{sell,big}}_t}{V^{\mathrm{buy,big}}_t+V^{\mathrm{sell,big}}_t+\varepsil` | 逐笔大单净买入占比因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 225 | 逐笔成交到达率因子 | 通用 / 跨资产 | `\frac{N_{[t,t+\Delta t]}}{\Delta t}_{25}` | 逐笔成交到达率因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 226 | 逐笔成交量 Traded volume | 通用 / 跨资产 | `V_t=\sum_i q_{i,t}` | 逐笔成交量能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 227 | 逐笔报价更新密度因子 | 通用 / 跨资产 | `\frac{M_t}{N_t+1}_{26}` | 逐笔报价更新密度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 228 | 逐笔时间键聚集因子 | 通用 / 跨资产 | `\frac{n_{b,t}}{n_t}_{27}` | 逐笔时间键聚集因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 229 | 遗憾规避因子 | A股 / 股票 | `\text{卖出反弹占比因子} = \frac{\text{卖出后股价反弹的次数}}{\text{总卖出次数}} \times 100\% \\ \text{卖出反弹偏离因子} = \text{卖出后股价反弹的程度} -` | 当投资者卖出后股价反弹的比例和程度较高时，预期标的在日度周期呈负向收益特征。 |
-| 230 | 量价背离 Volume-price divergence | A股 / 股票 / 商品期货 / CTA | `\Delta p_t-\Delta volume_t` | 量价背离能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 231 | 链上局部成交密度因子 | 通用 / 跨资产 | `\frac{N_t}{\Delta t\,V_t+1}_{70}` | 链上局部成交密度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 232 | 链上永续价差回归因子 | 通用 / 跨资产 | `\frac{P^{perp}_t-P^{spot}_t}{P^{spot}_t}_{69}` | 链上永续价差回归因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 233 | 队列反应买卖不平衡因子 | 通用 / 跨资产 | `\frac{Q^{bid}_t-Q^{ask}_t}{Q^{bid}_t+Q^{ask}_t}_{21}` | 队列反应买卖不平衡因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 234 | 队列后方新增挂单量因子（Volume Added Behind） | A股 / 股票 / 海外股票 / 期货 | `V_{ABY} = \sum_{i=1}^{n} \mathbb{I}(t_i > t) \cdot v_i` | 当订单量在某订单之后增加时，该订单在队列中的位置会相应后移，导致交易时机与流动性分布的变化。 |
-| 235 | 队列状态转移强度因子 | 通用 / 跨资产 | `\frac{N_{s\to s\prime}}{N_s}_{24}` | 队列状态转移强度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 236 | 队列订单流不平衡因子（Queue OFI） | A股 / 股票 / 商品期货 / CTA | `Q_t=\int_0^t\kappa(Z_{s-})\,dN_s^{b}-\int_0^t\kappa(Z_{s-})\,dN_s^{a}` | The cited signal or model captures order-flow and liquidity dynamics affecting prices or… |
-| 237 | 队列领先比例估计因子（Fraction Ahead） | 海外股票 / 期货 | `\text{Estimated Fraction Ahead} = \frac{\text{Number of Orders Ahead}}{\text{Total Number of Orders}}` | 当订单簿中的前面订单比例较高时，交易的执行价格可能更不利。 |
-| 238 | 限价单选择性因子 | 通用 / 跨资产 | `\frac{N^{informed}_t}{N^{all}_t}_{75}` | 限价单选择性因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 239 | 随机价格跳跃幅度 Random price jump size | 通用 / 跨资产 | `\Delta P_t\sim F_{\mathrm{mark}}` | 随机价格跳跃幅度能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 240 | 静态报价深度占比因子 | A股 / 股票 / 商品期货 / CTA | `L^{static}_t=\frac{\sum_s d_s\mathbf{1}_{quote\ unchanged,s}}{\sum_s d_s+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验静态报价深度占比因子对后续收益、波动或流动性状态的解释能力。 |
-| 241 | 预测误差半衰因子 | 通用 / 跨资产 | `\frac{e_t-e_{t+1}}{e_t+1}_{76}` | 预测误差半衰因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 242 | 风电出力预测 Wind forecast | 通用 / 跨资产 | `s_{78,t}=\operatorname{value}(x_t)` | 风电出力预测能够压缩5m级订单流、价格或能源状态中的短期信息差，其极端读数应与下一持有窗口的收益、冲击成本或调度价值存在稳定关系。 |
-| 243 | 高档斜率凸性因子 | A股 / 股票 | `Slope_{abl} = \frac{\Delta V_b}{\Delta P_b}, \quad Slope_{alh} = \frac{\Delta V_s}{\Delta P_s}\\\\\text{凸性因子} ` | 当买方斜率越大，股票的需求弹性越小，买方投资者对于股票的价格敏感程度较低，则股票有更高的预期收益。对于卖方而言，斜率越小则股票的供给弹性越大，表明卖方不愿轻易降价卖出，同样对应到… |
-| 244 | 高频价格聚类频率因子 | 通用 / 跨资产 | `\frac{N(P_t\bmod 5\delta=0)}{N(P_t)}_{37}` | 高频价格聚类频率因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 245 | 高频信息优势收益因子 | 通用 / 跨资产 | `\frac{\mathbb{E}[r_{t+1}\|I_t]-r_t}{\sigma_t+1}_{73}` | 高频信息优势收益因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 246 | 高频信息传输强度因子 | 通用 / 跨资产 | `\frac{I(X_t;Y_{t+1})}{H(Y_{t+1})}_{77}` | 高频信息传输强度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 247 | 高频收益网络入度因子 | 通用 / 跨资产 | `\frac{1}{N}\sum_{j=1}^{N}w_{ji,t}` | 高频收益网络入度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 248 | 高频收益网络出度因子 | 通用 / 跨资产 | `\frac{1}{N}\sum_{j=1}^{N}w_{ij,t}` | 高频收益网络出度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 249 | 高频订单簿成交顺序 | A股 / 股票 | `买卖双方挂单顺序 = \begin{cases} \text{买单} & \text{若买单先挂单} \\ \text{卖单} & \text{若卖单先挂单} \end{cases}` | 高频订单簿成交顺序因子捕捉了投资者在高频交易中的行为偏差，如订单挂单顺序和成交类型。当买卖双方挂单顺序出现特定模式时，预期标的在高频交易中呈正向收益特征。 |
-
-## 分钟频 (1m~30m)（198 条）
+## 逐笔 / Tick（295 条）
 
 | # | 名称 | 资产范围 | 核心公式 (LaTeX) | 核心假设 |
 |---:|---|---|---|---|
-| 1 | 12个月时间序列动量因子 | A股 / 股票 / 商品期货 / CTA | `y_t = \begin{cases} \text{Corr}(r_t, r_{t-12}) & \text{if } -2 \leq x(t) \leq 2 \\ \text{sigmoid}(x(t)) & \tex` | 过去12个月的平均回报对未来回报具有预测能力，这种预测能力在不同市场和时间范围内表现出不同的非线性特征。 |
-| 2 | 151策略：指数ETF日内套利 | ETF / 基金 | `z_t=\frac{(P_{ETF1,t}-P_{ETF2,t})-\mu}{\sigma}` | 151策略：指数ETF日内套利通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 3 | 15分钟CFE因子 | 通用 / 跨资产 | `CFE_{15min}(\ell)=\beta_\ell+\beta^{15min}_\ell` | 15分钟CFE因子通过公式刻画The Quarter-Hour Effect: Periodic Algorithmic Trading and Return Predictab… |
-| 4 | 20日ADX趋势强度 | A股 / 股票 | `\text{ADX} = \frac{1}{20} \sum_{i=1}^{20} \text{DX}_i \\ \text{DX} = \frac{\|\text{+DI} - \text{-DI}\|}{\text{` | 当20日ADX趋势强度升高时，市场趋势强度增强，预期标的在日度周期呈正向收益特征。 |
-| 5 | 20日价格乖离率 | A股 / 股票 | `\text{乖离率} = \frac{\text{当日收盘价} - \text{过去20日收盘价均值}}{\text{过去20日收盘价均值}}` | 当价格相对于过去20日均线的偏离程度升高时，表明市场趋势可能增强，适宜买入；反之，当偏离程度下降时，表明趋势减弱，适宜卖出。 |
-| 6 | 20日反转因子 | A股 / 股票 | `\tilde{R}_{20,i,t} = \alpha_t + \beta_t \tilde{E}_{20,i,t} + \varepsilon_{i,t}` | 该因子捕捉收益低于路径通常水平的股票，预期这些股票在短期内将出现反转。 |
-| 7 | 20日布林带 | A股 / 股票 | `当 \text{收盘价} > \text{20日均值} + 2 \times \text{20日标准差} 时，信号 = +1；当 \text{收盘价} < \text{20日均值} - 2 \times \text{20` | 当价格突破20日均值+2倍标准差时，预期标的在日度周期呈正向收益特征；当价格突破20日均值-2倍标准差时，预期标的在日度周期呈负向收益特征。 |
-| 8 | 20日换手率乖离率 | A股 / 股票 | `\text{换手率乖离率} = \frac{\text{当日换手率} - \text{过去20日换手率均线}}{\text{过去20日换手率标准差}}` | 当换手率相对于过去20日的偏离程度升高时，预期标的在日度周期呈正向收益特征。 |
-| 9 | 5分钟主动成交不平衡 | 商品期货 / CTA | `Itrade=Σ_s(VBIV_{i,s}−VSIV_{i,s})/V_{i,t}` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 10 | 60日换手率波动 | A股 / 股票 | `\text{换手率波动} = \sigma(\text{换手率}_{t-60,t})` | 当60日换手率波动显著放大时，预示着市场量能异动，可能预示后期行情启动，适合买入。 |
-| 11 | 60日特质波动率 | A股 / 股票 | `\tilde{\sigma}_{60,i,t} = \alpha_t + \beta_t \tilde{B}_{i,t} + \epsilon_{i,t}` | 反弹幅度回归调整后的特质波动率因子能够捕捉到股票在给定反弹背景下的波动特征，从而提高因子的稳定性和有效性。 |
-| 12 | ACT指标标准化后的净流入 | A股 / 股票 | `(B-S) / (B+S)` | 当股票的ACT指标标准化后的净流入指标（kurt因子）较高时，预期该股票在20个交易日的多头组合年化收益呈正向特征。 |
-| 13 | Amihud非流动性冲击因子（Lambda） | A股 / 股票 | `\lambda_A = \frac{\|p_t - p_{t-1}\|}{V_t}` | 当资产的流动性较差时，单位交易量的价格冲击较大，导致价格波动加剧。 |
-| 14 | ETF成分高频资金流聚合因子 | ETF / 基金 | `\sum_{k=1}^{K_5}\omega_{5,k,t}\left(F^{buy}_{5,k,t}-F^{sell}_{5,k,t}\right)` | ETF成分高频资金流聚合因子能够将来源文档中的成分权重、主买资金、主卖资金信息转化为可回测信号。 |
-| 15 | ETF流动性压力价差因子 | ETF / 基金 | `\frac{Q^{ask}_{15,t}-Q^{bid}_{15,t}}{(Q^{ask}_{15,t}+Q^{bid}_{15,t})/2+\epsilon_{15}}` | ETF流动性压力价差因子能够将来源文档中的卖方报价、买方报价、稳定项信息转化为可回测信号。 |
-| 16 | ETF资金流因子 | A股 / 股票 / ETF / 基金 | `\Delta Shares_{i,f,t} = Shares_{i,f,t} - Shares_{i,f,t-1} \\ Flow_{i,f,t} = \Delta Shares_{i,f,t} * Price_{i,t` | ETF资金流因子捕捉了ETF资金流对个股价格的影响，资金流入在短期内推高股价，随后价格向基本面回归。 |
-| 17 | HAR日内波动率分量因子 | A股 / 股票 / 商品期货 / CTA | `D_{i,\tau}=\frac{1}{N_\tau}\sum_{t\in\tau}RV_{i,t}` | Intraday HAR includes time-of-day realized-volatility effects. |
-| 18 | HAR日度实现波动率分量因子 | A股 / 股票 / 商品期货 / CTA | `RV_t^{(d)}=\frac{1}{M_d}\sum_{j=1}^{M_d}RV_{t,j}` | HAR uses daily realized-volatility lags. |
-| 19 | Hawkes事件激发强度因子 | A股 / 股票 / 商品期货 / CTA | `L^{hawkes}_t=\sum_{j=1}^{M}\hat\alpha_{ij,t}\,N_{j,t}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验Hawkes事件激发强度因子对后续收益、波动或流动性状态的解释能力。 |
-| 20 | Hurst状态切换因子 | 通用 / 跨资产 | `\frac{H_t-H_{t-1}}{\|H_{t-1}\|+1}_{48}` | Hurst状态切换因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 21 | MACD柱状图 | A股 / 股票 | `\text{MACD柱状图} = \text{DIF} - \text{DEA}` | 当MACD柱状图为正且DIF线向上时，表明多头动能持续增强，短期趋势加速向上。 |
-| 22 | MACD直方图大于0 | 海外股票 / 期货 | `histogram > 0` | MACD直方图大于0时买入，预期标的在日度周期呈正向收益特征。 |
-| 23 | OHLC-only技术指标 | A股 / 股票 | `OHLC数据转化为九通道灰度图像，每个通道代表不同的技术指标或价格、成交量数据。通道(0)代表OHLC蜡烛图，通道(1)代表成交量，通道(2)至(4)捕捉趋势信息，包括SMA、ADX和MACD，通道(5)和(6)捕捉动量` | 仅使用OHLC数据构建的图像表示能够捕捉到市场中的结构性模式，这些模式对于预测未来股票收益具有经济意义。 |
-| 24 | Pearson实现相关性因子 | A股 / 股票 / 商品期货 / CTA | `\hat\rho_P=\frac{\sum_{j=1}^{n}(x_j-\bar{x})(y_j-\bar{y})}{\sqrt{\sum_j(x_j-\bar{x})^2\sum_j(y_j-\bar{y})^2}}` | Classical Pearson correlation benchmark. |
-| 25 | SIGN指标：高频资金流分布因子 | A股 / 股票 / 港股 / 港股通 | `\text{SIGN} = \text{sign}(B-S)` | 当SIGN指标的kurt因子值较高时，预期标的在20个交易日的多头组合年化收益呈正向特征。 |
-| 26 | VVG联合激活因子 | 通用 / 跨资产 | `\mathbf{1}(R_t>q_R)\mathbf{1}(G_t>q_G)\mathbf{1}(V_t>q_V)_{36}` | VVG联合激活因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 27 | VWAP跟踪误差因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{TE}_t=\|\mathrm{VWAP}_t-\mathrm{VWAP}^{rep}_t\|` | Volume forecasts are evaluated by VWAP replication error. |
-| 28 | WorldQuant Alpha#005：开盘偏离VWAP与收盘偏离惩罚因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{rank}\left(\left(\mathrm{O} - \left(\operatorname{sum}\left(\mathrm{VWAP}, 10\right) / 10\right)` | 开盘相对成交重心的位置与收盘偏离程度共同决定日内反转强度若成立，开盘偏离VWAP与收盘偏离惩罚的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 29 | WorldQuant Alpha#011：VWAP收盘偏离极值与成交量变化因子 | A股 / 股票 / 海外股票 / 期货 | `\left(\operatorname{rank}\left(\operatorname{tsmax}\left(\left(\mathrm{VWAP} - \mathrm{C}\right), 3\right)\rig` | 成交重心偏离的双向极值配合放量或缩量揭示日内价格压力若成立，VWAP收盘偏离极值与成交量变化的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 30 | WorldQuant Alpha#025：收益成交量VWAP高低差排序因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{rank}\left(\left(\left(\left(\left(-1 \cdot \mathrm{r}\right) \cdot \mathrm{ADV_{20}}\right) \cd` | 下跌收益在高流动性和成交重心约束下若伴随高点未收敛，代表可交易的反转错价若成立，收益成交量VWAP高低差排序的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 31 | WorldQuant Alpha#027：成交量VWAP相关阈值开关因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases} -1 \cdot 1 & \text{if } 0.5 < \operatorname{rank}\left(\left(\operatorname{sum}\left(\operatorna` | 量能与成交重心同步性较强时切换到反向仓位，弱同步时保持正向若成立，成交量VWAP相关阈值开关的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 32 | WorldQuant Alpha#032：七期收盘回归与长期VWAP相关因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{scale}\left(\left(\left(\operatorname{sum}\left(\mathrm{C}, 7\right) / 7\right) - \mathrm{C}\rig` | 短期收盘偏离和长期成交重心联动同时出现时，反转信号更稳定若成立，七期收盘回归与长期VWAP相关的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 33 | WorldQuant Alpha#036：多项量价加权复合因子 | A股 / 股票 / 海外股票 / 期货 | `\left(\left(\left(\left(2.21 \cdot \operatorname{rank}\left(\operatorname{corr}\left(\left(\mathrm{C} - \mathr` | 多个独立的量价与价格形态证据经固定权重合成，减少单一信号噪声若成立，多项量价加权复合因子的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 34 | WorldQuant Alpha#041：几何中点相对VWAP偏离因子 | A股 / 股票 / 海外股票 / 期货 | `\left(\left(\mathrm{H} \cdot \mathrm{L}\right)^{0.5}\right) - \mathrm{VWAP}` | 高低端点形成的几何中点与成交重心差异刻画日内成交位置偏移若成立，几何中点相对VWAP偏离的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 35 | WorldQuant Alpha#042：VWAP收盘比值反转因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{rank}\left(\left(\mathrm{VWAP} - \mathrm{C}\right)\right) / \operatorname{rank}\left(\left(\math` | 收盘低于成交重心时反转信号增强，并用价格和归一化若成立，VWAP收盘比值反转的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 36 | WorldQuant Alpha#047：低价量比与高点收盘差VWAP偏离因子 | A股 / 股票 / 海外股票 / 期货 | `\left(\left(\left(\operatorname{rank}\left(\left(1 / \mathrm{C}\right)\right) \cdot \mathrm{V}\right) / \mathr` | 低价高换手且收盘靠近高点的股票与成交重心变化共同表达短期机会若成立，低价量比与高点收盘差VWAP偏离的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 37 | WorldQuant Alpha#050：成交量VWAP相关五期峰值因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{tsmax}\left(\operatorname{rank}\left(\operatorname{corr}\left(\operatorname{rank}\left(` | 量能和成交重心同步性的近期峰值反映拥挤，负号押注均值回归若成立，成交量VWAP相关五期峰值的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 38 | 一秒中间报价收益因子 | A股 / 股票 / 商品期货 / CTA | `r_t=\log m_t-\log m_{t-1}` | Mid-quote returns are computed every second from BBO data. |
-| 39 | 下降收敛三角形 | A股 / 股票 | `当市场价格高点降低，且形态收敛时，定义为下降收敛三角形。具体公式如下： \begin{cases} \text{收敛三角形} & \text{当高点降低且形态收敛} \\ \text{非收敛三角形} & \text{否则` | 当市场形成高点降低的收敛三角形时，表明交易者在多次抄底中越来越早的止盈，体现了卖压的强大。这种形态通常出现在市场区间内消化抛压的阶段，预示着市场需要通过时间消化前期筹码和估值压力。 |
-| 40 | 个股收益截面离散度 | A股 / 股票 | `s_{t} = \sigma\left(\left\{r_{i,t-20}^{20} \mid i \in \text{全市场个股}\right\}\right)` | 个股收益截面离散度越高，说明市场越好做，因为个股收益的离散程度越大，意味着市场中的机会更多，因子捕捉收益的能力更强。 |
-| 41 | 临界减速预警因子（Critical Slowing） | A股 / 股票 | `R_t = \frac{\text{sd}_N(r_i)^2}{\text{sd}_{3N}(r_i)^2}, \quad \Delta A_t = A_t - A_{t-q}, \quad A_t = \frac{d}` | 当市场波动率变化从快速转为慢速时，表明市场正在减速，此时市场可能处于某种稳定或平衡状态，预期标的在日度周期呈正向收益特征。 |
-| 42 | 事件前跳跃变化因子 | A股 / 股票 / 商品期货 / CTA | `J^{pre}_{i,t}=\bar j_{cluster,t}-j_{t^-}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验事件前跳跃变化因子对后续收益、波动或流动性状态的解释能力。 |
-| 43 | 五分钟动量扩散因子 | 通用 / 跨资产 | `\frac{M_t-M_{t-1}}{M_{t-1}+1}_{42}` | 五分钟动量扩散因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 44 | 五分钟动量摩擦后收益因子 | 通用 / 跨资产 | `(C_t-O_t)\operatorname{sign}(C_t-O_t)-2f_{16}` | 五分钟动量摩擦后收益因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 45 | 五分钟反转强度因子 | 通用 / 跨资产 | `-\frac{r_t r_{t-1}}{\|r_{t-1}\|+1}_{43}` | 五分钟反转强度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 46 | 五分钟开收动量因子 | 通用 / 跨资产 | `\frac{C_t-O_t}{O_t}_{13}` | 五分钟开收动量因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 47 | 五分钟成交量冲击因子 | 通用 / 跨资产 | `\frac{V_t-\bar V_{20,t}}{\sigma(V_{20,t})}_{15}` | 五分钟成交量冲击因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 48 | 五分钟羊群同步度因子 | 通用 / 跨资产 | `\frac{1}{N}\sum_{i=1}^{N}\mathbf{1}(s_{i,t}=\bar s_t)_{41}` | 五分钟羊群同步度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 49 | 五分钟首半小时异常收益因子 | 通用 / 跨资产 | `\frac{P_{30,t}-P_{0,t}}{P_{0,t}}_{33}` | 五分钟首半小时异常收益因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 50 | 五分钟高低区间波动因子 | 通用 / 跨资产 | `\frac{H_t-L_t}{C_t}_{14}` | 五分钟高低区间波动因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 51 | 交易频率不平衡率因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{TIR}_t=\frac{N^{buy}_t-N^{sell}_t}{N^{buy}_t+N^{sell}_t}` | Trade frequency imbalance uses active buy/sell counts. |
-| 52 | 交易频率自适应因子 | A股 / 股票 / 商品期货 / CTA | `\lambda_t=\frac{N_t}{\Delta t}` | Transaction frequency conditions the adaptive granularity gate. |
-| 53 | 信号翻转频率因子 | 通用 / 跨资产 | `\frac{1}{T-1}\sum_{t=2}^{T}\mathbf{1}(s_t\ne s_{t-1})_{52}` | 信号翻转频率因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 54 | 净流入占比指标 | A股 / 股票 / 港股 / 港股通 | `(B-S) / amount` | 当净流入占比指标较高时，预期标的在高频交易中呈正收益特征。 |
-| 55 | 净流入指标：高频资金流分布因子 | A股 / 股票 / 港股 / 港股通 | `\text{NetFlow}_{i,m} = B_{i,m} - S_{i,m}, \quad M_{i,t} = \text{Stat}_{20d}\!\left(\text{NetFlow}_{i,m}\right)` | 当股票的分钟资金流买入金额大于卖出金额时（即净流入指标为正），预期该股票在接下来的20个交易日内的涨跌幅将呈正向特征。 |
-| 56 | 分钟价格区间突破因子 | A股 / 股票 | `\frac{C_t-\max_{j=1}^{w}C_{t-j}}{\operatorname{ATR}_w+\varepsilon}` | 分钟价格区间突破因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 57 | 分钟成交量加速度因子 | A股 / 股票 | `\Delta^2\ln(1+V_t)` | 分钟成交量加速度因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 58 | 分钟成交额偏度因子 | A股 / 股票 | `\operatorname{skew}\left(\{x_{t-j}\}_{j=0}^{w-1}\right)` | 分钟成交额偏度因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 59 | 分钟资金流偏度因子 | A股 / 股票 | `\operatorname{skew}\left(\{r_{t-j}\}_{j=0}^{w-1}\right)` | 分钟资金流偏度因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 60 | 分钟量价一致性因子 | A股 / 股票 | `\operatorname{sign}(r_t)\operatorname{sign}(\Delta\ln V_t)` | 分钟量价一致性因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 61 | 前低支撑 | A股 / 股票 | `\text{前低支撑} = \mathbb{I}(\text{当前价格} \geq \text{前低点})` | 当价格在前低点获得支撑时，市场将出现反弹或反转。 |
-| 62 | 动量策略Q值因子 | 通用 / 跨资产 | `\max_a Q_t(s_{t,a})_{46}` | 动量策略Q值因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 63 | 北向资金持有变化 | A股 / 股票 | `\Delta NH = NH_t - NH_{t-60}` | 外资的边际变化能够反映外资的动态流向，外资的动态流向往往具有较高的参考与预测价值。 |
-| 64 | 半年内季节性收益因子（Half-Year Seasonality） | 商品期货 / CTA / 债券 / 利率 | `\text{Kernel regression estimate:} \hat{s}(t) = \frac{\sum_{j=1}^{T} \kappa_b(x_k(j) - x_k(t)) s_k(j)}{\sum_{j` | 该因子捕捉不同市场在特定日期的季节性效应，特别是在能源和农业市场，通过核回归模型估计半年内日的响应函数，预期在特定日期获得正向收益。 |
-| 65 | 单位成交量冲击收益因子 | 通用 / 跨资产 | `\frac{\Delta p_{1,t}}{v_{1,t}+\epsilon_{1}}` | 单位成交量冲击收益因子能够将来源文档中的价格、成交量、稳定项信息转化为可回测信号。 |
-| 66 | 反弹动量因子 | A股 / 股票 | `\text{反弹动量} = \frac{\text{当日收盘价} - \text{前20日最低价}}{\text{前20日最高价} - \text{前20日最低价}}` | 反弹动量因子捕捉底部反弹日的市场信号，预期在底部反弹日之后，个股的反弹动量将呈现正向收益特征。 |
-| 67 | 吸收率（Absorption Ratio） | A股 / 股票 | `\frac{\sum_{i=1}^{K} \sigma_{Ei}^2}{\sum_{j=1}^{N} \sigma_{Aj}^2}` | 吸收率（Absorption Ratio，AR）通过主成分分析刻画市场系统性风险集中度，反映行业之间风险共振的程度。高吸收率提示市场脆弱性上升，低吸收率则意味着风险来源相对分散。 |
-| 68 | 周度短期反转策略（WSTR） | A股 / 股票 | `- (P_t/P_{t-5} - 1)` | The WSTR signal captures the tendency of stocks to reverse their recent price trends over… |
-| 69 | 均值回复Q值因子 | 通用 / 跨资产 | `-\min_a Q_t(s_{t,a})_{47}` | 均值回复Q值因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 70 | 复合ETF因子 | A股 / 股票 / ETF / 基金 | `CompositeFactor_{i,t} = rank(EOC_{i,t}) + rank^{-1}(FF_{i,t}) + rank^{-1}(FP_{i,t})` | 该因子捕捉资金流和流动性压力的均值回复特性，预期在资金流出多、流动性压力大的个股上，未来收益表现可能更好。 |
-| 71 | 多头时序注意力权重因子 | A股 / 股票 / 商品期货 / CTA | `\alpha_{t,j}=\operatorname{softmax}_j(q_t^\top k_j/\sqrt{d_k})` | AGA uses multi-head attention to weight temporal features. |
-| 72 | 多档位订单流不平衡因子 | A股 / 股票 / 商品期货 / CTA | `OFI_t^{(n)}=\Delta V^{bid}_{t,n}-\Delta V^{ask}_{t,n}` | Multi-level OFI extends imbalance beyond the best quote. |
-| 73 | 大跳跃成交额占比因子（JLA） | A股 / 股票 / 商品期货 / CTA | `J^{JLA}_{i,t}=\frac{\sum_k A_{i,t,k}\mathbf{1}_{large}}{\sum_k A_{i,t,k}+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验大跳跃成交额占比因子（JLA）对后续收益、波动或流动性状态的解释能力。 |
-| 74 | 大跳跃正负相对值因子（SRLJV） | A股 / 股票 / 商品期货 / CTA | `J^{SRLJV}_{i,t}=\frac{J^{RLJVP}_{i,t}-J^{RLJVN}_{i,t}}{J^{RLJVP}_{i,t}+J^{RLJVN}_{i,t}+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验大跳跃正负相对值因子（SRLJV）对后续收益、波动或流动性状态的解释能力。 |
-| 75 | 大跳跃累计收益因子（JLR） | A股 / 股票 / 商品期货 / CTA | `J^{JLR}_{i,t}=\sum_{k=1}^{n_t}\Delta p^{jump}_{i,t,k}\mathbf{1}_{\|\Delta p\|>q_{0.95}}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验大跳跃累计收益因子（JLR）对后续收益、波动或流动性状态的解释能力。 |
-| 76 | 子采样象限相关性因子 | A股 / 股票 / 商品期货 / CTA | `\hat\rho_{QS}=\frac{1}{S}\sum_{s=1}^{S}\hat\rho_Q^{(s)}` | Subsampling improves efficiency while retaining robustness. |
-| 77 | 宏观高频状态切换因子 | A股 / 股票 | `\Pr(S_t=1\mid X_{1:t})` | 宏观高频状态切换因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 78 | 实现效用因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{RU}_t=\mathbb E_t[R_{t+1}]-\frac{\gamma}{2}\operatorname{Var}_t(R_{t+1})` | Utility-based evaluation gauges economic value of volatility forecasts. |
-| 79 | 实现波动率因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{RV}_{i,t}^{(h)}=\sqrt{\sum_{j=1}^{M}r_{i,t,j}^2}` | Realized volatility proxies latent integrated volatility. |
-| 80 | 实现贝塔因子 | A股 / 股票 / 商品期货 / CTA | `\hat\beta_t=\frac{\widehat{\operatorname{Cov}}_t(R_{i,R,m})}{\widehat{\operatorname{Var}}_t(R_m)}` | Intraday market beta decomposes into correlation and relative volatility. |
-| 81 | 小跳跃成交额占比因子（JSA） | A股 / 股票 / 商品期货 / CTA | `J^{JSA}_{i,t}=\frac{\sum_k A_{i,t,k}\mathbf{1}_{small}}{\sum_k A_{i,t,k}+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验小跳跃成交额占比因子（JSA）对后续收益、波动或流动性状态的解释能力。 |
-| 82 | 尾盘收结溢价因子 | 商品期货 / CTA | `\begin{cases} S = \tanh\left(\frac{\text{EMA}_{10}(\text{CVS})}{\sigma_{60}(\text{CVS})}\right) \\ L = \frac{\` | 尾盘价格相对于日内均价的偏离度可以反映市场参与者在尾盘阶段的行为偏差，预期在尾盘阶段价格异动较大的品种上表现较好。 |
-| 83 | 局部实现波动率自适应因子 | A股 / 股票 / 商品期货 / CTA | `\sigma_t=\sqrt{\frac{1}{w-1}\sum_{i=0}^{w-1}(x_{t-i}-\bar{x}_t)^2}` | Local volatility is an adaptation signal for granularity. |
-| 84 | 局部日内因子：成交量修正动量因子 | A股 / 股票 | `Intraday_part1 = mean(𝑟1', 𝑟6', 𝑟2', 𝑟3', 𝑟4') Intraday_part2 = mean(𝑟5', 𝑟14', 𝑟11', 𝑟12', 𝑟7', 𝑟8') Intraday` | 日内换手率较高的局部日内因子具有更强的选股能力，因为高换手率下的日内收益更可能受到成交量的确认和增强。 |
-| 85 | 局部隔夜因子 | A股 / 股票 | `第一步：\text{提取每只股票过去20个交易日的隔夜收益} \{\gamma_t\}_{t=1}^{20} \text{和隔夜换手率} \{V_t\}_{t=1}^{20}. 第二步：\text{将隔夜收益} \{\g` | 隔夜换手率较高的股票隔夜收益较高，表明隔夜信息的提前泄露较少，知情交易者的占比相对较高，对应的局部因子表现为动量。 |
-| 86 | 布林带 | A股 / 股票 / ETF / 基金 | `\text{布林带中间线} = \text{MA}(\text{收盘价}, n) \\ \text{布林带上轨} = \text{MA}(\text{收盘价}, n) + k \cdot \sigma(\text{收盘价` | 布林带通过计算股价的标准差来衡量价格趋势的强度，当股价远离布林带的中间线时，表明趋势较强；当股价靠近中间线时，表明趋势较弱。 |
-| 87 | 年内季节性收益因子（Day-of-Year） | A股 / 股票 / 商品期货 / CTA | `\text{sk}(t) = \sum_{j=1}^{T} \frac{\kappa_b(x_k(j) - x_k(t))}{\sum_{i=1}^{T} \kappa_b(x_k(i) - x_k(t))} \cdot` | 年内日季节性因子通过核回归模型估计其响应函数，捕捉不同资产类别在特定日期的季节性收益模式 |
-| 88 | 库存比风险特征因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{IR}_t=\frac{I_t}{I^{max}}` | Inventory risk is included in the market-making reward design. |
-| 89 | 开盘至10点15收益 | A股 / 股票 / ETF / 基金 | `R_{\text{开盘至10点15}} = P_{\text{10点15}} - P_{\text{开盘}}` | 开盘至10点15的收益能够有效预测日内剩余时间的价格走向，当开盘收益为正时，日内剩余时间价格通常会上涨；当开盘收益为负时，日内剩余时间价格通常会下跌。 |
-| 90 | 强平成交强度因子 | A股 / 股票 / 商品期货 / CTA | `P^{liqint}_t=\frac{L^{long}_t+L^{short}_t}{DollarVolume_t+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验强平成交强度因子对后续收益、波动或流动性状态的解释能力。 |
-| 91 | 微观结构与量价研究指标（KeyPeriod_amount_low50pct） | 通用 / 跨资产 | `A_t = a_t\mathbf{1}(a_t\le q_{0.50}(a))` | 重点时段成交金额处于日内后50%分位的成交金额因子。 |
-| 92 | 微观结构与量价研究指标（KeyPeriod_amount_top30pct） | 通用 / 跨资产 | `A_t = a_t\mathbf{1}(a_t\ge q_{0.70}(a))` | 重点时段成交金额处于日内前30%分位的成交金额因子。 |
-| 93 | 微观结构与量价研究指标（KeyPeriod_price_high5pct） | 通用 / 跨资产 | `P_t = p_t\mathbf{1}(p_t\ge q_{0.95}(p))` | 重点时段价格位于当日最高5%分位的价格因子。 |
-| 94 | 微观结构与量价研究指标（KeyPeriod_price_low5pct） | 通用 / 跨资产 | `P_t = p_t\mathbf{1}(p_t\le q_{0.05}(p))` | 重点时段价格位于当日最低5%分位的价格因子。 |
-| 95 | 微观结构与量价研究指标（KeyPeriod_ret_high5pct） | 通用 / 跨资产 | `R_t = r_t\mathbf{1}(r_t\ge q_{0.95})` | 重点时段处于日内收益最高5%分位的收益因子。 |
-| 96 | 微观结构与量价研究指标（KeyPeriod_ret_low5pct） | 通用 / 跨资产 | `R_t = r_t\mathbf{1}(r_t\le q_{0.05})` | 重点时段处于日内收益最低5%分位的收益因子。 |
-| 97 | 微观结构与量价研究指标（KeyPeriod_ret_zero） | 通用 / 跨资产 | `R_t = \mathbf{1}(r_t = 0)` | 重点时段收益为零的横盘状态指标，统计逐笔数据聚合到重点分钟后的零收益占比。 |
-| 98 | 微观结构与量价研究指标（KeyPeriod_sync_low50pct） | 通用 / 跨资产 | `S_t = s_t\mathbf{1}(s_t\le q_{0.50}(s))` | 重点时段量价协同得分处于低分位的背离因子。 |
-| 99 | 成交后短期标记收益因子 | A股 / 股票 / 商品期货 / CTA | `L^{markout}_t=E[r_{t\to t+H}\mid fill_t]` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验成交后短期标记收益因子对后续收益、波动或流动性状态的解释能力。 |
-| 100 | 成交量不平衡率因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{VIR}_t=\frac{V^{buy}_t-V^{sell}_t}{V^{buy}_t+V^{sell}_t}` | Volume imbalance rate predicts future returns from active buy/sell volume. |
-| 101 | 成交量共性预测因子 | A股 / 股票 / 商品期货 / CTA | `V_{i,t+h}=\alpha_i+\beta_iV_{M,t+h}+\gamma^\top u_{i,t}+\varepsilon_{i,t+h}` | Cross-sectional commonality is used to forecast stock volume. |
-| 102 | 成交量分析 | 商品期货 / CTA / 债券 / 利率 | `\text{成交量分析} = \begin{cases} \text{活跃}, & \text{短期平均成交量} > \text{长期平均成交量} \\ \text{平稳}, & \text{短期平均成交量} \leq ` | 成交量分析因子捕捉市场交易活跃程度的变化，当短期成交量高于长期成交量时，预期标的在日度周期呈正向收益特征。 |
-| 103 | 成交量推进强度因子（Volume Propulsion） | A股 / 股票 | `\text{Signed candle thrust} = \frac{C_t - O_t}{H_t - L_t} \quad \text{where} \quad H_t - L_t \neq 0 \text{Rela` | 当资产的成交量相对于基准变动时，预期标的在日度周期呈正向收益特征。 |
-| 104 | 技术形态健康得分 | A股 / 股票 | `得分 = \frac{MACD_{柱状图} + DIF_{线} + RSI}{3}` | 当技术形态健康得分越过恢复线时，表明市场健康状况良好，短期与中期趋势转多。 |
-| 105 | 技术规则累计收益因子 | 通用 / 跨资产 | `\prod_{t=1}^{T}(1+r_t s_t)-1_{49}` | 技术规则累计收益因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 106 | 技术规则胜率因子 | 通用 / 跨资产 | `\frac{1}{T}\sum_{t=1}^{T}\mathbf{1}(r_ts_t>0)_{50}` | 技术规则胜率因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 107 | 投机波动因子 | 通用 / 跨资产 | `SpecVol_t = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(r_i-\bar r)^2}` | 用分钟收益标准差度量短期投机热度和不稳定性。 |
-| 108 | 投资者类型分层端到端因子 | 通用 / 跨资产 | `\text{C}_{tb}(p) = \text{BuyTurn}_{tb} \cdot \text{D}_{tb}(p) + \text{SellTurn}_{tb} \cdot \text{C}_{tb}(p) - ` | 不同投资者类型的持仓成本和交易行为差异导致市场参与者在不同成本区间上的存量持仓结构存在异质性，通过端到端建模可以捕捉这些差异带来的非线性Alpha信息。 |
-| 109 | 操纵状态切换因子 | 通用 / 跨资产 | `\frac{Pr(M_t=1)}{Pr(M_t=0)+1}_{60}` | 操纵状态切换因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 110 | 收益创新波动率因子 | A股 / 股票 / 商品期货 / CTA | `\omega_r=\sqrt{\operatorname{Var}(\varepsilon^r_t)}` | Return innovation volatility is reported as a structural SVAR parameter. |
-| 111 | 新流入筹码盈利比例 | A股 / 股票 | `\text{inflow\_profit\_ratio} = \frac{\sum_{i} \mathbb{I}(\text{cost}_i \leq \text{close})}{\sum_{i} \text{volu` | 新流入筹码盈利比例因子捕捉了投资者在不同成本区间上的持仓结构差异，反映了近期交易资金的盈亏状态和交易摩擦。 |
-| 112 | 日内周期成交量占比因子 | A股 / 股票 / 商品期货 / CTA | `s_{t,j}=\frac{V_{t,j}}{\sum_{k=1}^{J}V_{t,k}}` | CMEM periodic component captures the intraday U/J-shaped profile. |
-| 113 | 日内换手率因子 | A股 / 股票 | `P_i = \sum_{j=1}^{20} \text{日内收益}_j \cdot \mathbb{I}(\text{日内换手率}_j \in \text{第}i\text{组})` | 高换手率下的日内收益反转信号更强，高换手率端的日内收益反转效应更显著。 |
-| 114 | 日内波动率共性因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{RV}_{i,t}^{(h)}=\alpha_i+\beta_i\mathrm{RV}_{M,t}^{(h)}+u_{i,t}` | Commonality is estimated by regressing stock RV on market RV. |
-| 115 | 日内相关性变化因子 | A股 / 股票 / 商品期货 / CTA | `\Delta\rho_{i,t}=\rho_{i,t}^{close}-\rho_{i,t}^{open}` | Differences in intraday correlation changes drive beta variation across stocks. |
-| 116 | 时序动量 | A股 / 股票 / 商品期货 / CTA | `\frac{1}{h} \sum_{s=1}^{h} \delta_{t-s}` | 时序动量因子捕捉长期趋势中的惯性，当市场处于趋势状态且趋势信噪比较高时，该因子能够有效识别趋势信号。 |
-| 117 | 最佳报价订单流不平衡因子 | A股 / 股票 / 商品期货 / CTA | `f_t=\sum_{e\in t}\left( e^{bid}_e-e^{ask}_e\right)` | OFI is constructed from one-second BBO data. |
-| 118 | 最佳档订单流不平衡因子 | A股 / 股票 / 商品期货 / CTA | `OFI_t^{best}=\Delta V^{bid}_{t,1}-\Delta V^{ask}_{t,1}` | Best-level order-flow imbalance is an additional intraday volume predictor. |
-| 119 | 期权成交量突增因子 | 股指期货 / 期权 | `\frac{V_t-\bar V_{30,t}}{\bar V_{30,t}}_{58}` | 期权成交量突增因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 120 | 期权逐分钟价格速度因子 | 股指期货 / 期权 | `\frac{P_t-P_{t-1}}{\Delta t}_{57}` | 期权逐分钟价格速度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 121 | 期货价差 | 商品期货 / CTA | `期货价差 = 期货价格 - 现货价格` | 期货价差因子捕捉了市场参与者对未来价格预期的分歧，当期货价格高于现货价格时，预期标的在日度周期呈正向收益特征。 |
-| 122 | 期货升贴水数据 | 商品期货 / CTA | `升贴水 = 现货价格 - 期货价格` | 期货升贴水数据反映了期货品种相对于现货市场的价格偏离程度，当现货价格高于期货价格时，期货价格存在被低估的可能，反之则存在被高估的可能。 |
-| 123 | 期货基差 | A股 / 股票 / 商品期货 / CTA | `F_t = F_{\text{期货合约价格},t} - F_{\text{现货价格},t}` | 期货基差的变化反映了市场对未来风险的定价，当期货价格相对于现货价格出现较大偏离时，往往预示着市场风险偏好的变化。 |
-| 124 | 期货流动性恢复速度因子 | 商品期货 / CTA | `\frac{\tau_{20,t}^{-1}}{1+\Delta s_{20,t}/(s_{20,t}+\epsilon_{20})}` | 期货流动性恢复速度因子能够将来源文档中的恢复时长、价差变化、基准价差、平滑项信息转化为可回测信号。 |
-| 125 | 机构散户筹码成本差 | A股 / 股票 | `\text{机构筹码成本} - \text{散户筹码成本}` | 当机构持有筹码的平均成本高于散户时，说明机构相较散户在更高价格区间完成建仓，表明机构投资者可能在市场调整后重新配置，预示着未来股价可能上涨。 |
-| 126 | 极端价格加速因子 | 通用 / 跨资产 | `Accel_t = r_t-r_{t-1}` | 相邻分钟收益差刻画股价极端加速现象。 |
-| 127 | 标准化展期收益因子 | 商品期货 / CTA | `z_{carry,t} = \tanh \left( \text{clip} \left( \text{EMA}_{5}(RY_t) \right) \right) \\ z_{trend,t} = \tanh \lef` | 标准化展期收益因子通过标准化和多层过滤处理，提高展期收益因子的稳健性，捕捉商品期货中的展期收益信号。 |
-| 128 | 正向大跳跃方差因子（RLJVP） | A股 / 股票 / 商品期货 / CTA | `J^{RLJVP}_{i,t}=\sum_{k=1}^{n_t}(\Delta p^{jump}_{i,t,k})^2\mathbf{1}_{\Delta p>q_{0.95}}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验正向大跳跃方差因子（RLJVP）对后续收益、波动或流动性状态的解释能力。 |
-| 129 | 正向跳跃累计收益因子（JPR） | A股 / 股票 / 商品期货 / CTA | `J^{JPR}_{i,t}=\sum_{k=1}^{n_t}\max(\Delta p^{jump}_{i,t,k},0)` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验正向跳跃累计收益因子（JPR）对后续收益、波动或流动性状态的解释能力。 |
-| 130 | 正收益贡献头部占比 | A股 / 股票 | `\sum_{k \in Top} c^+_{k,t} / \sum_k c^+_{k,t}` | 当市场上涨依赖于极少数行业时，正收益贡献头部占比将较高，表明市场难以通过截面因子获得超额收益。 |
-| 131 | 残差成交量波动率因子 | A股 / 股票 | `\text{残差成交量波动率} = \frac{\sum_{i=1}^{20} \left\| \text{收益率}_i \right\| / \text{成交额}_i}{20}` | 高频交易中的成交量波动率能够捕捉到市场中的流动性变化和交易行为特征，进而预测未来收益。 |
-| 132 | 残差振幅波动率因子 | A股 / 股票 | `\text{残差振幅波动率} = \frac{\sum_{i=1}^{20} \|R_i\|}{\sum_{i=1}^{20} V_i} \quad \text{其中} \quad R_i \text{为第} i \te` | 高频交易中的价格振幅波动与未来收益存在显著相关性。 |
-| 133 | 每日下午3点到收盘的收益率 | A股 / 股票 / 海外股票 / 期货 | `LH_{i,t} = (P_{i,t}^{16:00} - P_{i,t}^{15:00}) / P_{i,t}^{15:00} \quad \text{where} \quad P_{i,t}^{15:00} \tex` | 每日从下午3点到收盘的收益率捕捉到了市场在特定时间段内的反转效应。该效应在2016年至2019年期间显著，但自2020年起反转效应减弱。 |
-| 134 | 永续合约标记价基差偏离因子 | A股 / 股票 / 商品期货 / CTA | `P^{mark}_t=\frac{P^{mark}_t-P^{index}_t}{P^{index}_t+\epsilon}` | 该永续合约从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验永续合约标记价基差偏离因子对后续收益、波动或流动性状态的解释能力。 |
-| 135 | 波动状态切换因子 | 商品期货 / CTA | `\text{状态权重} = \frac{\text{短期波动率}}{\text{中期波动率}} \quad \text{短期波动偏低时侧重展期收益分支，波动抬升时则逐步切换至波动调整20日动量} \times \text` | 在不同波动状态下，期限结构与动量信号的适用性存在差异：行情相对平稳时，近远月展期收益通常表现较稳健；而当波动率显著放大时，顺应价格趋势并结合同合约持仓变化往往更具参考意义。 |
-| 136 | 流动性压力因子 | A股 / 股票 / ETF / 基金 | `\frac{\sum_{f} w_{i,f,t} * Flow_{f,t}}{MA20(Amount_{i,t})}` | ETF资金流入对不同流动性水平的股票产生不同的冲击程度，流动性压力大的个股未来收益率较低。 |
-| 137 | 滞后订单流分量因子 | 通用 / 跨资产 | `OI_t^{lag}=\sum_{k=1}^{12}\phi_kOI_{t-k}` | 滞后订单流分量因子通过公式刻画The Quarter-Hour Effect: Periodic Algorithmic Trading and Return Predictab… |
-| 138 | 物理势阱振荡器因子（Oscillator Well） | A股 / 股票 | `At = \frac{d}{d t} \text{Cov}_N(r_i^{u-1}) \quad \text{and} \quad \Delta A_t = A_t - A_{t-q} \quad \text{and} ` | 该因子捕捉市场中的加速、相对反弹、临界减缓、共识和成交量推动现象，通过波动率比值和趋势方向性定义交易信号。 |
-| 139 | 皮尔逊相关系数 | 商品期货 / CTA | `\text{相关系数} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2} \cd` | 当席位净持仓与品种价格之间存在显著的正相关性时，预期标的在日度周期内呈正向收益特征。 |
-| 140 | 相对波动率因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{RVratio}_{i,t}=\frac{\sqrt{\mathrm{RV}_{i,t}}}{\sqrt{\mathrm{RV}_{m,t}}}` | Relative volatility is used to explain beta dynamics. |
-| 141 | 瞬时价格冲击因子 | A股 / 股票 / 商品期货 / CTA | `I_{rf}(0)=\mathrm{IRF}_{rf}(0)` | Instantaneous impact is defined by the impulse response at zero horizon. |
-| 142 | 短端DAR（Short DAR） | A股 / 股票 | `\text{DAR}_t^{short} = \frac{\text{AR}_t^{short} - \text{AR}_t^{base}}{\sigma_t}` | 当吸收率的短期状态高于其历史基准状态时，说明行业间风险共振增强，系统性风险集中度上升；反之，当吸收率的短期状态低于其历史基准状态时，说明行业间风险共振减弱，系统性风险集中度下降。 |
-| 143 | 突破动量因子 | A股 / 股票 | `\text{突破动量} = \frac{\text{收盘价} - \text{三角形突破日的开盘价}}{\text{三角形突破日的开盘价}}` | 突破动量因子捕捉市场在三角突破日释放的信号，通过计算个股的突破动量来预测未来一段时间内的投资收益。 |
-| 144 | 简单移动平均线（SMA） | 债券 / 利率 | `\sum_{i=1}^{n} P_i / n` | 当市场趋势稳定时，简单移动平均线（SMA）预期在每日价格中呈正收益特征。 |
-| 145 | 累计收益上界距离因子 | 通用 / 跨资产 | `\frac{R_{max}-R_T}{R_{max}}_{51}` | 累计收益上界距离因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 146 | 网络信息传递速度因子 | 通用 / 跨资产 | `\frac{d_{ij,t}}{\Delta t}_{44}` | 网络信息传递速度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 147 | 聚集区间均值偏离因子 | A股 / 股票 / 商品期货 / CTA | `J^{dev}_{i,t}=\bar j_{cluster,t}-\bar j_{day,t}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验聚集区间均值偏离因子对后续收益、波动或流动性状态的解释能力。 |
-| 148 | 聪明交易成交额权重因子 | 通用 / 跨资产 | `\sum_{j=1}^{n_2} w_{2,j,t}\frac{a_{2,j,t}}{A_{2,t}}` | 聪明交易成交额权重因子能够将来源文档中的样本权重、成交额、总成交额信息转化为可回测信号。 |
-| 149 | 聪明价格冲击因子 | A股 / 股票 | `Q = \frac{R_t^+ - R_t^-}{V_t^+ + V_t^-}` | 聪明价格冲击因子捕捉信息驱动型价格变化，高聪明度时刻前后收益差较大的时刻表明信息优势方的主动介入。 |
-| 150 | 聪明分钟因子 | 通用 / 跨资产 | `F = \frac{\|P_t - P_{t-1}\|}{\sqrt{V_t}}` | 成交量特别大的分钟内价格变化可能包含更强的短期价格冲击，对之后的反转可能会更加明显。 |
-| 151 | 聪明度指标S | A股 / 股票 | `\|𝑅𝑡\|/(𝑉𝑡^0.25)` | 聪明钱交易往往呈现单笔订单数量更大、订单报价更为激进的基本特征，通过构造聪明度指标S，可以识别出具有信息优势的交易行为。 |
-| 152 | 聪明钱成交量衰减因子 | 通用 / 跨资产 | `Q = \begin{cases} 1 & \text{如果在高} S_t \text{样本中，后成交量相对前序显著萎缩} \\ 0 & \text{否则} \end{cases}` | 聪明钱成交量衰减因子捕捉高聪明度时刻后成交量显著萎缩的时刻，识别信息优势方的定向交易行为。 |
-| 153 | 自适应粒度门控因子 | A股 / 股票 / 商品期货 / CTA | `g_t=\sigma(W_g[\sigma_t,\lambda_t]^\top+b_g)` | Gating fuses multi-resolution representations using local market conditions. |
-| 154 | 行业主买资金占比因子 | 通用 / 跨资产 | `\frac{B_{9,t}^{industry}}{B_{9,t}^{industry}+S_{9,t}^{industry}+\epsilon_{9}}` | 行业主买资金占比因子能够将来源文档中的行业主买额、行业主卖额、平滑项信息转化为可回测信号。 |
-| 155 | 行业情绪波动因子 | A股 / 股票 | `\Delta E_t=E_t-E_{t-1}` | 行业情绪波动因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 156 | 行业成交额集中度 | A股 / 股票 | `\text{HHIt} = \left( \sum_{k} s_{k,t}^2 - \frac{1}{K_t} \right) / \left( 1 - \frac{1}{K_t} \right)` | 行业成交额集中度高的市场状态通常意味着资金集中在少数行业或主题上，导致因子的有效性降低。当市场资金集中在少数行业时，因子从广泛截面差异中获取信息的空间被压缩，导致因子的有效性下降。 |
-| 157 | 行业波动率相对差因子 | A股 / 股票 | `\sigma^{\mathrm{up}}_t-\sigma^{\mathrm{down}}_t` | 行业波动率相对差因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 158 | 行业相对交易换手率 | A股 / 股票 | `\text{RT} = \frac{\text{Turnover}_i - \text{median(Turnover)}}{\text{median(Turnover)}} \quad \text{for each s` | 行业相对交易换手率（IRT）在高交易集中度的行业中表现出显著的负相关性，当行业相对换手率位于历史高位时，往往意味着多空分歧达到顶峰，筹码加速在不同投资者之间进行交换，上涨动力趋于… |
-| 159 | 行业相对交易集中度 | A股 / 股票 | `\frac{\sum_{i \in I} RTV_i(t)}{\sum_{i \in M} RTV_i(t)}` | 行业相对交易集中度（RITC）较高的行业面临较大的调整风险，而较低的行业配置性价比较高。 |
-| 160 | 行业相对扩散指数 | A股 / 股票 | `\text{行业相对扩散指数} = \sum_{i \in I} \text{sgn}(\text{CER}_{i,t}) \times \text{Total Value}_{i,t} \times \text{Wei` | 行业相对扩散指数能够捕捉行业交易情绪的真实边际变化，通过统计行业内阶段性战胜市场平均水平的股票总市值占比来反映行业交易情绪的边际变化。 |
-| 161 | 行业资金流五分钟加速度因子 | 通用 / 跨资产 | `\left(F_{10,t}^{5m}-F_{10,t-1}^{5m}\right)-\left(F_{10,t-1}^{5m}-F_{10,t-2}^{5m}\right)` | 行业资金流五分钟加速度因子能够将来源文档中的当前流量、上一流量、前二流量信息转化为可回测信号。 |
-| 162 | 行业资金流横截面分位因子 | 通用 / 跨资产 | `\frac{\operatorname{rank}_{11}(F_{11,t})-1}{N_{11,t}-1}` | 行业资金流横截面分位因子能够将来源文档中的行业排名、行业数、行业流量信息转化为可回测信号。 |
-| 163 | 订单不平衡因子 | 通用 / 跨资产 | `OI_t=OF_t/\sum_{k\in t}V_k\in[-1,1]` | 订单不平衡因子通过公式刻画The Quarter-Hour Effect: Periodic Algorithmic Trading and Return Predictabil… |
-| 164 | 订单价格距离不平衡因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{OID}_t=\frac{\sum_{l=1}^{L}(d^{ask}_{t,l}-d^{bid}_{t,l})}{\sum_{l=1}^{L}(d^{ask}_{t,l}+d^{bid}_{t,l})}` | Multi-level order price distance imbalance predicts future returns. |
-| 165 | 订单平均数量不平衡因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{OIQ}_t=\frac{\sum_{l=1}^{L}(q^{bid}_{t,l}-q^{ask}_{t,l})}{\sum_{l=1}^{L}(q^{bid}_{t,l}+q^{ask}_{t,l})}` | Order-average quantity imbalance summarizes book shape. |
-| 166 | 订单流创新波动率因子 | A股 / 股票 / 商品期货 / CTA | `\omega_f=\sqrt{\operatorname{Var}(\varepsilon^f_t)}` | Flow innovation volatility is reported for order-flow shocks. |
-| 167 | 象限相关性因子 | A股 / 股票 / 商品期货 / CTA | `\hat\rho_Q=\frac{1}{n}\sum_{j=1}^{n}\operatorname{sign}((x_j-\tilde x)(y_j-\tilde y))` | Quadrant estimator uses sign concordance and is robust to volatility dynamics. |
-| 168 | 负向跳跃方差因子（RJVN） | A股 / 股票 / 商品期货 / CTA | `J^{RJVN}_{i,t}=\sum_{k=1}^{n_t}(\min(\Delta p^{jump}_{i,t,k},0))^2` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验负向跳跃方差因子（RJVN）对后续收益、波动或流动性状态的解释能力。 |
-| 169 | 负向跳跃累计收益因子（JNR） | A股 / 股票 / 商品期货 / CTA | `J^{JNR}_{i,t}=\sum_{k=1}^{n_t}\min(\Delta p^{jump}_{i,t,k},0)` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验负向跳跃累计收益因子（JNR）对后续收益、波动或流动性状态的解释能力。 |
-| 170 | 趋势信噪比(TSI)量化趋势的可交易性 | A股 / 股票 / 商品期货 / CTA | `\text{TSI} = \frac{\text{长期趋势强度}}{\text{背景噪声水平}}` | 当长期趋势强度显著大于背景噪声时，趋势信号处于可探测区间，适合执行趋势策略。 |
-| 171 | 跨资产共同冲击残差因子 | A股 / 股票 / 商品期货 / CTA | `L^{shock}_t=\widehat{Cov}^{realized}_t-\widehat{Cov}^{Hawkes,idio}_t` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验跨资产共同冲击残差因子对后续收益、波动或流动性状态的解释能力。 |
-| 172 | 跳空动量因子 | A股 / 股票 | `\text{跳空动量} = \frac{\text{高开跳空日收盘价} - \text{前一日收盘价}}{\text{前一日收盘价}}` | 高开跳空日的市场信号能够有效预测个股未来一段时间内的投资收益。 |
-| 173 | 跳跃偏度因子（Jump Skew） | A股 / 股票 / 商品期货 / CTA | `J^{skew}_{i,t}=\frac{n_t^{-1}\sum_k(\Delta p^{jump}_{k}-\bar j_t)^3}{(n_t^{-1}\sum_k(\Delta p^{jump}_{k}-\bar ` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验跳跃偏度因子（Jump Skew）对后续收益、波动或流动性状态的解释能力。 |
-| 174 | 跳跃峰度因子（Jump Kurtosis） | A股 / 股票 / 商品期货 / CTA | `J^{kurt}_{i,t}=\frac{n_t^{-1}\sum_k(\Delta p^{jump}_{k}-\bar j_t)^4}{(n_t^{-1}\sum_k(\Delta p^{jump}_{k}-\bar ` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验跳跃峰度因子（Jump Kurtosis）对后续收益、波动或流动性状态的解释能… |
-| 175 | 跳跃总方差因子（RJV） | A股 / 股票 / 商品期货 / CTA | `J^{RJV}_{i,t}=\sum_{k=1}^{n_t}(\Delta p^{jump}_{i,t,k})^2` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验跳跃总方差因子（RJV）对后续收益、波动或流动性状态的解释能力。 |
-| 176 | 跳跃方差偏向因子（SJ） | A股 / 股票 / 商品期货 / CTA | `J^{SJ}_{i,t}=\frac{J^{pos}_{i,t}-J^{neg}_{i,t}}{J^{abs}_{i,t}+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验跳跃方差偏向因子（SJ）对后续收益、波动或流动性状态的解释能力。 |
-| 177 | 跳跃波动率相对值因子（SRJV） | A股 / 股票 / 商品期货 / CTA | `J^{SRJV}_{i,t}=\frac{\sqrt{J^{pos}_{i,t}}-\sqrt{J^{neg}_{i,t}}}{\sqrt{J^{pos}_{i,t}}+\sqrt{J^{neg}_{i,t}}+\eps` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验跳跃波动率相对值因子（SRJV）对后续收益、波动或流动性状态的解释能力。 |
-| 178 | 跳跃累计净值因子（JR） | A股 / 股票 / 商品期货 / CTA | `J^{JR}_{i,t}=\sum_{k=1}^{n_t}\Delta p^{jump}_{i,t,k}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验跳跃累计净值因子（JR）对后续收益、波动或流动性状态的解释能力。 |
-| 179 | 量价空间欧氏距离因子 | A股 / 股票 | `\text{Euc\_Dist} = \sqrt{(num_trades - \text{mean}(num_trades))^2 + (amount - \text{mean}(amount))^2}` | 当成交笔数与成交金额/成交总量之间产生巨大的欧氏距离时，意味着流动性结构出现极端背离，因子能够敏锐捕捉这种流动性结构断裂的信息。 |
-| 180 | 量价资金共振因子 | A股 / 股票 | `\operatorname{sign}(r_t)\operatorname{sign}(\Delta\ln V_t)` | 量价资金共振因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 181 | 量价预测残差因子 | A股 / 股票 | `R_t-\hat\beta_t R^{\mathrm{mkt}}_t` | 量价预测残差因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 182 | 长期价格冲击因子 | A股 / 股票 / 商品期货 / CTA | `I_{rf}(\infty)=\sum_{h=0}^{\infty}\mathrm{IRF}_{rf}(h)` | Long-run impact aggregates impulse responses. |
-| 183 | 长端DAR（Long DAR） | A股 / 股票 | `\text{Long DAR} = \frac{\text{AR}_t^{\text{short}} - \text{AR}_t^{\text{base}}}{\sigma_t}` | 当吸收率高于中长期风险中枢时，说明行业收益率的波动越来越多地由少数共同因子解释，市场从“分化交易”转向“共振交易”，系统性风险集中度上升；反之，当吸收率低于中长期风险中枢时，说明… |
-| 184 | 隔夜换手率因子 | A股 / 股票 | `NEW_Overnight = \frac{Overnight_part1 - \text{mean}(Overnight_part1)}{\text{std}(Overnight_part1)} + \frac{Ove` | 隔夜换手率较高的股票隔夜收益表现为动量，而隔夜换手率较低的股票隔夜收益表现为反转。 |
-| 185 | 隔夜日间相关性前50与后50相减因子 | A股 / 股票 | `\text{corr}_{\text{top50}} - \text{corr}_{\text{bottom50}} = \frac{1}{50} \sum_{i=1}^{50} \text{Corr}(r_{i,t-1` | 隔夜收益和日间收益的相关性较高的股票可能在隔夜信息效应中表现更优，而相关性较低的股票可能在隔夜信息效应中表现较差 |
-| 186 | 隔夜日间相关性前50只股票因子 | A股 / 股票 | `\text{corr}_{i,t} = \frac{\sum_{t=1}^{T} (r_{i,t} - \bar{r}_{i}) (r_{i,t+1} - \bar{r}_{i+1})}{\sqrt{\sum_{t=1}` | 隔夜收益和日间收益的相关性较高的股票，其隔夜信息对日间交易的影响较大。 |
-| 187 | 隔夜日间相关性后50只股票因子 | A股 / 股票 | `\text{相关性均值} = \frac{1}{N} \sum_{i=1}^{N} \text{隔夜收益}_i \cdot \text{日间收益}_i` | 隔夜收益和日间收益的相关性较低的股票，其隔夜收益和日间收益之间存在反转效应，即隔夜收益较低的股票在日间收益中表现较好。 |
-| 188 | 隔夜日间相关性绝对值因子 | A股 / 股票 | `\text{corr}_{ij} = \left\| \frac{\sum_{t=1}^{T} (r_{i,t} - \bar{r}_i)(r_{j,t+1} - \bar{r}_j)}{\sqrt{\sum_{t=1}` | 隔夜收益和日间收益的相关性可以捕捉股票间的关联特征，通过构建领先群组和滞后群组，可以识别隔夜信息效应。 |
-| 189 | 隔夜跳空标准化因子 | 通用 / 跨资产 | `\frac{O_t-C_{prev}}{\sigma_{overnight}}_{34}` | 隔夜跳空标准化因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 190 | 顶部切换日的切换动量 | A股 / 股票 | `\text{切换动量} = \frac{\text{顶部切换日后的收益}}{\text{顶部切换日前的收益}}` | 顶部切换日的切换动量因子捕捉市场顶部切换日的信号，预期在顶部切换日之后，个股的切换动量将影响其未来一段时间内的收益表现。 |
-| 191 | 首柱成交量基线偏离因子 | 通用 / 跨资产 | `\frac{V_{first,t}-\bar V_{first}}{\bar V_{first}}_{35}` | 首柱成交量基线偏离因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 192 | 高成交量节点 | 通用 / 跨资产 | `HVN = \begin{cases} \text{交易量最大的价格水平} & \text{交易量最大的价格水平} \\ \text{交易量较小的价格水平} & \text{交易量较小的价格水平} \end{cases}` | 高成交量节点（HVN）代表买卖双方认为的公平价值，未来可能成为支撑或阻力。 |
-| 193 | 高波动区间 | A股 / 股票 | `高波动区间因子通过识别价格路径中的高波动区间来预测股票的未来收益。该因子通过识别特定的几何特征，如孤立上升脉冲、持续上升趋势、晚期突破和高波动区间，来捕捉股票的未来收益特征。这些几何特征反映了市场的波动性和趋势性，从而影` | 高波动区间因子通过识别价格路径中的高波动区间来预测股票的未来收益。该因子通过识别特定的几何特征，如孤立上升脉冲、持续上升趋势、晚期突破和高波动区间，来捕捉股票的未来收益特征。 |
-| 194 | 高频动量反转差 | 通用 / 跨资产 | `MR_t = Mom_{short,t}-Mom_{long,t}` | 短期与长期分钟动量差，用于识别动量反转。 |
-| 195 | 高频成交密度因子 | A股 / 股票 | `\frac{N_t}{\Delta t}` | 高频成交密度因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 196 | 高频波动率结构因子 | 通用 / 跨资产 | `VR_t = \sigma_{short,t}/\sigma_{long,t}` | 短长窗口高频波动率之比，刻画波动率结构变化。 |
-| 197 | 高频赫斯特持续性因子 | 通用 / 跨资产 | `H_t-0.5_{45}` | 高频赫斯特持续性因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 198 | 高频量价协同 | 通用 / 跨资产 | `PV_t = Corr(r_{1:n},\Delta v_{1:n})` | 窗口内分钟收益与成交量变化的相关系数。 |
+| 1 | 50笔波动率状态 | 商品期货 / CTA | `\mathrm{Vol}_t=\operatorname{std}\left(r_{t-49},r_{t-48},\ldots,r_t\right)` | 最近50笔收益波动率上升意味着逆向选择和库存损益风险增加，做市策略应收窄风险敞口或提高报价补偿；低波动状态下可增加报价参与度，但不直接预测价格方向。 |
+| 2 | 5分钟盘口不平衡 | 商品期货 / CTA | `I^{\mathrm{book}}_{i,t}=\frac{\sum_s\left(V^{\mathrm{bid}}_{i,s}-V^{\mathrm{ask}}_{i,s}\right)}{V_{i,t}}` | 5分钟窗口内买方挂单量持续超过卖方挂单量时，后续标准化收益应偏正，反之偏负；该关系在做市商撤单和盘口深度不足时会显著衰减。 |
+| 3 | Alpha互信息系数 Mutual information coefficient | A股 / 股票 / 商品期货 / CTA | `\mathrm{MIC}_{ij}=\bar{\sigma}(f_i(X),f_j(X))=\mathbb{E}_t\left[\sigma\left(f_i(X_t),f_j(X_t)\right)\right]` | 若两条Alpha在历史截面上的共同变动较弱，则新增其中一条更可能提供独立预测信息，但低相似度本身不能保证组合收益增量。 |
+| 4 | Alpha信息系数 Information coefficient | A股 / 股票 / 商品期货 / CTA | `\sigma(u_t,v_t)=\frac{\sum_{i=1}^{n}(u_{ti}-\bar{u}_t)(v_{ti}-\bar{v}_t)}{\sqrt{\sum_{i=1}^{n}(u_{ti}-\bar{u}_` | 若Alpha值与下一期股票收益在每日截面上稳定同向或反向相关，则其平均IC的符号应在样本外保持，并可支持截面排序交易。 |
+| 5 | Alpha协同评分 Synergy score | A股 / 股票 / 商品期货 / CTA | `S(F)=\sum_{i\in F}IC_i-\eta\sum_{\substack{i,j\in F\\i\ne j}}MIC_{ij}` | 若候选集合既包含高预测力Alpha又避免过度重复，则其下游组合模型应获得更高样本外预测表现，单纯降低因子间相关性并不足够。 |
+| 6 | Alpha组合权重 Alpha combination weights | A股 / 股票 / 商品期货 / CTA | `w_i=\operatorname{softmax}(u)_i=\frac{\exp(u_i)}{\sum_{j\in F}\exp(u_j)},\quad \hat{z}_t=\sum_{i\in F}w_i f_i(` | 若各Alpha的相对预测贡献随市场状态变化，基于组合模型输出的权重应动态偏向有效信号，并改善整体预测而非追求单因子最优。 |
+| 7 | CRIX收益相关性 Return correlation to CRIX | 通用 / 跨资产 | `\rho\left(r,r_{\mathrm{CRIX}}\right)` | 单币种 5 分钟收益与 CRIX 的相关性升高时，市场共振和系统性驱动占主导，个体超额收益空间收窄，相关性下降则更可能出现资产特异性波动。 |
+| 8 | DOM 买卖差 | 海外股票 / 期货 | `\Delta DOM_t=\operatorname{BidSize}_t-\operatorname{AskSize}_t` | 当买方可见深度持续超过卖方时，主动卖单更可能被承接并支持短线价格上行；卖方深度占优则相反，但只有在成交方向与盘口变化同步时才形成可靠方向信号。 |
+| 9 | DOM 流动性地图 | 海外股票 / 期货 | `L(p,t)=\sum_{j\in\mathcal{O}(p,t)} q_j(t)` | 当某价位的可见挂单量持续显著高于邻近价位时，该处短线成交冲击更易被吸收，价格在数个tick内出现停顿或反向波动；撤单快速消失则削弱该效应。 |
+| 10 | DPIN_base_total_std因子 | A股 / 股票 | `DPIN_{base\_total\_std}=\operatorname{std}_{t\in[09{:}30,14{:}57]}\left(DPIN_{base}(t)\right)` | 全天DPIN_base标准差越高，说明反向主动成交在不同5分钟区间间剧烈切换，知情资金冲击更强，个股后续横截面收益与该信号预期正相关。 |
+| 11 | DPIN_big_am_std因子 | A股 / 股票 | `DPIN_{big\_am\_std}=\operatorname{std}\left(\left\{DPIN_{big}(t)\mid t\in[09{:}30,10{:}00]\right\}\right)` | 早盘大成交量切片中的DPIN波动越高，表示知情资金分批或突然介入造成订单流状态剧烈切换，随后价格方向的不确定性与反转风险上升，因子预期为负向。 |
+| 12 | DPIN_small_am_mean因子 | A股 / 股票 | `DPIN_{small\_am\_mean}=\frac{1}{N}\sum_{i=1}^{N}\mathbb{I}\left(V_i\leq\operatorname{median}_{j\in\mathrm{day}` | 早盘低成交量切片中，价格下跌时主买占比或价格上涨时主卖占比越高，越可能反映知情者利用非知情流动性冲击反向建仓，后续收益预期为正。 |
+| 13 | DeepLOB盘口方向概率因子 | A股 / 股票 | `\hat{\mathbf{p}}_{t+\Delta}=\operatorname{softmax}\!\left(\operatorname{LSTM}\!\left(\operatorname{Inception}\` | 盘口多层价格与挂单量的局部空间关系结合跨时点依赖后，能够提取超越手工特征的稳健信息，并对未来价格方向形成可泛化的概率预测。 |
+| 14 | EMA偏离度 EMA deviation | A股 / 股票 / 商品期货 / CTA | `D_t=P_t-EMA_{w,t},\quad EMA_{w,t}=\alpha P_t+(1-\alpha)EMA_{w,t-1},\quad \alpha=\frac{2}{w+1}` | 当价格相对过去w期EMA出现显著正偏离时，短线买压已透支并倾向回落，负偏离则对应反弹概率上升，效应主要存在于数个至数十个采样间隔。 |
+| 15 | Huber稳健预平均价格与波动率签名 | A股 / 股票 / ETF / 基金 | `\mathrm{Signature}_{1\,\mathrm{min}/1\,\mathrm{s}}=\frac{\sqrt{\frac{1}{12}\sum_{d=1}^{12}(RV_{d,60})^2}}{\sqr` | Huber损失得到的预平均价格能削弱极端成交对实现波动率的污染，使不同采样频率下的波动率签名趋于平坦，并降低微观结构噪声造成的低频率偏差。 |
+| 16 | JSR2_drop 跳跃累计值因子 | A股 / 股票 | `\mathrm{JSR2\_drop}_t=\frac{\sum_{i=1}^{N_t}\mathbf{1}(\mathrm{Jump}_{t,i})A_{t,i}}{\sum_{i=1}^{N_t}A_{t,i}}` | 跳跃订单在当日成交额中的占比越高，说明价格跃迁获得更强资金参与与交易确认，因而未来横截面收益排序应呈正向关系。 |
+| 17 | L3 冰山补单率 | 通用 / 跨资产 | `IR=\frac{V_{\mathrm{replenish}}}{V_{\mathrm{executed}}}` | 当主动成交持续消耗某价位而补单率显著升高时，该价位存在未充分显示的真实供给或需求，价格短期更可能受其吸收并呈现停滞或反转，信号周期为逐笔至数秒。 |
+| 18 | L3 订单生命周期 | 通用 / 跨资产 | `\mathrm{life}=t_{\mathrm{cancel}}-t_{\mathrm{add}}` | 若某价位订单大量在极短生命周期内撤销且未成交，盘口显示的流动性更可能是试探性报价或撤单压力，随后盘口深度下降并放大短线价格冲击，预测周期为逐笔至数秒。 |
+| 19 | L3 队列优先级 | 通用 / 跨资产 | `Q_{\mathrm{rank}}=\sum \mathrm{ahead\_size}` | 在同一价格层，前方累计委托量越大，订单获得成交所需的主动交易量越高，短期成交概率越低，价格冲击若发生则更可能先绕过该队列，预测周期为逐笔至数秒。 |
+| 20 | Level-2 委买委卖不平衡 | 通用 / 跨资产 | `OBI_t=\frac{B_t-A_t}{B_t+A_t}` | 当买方可见委托量相对卖方显著占优时，短期价格更可能上移；卖方深度占优则预示下移，但该方向性主要存在于流动性正常且盘口未被策略性挂单扭曲的时段。 |
+| 21 | Level-2 逐笔主动方向 | 通用 / 跨资产 | `\mathrm{signed\_trade}_i=\begin{cases}+v_i,&\text{主动买成交}\\-v_i,&\text{主动卖成交}\end{cases}` | 主动买成交占比上升并持续聚集时，短期收益倾向为正；主动卖成交占优时倾向为负。单笔方向信号的有效期短，需通过连续成交或窗口累计确认。 |
+| 22 | Level2三维成交图像因子 | A股 / 股票 | `S_t=\operatorname{ViT}(X_t)` | 若订单类型、价格区间与成交量或委托量区间的联合分布包含传统时序特征未覆盖的结构信息，则ViT图像信号应对未来10日个股超额收益产生稳定的截面排序能力。 |
+| 23 | Level2主动成交占比因子 | A股 / 股票 | `\frac{V^{\mathrm{buy,act}}_t}{V^{\mathrm{buy,act}}_t+V^{\mathrm{sell,act}}_t+\varepsilon}` | 当主动买入量相对主动卖出量显著上升时，买方订单冲击可能推动后续短周期收益为正，反向失衡则预示负收益，信号周期取决于订单流持续性。 |
+| 24 | Level2买卖盘熵因子 | A股 / 股票 | `-\sum_{k=1}^{K}p_{k,t}\ln p_{k,t}` | 当盘口概率质量高度集中于少数价位时，流动性与订单意图更脆弱，后续价格跳动风险上升；深度分布越均匀，短线方向性压力越弱，收益关系具有状态依赖性。 |
+| 25 | Level2撤单压力因子 | A股 / 股票 | `F_t^{\mathrm{cancel}}=\frac{C^{\mathrm{sell}}_t-C^{\mathrm{buy}}_t}{C^{\mathrm{sell}}_t+C^{\mathrm{buy}}_t+\va` | 卖方撤单相对占优意味着上方供给撤退，买方撤单相对占优则表明支撑减弱；该失衡将在随后若干个tick内通过价格冲击或流动性补偿表现为方向性收益。 |
+| 26 | Level2盘口不平衡因子 | A股 / 股票 | `F_t^{\mathrm{imb}}=\frac{\sum_{k=1}^{5}B_{k,t}-\sum_{k=1}^{5}A_{k,t}}{\sum_{k=1}^{5}B_{k,t}+\sum_{k=1}^{5}A_{k` | 前五档买方深度显著超过卖方深度时，主动卖单更易被吸收并支持短线价格上行；卖方深度占优时则预示上行受阻，预测方向随订单流状态切换。 |
+| 27 | OU均值回复冲击因子 | A股 / 股票 / 商品期货 / CTA | `dX_t=-\theta(X_t-\mu)dt+\sigma dL_t` | 冲击状态偏离长期均值越远，后续漂移越倾向于以与偏离方向相反的速度修复；新订单流跳跃会重新推高状态波动，因此信号方向取决于冲击初值与预测期限。 |
+| 28 | PAR-FM动作门控 PAR-FM action gate | 通用 / 跨资产 | `g(a)=\mathbf{1}_{a\ne0}` | 当外部订单动作非零时，响应分支应被打开并产生条件偏移，动作归零时应完全关闭该分支，从而保持同一历史与噪声下的被动轨迹不变。 |
+| 29 | SCI持续性比率 SCI persistence ratio | 通用 / 跨资产 | `PR(t,w)=\frac{\left\|\bar z_t-\bar z_{t-w}\right\|}{\sum_{j=0}^{w-1}\left\|z_{t-j}-z_{t-j-1}\right\|}` | 价格在滚动窗口内的净位移相对于总路径波动越大，后续变动越可能由持久信息更新驱动，PR升高应增强信号可信度并降低短期反转概率。 |
+| 30 | SCI订单流集中度 SCI flow concentration | 通用 / 跨资产 | `HHI_{\mathrm{flow}}=\sum_i s_i^2` | 在价格冲击后，订单流份额越集中，信号越可能源于少数账户的同步操作或库存调整，后续协调响应可信度越低，因而该指标本身对可信度呈负向作用。 |
+| 31 | SDSH事件强度因子 | A股 / 股票 / 商品期货 / CTA | `\lambda_t^e=f^e(S_{t-})\left(\mu_e+\sum_{e'\in E}\int_0^t\phi_{e,e'}(t-u)\,dS_u^{e'}\right)` | 当当前价差状态较宽且近期价差事件密集时，状态依赖强度将上升，预示下一短时段仍有较高概率发生价差变化；强度上升主要预测流动性事件频率，而非收益方向。 |
+| 32 | Samuelson期限波动效应 Samuelson volatility effect | 通用 / 跨资产 | `\sigma_{\mathrm{macro}}(T_1)>\sigma_{\mathrm{macro}}(T_2)\quad\text{if}\quad T_1<T_2` | 距离交割越近，电力盘中价格的宏观波动率越高，且这一升幅应随剩余期限平滑增强，主要反映信息与供需失衡集中释放，预测周期为盘中至到期。 |
+| 33 | VPIN_vol因子 | A股 / 股票 | `VPIN = \frac{\sum_{i=1}^{n} (V_{buy,i} - V_{sell,i})}{\sum_{i=1}^{n} (V_{buy,i} + V_{sell,i})}` | VPIN_vol因子捕捉知情交易者通过集中交易导致的买卖订单流不平衡，这种不平衡反映了知情交易者的交易行为。 |
+| 34 | VWAP相对中间价偏离因子 | 通用 / 跨资产 | `\text{VWAP-to-mid deviation} = \text{VWAP} - \text{mid} \quad \text{where} \quad \text{VWAP} = \frac{\sum_{i=1` | VWAP-to-mid deviations 的预测能力来源于买卖盘加权平均价格与中间价的偏离，这种偏离反映了市场中的短期压力和微结构的反转。 |
+| 35 | XBID交易制度状态指标 XBID regime indicator | 通用 / 跨资产 | `\mathbf{1}_{\mathrm{XBID}}` | XBID运行状态切换会改变订单来源与可交易深度，跨区耦合开启时流动性通常更充足，关闭后价差和执行成本更易上升，效应集中在交割前关键节点。 |
+| 36 | 一级盘口不平衡因子 | 通用 / 跨资产 | `L^{I1}_t=\frac{Q^{bid}_{1,t}-Q^{ask}_{1,t}}{Q^{bid}_{1,t}+Q^{ask}_{1,t}+\epsilon}` | 当买一队列数量超过卖一队列数量时，下一短周期中间价上行概率应提高；反向失衡对应下行，预测优势随盘口更新速度加快而集中在极短持有期。 |
+| 37 | 下午时段撤单占比 | A股 / 股票 | `V_{afternoon} / V_{total}` | 下午时段撤单占比高的股票可能反映出市场参与者在该时段内频繁撤单，表明市场情绪较为谨慎或不确定性较高。 |
+| 38 | 下行单笔成交额占比因子 | A股 / 股票 | `DTA_{i,t}=\frac{\sum_{k\in\mathcal{K}_{i,t}}A_{i,t,k}\mathbf{1}(\Delta P_{i,t,k}<0)}{\sum_{k\in\mathcal{K}_{i,` | 在其他条件相近时，下行成交金额占比越高，主动卖方冲击越集中，后续短周期收益越弱，因子值与未来收益呈负向关系。 |
+| 39 | 下行收益率波动占比因子 | A股 / 股票 | `DRV_{i,t}=\frac{\sum_{k\in\mathcal{K}_{i,t}}r_{i,t,k}^{2}\mathbf{1}(r_{i,t,k}<0)}{\sum_{k\in\mathcal{K}_{i,t}}` | 当负向收益波动占总收益波动的比例升高时，价格冲击呈现下行不对称性，后续短周期收益和相对表现趋弱。 |
+| 40 | 不平衡指标维度因子 | A股 / 股票 | `L_t = \begin{cases}   \frac{1}{N} \sum_{i=1}^{N} V_{t,i} & \text{绝对值降频} \   \frac{\sum_{i=1}^{N} V_{t,i} - \mu` | 流动性冲击事件中的不平衡指标能够捕捉市场参与者的行为偏差，导致流动性冲击事件发生后，市场参与者跟随交易的行为。 |
+| 41 | 中间价跳变因子（Mid-price Move） | A股 / 股票 / 债券 / 利率 | `\Delta m_t=\frac{1}{2}(p_t^a-p_t^b)-\frac{1}{2}(p_{t-}^a-p_{t-}^b)` | 当事件导致买卖最优价发生离散重定位时，中间价将按两侧新旧报价差异跳变；跳变方向由最优买卖价的相对迁移决定，预测窗口为下一次或数次事件。 |
+| 42 | 主买-主卖成交额 | ETF / 基金 | `\text{主买-主卖成交额} = \sum_{i=1}^{n} (\text{主买成交额}_i - \text{主卖成交额}_i)` | 主买与主卖成交额的差值能够反映市场资金流的买卖方向差异，当主买成交额大于主卖成交额时，预期标的在日度周期呈正向收益特征。 |
+| 43 | 主笔羊群效应因子 | A股 / 股票 | `r_{i,t}=\frac{P_{i,t}}{P_{i,t-1}}-1,\qquad E_{i,t}=\mathbf{1}\left(Q_{i,t}>Q_{0.9}(Q_{i,\cdot})\right)\lor\mat` | 当委托量进入当日买卖挂单的90%分位区间，或单笔成交引发的收益跳变进入当日极端分位区间后，后续订单流将出现可预测的持续偏离。 |
+| 44 | 买单算法交易撤单占比因子 | A股 / 股票 | `\frac{\text{买单算法交易撤单笔数}}{\text{全部买单撤单笔数}}` | 算法交易撤单行为越活跃的股票，预期收益率也越高。若买入方向上的算法撤单占比高，则机构投资者建仓意愿强烈，表明其对该股票持有积极态度。 |
+| 45 | 买卖三档影响 | 商品期货 / CTA | `\mathrm{Imbalance}_{t}=\frac{Q_{t}^{\mathrm{bid},1}-Q_{t}^{\mathrm{ask},1}}{Q_{t}^{\mathrm{bid},1}+Q_{t}^{\mat` | 买一订单量相对卖一订单量显著占优时，下一tick中间价或成交价更可能上移，卖方占优则更可能下移，预测周期集中在极短持有期。 |
+| 46 | 买卖价差基点因子 | 通用 / 跨资产 | `L^{spread}_t=10^4\frac{a_t-b_t}{(a_t+b_t)/2+\epsilon}` | 在其他条件相近时，买卖价差扩大意味着即时成交成本、库存风险和价格不确定性上升，随后短期可实现收益应受到压制；价差收窄则对应更有利的流动性环境。 |
+| 47 | 买卖价差自激强度因子（Bid-Ask Spread） | 通用 / 跨资产 | `S_t=A_t-B_t` | 一档价差扩大时，未来短线收益的可预测性与可实现性下降，因为信息不对称、库存风险和成交成本同步上升；窄价差环境下信号更易兑现。 |
+| 48 | 买卖价差跳变因子（Spread Jump） | A股 / 股票 / 商品期货 / CTA | `S_t=S_0+\sum_{k=1}^{K}k\,S_t^{+k}-\sum_{k=1}^{K}k\,S_t^{-k}` | 当价差出现连续同向跳变或大幅扩张时，短期流动性恶化将延续，价差信号预示未来交易成本上升；收缩跳变则对应流动性修复，预测周期为后续若干个报价事件。 |
+| 49 | 买卖委托量偏度差 | A股 / 股票 | `S^{\mathrm{skew}}_{d}=\operatorname{Skew}(Q^{\mathrm{buy}}_{d})-\operatorname{Skew}(Q^{\mathrm{sell}}_{d})` | 买方委托量分布偏度相对卖方更高时，买方盘口存在更强的尾部大单集中，未来短期收益应偏向上行。 |
+| 50 | 买卖盘异向跳价因子 | 通用 / 跨资产 | `\frac{\Delta tick^{bid}_t-\Delta tick^{ask}_t}{\Delta tick^{bid}_t+\Delta tick^{ask}_t+1}` | 当买卖两侧tick变化方向相反且幅度不对称时，报价竞争和主动订单成本将发生再配置。该冲击应在随后盘口深度、成交活跃度或短期价格压力中留下痕迹，具体方向取决于哪一侧变粗及库存状态。 |
+| 51 | 买卖订单流失衡因子 κ | 通用 / 跨资产 | `\kappa_t=\lambda_t^+-\lambda_t^-` | 买方市场单强度超过卖方时，短期价格冲击压力偏向上行，反向失衡则对应下行压力，信号强度随两侧到达强度差扩大而增强。 |
+| 52 | 买方tick尺度因子 | 通用 / 跨资产 | `\frac{tick^{bid}_t}{P_t}` | 在中间价相近的资产中，买方tick相对价格越大，买方被动报价获得的离散价差补偿越高，做市参与和买盘成交吸引力可能增强。该效应主要作用于短周期流动性与成交行为，方向受库存风险约束。 |
+| 53 | 买方委托量与委托价格相关性 | A股 / 股票 | `C^{\mathrm{buy}}_{d}=\operatorname{Corr}(Q^{\mathrm{buy}}_{d},P^{\mathrm{order,buy}}_{d})` | 买方委托量与委托价格的相关性越高，表示更大买单更愿意挂在高价位，买方支付意愿和上行盘口支撑更强，未来收益应更高。 |
+| 54 | 事件主动买入成交量占比因子 | A股 / 股票 | `F^{\mathrm{buy}}_{e,d}=\frac{\sum_{i\in e,d}Q_i\mathbf{1}(S_i=\mathrm{buy})}{\sum_{i\in e,d}Q_i}` | 特定事件内主动买入成交量占比越高，买方订单流压力越强，短期价格延续或反转概率应随事件类别和流动性状态发生系统变化。 |
+| 55 | 事件成交均价相对全天均价因子 | A股 / 股票 | `F^{\mathrm{price}}_{e,d}=\frac{\sum_{i\in e,d}P_iQ_i/\sum_{i\in e,d}Q_i}{\sum_{i\in d}P_iQ_i/\sum_{i\in d}Q_i}` | 事件成交均价相对全天成交均价的偏离，能够刻画事件发生时的价格位置，并对短期价格延续、冲高回落或流动性冲击提供增量解释。 |
+| 56 | 事件成交量价相关性因子 | A股 / 股票 | `F^{\mathrm{pv}}_{e,d}=\operatorname{Corr}\!\left(\{P_i\}_{i\in e,d},\{Q_i\}_{i\in e,d}\right)` | 事件内部成交价格与成交量的相关性能够区分成交放量伴随价格抬升或下压的方向性冲击，并对后续短期收益或波动提供可检验信息。 |
+| 57 | 事件成交量占全天成交量因子 | A股 / 股票 | `F^{\mathrm{vol}}_{e,d}=\frac{\sum_{i\in e,d}Q_i}{\sum_{i\in d}Q_i}` | 当特定成交事件集中占用更高的全天成交量时，说明该事件对应的资金流冲击更强，后续收益或交易活跃度应呈现可检验的截面差异。 |
+| 58 | 五分钱倍数集中度因子 | A股 / 股票 | `\operatorname{PCD}_t=\frac{1}{K}\sum_{k=1}^{K}p_{5k\delta,t}` | 若五分钱整数倍价格的概率质量持续升高，说明交易者对离散报价格点的偏好增强；该信号预期先改变价格聚类与成交分布，再影响短期流动性风险，而非直接决定收益方向。 |
+| 59 | 五档累计盘口不平衡因子 | 通用 / 跨资产 | `L^{I5}_t=\frac{\sum_{i=1}^{5}Q^{bid}_{i,t}-\sum_{i=1}^{5}Q^{ask}_{i,t}}{\sum_{i=1}^{5}Q^{bid}_{i,t}+\sum_{i=1}` | 当前五档买方累计数量相对卖方占优时，短期中间价上行概率应提高；卖方深度占优则对应下行压力，信号有效期主要覆盖盘口更新后的极短预测窗口。 |
+| 60 | 交割时限紧迫度 Time-to-delivery urgency | 通用 / 跨资产 | `\Delta t_t=T_{\mathrm{delivery}}-T_t` | 随着当前时刻逼近交割，尤其进入跨区耦合终止或本地交易阶段后，剩余时间减少将压缩可用流动性并抬升执行成本，信号应主要预测成本而非稳定的价格方向。 |
+| 61 | 交易强度因子（TI） | A股 / 股票 / 商品期货 / CTA | `\mathrm{TI}_k=\sum_n\omega_n` | 在同一事件窗口内，交易事件权重总量越高，市场参与度和即时价格响应越强；若高强度交易伴随方向性OFI，则下一短周期收益更可能延续该方向。 |
+| 62 | 交易持续时间 | A股 / 股票 | `d_i=t_i-t_{i-1}` | 相邻成交间隔缩短意味着交易到达率上升，通常伴随更高的短期价格波动；间隔拉长则活动降温，但该关系应按日内时段和流动性条件解释。 |
+| 63 | 交易时间样条 Trading-time spline | 通用 / 跨资产 | `\operatorname{Spline}(x)=\sum_{\tau\in T_x}\beta_{\tau,x}\min(x,\tau)` | 距离交易开始与物理交付的时间改变信息到达、流动性和不平衡风险，因此价格变化的零概率及条件分布参数会沿交易时间呈非线性变化。 |
+| 64 | 交易者日内预测能力 Trader forecasting ability | 通用 / 跨资产 | `\mathrm{FA}_{i,h}=\operatorname{Corr}\left(\widetilde{F}_{i,t},\;\Delta\mathrm{VWAP}_{t+h}\right)` | 交易者在窗口h内的标准化执行流若与下一窗口VWAP变动呈显著正相关，则其交易方向应在同一h尺度上产生更高匹配仓位盈亏。 |
+| 65 | 代理类型比例因子 | A股 / 股票 | `\operatorname{RTP}_t=\frac{n_{round,t}}{n_{all,t}}` | 整数倍tick成交占比升高意味着偏好离散格点的交易者影响增强，价格聚类应同步增强；其对未来收益方向没有稳定先验，主要反映报价结构与流动性状态。 |
+| 66 | 价差半衰速度因子 | 通用 / 跨资产 | `\frac{S_{t+1}-S_t}{S_t}` | 相邻事件间价差下降越快，外移补充或流动性修复越强，后续价差扩张风险越低；价差继续上升则表示缺口扩大，冲击风险延续。 |
+| 67 | 价格冲击分解因子（Price Decomposition） | A股 / 股票 / 债券 / 利率 | `P_t=P_0+\kappa\int_0^t\xi(t-s)\,dD_s+M_t` | 当历史签名订单流持续偏向一侧且最佳报价队列状态使价格更敏感时，价格变化将超出经典传播项的解释范围，并在秒至分钟尺度呈同向响应。 |
+| 68 | 价格冲击系数 Price-impact coefficient | A股 / 股票 / 商品期货 / CTA | `\lambda=\frac{\beta\sigma_v^2}{\beta^2\sigma_v^2+\sigma_u^2}` | 在噪声规模和知情交易信念稳定时，价格冲击系数越高，单位订单造成的报价移动越大，市场短期流动性越脆弱且交易成本越高。 |
+| 69 | 价格动量 Price momentum | A股 / 股票 / 商品期货 / CTA | `MOM_t=Close_t-Close_{t-n}` | 当过去窗口价格持续上行或下行且成交环境未显著恶化时，下一持有窗口收益倾向延续同方向，信号周期由回看窗口与持有期共同决定。 |
+| 70 | 价格响应比率因子（Response Ratio） | A股 / 股票 / 商品期货 / CTA | `R_h=\frac{\mathbb E[\Delta\log P_{t,t+h}]}{\sqrt{\operatorname{Var}(\Delta\log P_{t,t+h})}}` | 给定订单流冲击后，若某持有期限的预期对数收益相对条件波动更高，则该期限的响应比率更具交易价值；最佳期限随市场状态变化，不能由单一频率外推。 |
+| 71 | 价格效率偏离因子 | 通用 / 跨资产 | `\frac{\lvert P_t-\mathbb{E}[P_t\mid I_{t-1}]\rvert}{P_t}` | 公共信息集越贫乏、信息获取成本越高，条件价格与实际价格的相对偏离应越大；偏离扩大代表未来价格发现空间增加，但方向取决于误差的符号与信息到达状态。 |
+| 72 | 价格标准化偏离 Price z-score | A股 / 股票 / 商品期货 / CTA | `z_{p,t}=\frac{p_t-\mu_p}{\sigma_p}` | 当价格 z-score 达到异常高位或低位且没有同步的基本面或信息冲击时，未来价格更可能向滚动均值回归，信号方向与偏离符号相反。 |
+| 73 | 价格跳跃可信度 Price-jump credibility | 通用 / 跨资产 | `C_{\mathrm{jump}}=PR(t,w)\cdot\left(1-TS(t,w)\right)\cdot\left(1-HHI_{\mathrm{flow}}(t,w)\right)` | 价格跳跃只有同时具备持续方向性、低短期反转和广泛参与时才更可能源于信息更新，联合可信度升高应对应更高的后续协调响应概率。 |
+| 74 | 价格随机微分方程因子（Price SDE） | A股 / 股票 / 商品期货 / CTA | `d\log P_t=(r+X_t)dt+\sigma_PdW_t` | 订单流状态X_t为正且显著高于基准漂移时，未来对数价格收益的条件均值上升；其影响会随X_t均值回复而衰减，随机波动决定方向信号的可交易性。 |
+| 75 | 价量交互项 Price-volume interaction | A股 / 股票 / 商品期货 / CTA | `(close-open)\times volume` | 同一时间段内，收盘相对开盘的方向性变化若伴随更大成交量，说明价格冲击获得更强资金确认，后续可能延续；若冲击源于流动性耗尽，则更易均值回归。 |
+| 76 | 低波主笔参与度因子 | 通用 / 跨资产 | `\frac{N_{3,t}^{\mathrm{lowSD}}}{N_{3,t}^{\mathrm{all}}}\left(1-\sigma_{3,t}\right)` | 当低SD主笔成交占比上升且整体主笔收益波动较低时，交易参与更可能代表持续而非偶发的知情需求，因子升高应改善后续收益排序。 |
+| 77 | 信息不对称差分因子 | A股 / 股票 | `\left\|p^{buy}_t-p^{sell}_t\right\|` | 买卖两侧知情交易概率差距扩大时，订单流更可能由单边私有信息驱动，短期价格压力增强，但风险调整后的方向取决于高概率一侧。 |
+| 78 | 偏离报价补充强度因子 | 通用 / 跨资产 | `\frac{R_t}{D_t+1}` | 当报价撤离后，外移补充订单相对更充足时，扩大的盘口压力更易恢复，未来短周期的价差风险与价格冲击趋于下降，信号方向为正向流动性修复。 |
+| 79 | 公式化Alpha短期收益 Formulaic alpha return | A股 / 股票 / 商品期货 / CTA | `x_{ti}\in\mathbb{R}^{m\tau},\quad X_t=[x_{t1},\ldots,x_{tn}]^{\mathsf T},\quad z_t=f(X_t)\in\mathbb{R}^{n},\qu` | 若历史价格与成交量的某种公式变换稳定反映短期趋势状态，则其截面值应对下一交易日收益具有可重复预测力，方向由公式结构与样本外验证决定。 |
+| 80 | 共享噪声配对响应 Shared-noise paired response | 通用 / 跨资产 | `\epsilon^{(1)}=\epsilon^{(2)}` | 固定同一历史、状态和初始噪声后改变外部订单，两个模拟分支的输出差异应主要反映订单动作的边际影响，而非随机市场背景波动。 |
+| 81 | 关键交易成本阈值因子 | 通用 / 跨资产 | `R_t=\frac{c_t}{c^*}` | 当额外二次交易成本低于临界水平时，均衡策略可能出现反向交易或买回；成本达到临界值后，库存清算方向应在满足核条件的网格上保持非负。 |
+| 82 | 内部成交占比因子 | 通用 / 跨资产 | `Q_t=\frac{V^{\mathrm{internal}}_t}{V^{\mathrm{total}}_t}` | 内部成交占比上升时，更多客户流量在低可见度池内完成匹配，外部市场冲击和公开报价调整需求应在短周期内下降。 |
+| 83 | 冲击累计响应因子 | 通用 / 跨资产 | `A_K=\frac{1}{K+1}\sum_{k=0}^{K}g_k^2` | 衰减核在多个滞后上的平方质量越大，单位订单流留下的累计冲击风险越高，成本后价格压力和库存风险应同步增强。 |
+| 84 | 冲击耗散功因子 | A股 / 股票 / 商品期货 / CTA | `\widehat{W}[v]=\int_0^T J(v_t)v_t\,dt` | 在其他风险暴露相近时，累计冲击耗散功越高的交易路径，后续循环利润与执行质量越差，且其非负利润概率应受到更严格的理论上界约束。 |
+| 85 | 冲击衰减核加权流因子 | 通用 / 跨资产 | `I_t=\frac{1}{K+1}\sum_{k=0}^{K}g_kq_{t-k}` | 在非负、凸且单调递减的冲击核下，近期订单流的价格影响最大；加权订单流越强，暂态冲击尚未消退的方向性价格压力越大。 |
+| 86 | 冲击衰减核因子（Decay Kernel） | A股 / 股票 / 商品期货 / CTA | `G(\tau)=\left(1+\tau/\tau_0\right)^{-\gamma}` | 订单冲击在发生后不会立即消失，而是按幂律缓慢衰减；gamma越小，历史订单对较远未来收益的方向性影响越持久。 |
+| 87 | 凸衰减斜率因子 | 通用 / 跨资产 | `S_k=\frac{g_{k+1}-g_k}{g_k+1}` | 若 g_{k+1}-g_k 持续为负且斜率逐步趋缓，冲击主要在早期释放；衰减斜率绝对值越大，近期价格影响越集中，后续反转或成本压力越强。 |
+| 88 | 分钟收持平因子 | A股 / 股票 | `\mathrm{收持平}=\frac{\mathrm{收盘价}-\mathrm{开盘价}}{\mathrm{开盘价}}` | 分钟收盘价相对开盘价越接近零，说明该分钟内价格冲击被吸收且方向性较弱，若这种稳定状态具有持续性，随后截面收益可表现出正向差异。 |
+| 89 | 分钟收益率方差因子 | A股 / 股票 / 商品期货 / CTA | `\sigma^{2}_{d}=\frac{1}{N_d-1}\sum_{m=1}^{N_d}\left(r_{d,m}-\bar r_d\right)^2` | 日内分钟收益率方差较高的标的，承受更强的随机冲击和信息不确定性，其后续收益与风险暴露存在可检验的状态依赖关系。 |
+| 90 | 到达顺序时间优先级 Arrival-order time priority | 通用 / 跨资产 | `priority_i<priority_j\iff t_i<t_j` | 在同一价格层级且订单有效性保持不变时，较早到达的限价单应始终先于较晚订单成交，任何违背该顺序的模拟都会系统性扭曲被动策略成交概率。 |
+| 91 | 前后五十笔委托方向差因子 | 通用 / 跨资产 | `\frac{\sum_{j=1}^{50} b_{4,t-j}-\sum_{j=1}^{50}b_{4,t+j}}{\sum_{j=1}^{50}\|b_{4,t-j}\|+\sum_{j=1}^{50}\|b_{4,t` | 当某笔委托前后各50笔的买卖方向显著不对称时，方向断裂包含短期信息冲击，因子值越极端，下一期横截面收益Rank IC越偏负。 |
+| 92 | 加权失衡 | A股 / 股票 / 海外股票 / 期货 | `\mathrm{weighted\ imbalance}_t=\frac{\widetilde{Q}^{(b)}_t-\widetilde{Q}^{(a)}_t}{\widetilde{Q}^{(b)}_t+\widet` | 买方加权深度相对卖方显著占优时，短期价格上行压力与买单成交毒性应增强；卖方占优时下行压力增强，因此该因子对被动订单收益的方向取决于订单所在一侧。 |
+| 93 | 动态波动状态因子 | A股 / 股票 | `\operatorname{VRS}_t=\frac{\sigma_t}{\bar{\sigma}_{20,t}}` | 当瞬时波动率相对20窗口均值上升时，超高频价格聚类应减弱；当比值回落时，离散格点聚集倾向恢复，信号主要预测短时价格分布与流动性状态。 |
+| 94 | 匹配仓位盈亏 Matched-position P&L | 通用 / 跨资产 | `\mathrm{P\&L}_{j}=s_j\left(p_{\mathrm{exit},j}-p_{\mathrm{entry},j}\right)q_j` | 交易者执行流与后续VWAP变动的预测能力越高，方向匹配且完成闭合的仓位应获得越高实现P&L，流动性供给也会放大该收益。 |
+| 95 | 区块调度扩散损失因子（Diffusion Schedule Channel） | 通用 / 跨资产 | `\ell_{diff}(\Delta t)=\frac{\sigma^2V}{8}\,F\left(\frac{\gamma}{\sigma\sqrt{\Delta t}}\right)` | 在扩散波动和手续费固定时，区块时间越短，价格在区块间越难形成大幅越过手续费带的错价，因此扩散通道LVR随区块时间下降。 |
+| 96 | 单笔成交回归截距因子 | 通用 / 跨资产 | `y=\alpha+\beta x+\epsilon` | 单笔平均成交金额对分钟成交量回归的截距越高，代表在控制同步放量后仍存在更强的内生交易规模，因而后续日度收益倾向更高。 |
+| 97 | 卖方tick尺度因子 | 通用 / 跨资产 | `\frac{tick^{ask}_t}{P_t}` | 卖方tick相对中间价越大，卖方报价网格越粗，主动买单的最小执行摩擦与被动卖单收益越高。该指标预期压制交易活跃度并改变卖方流动性供给，短期价格方向取决于库存压力和买单需求。 |
+| 98 | 双边tick不对称因子 | 通用 / 跨资产 | `\frac{tick^{bid}_t-tick^{ask}_t}{tick^{bid}_t+tick^{ask}_t}` | 当买卖盘tick比例出现持续偏斜时，较细一侧将吸引更多报价与成交，较粗一侧则提高单位交易收益。该不对称性应在后续tick窗口影响流动性质量与做市活动，方向随库存约束和市场状态变化。 |
+| 99 | 反对称面积方向因子 | 通用 / 跨资产 | `A^{ij}_t=\frac{1}{2}\left(S^{ij}_t-S^{ji}_t\right)` | 若资产路径具有非零期望有向面积或领先滞后结构，二阶反对称签名可产生方向性配置收益，且该信号对Marcus与forward提升约定保持路径级不变。 |
+| 100 | 因子合成预期收益 Factor synthesis return | A股 / 股票 / 商品期货 / CTA | `\widehat r_{t+1}=\sum_i\beta_i\alpha_{i,t}` | 若历史估计的因子收益系数在当前市场状态下仍稳定，则各因子暴露按β_i加权后的合成值能够预测下一期收益，信号正负分别对应多空方向，但方向稳定性取决于状态匹配。 |
+| 101 | 固定窗口法订单聚集识别 | A股 / 股票 | `Q_{i,d,w}=\sum_{o\in\mathcal O_{i,d,w}}q_o,\qquad Q^{(0.9)}_{i,d}=\operatorname{Quantile}_{0.9}\left(\{Q_{i,d,` | 当连续竞价中某个10秒窗口的目标订单量超过当日窗口分布的90%分位数时，该时段存在显著订单聚集，随后短周期价格与交易活跃度更可能延续上行。 |
+| 102 | 基于Level 2数据的股价跳跃波动率因子 | A股 / 股票 | `RJV_t=\sum_{i=1}^{N_t}\left[\log\left(\frac{p_{t,i}}{p_{t,i-1}}\right)\right]^2\mathbf{1}\left(p_{t,i}\ne p_{t` | 同一交易日内非同价逐笔成交产生的跳跃波动越大，后续横截面收益排序越强，20日平滑信号在月频和周频均应保持正向区分能力。 |
+| 103 | 基线活跃度增长率 Increasing baseline activity | 通用 / 跨资产 | `\frac{d\mu_i(t)}{dt}>0,\quad i\in\{1,2\}` | 随着交割时间临近，独立于历史事件的基线到达强度上升，表明新增信息与平衡需求加速进入市场，并应预示更高事件密度和执行风险，而非固定收益方向。 |
+| 104 | 外汇买卖报价距离因子 | 通用 / 跨资产 | `S_t=\frac{A_t-B_t}{M_t}` | 买卖报价距离中间价扩大时，做市商对逆向选择、库存风险或流动性稀缺的补偿要求上升，随后成交率和短期可交易性趋于恶化。 |
+| 105 | 外汇做市库存偏离因子 | 通用 / 跨资产 | `D_t=\frac{I_t-I_t^*}{\lvert I_t^*\rvert+1}` | 做市库存高于目标时，做市商将提高卖出或减少买入意愿，偏离幅度越大，下一时段库存回归与报价倾斜越明显。 |
+| 106 | 外汇内部流动性覆盖因子 | 通用 / 跨资产 | `C_t=\frac{L^{\mathrm{internal}}_t}{L^{\mathrm{external}}_t+1}` | 当内部池可成交流动性相对外部流动性上升时，做市商更可能以内化方式吸收客户流量，短周期内降低外部冲击成本并改善库存调节效率。 |
+| 107 | 多层盘口买方订单流不平衡因子（Bid OFI） | A股 / 股票 / 海外股票 / 期货 | `OF^{m,b}_{i,n}=\begin{cases}q^{m,b}_{i,n}-q^{m,b}_{i,n-1},&P^{m,b}_{i,n}=P^{m,b}_{i,n-1}\\q^{m,b}_{i,n},&P^{m,` | 当买方最佳价位上移或买单数量增加时，买方订单流不平衡为正，随后短期收益与该信号正相关。 |
+| 108 | 多层盘口卖方订单流不平衡因子（Ask OFI） | A股 / 股票 / 海外股票 / 期货 | `OF^{m,a}_{i,n}=\begin{cases}-q^{m,a}_{i,n-1},&P^{m,a}_{i,n}>P^{m,a}_{i,n-1}\\q^{m,a}_{i,n}-q^{m,a}_{i,n-1},&P^` | 当卖方最佳价位下移或卖单数量增加时，卖方订单流不平衡为正，随后短期收益承受负向压力。 |
+| 109 | 多层集成订单流不平衡因子 | A股 / 股票 / 海外股票 / 期货 | `OF^{\mathrm{int}}_{i,n}=\sum_{m=1}^{M}w_m\left(OF^{m,b}_{i,n}+OF^{m,a}_{i,n}\right)` | 整合多个盘口层级后，订单流不平衡对同期价格变动的解释力高于仅使用最佳报价层级的订单流不平衡。 |
+| 110 | 大单推动涨幅 | A股 / 股票 | `I^{\mathrm{large}}_{d}=\sum_{j\in\mathcal{L}_{d}}\frac{P_{j+1\mathrm{s}}-P_{j}}{P_{j}}` | 主动大单成交后下一秒价格涨幅的累计值越高，说明买方订单对即时价格具有更强冲击，后续短周期收益和价格延续概率应更高。 |
+| 111 | 大宗订单方向因子（Metaorder Sign） | A股 / 股票 / 商品期货 / CTA | `\epsilon\in\{-1,+1\}` | 连续metaorder的方向符号在短期内具有持续性，epsilon为正时后续价格冲击偏正，epsilon为负时偏负，但孤立订单本身不产生无条件收益方向。 |
+| 112 | 太阳能发电预测 Solar forecast | 通用 / 跨资产 | `\widehat{S}^{\mathrm{DA}}_{d,h}=\frac{1}{M}\sum_{m=1}^{M}S^{\mathrm{DA}}_{d,h,m}` | 太阳能日 ahead预测较高时，若其改变净负荷与边际机组排序，下一交易阶段的价格位置与波动分布将系统性变化，效应随交付小时和距交付时间而变。 |
+| 113 | 对数波动率间歇性因子 | A股 / 股票 / 商品期货 / CTA | `\widehat{\lambda^2}=\frac{\operatorname{Var}_t\!\left(\log \widehat{\sigma}_t^2\right)}{\widehat{V}_{H,T}(0)}` | 对数波动率的间歇性参数越高，波动率随机冲击越强，未来实现波动率的不确定性、尾部风险和聚集持续性越高。 |
+| 114 | 对数订单流不平衡因子（log-OFI） | A股 / 股票 / 商品期货 / CTA | `\mathrm{logOFI}_k=\sum_{n=1}^{N_k}\operatorname{sign}(e_n)\log(1+\lvert e_n\rvert),\quad \mathrm{logGOFI}_k=\s` | 在订单事件规模分布厚尾时，带符号对数变换能够降低少数超大订单的支配效应，同时保留净买入对短期价格变动的正向预测关系。 |
+| 115 | 局部价格整合速度因子 | 商品期货 / CTA | `\frac{\Delta e_t}{e_t}` | 当价差误差快速扩大时，后续误差变化率应趋于反向，且开市阶段的修复速度快于闭市阶段，方向由误差变化而非误差绝对水平决定。 |
+| 116 | 市场单经验到达率因子 | 通用 / 跨资产 | `\widehat{\lambda}(t)=\frac{\mathbb{E}[N(t+\delta t)-N(t)]}{\delta t}` | 过去短时间窗内的市场单事件率越高，下一时段订单簿活动和即时交易紧迫度越强，可用于识别交割前活动峰值与执行环境变化。 |
+| 117 | 平均中间价变化 | 海外股票 / 期货 | `\langle r_{\mathrm{mid}}\rangle:=E_{\mathrm{trades}}\left[\Delta p_{\mathrm{mid}}(t_{\mathrm{trade}})\right]` | 市场订单引起的平均中间价变化与相对tick大小近似反比；大tick资产变化接近半个tick，小tick资产则出现更大的多tick移动和更厚的变化尾部。 |
+| 118 | 平方根冲击诊断因子 | A股 / 股票 / 商品期货 / CTA | `\log M_j=a+b\log V_j+\varepsilon_j` | 若市场冲击遵循平方根律，冲击规模 M_j 对成交量 V_j 的对数回归斜率 b 应接近二分之一，且偏离程度随流动性状态变化。 |
+| 119 | 平方根市场冲击因子（Square-root Impact） | A股 / 股票 / 商品期货 / CTA | `I(V)=Y\sigma\sqrt{V/V_D}` | 当订单规模相对日成交量上升时，价格冲击按成交量平方根扩张，且在高波动或低流动性资产中绝对冲击更大，影响方向跟随订单方向。 |
+| 120 | 开盘三十分钟成交占比因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{OpenShare}_{d}=\frac{\sum_{m=1}^{30}V_{d,m}}{\sum_{m=1}^{M_d}V_{d,m}}` | 开盘三十分钟成交量占全天成交量的比例越高，说明当日信息、情绪或资金交易更集中于开盘阶段，该信号对随后收益与波动具有可检验的条件预测能力。 |
+| 121 | 开盘撤单占比因子 | A股 / 股票 | `\mathrm{OpenCancelRatio}_{i,t}=\frac{C^{\mathrm{open}}_{i,t}}{C^{\mathrm{total}}_{i,t}},\quad F_{i,t}=\operato` | 开盘撤单占全天撤单的比例越高，开盘价格发现越不稳定，随后短周期收益更可能出现负向截面偏移。 |
+| 122 | 微价格偏离因子 | 通用 / 跨资产 | `L^{micro}_t=\frac{a_tQ^{bid}_t+b_tQ^{ask}_t}{Q^{bid}_t+Q^{ask}_t+\epsilon}-\frac{a_t+b_t}{2}` | 当卖一队列较厚、买一队列较薄时，微价格应偏向买一侧并预示中间价上行；反向队列结构则预示下行，偏离幅度越大，短期方向信号越强。 |
+| 123 | 微观价格加权中间价因子 | 通用 / 跨资产 | `\frac{P^{ask}_{98,t}V^{bid}_{98,t}+P^{bid}_{98,t}V^{ask}_{98,t}}{V^{bid}_{98,t}+V^{ask}_{98,t}+\epsilon_{98}}` | 当买一数量相对卖一数量更大时，微观价格应高于普通中间价，随后中间价更可能向上调整，预测窗口为下一次或极短期报价变动。 |
+| 124 | 微观流动性缺口因子 | A股 / 股票 | `L_t=\frac{D^{\mathrm{sell}}_t-D^{\mathrm{buy}}_t}{V_t+\varepsilon}` | 当卖方深度相对买方深度显著过剩且成交量不足以吸收该差额时，价格更易下探；买方缺口占优则对应短期上行压力，方向会随订单冲击与补单速度切换。 |
+| 125 | 微观结构与量价研究指标（Cancel Size / Queue） | A股 / 股票 / 商品期货 / CTA | `r_{\mathrm{cancel},t}=\frac{d_t}{Q_t}` | 当撤单规模占当前队列比例较高时，该撤单更可能来自订单前方，因而应显著改善被动单的剩余成交位置，影响在大额撤单事件后最强。 |
+| 126 | 微观结构噪声特征 Microstructure noise signature | 通用 / 跨资产 | `\widehat C(T,\delta)=\frac{1}{T}\sum_{i=1}^{\lfloor T/\delta\rfloor}\left(f_{i\delta}-f_{(i-1)\delta}\right)^2` | 若高频价格含有显著微观结构噪声，缩短采样间隔会使实现波动率偏离较粗频率的水平，且该偏离应预测短期冲击成本与可交易性恶化，而非稳定的收益方向。 |
+| 127 | 微观结构尺度归一化成交量因子 | 通用 / 跨资产 | `\frac{V_t}{\sqrt{\Delta t}}` | 在成交到达更密集的窗口，单位时间成交量上升意味着可利用流动性与市场活动同步增强，执行等待的相对成本下降，信号应主要改善执行条件而非稳定预测价格方向。 |
+| 128 | 微观结构趋势反馈检验 | 商品期货 / CTA / 债券 / 利率 | `r^{\mathrm{norm}}_{i,t}=\alpha_i+\beta_{\mathrm{book}}I^{\mathrm{book}}_{i,t}+\beta_{\mathrm{trade}}I^{\mathrm` | 当趋势信号触发方向性交易时，盘口与主动成交不平衡应同步扩大，并推动波动率标准化收益同向变化；2008年后该反馈在小跳动点合约中显著减弱，快周期策略收益随之衰退。 |
+| 129 | 德国国债期货市场活跃度因子 | 债券 / 利率 | `Q^{7}_t=\log(1+Volume_t)-\log(1+OpenInterest_t)` | 当成交量相对未平仓量显著上升时，新增资金、仓位迁移或事件交易更活跃，短期流动性通常改善，但若由集中平仓驱动则可能伴随波动和方向性冲击。 |
+| 130 | 德国国债期货盘口价差压力因子 | 债券 / 利率 | `Q^{4}_t=\frac{Ask_t-Bid_t}{(Ask_t+Bid_t)/2}` | 当相对买卖价差扩大时，立即成交的价格摩擦、库存风险和信息不对称补偿上升，后续可实现收益更易被交易成本侵蚀，流动性恶化风险增加。 |
+| 131 | 德国国债期货订单到达间隔因子 | 债券 / 利率 | `Q^{3}_t=\operatorname{median}_{i\in W_t}(\tau_i-\tau_{i-1})` | 当滚动窗口内订单中位到达间隔缩短时，交易活动加速、盘口竞争与库存调整压力上升，随后短周期价格波动和冲击风险增强，因子对未来稳定性呈负向预测关系。 |
+| 132 | 德国国债期货订单流现实度因子 | 债券 / 利率 | `Q^{8}_t=\frac{\lvert\widehat{ACF}_{sim,t}-\widehat{ACF}_{real,t}\rvert}{1+\lvert\widehat{ACF}_{real,t}\rvert}` | 若模拟订单流自相关偏离真实市场越大，模拟器越不能复现订单持续性与流动性反馈，基于其生成的价格和风险评估误差将上升。 |
+| 133 | 德国国债期货订单流自相关因子 | 债券 / 利率 | `Q^{2}_t=\operatorname{Corr}(\Delta OF_t,\Delta OF_{t-1})` | 若相邻事件的净订单流变化呈显著正一阶自相关，同向订单聚集将持续一段短时窗口，价格更可能沿当前订单流方向延续，负自相关则提示冲击反转。 |
+| 134 | 德国国债期货订单簿深度不平衡因子 | 债券 / 利率 | `Q^{5}_t=\frac{\sum_{l=1}^{L}V^{bid}_{l,t}-\sum_{l=1}^{L}V^{ask}_{l,t}}{\sum_{l=1}^{L}V^{bid}_{l,t}+\sum_{l=1}^` | 若前L档买方累计挂单量持续超过卖方，买方价格保护和承接能力更强，下一笔价格变动偏向上行，信号在真实成交冲击前更具预测性。 |
+| 135 | 德国国债期货订单规模尾部因子 | 债券 / 利率 | `Q^{1}_t=-\log\!\left(1-F_{size,t}(q_{0.99})\right)` | 若订单规模分布的99%分位以上尾部概率上升，市场中大额事件更集中，短期流动性吸收压力和价格跳跃风险将增加，未来收益方向取决于主动买卖失衡。 |
+| 136 | 德国国债期货限价单撤单冲击因子 | 债券 / 利率 | `Q^{6}_t=\frac{Cancel^{bid}_t-Cancel^{ask}_t}{Add^{bid}_t+Add^{ask}_t+\epsilon}` | 当买方撤单量相对卖方撤单量显著增加且新增挂单不足时，盘口买方保护减弱，短期价格下行或波动放大的概率上升，信号强度随流动性状态变化。 |
+| 137 | 快速波动偏离去杠杆因子 | A股 / 股票 / 股指期货 / 期权 | `z_t^{\mathrm{fast}}=-\frac{v_t-\bar v}{\bar v}` | 当当前波动率高于长期均值时，未来单位风险收益恶化且最优持仓下降，因此波动率偏离越大，策略应越强地降低风险暴露。 |
+| 138 | 总加权成交量 | A股 / 股票 / 海外股票 / 期货 | `\mathrm{total\ weighted\ volume}_t=\log\!\left(1+\widetilde{Q}^{(b)}_t+\widetilde{Q}^{(a)}_t\right)` | 总加权深度较高时，订单簿可承载的即时流动性更充足，正常成交概率应提高且单位冲击成本下降；深度骤降则预示成交质量恶化与毒性风险上升。 |
+| 139 | 总订单到达强度因子 γ | 通用 / 跨资产 | `\gamma_t=\lambda_t^++\lambda_t^-` | 买卖市场单合计到达强度越高，说明再平衡紧迫度与即时流动性消耗越强，临近交割时交易成本和价格波动的条件水平应同步上升。 |
+| 140 | 情绪指标回落速度因子 | A股 / 股票 / 股指期货 / 期权 | `E_t=\frac{1}{20}\sum_{j=0}^{19}S_{t-j},\quad S_t=\sum_{i=1}^{6}s_{i,t},\quad s_{i,t}\in\{-1,0,1\},\quad \Delta` | 当20日平滑情绪指标连续下降且分项得分同步转弱时，市场风险偏好将在未来数个交易日承压，负向变化通常对应防御倾向增强，修复阶段则产生反向信号。 |
+| 141 | 成交方向熵因子 | A股 / 股票 | `-\sum_{d=1}^{2}p_{d,t}\log p_{d,t}` | 成交方向熵下降意味着订单流更集中于单一方向，若该集中由知情交易驱动则短期价格压力增强；熵升高则方向预测性减弱。 |
+| 142 | 成交量幂指数因子 | A股 / 股票 / 商品期货 / CTA | `f(q)=q^{\delta}` | 当delta提高时，大额子订单在订单流压力中的相对权重上升；若大单具有更强的持续冲击，较高delta应增强后续同方向收益预测，否则可能放大噪声。 |
+| 143 | 成交量点预测 Volume point forecast | 通用 / 跨资产 | `\hat V_{t+h}=E[V_{t+h}\mid\mathcal{F}_t]` | 当前交易流、订单簿状态及其他交易所信息能预测未来成交量，较高的点预测应支持更快的订单拆分与更积极的流动性配置，预测周期为未来分钟区间。 |
+| 144 | 成交量维度流动性冲击事件因子 | A股 / 股票 | `E_{i,t}^{(V)}=\mathbf{1}\left(V_{i,t}>Q_{0.9}\left(\{V_{i,s}:s\in\mathcal{D}_{i,d}\}\right)\right),\qquad L_{i` | 当单笔成交量超过股票当日成交量分布的高分位数后，后续窗口的成交活动将同步放大，且该效应在未来数十笔或数秒内延续并产生正向选股信号。 |
+| 145 | 成交量预测不确定度 Volume forecast uncertainty | 通用 / 跨资产 | `s_{t+h}=\sqrt{\operatorname{Var}(V_{t+h}\mid\mathcal{F}_t)}` | 当跨市场订单流与盘口信息难以一致解释未来成交量时，条件预测标准差上升，预示流动性估计误差、冲击成本和VWAP执行偏差扩大，信号周期为未来数个分钟区间。 |
+| 146 | 成交额稳定度 Amount stability | A股 / 股票 / 商品期货 / CTA | `-\operatorname{std}(amount)` | 在其他条件相近时，成交额标准差越低代表交易参与更稳定，极端不稳定往往对应短期资金冲击和流动性摩擦，未来收益方向需结合冲击后的回归机制检验。 |
+| 147 | 截止日解析不确定性因子（Deadline-Resolution） | 通用 / 跨资产 | `h^2_{i,\mathrm{DR}}=\frac{p_{t_i}(1-p_{t_i})}{\tau_i}\Delta_i` | 在其他条件相近时，合约价格越接近0.5、距离结算越近，剩余二元不确定性释放速度越快，下一小时价格方差越高。 |
+| 148 | 执行策略单位冲击因子 | 通用 / 跨资产 | `\frac{\lvert\Delta P_t\rvert}{Q_t}` | 单位执行数量引起的绝对价格变动越大，盘口越薄或冲击成本越高，主动吃单和大额执行的边际成本越差，后续应降低交易强度并提高等待或拆单权重。 |
+| 149 | 执行轨迹成本 Execution trajectory cost | 通用 / 跨资产 | `C=\sum_t q_t p_t` | 在订单簿稀疏或临近交割时，单位时间内累计执行金额上升意味着被动流动性不足与市场冲击加剧，未来同类交易的可执行成本将恶化，信号周期为分钟至小时。 |
+| 150 | 报价补充延迟因子 | 通用 / 跨资产 | `\frac{\tau^{refill}_t-\tau^{quote}_t}{\tau^{quote}_t}` | 补充等待时间相对报价持续时间越长，报价外供给越难及时回补，当前流动性缺口越可能延续，未来短周期价差扩大与价格冲击风险越高。 |
+| 151 | 拆单强度 Order-splitting intensity | 通用 / 跨资产 | `\frac{N_{\mathrm{child}}}{Q}` | 在总交易量相近时，子订单数量越多意味着执行者更重视降低单次冲击或隐藏意图，短期成本可能下降但完成风险和时间敏感性上升，方向取决于流动性状态。 |
+| 152 | 持仓标记市场收益因子（Mark-to-Market Return） | 通用 / 跨资产 | `R_{l/c}=p^{best}_{a/b,\tau}-p^{best}_{b/a,\tau-t}` | 将当前持仓的含交易成本标记市场收益纳入盘口状态后，智能体能更准确识别持仓是否值得继续持有，并改善单笔交易奖励与整体P&L。 |
+| 153 | 挂单入队时长因子（Time Since Joining） | 海外股票 / 期货 | `\tau_t=t-t_{\mathrm{join}}` | 在同一价位持续存在的订单通常具有更早的时间优先级，但若前方撤单、新增量和主动成交主导队列变化，单纯入队时长对当前位置的预测力会明显减弱。 |
+| 154 | 挂单超大单卖出笔数 | ETF / 基金 | `f_{i,t}^{\mathrm{XL,sell}}=\sum_{k\in\mathcal O_{i,t}^{\mathrm{sell}}}\mathbf1\left(A_{i,k,t}>Q_{i,t}^{\mathrm` | 某股票或ETF成份股的超大单卖出挂单笔数增加，意味着潜在卖方供给和库存调整压力增强，若挂单持续且成交转化率较高，未来价格表现倾向偏弱。 |
+| 155 | 指数加权移动中位数因子（EWMM） | A股 / 股票 / 商品期货 / CTA | `\theta_t=\arg\min_{\theta}\sum_{j=0}^{t-1}\lambda^j\lvert Y_{t-j}-\theta\rvert` | 成交价相对指数加权移动中位数的偏离包含短期微观结构噪声与异常成交冲击，偏离扩大后价格更可能向稳健中心回归，可用于构造反转或异常值过滤信号。 |
+| 156 | 指数基金符号主导不对称因子 | ETF / 基金 / 海外股票 / 期货 | `\Delta_{\mathrm{SPY}}(\ell>0)=-4\,\Delta_{\mathrm{SPY}}(\ell<0)` | SPY的波动不对称主要由趋势方向符号驱动，内层趋势的正滞后响应显著强于负滞后响应，而完整趋势范围可能出现正负滞后镜像结构。 |
+| 157 | 指数衰减冲击核因子 | A股 / 股票 / 商品期货 / CTA | `\phi_{e,e'}(t)=\sum_{l=1}^{L}\alpha_{e,e'}^l\beta_l e^{-\beta_l t}` | 近期同类或交叉价差事件会提高后续事件强度，且不同衰减率对应不同持续期；在事件聚集显著的时段，核加权历史冲击应正向预测下一短期价差事件频率。 |
+| 158 | 撤单率因子 | A股 / 股票 | `F_{i,t}^{(W)}=\frac{\sum_{\tau=t-W+1}^{t}U_{i,\tau}}{\sum_{\tau=t-W+1}^{t}D_{i,\tau}},\quad W\in\{5,10,20\}` | 若买侧撤单在特定存续时长附近持续集中，说明程序化执行资金参与增强，撤单率因子应在5至20个交易日尺度上同步上升。 |
+| 159 | 收益率最低5%分钟线类因子 | 通用 / 跨资产 | `R_{\mathrm{low5\%}}=\frac{1}{N}\sum_{i=1}^{N}r_i\,\mathbb{I}\!\left(r_i\leq r_{\mathrm{quantile5\%}}\right)` | 若日内最低5%分钟收益主要由短暂流动性冲击而非持续信息驱动，极端负收益尾部越突出，随后截面收益越可能出现均值回补，因而因子方向预期为正。 |
+| 160 | 收益预测信号（Forecast） | A股 / 股票 / 商品期货 / CTA | `\widehat{S}_{t+h}=\mathbb{E}\left[S_{t+h}\mid\mathcal{F}_t\right]` | 在条件信息集固定时，模型预测的未来价差等于其条件期望；预测价差高于当前状态时，未来交易成本倾向上升，低于当前状态时则倾向收窄，作用周期为短期预测窗口h。 |
+| 161 | 无动作漂移 No-action drift | 通用 / 跨资产 | `D_0=\mathbb{E}[\lvert Y(a=0)-Y_0\rvert]=0` | 若更新只作用于动作适配器，则零动作条件下的新旧模型输出应保持一致，漂移为零；若被动参数被共同更新，漂移将显著上升。 |
+| 162 | 日内买卖价差 Intraday spread | 通用 / 跨资产 | `\mathrm{spread}_t=p^{\mathrm{sell}}_t-p^{\mathrm{buy}}_t` | 当可执行卖价高于买价且价差足以覆盖效率损耗、退化和手续费时，快速执行可锁定交易机会；价差扩大同时也可能表示流动性恶化，方向取决于成交可得性。 |
+| 163 | 日内价格区间 Price range | A股 / 股票 / 商品期货 / CTA | `s_{59,t}=\operatorname{value}(x_t)` | 当日内价格区间显著扩大时，后续收益方向取决于波动由信息驱动还是流动性冲击驱动，因此该信号更适合预测状态与风险，方向性收益需经分组检验确认。 |
+| 164 | 日内收益率 Intraday return | 通用 / 跨资产 | `r_t=\ln\left(\frac{P_t}{P_{t-1}}\right)` | 单个 5 分钟对数收益的极端正负值可能触发短期动量或反转，但方向取决于订单流冲击、流动性恢复速度和所处日内状态，不能预设线性方向。 |
+| 165 | 早盘主动大单买入占比 | A股 / 股票 | `R^{\mathrm{morning}}_{\mathrm{buy,large}}=\frac{V^{\mathrm{morning}}_{\mathrm{active\ buy,large}}}{V^{\mathrm{` | 早盘主动买入大单占比越高，表明信息型或高信念资金更早集中入场，股票当日及短期未来收益应相对更高。 |
+| 166 | 时变信号可信度指数 Time-varying SCI | 通用 / 跨资产 | `SCI(t;w)=PR(t,w)\cdot\left(1-TS(t,w)\right)\cdot\left(1-HHI_{\mathrm{flow}}(t,w)\right)` | 当滚动窗口同时呈现高PR、低TS和低HHIflow时，当前价格变动更可能获得后续协调响应，SCI(t;w)升高应提高可信信号分类概率。 |
+| 167 | 时序标准化后的资金流指标 | ETF / 基金 | `z_{i,t}=\frac{f_{i,t}^{\mathrm{XL,sell}}-\mu_{i,t}^{(5)}}{\sigma_{i,t}^{(5)}},\quad f_{i,t}^{\mathrm{XL,sell}}` | 当个股超大单卖出挂单数显著高于自身近5日均值时，卖方供给压力增强，相关ETF未来相对表现倾向走弱，但方向会受成份股权重和资金轮动影响。 |
+| 168 | 最佳报价订单流失衡因子（Order Flow Imbalance, OFI） | A股 / 股票 / 通用 / 跨资产 | `e_n=\mathbf{1}_{\{P_n^B\ge P_{n-1}^B\}}q_n^B-\mathbf{1}_{\{P_n^B\le P_{n-1}^B\}}q_{n-1}^B-\mathbf{1}_{\{P_n^A\` | 在短时间窗口内，最佳买卖价上的净订单流失衡越偏向买方，下一窗口中间价变动越偏正，且该关系在不同股票和时间尺度上具有稳定线性特征。 |
+| 169 | 有限买卖价差因子 | 通用 / 跨资产 | `A_t-B_t` | 买卖一价差越大，报价外补充穿越渗透距离的供给越难及时覆盖当前交易边界，未来即时成交成本与短期价格冲击风险越高。 |
+| 170 | 期权盘口操纵不对称因子 | 股指期货 / 期权 | `\frac{Q^{bid}_t-Q^{ask}_t}{Q^{bid}_t+Q^{ask}_t}` | 当买卖盘口量差相对总盘口量持续偏向一侧，并伴随价格异常变化时，后续操纵风险或短期反转概率上升，单独用于方向交易的预期方向取决于失衡持续性。 |
+| 171 | 期货盘口买卖价差冲击因子 | 商品期货 / CTA / 海外股票 / 期货 | `\frac{A_{17,t}-B_{17,t}}{M_{17,t}}\cdot\frac{V_{17,t}}{\operatorname{median}_{20}(V_{17})+\epsilon_{17}}` | 当相对买卖价差扩大且成交量显著高于20期中位数时，盘口承压与价格冲击增强，未来短周期可交易性下降，因子对风险调整后收益预期为负。 |
+| 172 | 期货隐含交易成本因子 | 商品期货 / CTA / 海外股票 / 期货 | `\frac{2\left(P^{ask}_{19,t}-P^{bid}_{19,t}\right)}{P^{ask}_{19,t}+P^{bid}_{19,t}}+\lambda_{19}\frac{1}{D_{19,t` | 报价相对价差扩大或有效盘口深度下降时，隐含交易成本上升，策略净收益与可执行性恶化；该因子用于成本预估和风险调节，成本冲击对收益预期为负。 |
+| 173 | 标的对冲冲击压力因子 | 股指期货 / 期权 | `P_B(b,q^-)=bq^- - \frac{(q^-)^2}{2c_B}` | 在标的订单簿深度有限时，单位对冲量越大且可用深度越低，做市商对冲越可能产生更大的即时价格移动与执行损失，该压力可用于预测短期冲击成本和调整期权报价。 |
+| 174 | 标记跳跃强度 Marked jump intensity | A股 / 股票 / 商品期货 / CTA | `\lambda_t=\mu(t)+\int_{[0,t)\times E}\phi(t-s)g(z)\,N(ds,dz)` | 当标记事件持续聚簇且条件强度显著高于基准率时，后续短窗内的事件到达率与方差应继续偏高，正标记加载还应伴随价格下行压力，持续至激发效应衰减。 |
+| 175 | 正面情绪占比 Positive sentiment ratio | A股 / 股票 / 商品期货 / CTA | `s_{56,t}^{(w)}=\frac{N_{[t-w+1,t]}^{+}}{N_{[t-w+1,t]}^{+}+N_{[t-w+1,t]}^{0}+N_{[t-w+1,t]}^{-}},\quad w\in\{7,3` | 当过去 7 日或 30 日正面新闻占比上升且新闻总量充足时，市场未来趋势分类的上行概率应提高，但强烈乐观阶段可能预示拥挤与反转。 |
+| 176 | 波动率周期性 Volatility periodicity | 通用 / 跨资产 | `\mathrm{Vol}_t=\sqrt{\sum_{i=1}^{n}r_{t,i}^{2}}` | 5 分钟收益平方和形成的波动率在固定日内时段具有重复性，高波动状态更可能延续或聚集，但其对收益方向的预测关系应呈非线性。 |
+| 177 | 流动性代理成交量 Liquidity proxy volume | 通用 / 跨资产 | `L_{t+h}=\hat V_{t+h}=E[V_{t+h}\mid\mathcal{F}_t]` | 未来成交量预测值较高时，目标市场通常具有更大的订单承载能力和更低的单位执行摩擦，适合提高分拆订单的执行比例，但极端活跃也可能伴随更高市场冲击。 |
+| 178 | 流动性供给强度 Liquidity-provision intensity | 通用 / 跨资产 | `I_{\mathrm{LP}}=\frac{N_{\mathrm{passive}}}{N_{\mathrm{exec}}}` | 同一匹配仓位中被动成交越多，交易者承担价差与库存风险的能力越强，后续实现P&L应呈阶梯式上升。 |
+| 179 | 流动性冲击下主笔羊群效应因子 | A股 / 股票 | `L_{i,d}=\frac{1}{\|\mathcal{A}_{i,d}\|}\sum_{t\in\mathcal{A}_{i,d}}\left(\frac{\sum_{\tau\in\mathcal{W}}V_{i,t` | 若流动性冲击触发信息扩散或模仿交易，事件后的委托与成交指标将相对事件基准持续偏离，偏离越大，股票未来截面收益越高。 |
+| 180 | 深度加权盘口不平衡因子 | 通用 / 跨资产 | `L^{Iw}_t=\frac{\sum_{i=1}^{5}w_iQ^{bid}_{i,t}-\sum_{i=1}^{5}w_iQ^{ask}_{i,t}}{\sum_{i=1}^{5}w_i(Q^{bid}_{i,t}+` | 在总深度相近时，靠近最优报价一侧的买卖数量失衡应比远端挂单产生更强的短期价格预测力；加权买方占优预示正向中间价变化，卖方占优预示负向变化。 |
+| 181 | 深度归一化订单流冲击因子（Depth-Normalized OFI） | A股 / 股票 / 通用 / 跨资产 | `NDOFI_k=\frac{OFI_k}{D_k},\quad D_k=\frac{1}{2}\left(\overline{q_k^B}+\overline{q_k^A}\right)` | 相同绝对OFI在市场深度较低时造成更大的价格变动，因此用窗口订单流失衡除以同期平均最佳报价深度，可获得跨股票更可比的短期冲击信号。 |
+| 182 | 混合指数自激订单流强度因子 | 通用 / 跨资产 | `g(t)=\sum_{j=1}^{2}\alpha_j e^{-\beta_j t},\qquad (\beta_1,\beta_2)=(5.0,0.3),\quad \alpha_j=\frac{n}{2}\beta_` | 订单到达历史经指数核加权后形成的强度表征，能够识别短期自激与长记忆状态，并改善做市策略对订单流环境变化的适应性。 |
+| 183 | 滚动内在价值 Rolling intrinsic value | 通用 / 跨资产 | `\mathrm{RIV}_t(s)=\max_{q\in\mathcal{Q}(s)}\sum_{\tau=t}^{T}p_{\tau}q_{\tau}` | 当订单簿和未来可交易价格形成有利的充放电价差时，滚动内在价值上升并提高即时调度收益，价值信号的有效性依赖电池库存与功率约束。 |
+| 184 | 滞后价格 Lagged price | 通用 / 跨资产 | `L_{d,h,t}=\left(P_{d,h,t-1},P_{d,h,t-2},P_{d,h,t-3}\right)` | 最近三期价格包含尚未完全消化的市场状态信息，在交易窗口重叠与流动性分层条件下，可预测下一期价格变化分布的条件位置和风险。 |
+| 185 | 滞后价格绝对值 Absolute lagged price | 通用 / 跨资产 | `A_{d,h,t-k}=\left\lvert P_{d,h,t-k}\right\rvert,\quad k\in\{1,2,3\}` | 在其他市场与基本面变量给定时，前几期价格绝对值越高，下一期价格变化的条件位置、尺度或尾部风险越可能发生系统性偏移，影响主要集中于短期交易窗口。 |
+| 186 | 滞后分辨波动不对称因子 | ETF / 基金 / 海外股票 / 期货 | `\Delta(\ell)=\frac{1}{2}\left[\beta_{\downarrow}(\ell)-\beta_{\uparrow}(\ell)\right]` | 在相同幅度趋势冲击下，下跌趋势后的未来窗口波动率高于上涨趋势后的波动率，且该差异在趋势之后最强并随滞后增加而衰减。 |
+| 187 | 激进买单跳跃不平衡因子 | 通用 / 跨资产 | `J^{abuy}_{i,t}=\frac{N^{aggr\ buy}_{i,t}-N^{aggr\ sell}_{i,t}}{N^{aggr\ buy}_{i,t}+N^{aggr\ sell}_{i,t}+\epsil` | 当激进买单笔数相对激进卖单显著占优时，买方主动性与盘口穿透压力增强，短期收益更可能延续上行，反向失衡则对应下行压力。 |
+| 188 | 激进挂单跳跃强度因子 | 通用 / 跨资产 | `J^{aggr}_{i,t}=\frac{N^{aggressive\ orders}_{i,t}}{\Delta t_{i,t}}` | 单位时间内最激进挂单数量越高，主动交易对盘口流动性的消耗越强，短期价格跳跃、成交活跃度及同向趋势延续的概率越高。 |
+| 189 | 特殊撤单占比因子 | A股 / 股票 | `\mathrm{spec\_share}_{i,t}=\frac{\mathrm{spec\_count}_{i,t}}{\mathrm{normal\_count}_{i,t}}` | 特殊撤单相对正常撤单的占比升高时，盘口流动性承诺更可能发生非例行调整，随后收益分布应出现可预测的截面偏移。 |
+| 190 | 现货价格过程 Spot price process | A股 / 股票 / 商品期货 / CTA | `S_t=S_0e^{X_t},\qquad X_t=\log\left(\frac{S_t}{S_0}\right)` | 现货价格过程本身不提供稳定方向性超额收益，只有当其对数变化与标记事件、方差状态或杠杆相关性联合建模时，才可能形成条件化的短期预测信号。 |
+| 191 | 电池荷电状态 State of charge | 通用 / 跨资产 | `s_{71,t}=\operatorname{value}(x_t)` | 荷电状态接近低位时，电池更需要保留放电选择权并偏向充电；接近高位时，边际充电价值下降且放电机会成本降低，最优动作随价格状态切换。 |
+| 192 | 盘口买卖量失衡因子 | 通用 / 跨资产 | `\frac{V^{bid}_{97,t}-V^{ask}_{97,t}}{V^{bid}_{97,t}+V^{ask}_{97,t}+\epsilon_{97}}` | 买一挂单量相对卖一挂单量越大，短期订单簿压力越偏向买方，下一报价或极短期收益的方向概率越偏正。 |
+| 193 | 盘口事件驱动逆向选择暴露因子 | 海外股票 / 期货 / 通用 / 跨资产 | `AS_h(t)=-\frac{1}{K_t}\sum_{k\in\mathcal{W}_t}s_k\left[m(\tau_k+h)-m(\tau_k)\right]` | 若限价挂单更容易在价格将要逆向移动时成交，则成交后短窗中间价变动与成交方向的乘积应为负，且其绝对值越大，做市报价面临的逆向选择越强。 |
+| 194 | 盘口价差收窄因子 | A股 / 股票 | `-\frac{\operatorname{spread}_t}{\operatorname{mid}_t}` | 当相对买卖价差持续收窄并伴随成交承接时，短期流动性风险溢价下降，后续价格冲击减弱或收益改善；单独出现的瞬时收窄不保证方向性收益。 |
+| 195 | 盘口冲击后中间价漂移因子 | 通用 / 跨资产 | `\frac{M_{100,t+1}-M_{100,t}}{\left(P^{ask}_{100,t}-P^{bid}_{100,t}\right)+\epsilon_{100}}` | 当盘口事件使下一次中间价相对当前中间价发生移动时，单位买卖价差内的漂移幅度预示后续同方向价格调整，预测周期为下一报价事件。 |
+| 196 | 盘口占用调整波动因子 | A股 / 股票 / 海外股票 / 期货 | `\widehat{\sigma}^{2}(k\delta)=\frac{\delta^{2}N_{t}^{k}}{T_{t}^{k}}` | 在相同价位停留时间下，离场次数越多代表该价位承载的跳跃变异越强，基于离场次数与占用时间构造的局部波动率能够区分真实价格活跃度与单纯深队列造成的停留。 |
+| 197 | 盘口多层状态熵因子 | 商品期货 / CTA | `-\sum_{j=1}^{J}p_{j,t}\log p_{j,t}` | 当订单量从少数价格层向更多层均匀扩散时熵上升，盘口对单层冲击更有缓冲能力，价格短期冲击敏感度下降；熵骤降则预示流动性集中与脆弱性上升。 |
+| 198 | 盘口曲线失衡度因子 | 通用 / 跨资产 | `\frac{\sum_{l=1}^{10}l\left(q^{bid}_{99,l,t}-q^{ask}_{99,l,t}\right)}{\sum_{l=1}^{10}l\left(q^{bid}_{99,l,t}+q` | 当近十档买方加权深度超过卖方时，订单簿承载的买方吸收能力更强，下一次中间价上涨概率上升，信号作用集中于下一报价事件。 |
+| 199 | 盘口深度不平衡 | 通用 / 跨资产 | `DI_t=\frac{V_t^{bid}-V_t^{ask}}{V_t^{bid}+V_t^{ask}}` | 当买方挂单深度持续高于卖方且价差未同步扩张时，主动买入冲击更易消化卖方流动性，未来数个撮合事件的中间价上移概率上升。 |
+| 200 | 盘口相对价差 | 通用 / 跨资产 | `Spread_t=\frac{Ask_t-Bid_t}{Mid_t}` | 相对价差扩大预示即时流动性恶化与执行成本上升，若其他条件不变，未来短窗的价格冲击敏感度和实现波动通常更高，但方向收益本身不应预设单调关系。 |
+| 201 | 盘口路径时间有序增量因子 | A股 / 股票 / 通用 / 跨资产 | `\Delta_{\mathrm{order}}=\widehat{I}_{\mathrm{ordered}}-\widehat{I}_{\mathrm{pooled}}` | 在相同粗粒度订单簿状态块下，保留事件顺序的路径比打乱顺序的路径具有更高的正向与反向可分性，因此有序网络相对池化网络的不可逆率增量应在真实市场中稳定为正，并随盘口结构变化。 |
+| 202 | 盘口队列耗损速度因子 | 通用 / 跨资产 | `L^{deplete}_t=-\frac{\Delta(Q^{bid}_{1,t}-Q^{ask}_{1,t})}{\Delta t}` | 若买一减卖一的净队列在连续更新中快速下降，卖方压力或买方流动性耗损应推动后续中间价下行；若该净差快速上升，则预示上行，信号主要反映相邻报价更新间的动量。 |
+| 203 | 相对tick大小 | 海外股票 / 期货 | `\epsilon:=\frac{\delta}{\langle P_{\mathrm{mid}}\rangle\times10^{-4}}` | 相对tick大小越高，资产越接近大tick制度，盘口价差更受离散价格约束；相对tick大小越低，越接近小tick制度，价差、盘口形状与多tick价格移动更具连续性和异质性。 |
+| 204 | 相对报价价差因子 | 商品期货 / CTA | `\mathrm{PQS}=\frac{A_{\min}-B_{\max}}{M}` | 相对报价价差扩大表明即时流动性恶化和做市库存风险上升，未来短期价格变动的可交易性下降，方向性预测应结合价差恢复、订单流方向和冲击后的价格反应。 |
+| 205 | 相对盘口深度概率因子 | A股 / 股票 | `L^{\mathrm{rel}}_t=\Pr\left(\Delta\mathrm{mid}_{t+1}>0\mid \left\{\frac{p_{i,t}-\mathrm{mid}_t}{\mathrm{mid}_t` | 当买方深度份额相对增强且买单位于更有利的相对价位时，未来h=20快照中间价上移概率应上升，但该关系需在盘口静态与动态状态间条件化。 |
+| 206 | 相对订单簿表示 (Relative Order Book Representation) | A股 / 股票 | `R^{\mathrm{rel}}_{u,k}=\frac{q_{u,k}}{D_u},\qquad D_u=\sum_{k\in\mathcal{K}_{\mathrm{bid}}}q_{u,k}+\sum_{k\in\` | 在报价价格暂时不变但各档队列重新分配时，买卖队列份额的相对结构应改变未来中间价活动概率，较高买方相对份额通常对应更高上行倾向，但方向需由模型联合判别。 |
+| 207 | 知情交易者占比 Informed-trader fraction | A股 / 股票 / 商品期货 / CTA | `g=v-100,\qquad r=\frac{x_1}{g}` | 当订单方向与私人价值偏离市场价格一致时，订单强度相对信息优势应为正，并在信息尚未充分反映的早期轮次较低、临近终局逐步升高。 |
+| 208 | 知情交易逆向选择因子（Glosten–Milgrom） | 通用 / 跨资产 | `h^2_{i,\mathrm{AS}}\approx K\nu(V_{t_i})\frac{s_{t_i}^2}{4}\Delta_i` | 在合约价格和剩余期限相近时，买卖价差越宽、成交量映射的事件到达强度越高，下一小时概率价格的条件方差越大。 |
+| 209 | 短周期价格偏离 Short-horizon dislocation | A股 / 股票 / 商品期货 / CTA | `Z_t=\frac{P_t-EMA_w(P_t)}{EMA_w(\lvert P_t-EMA_w(P_t)\rvert)+\varepsilon}` | 当价格相对其短期EMA的偏离显著为正或为负时，流动性冲击与短暂过度反应将提高向局部均值回归的概率，极端正值预示后续负收益，极端负值预示后续正收益。 |
+| 210 | 短周期均值回归 Mean-reversion factor | A股 / 股票 / 商品期货 / CTA | `s_{65,t}=\operatorname{value}(x_t)` | 当输入状态x_t包含短线超调、流动性冲击或价格偏离信息时，s_{65,t}的高低应与下一持有窗口的反向收益概率相关，评分方向由训练样本中的value映射和因子定义决定。 |
+| 211 | 短周期趋势差 Trend factor | A股 / 股票 / 商品期货 / CTA | `T_t=EMA_{w_1,t}(P)-EMA_{w_2,t}(P),\quad EMA_{w,t}=\alpha P_t+(1-\alpha)EMA_{w,t-1}` | 当短周期EMA持续高于长周期EMA且差值扩大时，近期信息冲击与交易跟随会推动下一持有窗口延续上涨，反向排列则预示下跌，信号周期为5分钟级短线窗口。 |
+| 212 | 离散局部时间占用因子 | A股 / 股票 / 海外股票 / 期货 | `\ell_{t}^{k}:=\delta N_{t}^{k}` | 价位离场次数经过tick尺度加权后，能够形成与离散二次变差一致的局部时间代理，从而把价格在不同网格价位上的活动质量分解为可比较的价位占用量。 |
+| 213 | 算法交易撤单数占比因子 | A股 / 股票 | `ACCR = \frac{\text{算法交易撤单笔数}}{\text{全部撤单笔数}}` | 算法交易撤单数占比因子捕捉了机构交易行为，通过识别特定时间点的撤单笔数，预期标的在日度周期呈正向收益特征。 |
+| 214 | 算法交易撤单量占比因子 | A股 / 股票 | `\mathrm{ACVR}=\frac{\text{算法交易撤单量}}{\text{全部撤单量}}` | 买方算法撤单量占全部买方撤单量的比例越高，机构程序化参与和建仓意愿越强，股票未来收益倾向越高，报告的预测区间为未来10个交易日。 |
+| 215 | 粗糙性赫斯特指数因子 | A股 / 股票 / 商品期货 / CTA | `\widehat{H}=\underset{H\in(0,1/2)}{\operatorname{argmin}}\sum_{j=1}^{J}\left[\log \widehat{V}(2^{-j}\Delta)-a-` | 估计的赫斯特指数越接近零，波动率越接近多重分形极限，短周期波动聚集与尾部风险越强。较大的非零赫斯特指数则对应更典型的粗糙波动率行为。 |
+| 216 | 粗糙核函数 Rough kernel | A股 / 股票 / 商品期货 / CTA | `K_\alpha(t)=\frac{t^{\alpha-1}}{\Gamma(\alpha)},\quad t>0,\quad \frac{1}{2}<\alpha<1` | 当近期事件冲击集中出现时，粗糙核对近端滞后赋予更高权重，未来方差与波动率冲击应先快速抬升并随后按幂律衰减，方向收益不应由核本身决定。 |
+| 217 | 粗糙波动方差过程 Variance process | A股 / 股票 / 商品期货 / CTA | `A_t=\int_0^t V_s\,ds,\qquad K_\alpha(t)=\frac{t^{\alpha-1}}{\Gamma(\alpha)},\quad t>0,\quad \frac{1}{2}<\alpha` | 当现货方差V_t被连续事件激发并处于高位时，未来短期实现方差与期权隐含波动率应维持较高水平，但在极端冲击后可能出现非线性回落与均值回复。 |
+| 218 | 累计订单流因果 | 通用 / 跨资产 | `CFO_t=\sum_{i=1}^{N_t}F_i` | 连续窗口内累计主动买压为正且持续扩大时，若盘口供给未同步补充，后续价格更可能上行；信号周期由累积窗口和订单簇持续时间决定。 |
+| 219 | 经典一档订单流不平衡因子（OFI） | A股 / 股票 / 商品期货 / CTA | `\operatorname{OFI}_t=\operatorname{BuyFlow}_t-\operatorname{SellFlow}_t` | 当一档买方订单流持续强于卖方时，未来数秒中间价收益偏正，反向失衡对应偏负；压力越极端，新增订单流的边际预测作用越弱。 |
+| 220 | 缓存成交量一致性 Cached volume consistency | 通用 / 跨资产 | `V_{cache}=\sum_i q_i` | 若缓存成交量等于该价格层级所有存量订单数量之和，则订单簿状态可保持守恒，任何偏差都预示消息处理错误并会污染成交、深度和冲击模拟。 |
+| 221 | 网络收益相关性因子 | 通用 / 跨资产 | `\operatorname{Corr}_{t}(r_i,r_j)=\frac{\operatorname{Cov}_{t}(r_i,r_j)}{\sigma_{i,t}\sigma_{j,t}}` | 当两资产标准化高频收益相关性升高时，共同信息与流动性冲击占比上升，目标资产对同向市场波动的暴露增强，相关性回落则预示联动减弱。 |
+| 222 | 网络边权时间衰减因子 | 通用 / 跨资产 | `w_{ij,t}e^{-\lambda\Delta t}` | 历史边权越强且距当前越近，衰减后的影响越大，因而可预测近期跨资产联动；当网络关系快速重构时，衰减因子的方向与强度将随状态变化。 |
+| 223 | 耐心执行型聪明钱因子 | 通用 / 跨资产 | `S_t=\operatorname{Smartness}(r_t,v_t),\qquad \mathcal{T}_{\mathrm{patient}}=\{t\mid S_t\in\operatorname{LowTai` | 低单笔聪明度且存在大单参与时，交易者可能通过拆单控制冲击成本完成信息布局；该信号对未来横截面收益呈负向关系，预测周期为日频至短中期。 |
+| 224 | 股权永续除息事件补偿因子 | 商品期货 / CTA / 海外股票 / 期货 | `P^{divatom}_t=\frac{-D_t}{P^{mark}_t-D_t}\mathbf{1}_{exdate}` | 持有股权永续跨越除息日且合约未提供显式股息补偿时，多头将承担约D除以标记价的离散损失，补偿原子项应在除息事件时刻出现并抵消该缺口。 |
+| 225 | 被动成交次数 Passive execution count | 通用 / 跨资产 | `N_{\mathrm{passive}}\in\{0,1,2\}` | 匹配仓位包含两次被动执行时，其实现P&L应高于包含一次者，包含一次者又应高于完全主动成交者。 |
+| 226 | 被动成交毒性概率因子 | 海外股票 / 期货 | `L^{\mathrm{tox}}_t=\Pr\!\left(\mathrm{adverse\ fill}_{t+h}=1\mid \mathrm{fill}_t,\,\mathrm{LOB}_t\right)` | 给定当前LOB状态、订单方向与等待轨迹，若被动成交毒性概率升高，则订单成交后的标记收益应恶化，策略应降低继续挂单的概率或提高撤单优先级。 |
+| 227 | 被动订单市场冲击因子（Passive Impact） | A股 / 股票 / 债券 / 利率 | `R_t=\int_0^t\kappa(Z_{s-})\,dN_s` | 当流动性提供方的订单流发生于低深度或高耗尽风险状态时，被动订单冲击对价格的边际影响更大，并在短期形成与订单方向一致的价格响应。 |
+| 228 | 被动限价单冲击传播核因子（Propagator Kernel） | A股 / 股票 / 商品期货 / CTA | `P_t=P_0+\sum_{s<t}G(t-s)\,\epsilon_s f(q_s)+\eta_t` | 同方向子订单持续出现且冲击核尚未充分衰减时，价格将沿订单方向延续移动，预测周期由核函数的衰减速度决定，方向与订单符号一致。 |
+| 229 | 规模条件事件强度因子 | A股 / 股票 / 债券 / 利率 | `\lambda_{e,s}(q_t)=\lambda_e(q_t)\,p(s\mid e,q_t)` | 给定队列状态和事件类型后，大规模订单的条件概率若上升，则队列消耗更快、盘口穿透风险更高，随后数个事件内的价格波动与方向性跳变概率随之增加。 |
+| 230 | 订单ID唯一性 Order-ID uniqueness | 通用 / 跨资产 | `\mathrm{unique}(id\mid price)` | 在单一价格层级内订单ID应保持唯一，若出现重复ID，后续撤单、成交或修改会错误作用于多个状态对象并使重建盘口失真。 |
+| 231 | 订单不平衡预测 | 通用 / 跨资产 | `I_t=\frac{V_{\mathrm{bid},t}-V_{\mathrm{ask},t}}{V_{\mathrm{bid},t}+V_{\mathrm{ask},t}}` | 当买方一档及多档挂单量显著超过卖方时，主动买单冲击更容易消耗卖盘，未来数个tick收益偏正；反向失衡则预示短线下跌，预测周期限定在盘口状态尚未重置前。 |
+| 232 | 订单事件强度因子（Event Intensity） | A股 / 股票 / 债券 / 利率 | `\lambda_e(q_t)=\lambda_e^{(0)}(q_t)` | 在队列变薄或失衡的状态下，相关限价单、撤单或市价单的到达强度会系统变化，事件强度上升预示更快的盘口重排与更高的短期价格波动。 |
+| 233 | 订单到达强度因子 | A股 / 股票 | `\frac{N_t}{\Delta t}` | 订单到达速率持续升高时，市场状态切换和队列竞争加快，执行策略应更重视实时价差与填充概率，单独将其解释为正向价格预测的证据并不成立。 |
+| 234 | 订单尺寸尾部因子 | 商品期货 / CTA | `\frac{Q_{0.95,t}}{Q_{0.5,t}}` | 当订单尺寸95分位相对中位数显著扩大时，大额订单参与度和订单流异质性上升，未来短窗的价格冲击、波动或流动性消耗风险更高。 |
+| 235 | 订单方向条件概率因子 | A股 / 股票 | `\Pr\left(Y_{t+1}=1\mid X_t=1\right)` | 当前tick出现买方订单时，若下一期买方订单的条件概率显著高于无条件基准，则短周期买压具有延续性，未来收益方向偏正。 |
+| 236 | 订单流不平衡价格响应因子 | A股 / 股票 / 商品期货 / CTA | `\Delta P_k=\alpha+\beta\,\mathrm{OFI}_k+\varepsilon_k` | 在给定时间尺度内，OFI越偏向买方，未来中间价变动越偏正，且该关系在更充分捕捉盘口非最小报价变动后应保持更高解释力。 |
+| 237 | 订单流不平衡冲击因子（OFI Shock） | A股 / 股票 / 商品期货 / CTA | `I_k=\sum_{n=N(t_{k-1})+1}^{N(t_k)}e_n` | 当一个事件窗口内买卖方向订单净量显著为正时，流动性供给被主动需求消耗，随后短周期价格收益偏正；负冲击对应相反方向，预测力随持有窗口变化。 |
+| 238 | 订单流不平衡因子（OFI） | 通用 / 跨资产 | `L^{OFI}_t=\Delta B^{add}_t-\Delta B^{cancel}_t-\Delta A^{add}_t+\Delta A^{cancel}_t` | 当买方新增委托与卖方撤单占优时，后续极短周期中间价收益应为正，且信号强度随净订单压力增大而上升；反向压力则预示负收益，预测周期限于数个报价更新间隔。 |
+| 239 | 订单流净压力 | 通用 / 跨资产 | `F=V_{buy}^{aggr}-V_{sell}^{aggr}` | 单个窗口主动买量显著超过主动卖量时，买方对卖盘的即时冲击占优，短期价格偏向上行；冲击持续性取决于盘口补给和订单流自相关。 |
+| 240 | 订单流努力-结果背离 | 通用 / 跨资产 | `D=\frac{\|F\|}{\|\Delta P\|+\varepsilon}` | 当主动压力绝对值大而同期价格变化接近零时，隐藏流动性或库存力量正在吸收冲击，后续更易出现方向反转或波动扩张；趋势突破时该信号会失效。 |
+| 241 | 订单流吸收 | 海外股票 / 期货 | `A_t=\frac{V_{\mathrm{aggr},t}}{\lvert\Delta P_t\rvert+\varepsilon}` | 当主动成交量在短窗口内放大而价格位移保持很小，说明对手方限价流动性正在吸收冲击，原方向突破的延续概率下降，随后更易出现停顿或反转。 |
+| 242 | 订单流敏感度 Order-flow sensitivity | A股 / 股票 / 商品期货 / CTA | `\lambda=\frac{\beta\Sigma}{\beta^2\Sigma+\sigma^2}` | 当知情订单强度或价值不确定性上升而噪声订单规模不变时，订单流敏感度应上升，并预示更强的即时价格发现与更高的执行冲击。 |
+| 243 | 订单流资金流入因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{Inflow}_{d}=\sum_{m=1}^{M_d}\left(A^{\mathrm{buy}}_{d,m}-A^{\mathrm{sell}}_{d,m}\right)` | 主动买入量相对主动卖出量越占优，资金流入因子越高，表示买方订单流压力更强，其后续价格影响取决于订单流毒性和冲击的持续性。 |
+| 244 | 订单流跟随预测代理 Flow-following forecasting proxy | 通用 / 跨资产 | `\mathrm{GM}_{g,h}=\operatorname{Corr}\left(\sum_{i\in g}\widetilde{F}_{i,t},\;\Delta\mathrm{VWAP}_{t+h}\right)` | 当具备预测能力的机构净执行流显著偏向一侧时，同方向头寸在对应预测窗口内应获得正收益，预测能力在1秒至2分钟内具有延续性。 |
+| 245 | 订单簿不平衡 | A股 / 股票 | `V_{\mathrm{buy}}=\begin{cases}1,&\dfrac{\mathrm{buy\_volume}}{\mathrm{sell\_volume}}\ge3\\0,&\mathrm{otherwise` | 当某价格层级成交量至少达到相邻层级的三倍，买方失衡预示短线向上压力，卖方失衡预示向下压力，但信号方向取决于其能否持续穿透对手流动性。 |
+| 246 | 订单簿极端失衡 | 通用 / 跨资产 | `\mathrm{OBI}_{i,t}=\frac{V_{i,t}^{\mathrm{bid}}-V_{i,t}^{\mathrm{ask}}}{V_{i,t}^{\mathrm{bid}}+V_{i,t}^{\mathr` | 当买卖盘数量比率突破阈值且巨量挂单贴近交易价时，封单所代表的库存与阻挡压力将在数个tick内抑制同向价格穿越，随后可能出现反向跳动。 |
+| 247 | 订单簿深度不对称因子 | 商品期货 / CTA / 海外股票 / 期货 | `\frac{\sum_{l=1}^{5}q^{bid}_{18,l,t}-\sum_{l=1}^{5}q^{ask}_{18,l,t}}{\sum_{l=1}^{5}\left(q^{bid}_{18,l,t}+q^{a` | 前五档买方累计深度相对卖方占优时，买方承接与后续上行压力增强，未来短周期收益倾向为正；卖方深度占优则信号反向，持有期为分钟级。 |
+| 248 | 订单簿深度成本 Order-book depth cost | 通用 / 跨资产 | `\sum_{k=1}^{K}q_k(p_k-p_0)` | 当目标数量需要跨越更多价位层级时，累计深度成本将非线性上升，并预示立即执行相对中点或最佳价的冲击扩大，预测周期为盘口快照到数分钟。 |
+| 249 | 订单规模信号 Order-size signal | A股 / 股票 / 商品期货 / CTA | `y_t=x_t+u_t,\qquad r_1=\frac{x_1}{v-100}` | 订单规模相对价值优势越大，交易者越激进，短期价格冲击越强；但当订单规模超过可承受冲击阈值时，首轮交易利润会转负。 |
+| 250 | 订单规模匹配规则（Size Match） | A股 / 股票 / 海外股票 / 期货 | `m_t=\mathbf{1}\!\left\{d_t\approx a_{k,t}\right\}` | 若撤单规模能与该价位近期新增订单量匹配，则撤单更可能来自探针订单之后或特定队列段，识别其归属后可显著改善前方位置估计与被动执行判断。 |
+| 251 | 订单队列状态因子（Queue State） | A股 / 股票 / 债券 / 利率 | `q_t=(q_t^b,q_t^a)` | 当买卖最优队列明显失衡且一侧持续变薄时，下一次有效事件更可能消耗薄侧并推动中间价向该侧移动，预测周期为后续数个盘口事件。 |
+| 252 | 订单队列转移因子（Queue Transition） | A股 / 股票 / 债券 / 利率 | `q_{t+}=q_t+\Delta q(e,s)` | 限价单增加对应队列扩张，撤单或市价单减少对应队列收缩，若单次规模接近现有队列则更可能触发价位迁移或中间价变化。 |
+| 253 | 订单顺序份额因子 | A股 / 股票 / 海外股票 / 期货 | `f_{\mathrm{order}}=\frac{\Delta_{\mathrm{order}}}{\widehat{I}_{\mathrm{ordered}}}` | 事件顺序对总路径不可逆性的贡献并非跨标的一致常数，而会随盘口价差和队列约束变化。用有序增量除以有序不可逆率可获得可比的结构化信号，该份额与价差tick数呈近似对数增长。 |
+| 254 | 贝叶斯预期价格冲击 Bayesian expected impact | A股 / 股票 / 商品期货 / CTA | `p_t=\mathbb{E}[v\mid y_1,\ldots,y_t],\qquad \mathbb{E}[\Delta p\mid x]` | 在做市商相信订单含有私人信息时，给定有向订单x的条件预期价格变动应与订单方向同向，并随市场信息吸收程度和剩余不确定性变化。 |
+| 255 | 负面情绪占比 Negative sentiment ratio | A股 / 股票 / 商品期货 / CTA | `s_{57,t}^{(w)}=\frac{N_{[t-w+1,t]}^{-}}{N_{[t-w+1,t]}^{+}+N_{[t-w+1,t]}^{0}+N_{[t-w+1,t]}^{-}},\quad w\in\{7,3` | 当过去 7 日或 30 日负面新闻占比持续上升且覆盖度充分时，未来趋势分类的下行概率应提高，极端负面阶段则可能触发恐慌后的反弹。 |
+| 256 | 跨产品价格影响 Cross-product price effect | 通用 / 跨资产 | `P_{d,h}=\mu_h+\sum_{h\ne h'}\beta_{hh'}P_{d,h'}` | 相邻或相关交付小时的价格变化包含目标交付小时尚未完全反映的信息，因此纳入跨产品价格依赖应改善下一时点的联合概率预测，尤其在高相关时段更明显。 |
+| 257 | 跨市场成交量信号 Cross-market volume signal | 通用 / 跨资产 | `s_{11,t}^{(i\leftarrow j)}=V_t^{(j)}` | 在一个交易所成交量先出现持续变化时，另一交易所随后数分钟的成交量具有可预测响应，且流动性更高的市场对流动性较低市场的信息贡献更强。 |
+| 258 | 跨期价差分布因子 | A股 / 股票 / 商品期货 / CTA | `P_{cal}(S=s)=\frac{1}{T}\int_0^T\mathbf{1}_{S_u=s}\,du` | 若某价差水平占用的日内日历时间持续上升，市场将更频繁处于该流动性状态；分布漂移可预测短期交易成本与价差状态变化，但不直接决定价格收益方向。 |
+| 259 | 跨标的执行迁移误差因子 | A股 / 股票 | `\frac{1}{K}\sum_{k=1}^{K}\lvert a_k-\tilde a_k\rvert` | 当源标的与目标标的的交易速率、成交规模、价差和最小跳动相近时，迁移策略动作偏离较小且执行成本接近已见标的，偏离扩大则预示跨标的泛化风险上升。 |
+| 260 | 跳跃不可消除损失因子（Jump-LVR Floor） | 通用 / 跨资产 | `G(\gamma;m,\delta^2)=\frac{1}{8}\mathbb{E}\left[(\|J\|-\gamma)^2\mathbf{1}_{\{\|J\|>\gamma\}}\right],\qquad \e` | 跳跃强度或跳跃幅度越高，跨越手续费无套利带的价格冲击越频繁且损失越大，导致LP的LVR中存在与区块时间无关的正向损失底线。 |
+| 261 | 跳跃标记幅度 Jump mark size | A股 / 股票 / 商品期货 / CTA | `\nu(dz)=e^{-z}\,dz,\quad z\ge 0` | 单次标记幅度越大，若其价格跳跃加载为正，则该事件造成的价格下压越强，并提高随后方差激发，但对未来收益方向的预测取决于跳跃符号与杠杆结构。 |
+| 262 | 跳跃波动率因子 | A股 / 股票 | `RJV_t = \sum_{i=1}^{n} (p_t^{i+1} - p_t^i)^2 \mathbb{I}(p_t^{i+1} - p_t^i > \epsilon) + \sum_{i=1}^{n} (p_t^{i` | 股价跳跃可以反映信息冲击，跳跃波动率因子通过捕捉股价跳跃带来的波动水平，预期标的在日度周期呈正向收益特征。 |
+| 263 | 跳跃累计值因子 | A股 / 股票 | `JABS_t=\sum_{i=1}^{N_t}\left\|J_{t,i}\right\|` | 单日跳跃收益绝对值累计越高，代表信息冲击和再定价活动越集中，后续一段时期的横截面收益应存在可预测差异，但方向可能随跳跃性质变化。 |
+| 264 | 近段与远段失衡方向组合 | A股 / 股票 | `I_t^{(r)}=\frac{B_t^{(r)}-A_t^{(r)}}{B_t^{(r)}+A_t^{(r)}},\quad r\in\{\mathrm{near},\mathrm{far}\},\quad S_t=\` | 当近段与远段失衡方向相反时，近端成交压力与远端潜在承接或压制发生分层博弈，未来价格方向取决于哪一侧流动性先被消耗，单一方向预测应具有状态依赖性。 |
+| 265 | 近段挂单骤降 | A股 / 股票 | `M_t^{(s)}=\operatorname{Median}\left(Q_{t-30\mathrm{min}:t^-}^{(s)}\right),\quad E_t^{(s)}=\mathbf{1}\left(Q_t` | 当某侧近段挂单量跌至此前30分钟中位数的30%以下时，该侧即时承接或供给显著收缩，短期价格更易向流动性缺口方向移动，但最终方向取决于被抽离的是买方还是卖方。 |
+| 266 | 近段极端失衡 | A股 / 股票 / 港股 / 港股通 | `I_t^{\mathrm{near}}=\frac{B_t^{\mathrm{near}}-A_t^{\mathrm{near}}}{B_t^{\mathrm{near}}+A_t^{\mathrm{near}}},\q` | 当近段失衡度突破个股滚动历史95%或5%分位时，盘口短期供需压力显著集中，随后主动成交方向与价格反应呈非线性，方向取决于极端状态的买卖侧及其持续性。 |
+| 267 | 逐笔主动买入强度因子 | A股 / 股票 | `\frac{V^{\mathrm{buy,act}}_t}{V^{\mathrm{buy,act}}_t+V^{\mathrm{sell,act}}_t+\varepsilon}` | 主动买入量在主动买卖总量中的占比持续升高时，买方以流动性换取成交的意愿增强，短期价格冲击方向偏上，但拥挤或流动性枯竭阶段可能反转。 |
+| 268 | 逐笔买卖方向不平衡因子 | 通用 / 跨资产 | `\frac{V^{buy}_t-V^{sell}_t}{V^{buy}_t+V^{sell}_t}` | 当窗口内主动买量显著超过主动卖量时，买方吃单持续消耗卖方流动性，下一短周期收益倾向为正；反向不平衡预示负收益，信号半衰期取决于盘口补单速度。 |
+| 269 | 逐笔大单净买入占比因子 | A股 / 股票 | `\frac{V^{\mathrm{buy,big}}_t-V^{\mathrm{sell,big}}_t}{V^{\mathrm{buy,big}}_t+V^{\mathrm{sell,big}}_t+\varepsil` | 大单主动买入金额相对主动卖出金额占优时，知情资金或机构配置需求可能推动未来收益上行，但大单出货和流动性反转会使该方向失效。 |
+| 270 | 逐笔成交到达率因子 | 通用 / 跨资产 | `\frac{N_{[t,t+\Delta t]}}{\Delta t}` | 成交到达率高于自身日内基准时，市场信息或交易需求集中到达，短期波动与价格发现速度上升；若到达率冲高伴随单边成交，后续方向取决于主动买卖不平衡。 |
+| 271 | 逐笔成交量 Traded volume | 通用 / 跨资产 | `V_t=\sum_i q_{i,t}` | 5 分钟成交量异常放大意味着信息到达、投机活动或流动性重配置增强，后续波动通常上升，但收益方向需依赖主动买卖方向与价格反应判断。 |
+| 272 | 逐笔报价更新密度因子 | 通用 / 跨资产 | `\frac{M_t}{N_t+1}` | 当报价更新数相对成交数突然升高时，做市商可能在信息不确定或库存压力下频繁调整价格，随后波动率与短期价格延续倾向上升；稳定低值环境下方向预测应减弱。 |
+| 273 | 逐笔时间键聚集因子 | 通用 / 跨资产 | `\frac{n_{b,t}}{n_t}` | 若窗口内记录集中于少数时间桶，交易活动可能处于事件驱动或流动性拥挤状态，后续波动和冲击成本上升；均匀分布通常对应较稳定的交易环境，方向效应取决于成交方向。 |
+| 274 | 遗憾规避因子 | A股 / 股票 | `R^{\mathrm{ratio}}_t=\frac{N^{\mathrm{rebound}}_t}{N^{\mathrm{sell}}_t}\times100\%,\quad R^{\mathrm{dev}}_t=\o` | 当主动卖出后标的频繁反弹且反弹幅度显著高于卖出前偏离程度时，卖方后悔与买回压力上升，随后收益倾向转弱，效应主要在短期至周频兑现。 |
+| 275 | 量价背离 Volume-price divergence | A股 / 股票 / 商品期货 / CTA | `\Delta p_t-\Delta volume_t` | 当价格变化与成交量变化方向或幅度明显不一致时，趋势缺乏成交参与度确认，后续收益更可能出现反转或波动扩张，具体方向取决于背离类型与市场状态。 |
+| 276 | 链上局部成交密度因子 | 商品期货 / CTA | `\frac{N_t}{\Delta t\,V_t+1}` | 在外部参考事件后，局部成交笔数密度持续高于基准时，合约自身订单流会增强并延续短期交易活动，黄金永续的预测关系应强于货币永续。 |
+| 277 | 链上永续价差回归因子 | 商品期货 / CTA | `\frac{P^{perp}_t-P^{spot}_t}{P^{spot}_t}` | 当永续成交价相对现货参考价出现异常溢价或折价时，做空高溢价、做多高折价可在后续交易中获得价差收敛收益，闭市期间信号周期延长。 |
+| 278 | 锚定指数加权稳健价格因子 | A股 / 股票 / 商品期货 / CTA | `\theta_t=\arg\min_{\theta}\sum_{j=0}^{t-1}\lambda^j\{(1-\alpha)E[\lvert Y_1-\theta\rvert]+\alpha\lvert Y_{t-j}` | 当短期成交分布受到暂时性冲击时，引入长期期望绝对损失的锚定项能降低过滤中心漂移，价格相对锚定中心的偏离具有更稳定的回归解释力。 |
+| 279 | 队列反应买卖不平衡因子 | 商品期货 / CTA | `\frac{Q^{bid}_t-Q^{ask}_t}{Q^{bid}_t+Q^{ask}_t}` | 当买卖队列量显著失衡且持续存在时，被动流动性供给无法同步吸收主动订单压力，未来若干个tick的中间价更可能向队列较薄一侧移动。 |
+| 280 | 队列后方新增挂单量因子（Volume Added Behind） | A股 / 股票 / 海外股票 / 期货 | `V_{\mathrm{behind},t}=\sum_{j\in\mathcal{B}_t}v_j,\qquad \mathcal{B}_t=\{j:t_j>t_{\mathrm{join}},\ p_j=p_{\mat` | 同一价位在探针订单入队后新增的挂单越多，探针单相对队列越靠后，成交等待时间越长，但在主动成交或前方撤单占优时该影响会被抵消。 |
+| 281 | 队列状态转移强度因子 | 商品期货 / CTA | `\frac{N_{s\to s^{\prime}}}{N_s}` | 若特定队列状态向价格上移、下移或耗尽状态的转移频率持续升高，下一阶段相同方向的盘口演化概率将上升，信号方向由目标状态决定。 |
+| 282 | 队列订单流不平衡因子（Queue OFI） | A股 / 股票 / 债券 / 利率 | `Q_t=\int_0^t\kappa(Z_{s-})\,dN_s^{b}-\int_0^t\kappa(Z_{s-})\,dN_s^{a}` | 当买方队列状态下的订单流增量经冲击敏感度加权后持续超过卖方时，未来短期加权中间价上行概率与幅度应同步增加，反向失衡则预示下行。 |
+| 283 | 队列领先比例估计因子（Fraction Ahead） | A股 / 股票 / 海外股票 / 期货 | `\widehat{F}_{\mathrm{ahead},t}=\frac{\widehat{A}_t}{Q_t-s_t}` | 估计的前方队列占比越高，探针订单需要等待的前方流量越多，短期成交概率越低，因此应降低被动挂单吸引力并提高改价或撤单倾向。 |
+| 284 | 限价单选择性因子 | 通用 / 跨资产 | `\frac{N_t^{\mathrm{informed}}}{N_t^{\mathrm{all}}}` | 当限价单中可识别的信息型订单占比升高时，被动报价者面临更强逆向选择，后续成交后的报价保护与价格调整压力上升，限价单策略收益应转弱。 |
+| 285 | 随机价格跳跃幅度 Random price jump size | 通用 / 跨资产 | `f_t-f_{t-}=J_t,\qquad J_t\sim F_J` | 跳跃标记的条件分布稳定时，近期跳幅的经验均值与二阶矩可预测下一窗口的价格冲击风险，但正负跳跃方向大体对称，不能单独提供稳定趋势信号。 |
+| 286 | 静态报价深度占比因子 | A股 / 股票 | `L^{\mathrm{static}}_t=\frac{\sum_{s\in\mathcal{S}}d_s\mathbf{1}\!\left(\mathrm{quote}_{t-s}=\mathrm{quote}_t\r` | 当最近二十个快照的报价价格全部不变时，档位深度份额的重新分配仍应改变未来中间价变动概率，份额重排越强，活动概率校准价值越高。 |
+| 287 | 预测误差半衰因子 | 通用 / 跨资产 | `\frac{e_t-e_{t+1}}{e_t+1}` | 若私人信息逐步进入公共价格，预测误差应随时间收敛；误差下降越快，信息优势持续期越短，反之则表明价格发现存在更强滞后。 |
+| 288 | 风电出力预测 Wind forecast | 通用 / 跨资产 | `\widehat{W}^{\mathrm{DA}}_{d,h}=\frac{1}{M}\sum_{m=1}^{M}\left(W^{\mathrm{on,DA}}_{d,h,m}+W^{\mathrm{off,DA}}_` | 风电日 ahead预测变化会通过净负荷、边际成本和不平衡风险改变下一阶段价格分布，其影响方向取决于系统供需状态与交付小时。 |
+| 289 | 高档斜率凸性因子 | A股 / 股票 | `Slope_{abl} = \frac{\Delta V_b}{\Delta P_b}, \quad Slope_{alh} = \frac{\Delta V_s}{\Delta P_s}\\\\\text{凸性因子} ` | 当买方斜率越大，股票的需求弹性越小，买方投资者对于股票的价格敏感程度较低，则股票有更高的预期收益。对于卖方而言，斜率越小则股票的供给弹性越大，表明卖方不愿轻易降价卖出，同样对应到… |
+| 290 | 高频价格聚类频率因子 | A股 / 股票 | `\operatorname{PCF}_t=\frac{N\!\left(P_t\bmod 5\delta=0\right)}{N(P_t)}` | 当窗口内成交价更频繁落在5δ整数倍时，离散报价偏好增强，价格聚类状态上升；其对未来收益方向不作预设，主要预测短周期微观结构与波动状态。 |
+| 291 | 高频信息优势收益因子 | 通用 / 跨资产 | `T_t^I\mathbb{E}[\lvert\delta_t\rvert^2\mid\mathcal{F}_t^{\mathrm{pub}}]\ge 2\mathbb{E}[C_t\mid\mathcal{F}_t^{\` | 当信息购买支出上升而买方风险承受力有限时，价格中未被公开记录揭示的误差应扩大；该误差的平方风险调整量至少覆盖信息成本，预测周期取决于信息更新频率。 |
+| 292 | 高频信息传输强度因子 | A股 / 股票 | `\frac{I(X_t;Y_{t+1})}{H(Y_{t+1})}` | 当当前信息状态对下一期买卖订单的互信息占目标熵比例升高时，订单流包含更多可识别的私有信息，未来短周期价格方向或信息风险暴露更明显。 |
+| 293 | 高频收益网络入度因子 | 通用 / 跨资产 | `\frac{1}{N}\sum_{j=1}^{N}w_{ji,t}` | 当目标资产接收的显著Granger因果边权持续升高时，跨资产信息与冲击更集中地传导至该资产，其下一窗口收益联动性和风险暴露将同步增强。 |
+| 294 | 高频收益网络出度因子 | 通用 / 跨资产 | `\frac{1}{N}\sum_{j=1}^{N}w_{ij,t}` | 当目标资产的显著Granger出边权升高时，它更可能成为市场冲击的先行来源，其后续收益变化将先于并传导至更多资产。 |
+| 295 | 高频订单簿成交顺序 | A股 / 股票 | `S_t=\begin{cases}\text{买单},&\text{若买单先挂单}\text{且卖单后挂单}\ \\text{卖单},&\text{若卖单先挂单}\text{且买单后挂单}\ \\\varnothing,` | 若成交由后到达的一侧订单主动完成，订单先后可识别主动买卖方向；主动买单占优时短线收益偏正，主动卖单占优时收益偏弱。 |
+
+## 分钟频 (1m~30m)（206 条）
+
+| # | 名称 | 资产范围 | 核心公式 (LaTeX) | 核心假设 |
+|---:|---|---|---|---|
+| 1 | 12个月时间序列动量因子 | A股 / 股票 / 商品期货 / CTA | `m_t=\frac{1}{12}\sum_{j=1}^{12}r_{t-j},\qquad \mathbb{E}[r_{t+1}\mid m_t]=f_m(m_t),\qquad f_m'(m_t)>0` | 当过去12个月平均收益为正或负时，未来收益倾向同方向延续，且不同市场的动量响应曲线在极端强弱状态下会偏离全球线性关系。 |
+| 2 | 151策略：指数ETF日内套利 | ETF / 基金 | `z_t=\frac{(P_{ETF1,t}-P_{ETF2,t})-\mu}{\sigma}` | 同一指数的两个ETF在正常交易条件下应具有接近的相对估值。若两者价差的标准化偏离达到极端水平，偏高者做空、偏低者做多，价差随后回归均值即可产生日内收益。 |
+| 3 | 15分钟CFE因子 | 通用 / 跨资产 | `CFE_{15min}(\ell)=\beta_\ell+\beta^{15min}_\ell` | 若季度边界具有超出普通滞后收益或订单流的独立信息，加入15分钟相位项后，CFE_{15min}(\ell)应产生显著增量预测力。 |
+| 4 | 20日ADX趋势强度 | A股 / 股票 | `\mathrm{DX}_t=\frac{\left\|+\mathrm{DI}_t-\! -\mathrm{DI}_t\right\|}{+\mathrm{DI}_t+\! -\mathrm{DI}_t},\quad \` | 当20日ADX上升时，价格方向性运动正在增强，顺势持有万得全A的条件收益改善；方向需结合+DI与-DI判断，信号周期约为数周。 |
+| 5 | 20日价格乖离率 | A股 / 股票 | `\overline{P}_{20,t}=\frac{1}{20}\sum_{i=0}^{19}P_{t-i},\quad B_t=\frac{P_t-\overline{P}_{20,t}}{\overline{P}_{` | 当收盘价相对20日均线的乖离率继续上升时，价格动量正在增强，未来数周更可能延续上涨；乖离率下降则对应趋势减弱与卖出信号。 |
+| 6 | 20日反转因子 | A股 / 股票 | `E_{20,i,t}=\frac{\sum_{k=0}^{19}\Delta C_{i,t-k}}{\sum_{k=0}^{19}\lvert\Delta C_{i,t-k}\rvert},\qquad \tilde{R` | 当20日累计收益显著低于同等路径方向与顺畅度对应的通常水平时，股票短期反转概率上升，残差越低，未来一个月收益预期越高。 |
+| 7 | 20日布林带 | A股 / 股票 | `\mu_{20,t}=\frac{1}{20}\sum_{i=0}^{19}P_{t-i},\quad \sigma_{20,t}=\sqrt{\frac{1}{20}\sum_{i=0}^{19}\left(P_{t-` | 收盘价向上突破20日均值加2倍标准差后，未来更可能延续上行；向下突破下轨后更可能延续下行，信号周期取决于突破后的趋势持续性。 |
+| 8 | 20日换手率乖离率 | A股 / 股票 | `\mathrm{Turnover}_t=\frac{V_t}{F_t},\quad \overline{\mathrm{Turnover}}_{20,t}=\frac{1}{20}\sum_{i=0}^{19}\math` | 当当日换手率相对20日均值的标准化偏离继续上升时，资金参与度正在加速扩张，万得全A随后更可能延续上行，信号持有周期约为数周至1个月。 |
+| 9 | 30秒成交金额占比因子 | 商品期货 / CTA | `\mathrm{VP}_{30s}=\frac{\mathrm{Amount}_{30s}}{\mathrm{Amount}_{5min}}` | 过去30秒成交金额占比异常升高时，市场短期处于交易活跃或信息冲击状态，未来收益预测难度与方向性取决于冲击是由主动信息交易还是短期流动性消耗驱动。 |
+| 10 | 5分钟主动成交不平衡 | 商品期货 / CTA | `I^{\mathrm{trade}}_{i,t}=\frac{\sum_s\left(V^{\mathrm{BIV}}_{i,s}-V^{\mathrm{SIV}}_{i,s}\right)}{V_{i,t}}` | 当买方主动成交量持续超过卖方主动成交量时，后续收益应偏正，且冲击在流动性稀薄或做市库存紧张时更强；若主动流被迅速吸收，信号将反转或失效。 |
+| 11 | 60日换手率波动 | A股 / 股票 | `\mathrm{Turnover}_t=\frac{V_t}{F_t},\quad \mu_{60,t}=\frac{1}{60}\sum_{i=0}^{59}\mathrm{Turnover}_{t-i},\quad ` | 过去60日换手率标准差显著放大时，市场交易状态正在切换，后续上行行情启动的概率上升，信号主要用于建立多头而非做空。 |
+| 12 | 60日特质波动率 | A股 / 股票 | `\tilde{\sigma}_{60,i,t}=\alpha_t+\beta_t\tilde{B}_{i,t}+\varepsilon_{i,t},\qquad B_{i,t}=\frac{P_{i,t-20}-\min` | 在相同低点反弹背景下，特质波动率异常偏高的股票未来表现更弱，反弹调整后的低波动排序应提升多头收益与风险调整收益。 |
+| 13 | ACT指标标准化后的净流入 | A股 / 股票 | `\mathrm{ACT}_{i,m}=\frac{B_{i,m}-S_{i,m}}{B_{i,m}+S_{i,m}},\quad F_{i,t}^{(q)}=D_{20d}^{(q)}\!\left(\{\mathrm{` | 20日分钟ACT分布中持续偏高的买方失衡，意味着主动需求相对成交规模占优，未来20日截面收益倾向为正。 |
+| 14 | Amihud非流动性冲击因子（Lambda） | A股 / 股票 | `\lambda_A = \frac{\|p_t - p_{t-1}\|}{V_t}` | 当资产的流动性较差时，单位交易量的价格冲击较大，导致价格波动加剧。 |
+| 15 | CPV价量相关性均值因子 | A股 / 股票 | `\operatorname{CPV}_{i,t}^{\mathrm{mean}}=\frac{1}{20}\sum_{d=t-19}^{t}\operatorname{Corr}\!\left(P_{i,d},V_{i,` | 过去20个交易日分钟价量相关性越低，股票未来一个月收益越高，因为缩量上涨通常意味着卖压有限且上涨动能尚未耗尽。 |
+| 16 | CPV价量相关性稳定性因子 | A股 / 股票 | `\operatorname{CPV}_{i,t}^{\mathrm{vol}}=\sqrt{\frac{1}{20}\sum_{d=t-19}^{t}\left(c_{i,d}-\mu_{i,t}\right)^2},\` | 过去20个交易日价量相关系数波动越低，股票未来一个月上涨概率越高，因为稳定的价量关系代表交易行为与趋势状态更连续。 |
+| 17 | CPV价量相关性趋势因子 | A股 / 股票 | `\operatorname{CPV}_{i,t}^{\mathrm{trend}}=-\hat{\beta}_{i,t},\quad c_{i,d}=\alpha_{i,t}+\hat{\beta}_{i,t}d+\va` | 过去20个交易日价量相关系数的时间趋势越向下，股票未来一个月收益倾向越高，因为价量同步度下降预示上涨过程中的成交压力尚未集中释放。 |
+| 18 | ETF成分高频资金流聚合因子 | A股 / 股票 / ETF / 基金 | `\sum_{k=1}^{K_5}\omega_{5,k,t}\left(F^{buy}_{5,k,t}-F^{sell}_{5,k,t}\right)` | 当权重调整后的成分股主买金额持续超过主卖金额时，ETF对应主题的净需求压力将延续并推动未来收益上行，信号周期偏向日内至周度。 |
+| 19 | ETF流动性压力价差因子 | A股 / 股票 / ETF / 基金 | `\frac{Q^{ask}_{15,t}-Q^{bid}_{15,t}}{\left(Q^{ask}_{15,t}+Q^{bid}_{15,t}\right)/2+\epsilon_{15}}` | 卖方盘口量相对买方盘口量越大，ETF及其成分股承受的短期流动性压力越强，价格可能先被压低并在卖压缓解后反弹，因而中短期收益方向偏均值回归。 |
+| 20 | ETF资金流因子 | A股 / 股票 / ETF / 基金 | `\Delta Shares_{i,f,t}=Shares_{i,f,t}-Shares_{i,f,t-1}\\Flow_{i,f,t}=\Delta Shares_{i,f,t}\times Price_{i,t}\\N` | 当ETF持仓份额快速增加并形成较高净流入时，申购配置需求会短期推高成分股价格，随后买入冲击消退，未来一个月相对收益趋弱。 |
+| 21 | HAR日内波动率分量因子 | A股 / 股票 / 商品期货 / CTA | `D_{i,\tau}=\frac{1}{21}\sum_{l=1}^{21}RV_{i,t_l}^{(h)}\mathbf{1}\!\left(\tau_{t_l}=\tau\right)` | 若日内波动季节性稳定，则同一时间桶过去21天的平均RV能够预测未来该时段的基准波动水平，开盘与收盘时段通常表现出更高风险。 |
+| 22 | HAR日度实现波动率分量因子 | A股 / 股票 / 商品期货 / CTA | `RV_{i,t}^{(d)}=\frac{1}{M_d}\sum_{j=1}^{M_d}RV_{i,t,j}^{(h)}` | 最近一个交易日的日度RV升高意味着短期风险状态具有持续性，因而未来日度波动率条件均值将上升，但冲击影响会随周度和月度尺度逐步衰减。 |
+| 23 | Hawkes事件激发强度因子 | 通用 / 跨资产 | `L^{hawkes}_t=\sum_{j=1}^{M}\hat\alpha_{ij,t}N_{j,t}` | 当近期事件通过自激发或交叉激发显著抬升当前强度时，市场进入拥挤与短时冲击状态，未来收益或流动性表现将呈现与激发强度相关的方向性变化，方向依赖事件类型。 |
+| 24 | Hurst状态切换因子 | A股 / 股票 | `\frac{H_t-H_{t-1}}{\lvert H_{t-1}\rvert+1}` | 赫斯特指数相对前期上升时，市场持续性增强并倾向动量策略；下降时，均值回复倾向增强，策略选择应随状态切换而改变。 |
+| 25 | MACD柱状图 | A股 / 股票 | `H_t=DIF_t-DEA_t,\qquad DIF_t=EMA_{f,t}-EMA_{s,t},\qquad DEA_t=EMA(DIF_t)` | 当MACD柱状图转正且DIF继续上行时，短期上涨动能正在增强，未来数个交易日指数收益倾向为正；若柱线收窄或转负，该方向优势减弱。 |
+| 26 | MACD直方图大于0 | 海外股票 / 期货 | `histogram>0` | MACD直方图大于0时，短期价格趋势强于平滑基准，下一交易时段收益应偏正，除非信号已被价格充分提前定价。 |
+| 27 | OHLC-only技术指标 | A股 / 股票 | `X_t^{\mathrm{OHLC}}=\operatorname{Render}_{61\times60}\!\left(\{O_{t-j},H_{t-j},L_{t-j},C_{t-j}\}_{j=0}^{19}\r` | 20日OHLC蜡烛图中蕴含的开高低收路径、实体与影线结构足以区分未来收益概率，高预测概率股票应在下一持有期获得更高收益，且无需额外手工指标。 |
+| 28 | Pearson实现相关性因子 | A股 / 股票 / 商品期货 / CTA | `\hat\rho_P=\frac{\sum_{j=1}^{n}(x_j-\bar{x})(y_j-\bar{y})}{\sqrt{\sum_{j=1}^{n}(x_j-\bar{x})^2\sum_{j=1}^{n}(y` | 在收益分布近似稳定、离群值有限且同步误差较小的窗口内，个股与市场共同波动越强，Pearson实现相关性越高，但时变波动率会使其偏离恒定瞬时相关。 |
+| 29 | SIGN指标：高频资金流分布因子 | A股 / 股票 / 港股 / 港股通 | `\mathrm{SIGN}_{i,m}=\operatorname{sign}\!\left(B_{i,m}-S_{i,m}\right),\quad F_{i,t}^{(q)}=D_{20d}^{(q)}\!\left` | 过去20日分钟大单主动买卖方向的分布形态若持续偏向买方，未来20日截面收益倾向为正，SIGN分布因子应获得正向选股收益。 |
+| 30 | VVG联合激活因子 | 商品期货 / CTA / 海外股票 / 期货 | `\mathrm{VVG}_t=\mathbf{1}(R_t>q_R)\mathbf{1}(G_t>q_G)\mathbf{1}(V_t>q_V)` | 只有首30分钟收益、隔夜跳空和首柱成交量同时异常时，MNQ才进入区别于普通交易日的行为状态；该状态具有后续收益溢价与日内回撤特征，但方向随年份变化。 |
+| 31 | VWAP跟踪误差因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{TE}_t=\left\lvert\mathrm{VWAP}_t-\mathrm{VWAP}^{rep}_t\right\rvert` | 成交量预测越准确，按预测曲线执行的复制VWAP应越接近市场VWAP，跟踪误差下降并意味着更低的市场冲击，评价周期为完整交易日。 |
+| 32 | WorldQuant Alpha#005：开盘偏离VWAP与收盘偏离惩罚因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{rank}\left(\left(\mathrm{O} - \left(\operatorname{sum}\left(\mathrm{VWAP}, 10\right) / 10\right)` | 开盘相对成交重心的位置与收盘偏离程度共同决定日内反转强度若成立，开盘偏离VWAP与收盘偏离惩罚的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
+| 33 | WorldQuant Alpha#011：VWAP收盘偏离极值与成交量变化因子 | A股 / 股票 / 海外股票 / 期货 | `\left(\operatorname{rank}\left(\operatorname{tsmax}\left(\left(\mathrm{VWAP} - \mathrm{C}\right), 3\right)\rig` | 成交重心偏离的双向极值配合放量或缩量揭示日内价格压力若成立，VWAP收盘偏离极值与成交量变化的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
+| 34 | WorldQuant Alpha#025：收益成交量VWAP高低差排序因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{rank}\left(\left(\left(\left(\left(-1 \cdot \mathrm{r}\right) \cdot \mathrm{ADV_{20}}\right) \cd` | 下跌收益在高流动性和成交重心约束下若伴随高点未收敛，代表可交易的反转错价若成立，收益成交量VWAP高低差排序的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
+| 35 | WorldQuant Alpha#027：成交量VWAP相关阈值开关因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases} -1 \cdot 1 & \text{if } 0.5 < \operatorname{rank}\left(\left(\operatorname{sum}\left(\operatorna` | 量能与成交重心同步性较强时切换到反向仓位，弱同步时保持正向若成立，成交量VWAP相关阈值开关的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
+| 36 | WorldQuant Alpha#032：七期收盘回归与长期VWAP相关因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{scale}\left(\frac{\sum_{i=0}^{6}C_{t-i}}{7}-C_t\right)+20\cdot\operatorname{scale}\left(\operato` | 收盘价低于七期均值且VWAP与滞后收盘长期相关性较高时，价格偏离与成交重心共振应推动随后短期回归，信号方向偏向反转。 |
+| 37 | WorldQuant Alpha#036：多项量价加权复合因子 | A股 / 股票 / 海外股票 / 期货 | `2.21\operatorname{rank}\left(\operatorname{corr}(C-O,\operatorname{delay}(V,1),15)\right)+0.7\operatorname{ran` | 开收盘反转、成交量滞后相关、历史负收益状态及长期均线位置共同提供独立证据，固定权重合成后应提高短期方向预测的稳健性。 |
+| 38 | WorldQuant Alpha#041：几何中点相对VWAP偏离因子 | A股 / 股票 / 海外股票 / 期货 | `\left(\mathrm{H}\cdot\mathrm{L}\right)^{0.5}-\mathrm{VWAP}` | 当高低价几何中点显著高于或低于VWAP时，日内成交重心与价格区间中心出现失衡。该偏离预期在下一短周期向零收敛，方向取决于偏离符号。 |
+| 39 | WorldQuant Alpha#042：VWAP收盘比值反转因子 | A股 / 股票 / 海外股票 / 期货 | `\frac{\operatorname{rank}\left(\mathrm{VWAP}-C\right)}{\operatorname{rank}\left(\mathrm{VWAP}+C\right)}` | 若收盘价低于当期VWAP，说明尾盘价格弱于多数成交成本，随后更可能向成交重心回归，信号方向应偏多，反之偏空。 |
+| 40 | WorldQuant Alpha#047：低价量比与高点收盘差VWAP偏离因子 | A股 / 股票 / 海外股票 / 期货 | `\left(\frac{\operatorname{rank}(1/\mathrm{C})\cdot\mathrm{V}}{\mathrm{ADV}_{20}}\right)\cdot\left(\frac{\mathr` | 低价、相对高成交量、收盘位置与成交重心变化共同形成异常时，价格偏离预期在后续短周期回归，信号通过截面比较识别相对机会。 |
+| 41 | WorldQuant Alpha#050：成交量VWAP相关五期峰值因子 | A股 / 股票 / 海外股票 / 期货 | `-\operatorname{tsmax}\left(\operatorname{rank}\left(\operatorname{corr}\left(\operatorname{rank}(\mathrm{V}),\` | 若成交量与 VWAP 的秩相关在五个时间片内达到近期高峰，交易活动与价格重心可能出现拥挤同步，负向信号应预测短线均值回归。 |
+| 42 | 一秒中间报价收益因子 | A股 / 股票 / 商品期货 / CTA | `r_t=\log m_t-\log m_{t-1}` | 最佳买卖报价的对数中间价变化提供一秒价格发现基准，适合检验OFI冲击与公告信息的即时传导，单独使用时不预设持续正负收益方向。 |
+| 43 | 下降收敛三角形 | A股 / 股票 | `当市场价格高点降低，且形态收敛时，定义为下降收敛三角形。具体公式如下： \begin{cases} \text{收敛三角形} & \text{当高点降低且形态收敛} \\ \text{非收敛三角形} & \text{否则` | 当市场形成高点降低的收敛三角形时，表明交易者在多次抄底中越来越早的止盈，体现了卖压的强大。这种形态通常出现在市场区间内消化抛压的阶段，预示着市场需要通过时间消化前期筹码和估值压力。 |
+| 44 | 个股收益截面离散度 | A股 / 股票 | `s_{t} = \sigma\left(\left\{r_{i,t-20}^{20} \mid i \in \text{全市场个股}\right\}\right)` | 个股收益截面离散度越高，说明市场越好做，因为个股收益的离散程度越大，意味着市场中的机会更多，因子捕捉收益的能力更强。 |
+| 45 | 临界减速预警因子（Critical Slowing） | A股 / 股票 / 股指期货 / 期权 | `R_t=\frac{\operatorname{sd}_N(r_i)^2}{\operatorname{sd}_{3N}(r_i)^2},\qquad A_t=\frac{d}{dt}\operatorname{Cov}` | 当短窗方差不低于长窗方差且滞后收益协方差变化率上升时，系统处于波动传导加快的转折状态，随后短期趋势延续或风险释放概率上升。 |
+| 46 | 事件前跳跃变化因子 | 通用 / 跨资产 | `J^{pre}_{i,t}=\bar j_{cluster,i,t}-j_{i,t^-},\qquad \bar j_{cluster,i,t}=\frac{1}{n_{cluster,i,t}}\sum_{k=1}^{` | 聚集事件内平均跳跃变化高于事件前一刻时，说明订单流冲击已改变价格状态，若主动交易持续，后续收益更可能沿同一方向延续，否则可能出现冲击后的短期回归。 |
+| 47 | 五分钟动量扩散因子 | 通用 / 跨资产 | `D_t=\frac{M_t-M_{t-1}}{M_{t-1}+1}` | 动量信号数量在相邻窗口快速增加时，局部模仿和信息扩散仍在扩张，下一窗口收益更可能延续，但接近饱和时反转风险增强。 |
+| 48 | 五分钟动量摩擦后收益因子 | 通用 / 跨资产 | `(C_t-O_t)\operatorname{sign}(C_t-O_t)-2f_{16}` | 当五分钟收盘相对开盘形成明确方向时，下一根K线延续该方向的毛收益应覆盖往返交易摩擦，信号周期为单根至短线持有期；若净收益不足则假设被否证。 |
+| 49 | 五分钟反转强度因子 | 通用 / 跨资产 | `R_t=-\frac{r_t r_{t-1}}{\lvert r_{t-1}\rvert+1}` | 前后窗口收益同号时因子偏负，表示趋势延续而非反转；收益转为反号时因子转正，预示短线均值回归，强度受前期收益绝对值约束。 |
+| 50 | 五分钟开收动量因子 | 通用 / 跨资产 | `\frac{C_t-O_t}{O_t}_{13}` | 五分钟收盘相对开盘的收益为正或负时，下一时段价格倾向延续同向漂移，预期持有期为一至数根K线；若净收益无法超过摩擦或跨年度不稳定，则动量命题被否证。 |
+| 51 | 五分钟成交量冲击因子 | 通用 / 跨资产 | `\frac{V_t-\bar V_{20,t}}{\sigma(V_{20,t})}_{15}` | 当前五分钟成交量显著高于近期基准时，新增信息或集中订单流可能放大随后价格运动，成交量冲击应提高方向信号强度；若只有换手而无方向选择性，则该假设失效。 |
+| 52 | 五分钟羊群同步度因子 | A股 / 股票 | `H_t=\frac{1}{N}\sum_{i=1}^{N}\mathbf{1}\left(s_{i,t}=\bar{s}_t\right)` | 五分钟内个体行动越集中于局部多数方向，下一阶段趋势延续与波动放大的概率越高，但同步过度后反转风险也会上升。 |
+| 53 | 五分钟首半小时异常收益因子 | 商品期货 / CTA / 海外股票 / 期货 | `R_t=\frac{\lvert P_{30,t}-P_{0,t}\rvert}{P_{0,t}}` | 当MNQ开盘后30分钟绝对收益显著偏离历史扩展基线时，早盘价格冲击包含过度反应或信息重定价压力，随后数小时的收益方向更易出现反转，信号周期覆盖当日剩余交易时段。 |
+| 54 | 五分钟高低区间波动因子 | 通用 / 跨资产 | `\frac{H_t-L_t}{C_t}_{14}` | 当五分钟高低区间相对收盘价显著扩张时，后续收益方向取决于突破延续或冲高回落状态，因而该指标应先区分波动 regime 再决定方向，不能预设单调动量。 |
+| 55 | 交易频率不平衡率因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{TIR}_{t,\delta}=\frac{\mathrm{TICB}_{[t-\delta,t]}-\mathrm{TICS}_{[t-\delta,t]}}{\mathrm{TICB}_{[t-\de` | 在相同时间窗口内主动买入笔数超过主动卖出笔数时，买方交易意愿更广泛，未来极短期收益偏正，即使单笔成交量未明显占优也可能形成方向信号。 |
+| 56 | 交易频率自适应因子 | A股 / 股票 / 商品期货 / CTA | `\lambda_t=\frac{N_t}{\Delta t}` | 交易事件到达越密集，短期订单流信息更新越快，模型应提高细粒度表示的权重并更敏感地响应流动性冲击。 |
+| 57 | 价位残余黏性因子 | A股 / 股票 / 海外股票 / 期货 | `\widehat{\theta}^{k}=\frac{\delta}{\widehat{\sigma}^{2}(k\delta)}` | 在可观测深度相同的条件下，若某价位的占用时间相对离散局部时间仍异常偏高，则该价位存在超越队列深度的残余黏性，并可能反映隐藏流动性或行为性报价约束。 |
+| 58 | 信号翻转频率因子 | A股 / 股票 | `\frac{1}{T-1}\sum_{t=2}^{T}\mathbf{1}(s_t\ne s_{t-1})` | 技术信号翻转越频繁，持仓调整与交易成本越高，规则的净收益和可实现性越差，因此翻转频率上升应对应未来风险调整收益下降。 |
+| 59 | 净流入占比指标 | A股 / 股票 / 港股 / 港股通 | `\mathrm{NFR}_{i,m}=\frac{B_{i,m}-S_{i,m}}{\mathrm{amount}_{i,m}},\quad \mathrm{amount}_{i,m}=B_{i,m}+S_{i,m}` | 当主动净流入占总主动成交额的比例持续偏高时，买方订单在交易容量中占据主导，未来截面收益倾向为正。 |
+| 60 | 净流入指标：高频资金流分布因子 | A股 / 股票 / 港股 / 港股通 | `\mathrm{NetFlow}_{i,m}=B_{i,m}-S_{i,m},\quad M_{i,t}^{(q)}=D_{20d}^{(q)}\!\left(\{\mathrm{NetFlow}_{i,m}\}\rig` | 大单主动净流入的20日分布若显示稳定买方压力，股票未来20日收益应偏正，但绝对金额信号必须先控制规模与成交活跃度。 |
+| 61 | 分钟价格区间突破因子 | A股 / 股票 | `\frac{C_t-\max_{j=1}^{w}C_{t-j}}{\operatorname{ATR}_w+\varepsilon}` | 当前分钟收盘价突破过去w个分钟高点且突破幅度显著超过ATR时，趋势性订单流占优，后续短周期收益偏向延续；震荡状态下则更易反转。 |
+| 62 | 分钟成交量加速度因子 | A股 / 股票 | `\Delta^2\ln(1+V_t)` | 分钟成交量的二阶差分显著为正时，交易参与度正在加速集中，随后收益方向取决于主动买卖失衡与价格所处状态，因而信号方向具有市场状态依赖性。 |
+| 63 | 分钟成交额偏度因子 | A股 / 股票 | `\operatorname{skew}\left(\{x_{t-j}\}_{j=0}^{w-1}\right)` | 滚动窗口内成交额呈正偏时，少数异常放量分钟可能预示信息事件或趋势启动，后续波动与收益响应增强；负偏则对应活跃度衰减和冲击退潮。 |
+| 64 | 分钟资金流偏度因子 | A股 / 股票 | `\operatorname{skew}\left(\{r_{t-j}\}_{j=0}^{w-1}\right)` | 当大单主动买卖资金在滚动窗口内呈现明显右偏或左偏时，单侧极端订单冲击尚未被价格充分吸收，下一交易阶段收益分别偏向上行或下行，预测周期为分钟至日内。 |
+| 65 | 分钟量价一致性因子 | A股 / 股票 | `C_t=\operatorname{sign}(r_t)\operatorname{sign}(\Delta\ln V_t),\quad \Delta\ln V_t=\ln V_t-\ln V_{t-1}` | 若分钟收益与成交量增量同号，信息交易或趋势性资金占优，下一分钟收益延续概率上升；若背离，则更可能反映换手、吸收或短线反转，方向随市场状态改变。 |
+| 66 | 前低支撑 | A股 / 股票 / 港股 / 港股通 | `\text{Support}_t=\mathbf{1}\!\left(P_t\geq L_{t-1}\right)` | 价格回到前低或失守区间后若快速收复、上涨有跟随且回踩低点抬高，后续反弹概率上升；若跌破后反抽失败并继续同向运行，则支撑假设失效。 |
+| 67 | 动量策略Q值因子 | A股 / 股票 | `V_{46,t}=\max_{a\in\mathcal A}Q_t(s_t,a)` | 在状态s_t下，最大Q值越高，模型对最优动作的预期回报越强，且只有当价值优势达到统计显著时执行，才能改善动量策略的收益风险比。 |
+| 68 | 北向资金持有变化 | A股 / 股票 | `\Delta NH = NH_t - NH_{t-60}` | 外资的边际变化能够反映外资的动态流向，外资的动态流向往往具有较高的参考与预测价值。 |
+| 69 | 半年内季节性收益因子（Half-Year Seasonality） | A股 / 股票 / 商品期货 / CTA | `\hat{s}_k(t)=\frac{\sum_{j=1}^{T}\kappa_b\!\left(x_k(j)-x_k(t)\right)s_k(j)}{\sum_{j=1}^{T}\kappa_b\!\left(x_k` | 同一半年内日历位置的历史收益具有局部可重复性，核回归估计的条件预期为正时做多、为负时做空，并在较慢换手的季节周期上获得风险调整收益。 |
+| 70 | 单位成交量冲击收益因子 | 通用 / 跨资产 | `\frac{\Delta p_{1,t}}{v_{1,t}+\epsilon_{1}}` | 单位成交量引起的价格变动越大，表明交易对流动性和价格发现的冲击越强，经ST筛选后可识别更可能携带信息的成交。 |
+| 71 | 反弹动量因子 | A股 / 股票 | `R_t=\frac{C_t-L_{t-20:t-1}}{H_{t-20:t-1}-L_{t-20:t-1}}` | 底部反弹日收盘价越接近前20日高点，说明反转动能越强，事件后个股或行业相对收益应越高。 |
+| 72 | 吸收率（Absorption Ratio） | A股 / 股票 | `\frac{\sum_{i=1}^{K} \sigma_{Ei}^2}{\sum_{j=1}^{N} \sigma_{Aj}^2}` | 吸收率（Absorption Ratio，AR）通过主成分分析刻画市场系统性风险集中度，反映行业之间风险共振的程度。高吸收率提示市场脆弱性上升，低吸收率则意味着风险来源相对分散。 |
+| 73 | 周度短期反转策略（WSTR） | A股 / 股票 | `\mathrm{WSTR}_t=-\left(\frac{P_t}{P_{t-5}}-1\right)` | 若股票过去五个交易日跌幅较大，则其未来组合持有期相对收益更高，因短期价格冲击和流动性交易压力会均值回归，信号方向持续约一周至一月。 |
+| 74 | 均值回复Q值因子 | A股 / 股票 | `V_{47,t}=-\min_{a\in\mathcal A}Q_t(s_t,a)` | 当均值回复动作的Q值相对较低时，模型对该动作的预期损失更大，负最小Q值升高可表示反转策略的相对机会增强，但必须通过不交易门槛过滤噪声。 |
+| 75 | 复合ETF因子 | A股 / 股票 / ETF / 基金 | `CompositeFactor_{i,t}=\operatorname{rank}(EOC_{i,t})+\operatorname{rank}^{-1}(FF_{i,t})+\operatorname{rank}^{-` | 当个股同时呈现较强ETF参与度与较高卖压，或资金流与流动性压力指向超卖时，综合排序应提高其权重，预期获得未来一个月的均值回复收益。 |
+| 76 | 多头时序注意力权重因子 | A股 / 股票 / 商品期货 / CTA | `\alpha_{t,j}=\operatorname{softmax}_j\!\left(\frac{q_t^{\top}k_j}{\sqrt{d_k}}\right),\quad o_t=\sum_j\alpha_{t` | 当前订单流查询与历史键的匹配度越高，对应时间片应获得更大权重，并改善多尺度订单流表示对短期中间价和 regime 的预测。 |
+| 77 | 多档位订单流不平衡因子 | A股 / 股票 / 商品期货 / CTA | `OFI_t^{(n)}=\Delta V^{bid}_{t,n}-\Delta V^{ask}_{t,n}` | 当第n档买方深度增量持续超过卖方，整体盘口的后续成交量或价格压力偏向上行；浅层信号失真时，深层不平衡可提供补充信息。 |
+| 78 | 大跳跃成交额占比因子（JLA） | A股 / 股票 | `J^{JLA}_{i,t}=\frac{\sum_k A_{i,t,k}\mathbf{1}_{large}}{\sum_k A_{i,t,k}+\epsilon}` | 大跳跃成交额占比升高表示资金集中于少数极端价格冲击，信息不对称或盘口深度断层增强，后续收益方向取决于跳跃方向，但未来波动与跳跃风险通常上升。 |
+| 79 | 大跳跃正负相对值因子（SRLJV） | A股 / 股票 | `J^{SRLJV}_{i,t}=\frac{J^{RLJVP}_{i,t}-J^{RLJVN}_{i,t}}{J^{RLJVP}_{i,t}+J^{RLJVN}_{i,t}+\epsilon}` | 当正向大跳跃方差高于负向大跳跃方差时，买方冲击与信息到达占优，未来数个分钟区间收益偏正；反向失衡则预示负向延续，信号周期为超短线。 |
+| 80 | 大跳跃累计收益因子（JLR） | 通用 / 跨资产 | `J^{JLR}_{i,t}=\sum_{k=1}^{n_t}\Delta p^{jump}_{i,t,k}\mathbf{1}\left(\left\lvert\Delta p^{jump}_{i,t,k}\right\` | 当超阈值跳跃的累计收益显著为正时，信息冲击或订单流失衡可能在短期延续，预测下一周期正收益与上涨跳跃概率上升，负值则对应下行延续风险。 |
+| 81 | 子采样象限相关性因子 | A股 / 股票 / 商品期货 / CTA | `\hat\rho_{QS}=\frac{1}{S}\sum_{s=1}^{S}\hat\rho_Q^{(s)}` | 在时变波动率和高频噪声并存时，对多个相位错开的稀疏子样本分别计算象限相关再取平均，可降低单一路径抽样误差，同时保留对异方差的稳健性。 |
+| 82 | 季度时钟开盘收益因子 | 通用 / 跨资产 | `L^{qret}_t=\operatorname{mean}\left(r_t\mid \operatorname{minute}(t)\bmod 15=0\right)` | 若季度时钟开盘由周期性算法参与驱动，minute(t) mod 15=0时的开盘收益均值将系统性偏离普通时段，并对后续收益产生可样本外预测的方向信号。 |
+| 83 | 宏观高频状态切换因子 | A股 / 股票 / 商品期货 / CTA | `w_{i,t}=\frac{\sigma_{i,t}^{-1}}{\sum_{j=1}^{N}\sigma_{j,t}^{-1}},\qquad F_t^{\mathrm{LS}}=\sum_{i=1}^{N}w_{i,` | 顺周期资产相对低风险资产的累计表现及其12个月同比变化，能够提前反映增长和通胀状态的水平与动量，状态转向后宏观敏感资产的相对收益方向随象限切换。 |
+| 84 | 实现效用因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{RU}_t=\frac{SR^2}{\gamma}\sqrt{\frac{\exp(RV_{t+1})}{\mathbb{E}^{\theta}_t\!\left[\exp(RV_{t+1})\right` | 在相同风险厌恶系数与基准Sharpe目标下，越接近真实未来波动率的模型越能提高实现效用，错误低估风险会造成更大的效用损失。 |
+| 85 | 实现波动率因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{RV}_{i,t}^{(h)}=\sqrt{\sum_{j=1}^{M}\left(r_{i,t,j}\right)^2}` | 在采样频率足够高且微观结构噪声受控时，区间内平方收益和的平方根能够追踪潜在积分波动率，近期RV升高预示短期风险状态延续。 |
+| 86 | 实现贝塔因子 | A股 / 股票 / 商品期货 / CTA | `\hat\beta_t=\frac{\widehat{\operatorname{Cov}}_t(R_{i,R,m})}{\widehat{\operatorname{Var}}_t(R_m)}` | 当个股相对市场波动率或个股与市场相关性发生日内变化时，实现贝塔将随两者乘积调整，贝塔上升意味着个股对市场冲击的单位响应增强，预测周期为日内。 |
+| 87 | 小跳跃成交额占比因子（JSA） | A股 / 股票 | `J^{JSA}_{i,t}=\frac{\sum_k A_{i,t,k}\mathbf{1}_{small}}{\sum_k A_{i,t,k}+\epsilon}` | 小跳跃成交额占比高时，市场由大量细碎价格冲击驱动，反映订单流活跃与信息逐步扩散，后续短期波动或收益延续倾向增强；占比下降则冲击更集中。 |
+| 88 | 尾盘收结溢价因子 | 商品期货 / CTA | `S_t=\tanh\left(\frac{\operatorname{EMA}_{10}(CVS_t)}{\operatorname{Std}_{60}(CVS_t)}\right),\qquad L_t=\operat` | 当收盘相对结算价的持续偏离与展期收益方向一致，且相对价格冲击较低时，尾盘价格包含的方向确认应增强基础展期信号，反向或高冲击状态则应减弱预测。 |
+| 89 | 局部实现波动率自适应因子 | A股 / 股票 / 商品期货 / CTA | `\sigma_t=\sqrt{\frac{1}{w-1}\sum_{i=0}^{w-1}\left(x_{t-i}-\bar{x}_t\right)^2},\quad \bar{x}_t=\frac{1}{w}\sum_` | 局部实现波动率升高时，市场微观结构变化速度加快，模型应增加tick级信息权重并提高对流动性冲击和短期价格变动的识别能力。 |
+| 90 | 局部日内因子：成交量修正动量因子 | A股 / 股票 | `Intraday_part1 = mean(𝑟1', 𝑟6', 𝑟2', 𝑟3', 𝑟4') Intraday_part2 = mean(𝑟5', 𝑟14', 𝑟11', 𝑟12', 𝑟7', 𝑟8') Intraday` | 日内换手率较高的局部日内因子具有更强的选股能力，因为高换手率下的日内收益更可能受到成交量的确认和增强。 |
+| 91 | 局部隔夜因子 | A股 / 股票 | `\mathrm{Overnight}_{\mathrm{part}_k}=\frac{1}{5}\sum_{i\in\mathrm{Group}_k}\gamma_i,\quad k=1,\ldots,5,\quad \` | 过去20日中，高隔夜换手率组的隔夜收益若持续为正，则知情交易比例较高，下一期该条件收益延续动量；低换手率组更可能承载噪声或反转。 |
+| 92 | 布林带 | A股 / 股票 / ETF / 基金 | `\mathrm{MB}_t=\mathrm{MA}_n(P_t),\quad \mathrm{UB}_t=\mathrm{MB}_t+k\sigma_n(P_t),\quad \mathrm{LB}_t=\mathrm{` | 收盘价有效突破布林带上轨且带宽扩张时，上行趋势延续概率上升，突破下轨则下行动量增强；在窄幅震荡和均值回归阶段，突破信号的后续方向性显著减弱。 |
+| 93 | 年内季节性收益因子（Day-of-Year） | A股 / 股票 / 商品期货 / CTA | `\hat{s}_k(t)=\sum_{j=1}^{T}\frac{\kappa_b\!\left(x_k(j)-x_k(t)\right)}{\sum_{i=1}^{T}\kappa_b\!\left(x_k(i)-x_` | 同一年度日历位置附近的历史未来收益具有可重复结构，核回归预测为正时做多、为负时做空，预期在债券、能源、股票和金属期货中形成样本外季节性收益。 |
+| 94 | 库存比风险特征因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{IR}_{t}=\frac{I_t}{I^{max}}` | 库存比绝对值接近库存上限时，边际库存风险和清算压力非线性上升，策略应通过偏置报价压缩持仓，而接近零库存时允许更积极地赚取价差。 |
+| 95 | 开盘至10点15收益 | A股 / 股票 / ETF / 基金 | `R_{\mathrm{open}}=\frac{P_{10:15}}{P_{\mathrm{open}}}-1,\qquad S_t=\begin{cases}1,&R_{\mathrm{open},t}>0\\-\ma` | 当ETF开盘至10点15分收益为正时，收盘前剩余时段继续上涨，当该收益为负时则继续走弱，信号持有至收盘，隔夜上涨时抑制做空。 |
+| 96 | 强平成交强度因子 | 股指期货 / 期权 | `\mathrm{mTV}_{t_{i+1}}:=\left\lvert O_{t_{i+1}}-O_{t_i}\right\rvert,\quad \mathrm{OTV}^{P}:=\sum_{i=1}^{N}\lef` | 当区间内未平仓量绝对变动超过同期成交量时，异常缺口预示强平回报延迟、成交量漏报或杠杆压力聚集，短周期内流动性恶化与波动放大概率上升，方向随市场状态变化。 |
+| 97 | 微观结构与量价研究指标（KeyPeriod_amount_low50pct） | 通用 / 跨资产 | `A_t=a_t\mathbf{1}\!\left(a_t\le q_{0.50}(a)\right)` | 当分钟成交金额处于日内中位数以下时，交易参与度和信息含量偏低，随后20日收益排序应偏弱或反向，低金额占比越高的股票预期相对表现越差。 |
+| 98 | 微观结构与量价研究指标（KeyPeriod_amount_top30pct） | 通用 / 跨资产 | `A_t=a_t\mathbf{1}\!\left(a_t\ge q_{0.70}(a)\right)` | 当分钟成交金额进入当日最高30%区间时，主动交易与信息更新更集中，随后20日持有期收益应呈显著正向截面排序，且信号方向在不同市场阶段保持一定稳定性。 |
+| 99 | 微观结构与量价研究指标（KeyPeriod_price_high5pct） | 通用 / 跨资产 | `P_t=p_t\mathbf{1}\!\left(p_t\ge q_{0.95}(p)\right)` | 当重点分钟价格进入日内最高5%分位时，价格已处于局部上冲区域，后续收益方向取决于信息延续与超买回撤的竞争，因而应表现为状态依赖的截面信号。 |
+| 100 | 微观结构与量价研究指标（KeyPeriod_price_low5pct） | 通用 / 跨资产 | `P_t=p_t\mathbf{1}\!\left(p_t\le q_{0.05}(p)\right)` | 当重点分钟价格进入日内最低5%分位时，若下压主要由短期流动性冲击而非基本面恶化造成，后续20日收益应出现正向均值回归与截面修复。 |
+| 101 | 微观结构与量价研究指标（KeyPeriod_ret_high5pct） | 通用 / 跨资产 | `R_t=r_t\mathbf{1}\!\left(r_t\ge q_{0.95}\right)` | 当重点分钟收益进入日内最高5%分位时，买方冲击与信息到达可能集中，后续收益或延续，但若短期透支明显则会反转，最终方向应由状态变量决定。 |
+| 102 | 微观结构与量价研究指标（KeyPeriod_ret_low5pct） | 通用 / 跨资产 | `R_t=r_t\mathbf{1}\!\left(r_t\le q_{0.05}\right)` | 当重点分钟收益进入日内最低5%分位时，若下跌由短期流动性冲击主导而非持续信息恶化，卖压衰减后后续20日截面收益应偏正。 |
+| 103 | 微观结构与量价研究指标（KeyPeriod_ret_zero） | 通用 / 跨资产 | `R_t=\mathbf{1}\!\left(r_t=0\right)` | 当重点时段零收益分钟占比上升时，订单交互未能推动价格突破，后续20日截面收益应偏弱，反映价格发现停滞与潜在突破方向的不确定性。 |
+| 104 | 微观结构与量价研究指标（KeyPeriod_sync_low50pct） | 通用 / 跨资产 | `S_t=s_t\mathbf{1}\!\left(s_t\le q_{0.50}(s)\right)` | 当量价协同得分进入日内最低50%区间时，成交活动与价格方向缺乏同步，随后20日截面收益应偏正，反映短期错配后的价格修复或信息再定价。 |
+| 105 | 成交后短期标记收益因子 | 海外股票 / 期货 | `L^{\mathrm{markout}}_t=\mathbb{E}\!\left[r_{t\to t+H}\mid \mathrm{fill}_t\right]` | 若被动成交发生在知情交易或短期价格冲击之前，则成交后的H期标记收益将系统性偏向不利方向；该收益越负，成交时点的毒性越高。 |
+| 106 | 成交量不平衡率因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{VIR}_{t,\delta}=\frac{\mathrm{TIQB}_{[t-\delta,t]}-\mathrm{TIQS}_{[t-\delta,t]}}{\mathrm{TIQB}_{[t-\de` | 在过去窗口内主动买入量显著超过主动卖出量时，买方暂时主导订单流，未来极短期收益偏正，信号周期由100毫秒至2000毫秒窗口决定。 |
+| 107 | 成交量共性预测因子 | A股 / 股票 / 商品期货 / CTA | `V_{i,t+h}=\alpha_i+\beta_iV_{M,t+h}+\gamma^\top u_{i,t}+\varepsilon_{i,t+h}` | 若个股成交量受市场共同活跃度驱动，市场或同簇股票未来成交量上升应同步抬高该股预测成交量，效应在行业与流动性结构相近的资产中更强。 |
+| 108 | 成交量分析 | 债券 / 利率 | `\text{成交量分析}=\begin{cases}\text{活跃},&\overline{V}_{\mathrm{short}}>\overline{V}_{\mathrm{long}}\\\text{平稳},&\o` | 短期平均成交量超过长期平均值时，新增交易参与度上升，若价格方向同步则后续收益倾向延续；单独使用时只应视为活跃度过滤器，周期为日度。 |
+| 109 | 成交量推进强度因子（Volume Propulsion） | A股 / 股票 / 股指期货 / 期权 | `\operatorname{SCT}_t=\frac{C_t-O_t}{H_t-L_t},\quad H_t-L_t\neq0;\qquad \operatorname{RVOL}_t=\frac{V_t}{V_t+V_` | 当单根K线收盘方向明确、成交量占比高且资产推力超过市场标准化漂移时，随后相同日内周期的相对收益更可能为正，信号持有至推力衰减或风险退出。 |
+| 110 | 技术形态健康得分 | A股 / 股票 | `S_t=\frac{MACD_{\mathrm{柱状图},t}+DIF_{\mathrm{线},t}+RSI_t}{3}` | 当健康得分越过恢复线且价格同步站上基准均线时，趋势由弱转强的概率上升，后续中长线收益倾向改善；单独高分而价格未确认时信号应降权。 |
+| 111 | 技术规则累计收益因子 | A股 / 股票 | `\prod_{t=1}^{T}(1+r_t s_t)-1` | 若技术规则方向与下一期市场收益存在可重复的同向关系，逐期持有方向仓位的复合累计收益应超过随机交易基准，扣除交易成本后仍需保持正值。 |
+| 112 | 技术规则胜率因子 | A股 / 股票 | `\frac{1}{T}\sum_{t=1}^{T}\mathbf{1}(r_t s_t>0)` | 若技术规则能够持续预测下一期收益方向，方向收益为正的期数占比应稳定高于随机交易基准，并在不同市场与样本段保持可重复。 |
+| 113 | 投机波动因子 | 通用 / 跨资产 | `SpecVol_t=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(r_i-\bar r)^2}` | 当股票日内分钟收益标准差显著升高时，投机交易和价格不稳定性增强，因子值越高对应的下一周相对收益越低，方向调整后可形成正向选股信号。 |
+| 114 | 投资者类型分层端到端因子 | A股 / 股票 | `C_{t,b}(p)=(1-\mathrm{SellTurn}_{t,b})C_{t-1,b}(p)+\mathrm{BuyTurn}_{t,b}D_{t,b}(p)-\mathrm{SellTurn}_{t,b}D_{` | 当不同订单规模通道在成本位置与买卖换手上出现持续分化时，投资者类型筹码结构的非线性组合将预测未来横截面收益，信号方向取决于通道间相对结构。 |
+| 115 | 操纵状态切换因子 | 股指期货 / 期权 | `\frac{\Pr(M_t=1)}{\Pr(M_t=0)+1}` | 当模型估计的操纵状态概率相对正常状态概率显著上升时，未来短期异常风险增加，应触发审查或降低交易暴露，而非直接建立方向性仓位。 |
+| 116 | 收益创新波动率因子 | A股 / 股票 / 商品期货 / CTA | `\omega_r=\sqrt{\operatorname{Var}(\varepsilon^r_t)}` | 宏观公告临近及发布后，结构收益创新波动率上升，预示新信息快速重估与短周期价格跳变，随后随信息吸收而回落，信号方向取决于波动状态而非单边收益方向。 |
+| 117 | 新流入筹码盈利比例 | A股 / 股票 | `\mathrm{inflow\_profit\_ratio}_t=\frac{\sum_{p\leq P_t}D_t(p)}{\sum_pD_t(p)}` | 新流入筹码中成本不高于收盘价的比例较高时，近期买入者普遍处于浮盈状态，后续收益方向取决于盈利兑现压力与强势需求的相对大小，单调正向并不稳健。 |
+| 118 | 日内周期成交量占比因子 | A股 / 股票 / 商品期货 / CTA | `s_{t,j}=\frac{V_{t,j}}{\sum_{k=1}^{J}V_{t,k}}` | 若交易制度和投资者行为稳定，某时段历史成交量占全天总量的比例应在样本外保持相对稳定，可作为下一交易日对应时段的基准执行权重。 |
+| 119 | 日内换手率因子 | A股 / 股票 | `P_i=\frac{1}{20}\sum_{j=1}^{20}R_{j}^{\mathrm{intra}}\,\mathbf{1}\!\left(\mathrm{Turnover}_{j}\in G_i\right),\` | 过去20个交易日中，日内换手率越高的股票，其开盘至收盘收益越容易包含短期过度反应，因此下一期应对高换手收益做反向配置，反转强度随换手率组别递增。 |
+| 120 | 日内波动率共性因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{RV}_{i,t}^{(h)}=\alpha_i+\beta_i\mathrm{RV}_{M,t}^{(h)}+u_{i,t}` | 当市场实现波动率上升时，具有较高共性载荷的股票其日内RV应更同步放大，载荷越高的股票越适合利用市场波动信息进行预测。 |
+| 121 | 日内相关性变化因子 | A股 / 股票 / 商品期货 / CTA | `\Delta\rho_{i,t}=\rho_{i,t}^{close}-\rho_{i,t}^{open}` | 若个股与市场的相关性在交易日内显著上升或下降，其实现贝塔将在同方向调整，且跨股票贝塔差异主要由相关性变化驱动，预测周期为日内至隔夜。 |
+| 122 | 时序动量 | A股 / 股票 / 商品期货 / CTA | `\operatorname{TSMOM}_{t}(h)=\frac{1}{h}\sum_{s=1}^{h}\delta_{t-s}` | 当过去h个周期的收益方向具有持续性且趋势信噪比较高时，等权历史收益均值应对未来收益产生正向预测；短期反转或噪声占优时信号趋近随机。 |
+| 123 | 时间反演奇异波动因子 | A股 / 股票 / 海外股票 / 期货 | `\Delta_{\mathrm{odd}}(\ell)=\frac{\Delta(\ell)+\Delta(-\ell)}{2},\quad \Delta_{\mathrm{even}}(\ell)=\frac{\Del` | 若价格趋势先于波动响应，正滞后不对称与负滞后不对称的对称组合应保留显著信号，并在时间反演下呈现可识别的方向性。 |
+| 124 | 最佳报价订单流不平衡因子 | A股 / 股票 / 商品期货 / CTA | `f_t=\sum_{e\in t}\left(e^{bid}_e-e^{ask}_e\right)` | 同一秒内买方报价扩张或卖方报价收缩形成正OFI时，中间报价短期上移；OFI绝对值越大，下一瞬间价格冲击通常越强，但持续性受深度与流动性约束。 |
+| 125 | 最佳档订单流不平衡因子 | A股 / 股票 / 商品期货 / CTA | `OFI_t^{best}=\Delta V^{bid}_{t,1}-\Delta V^{ask}_{t,1}` | 当最佳买档深度增加相对卖档更快，下一短周期成交量或价格上行压力应增强；卖档补充或买档撤单占优时，信号转负，预测周期为下一日内区间。 |
+| 126 | 期权成交量突增因子 | 股指期货 / 期权 | `\frac{V_t-\bar V_{30,t}}{\bar V_{30,t}}` | 当当前分钟成交量显著高于近三十分钟基线时，价格状态转换或操纵活动的条件概率上升，但在高波动正常事件中该信号的方向和预测力会随市场状态改变。 |
+| 127 | 期权逐分钟价格速度因子 | 股指期货 / 期权 | `\frac{P_t-P_{t-1}}{\Delta t}` | 当期权价格速度在分钟内异常放大并随后反向时，下一时段出现操纵性泵高回落的概率上升，因而该信号应主要用于异常检测与风险规避，而非稳定方向交易。 |
+| 128 | 期货价差 | 商品期货 / CTA | `\text{期货价差}_t=P^{\mathrm{futures}}_t-P^{\mathrm{spot}}_t` | 在基差偏离历史均衡且库存与交割条件稳定时，期货显著升水预示远期供给充裕或持有成本占优，价差趋于收敛；若现货紧张导致贴水扩大，后续修复方向相反。 |
+| 129 | 期货升贴水数据 | 商品期货 / CTA | `\text{升贴水}_t=P^{\mathrm{spot}}_t-P^{\mathrm{futures}}_t` | 当现货价格持续高于期货价格且仓单与交割条件未恶化时，现货紧张会吸引期货向现货收敛；当期货显著升水时，远期供给压力增强，后续价差趋向反转。 |
+| 130 | 期货基差 | A股 / 股票 / 商品期货 / CTA | `F_t = F_{\text{期货合约价格},t} - F_{\text{现货价格},t}` | 期货基差的变化反映了市场对未来风险的定价，当期货价格相对于现货价格出现较大偏离时，往往预示着市场风险偏好的变化。 |
+| 131 | 期货流动性恢复速度因子 | 商品期货 / CTA / 海外股票 / 期货 | `\frac{\tau_{20,t}^{-1}}{1+\frac{\Delta s_{20,t}}{s_{20,t}+\epsilon_{20}}}` | 当冲击后的价差扩张较小且恢复时间较短时，流动性修复速度上升，未来短周期执行成本与价格冲击风险趋低，信号预期呈正向，持有周期约为分钟级。 |
+| 132 | 机构散户筹码成本差 | A股 / 股票 | `C_{g,p,t}=(1-\tau_t)C_{g,p,t-1}+B_{g,t}\mathbf{1}(p=\bar P_t),\quad H_{g,t}=\frac{\sum_p pC_{g,p,t}}{\sum_p C_` | 机构筹码成本高于散户时，机构在更高价格区间完成建仓，若价差持续存在，未来横截面收益排序倾向改善，但单因子预测强度有限。 |
+| 133 | 极端价格加速因子 | 通用 / 跨资产 | `\Gamma_t=r_t-r_{t-1},\quad B_t=\mathbf{1}\left(\lvert\Gamma_t\rvert>\mu^{\mathrm{hist}}_{\lvert\Gamma\rvert,t}` | 当分钟收益加速度的极端事件贡献了日内大部分加速度方差时，股价处于高不确定性和投机性状态，因子值越高对应未来一周相对收益越弱。 |
+| 134 | 标准化展期收益因子 | 商品期货 / CTA | `z_{carry,t}=\tanh\left(\operatorname{clip}\left(\frac{\operatorname{EMA}_{5}(RY_t)}{\operatorname{Std}_{60}(RY` | 当展期收益在自身历史尺度上偏强、波动处于较低分位、次主力持仓充足且20日价格趋势同向时，V05应对未来商品期货横截面收益产生正向排序预测。 |
+| 135 | 正向大跳跃方差因子（RLJVP） | A股 / 股票 | `J^{RLJVP}_{i,t}=\sum_{k=1}^{n_t}(\Delta p^{jump}_{i,t,k})^2\mathbf{1}_{\Delta p>q_{0.95}}` | 正向跳跃收益超过历史 95% 分位阈值且累计平方幅度越大，说明上行信息冲击或卖方深度耗尽越强，后续短周期收益与实现波动均倾向上升。 |
+| 136 | 正向跳跃累计收益因子（JPR） | A股 / 股票 | `J^{JPR}_{i,t}=\sum_{k=1}^{n_t}\max(\Delta p^{jump}_{i,t,k},0)` | 窗口内正向跳跃累计收益越高，说明买方主动性、利好信息或空头回补越强，未来短期收益具有正向延续倾向，但高值同时可能伴随跳跃风险上升。 |
+| 137 | 正收益贡献头部占比 | A股 / 股票 | `\sum_{k \in Top} c^+_{k,t} / \sum_k c^+_{k,t}` | 当市场上涨依赖于极少数行业时，正收益贡献头部占比将较高，表明市场难以通过截面因子获得超额收益。 |
+| 138 | 残差成交量波动率因子 | A股 / 股票 | `\text{残差成交量波动率}=\frac{1}{20}\sum_{i=1}^{20}\frac{\lvert R_i\rvert}{V_i}` | 过去20个交易日单位成交额对应的绝对收益越高，说明交易承载的价格冲击越大，未来横截面收益越高，信号主要作用于周月至月度持有期。 |
+| 139 | 残差振幅波动率因子 | A股 / 股票 | `\text{残差振幅波动率}=\frac{1}{20}\sum_{i=1}^{20}\frac{\lvert R_i\rvert}{V_i}` | 过去20日价格绝对波动相对于成交额越高，个股承受的流动性摩擦与不确定性越强，未来横截面收益越高，但量价中性后效应显著减弱。 |
+| 140 | 每日下午3点到收盘的收益率 | A股 / 股票 / 海外股票 / 期货 | `LH_{i,t}=\frac{P_{i,t}^{16{:}00}-P_{i,t}^{15{:}00}}{P_{i,t}^{15{:}00}},\quad P_{i,t}^{16{:}00}=\text{收盘竞价前最后一笔` | 若个股在收盘前半小时相对走弱，下一交易日该时段收益倾向反向修复，形成短周期负向预测关系；该效应在市场结构变化后可能减弱。 |
+| 141 | 永续合约标记价基差偏离因子 | 股指期货 / 期权 | `P^{mark}_t=\frac{P^{mark}_t-P^{index}_t}{P^{index}_t+\epsilon}` | 当标记价相对指数价出现显著正偏离时，套利交易与资金费率机制将压低永续溢价，未来基差及永续相对现货收益趋向回落，预测周期为分钟至数小时。 |
+| 142 | 波动状态切换因子 | 商品期货 / CTA | `q_t=\frac{\sigma_{5,t}}{\sigma_{40,t}},\qquad V_{13,t}=\bigl(1-w(q_t)\bigr)\operatorname{Carry}_t+w(q_t)\left(` | 当5日波动率低于40日波动率时，展期收益分支应占主导；当短期波动率快速抬升时，结合20日动量与同合约持仓变化的趋势分支应获得更高权重。 |
+| 143 | 流动性压力因子 | A股 / 股票 / ETF / 基金 | `FP_{i,t}=\frac{\sum_f w_{i,f,t}\times Flow_{f,t}}{MA_{20}(Amount_{i,t})}` | 当ETF资金流相对于个股20日平均成交额显著偏高时，资金冲击难以被市场流动性吸收，买压过高的股票未来收益偏低，卖压过高者未来更易反弹。 |
+| 144 | 滞后订单流分量因子 | 通用 / 跨资产 | `OI_t^{lag}=\sum_{k=1}^{12}\phi_kOI_{t-k}` | 季度边界订单流若具有持续性，过去12个窗口的加权OI将提前反映未来订单压力，并对随后4至12小时收益产生方向性预测。 |
+| 145 | 物理势阱振荡器因子（Oscillator Well） | A股 / 股票 / 股指期货 / 期权 | `A_t=\frac{d}{dt}\operatorname{Cov}_N\left(r_i^{u-1}\right),\qquad \Delta A_t=A_t-A_{t-q},\qquad R_t=\frac{\ope` | 当下行偏离处于可反弹区间、短窗波动相对长窗不弱且滞后协方差改善时，价格更可能出现短线反弹，持仓方向为多头，持有周期由1分钟至短窗信号衰减决定。 |
+| 146 | 皮尔逊相关系数 | 商品期货 / CTA | `\text{相关系数}=\frac{\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}{\sqrt{\sum_{i=1}^{n}(x_i-\bar{x})^2}\sqrt{\sum_{i=` | 当席位净持仓与品种价格在滚动样本内显著正相关时，持仓变化与价格趋势相互确认，未来中长期收益偏正；显著负相关则提示背离或反向配置。 |
+| 147 | 相对波动率因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{RVratio}_{i,t}=\frac{\sqrt{\mathrm{RV}_{i,t}}}{\sqrt{\mathrm{RV}_{m,t}}}` | 个股实现波动率相对市场上升时，其市场贝塔获得正向放大，反之则收缩，但相对波动率本身不决定相关性方向，预测关系主要体现为非线性风险暴露调整。 |
+| 148 | 瞬时价格冲击因子 | A股 / 股票 / 商品期货 / CTA | `I_{rf}(0)=\mathrm{IRF}_{rf}(0)` | 在流动性给定时，正向OFI结构冲击应在零期推高中间报价收益，瞬时价格冲击越大，买卖盘失衡对价格的即时传导越强，预期方向为正。 |
+| 149 | 短端DAR（Short DAR） | A股 / 股票 | `\text{DAR}_t^{short} = \frac{\text{AR}_t^{short} - \text{AR}_t^{base}}{\sigma_t}` | 当吸收率的短期状态高于其历史基准状态时，说明行业间风险共振增强，系统性风险集中度上升；反之，当吸收率的短期状态低于其历史基准状态时，说明行业间风险共振减弱，系统性风险集中度下降。 |
+| 150 | 突破动量因子 | A股 / 股票 | `B_t=\frac{C_t-O_{\mathrm{break}}}{O_{\mathrm{break}}}` | 三角形突破日收盘价相对当日开盘价涨幅越大，说明突破获得更强日内确认，未来行业收益排序越偏向正向。 |
+| 151 | 简单移动平均线（SMA） | 债券 / 利率 | `\operatorname{SMA}_t^{(n)}=\frac{1}{n}\sum_{i=0}^{n-1}r_{t-i},\qquad r_t<\operatorname{SMA}_t^{(n)}\Rightarrow` | 十年期国债收益率低于过去n日SMA时债券趋势偏强，高于SMA时趋势偏弱；在趋势持续且反转较少的阶段，仓位切换应改善基准收益。 |
+| 152 | 累计收益上界距离因子 | A股 / 股票 | `\frac{R_{max}-R_T}{R_{max}}` | 实际累计收益越接近由平均单期收益与交易成本决定的理论上界，策略越充分利用可获得的方向收益，剩余距离扩大则预示实现效率下降与未来超额收益减弱。 |
+| 153 | 终值增量对称凸性因子 | 通用 / 跨资产 | `\operatorname{Sym}\!\left(\log \mathbb{E}[S(X)]^{(2)}\right)=\frac{1}{2}\operatorname{Cov}(X_T-X_0)` | 当终值增量协方差稳定且具有可预测横截面差异时，二阶签名对称块提供的凸性暴露能够改善组合确定性等价，主要收益来自终值增量的非线性，而非真正的路径顺序信息。 |
+| 154 | 网络信息传递速度因子 | 通用 / 跨资产 | `v_{ij,t}=\frac{d_{ij,t}}{\Delta t}` | 信息传播速度提高会缩短价格向信号隐含价值收敛的时间，速度冲击对下一阶段收益方向取决于信息新颖性与社会强化程度。 |
+| 155 | 聚集区间均值偏离因子 | 通用 / 跨资产 | `J^{dev}_{i,t}=\bar j_{cluster,i,t}-\bar j_{day,i,t},\qquad \bar j_{cluster,i,t}=\frac{1}{n_{cluster,i,t}}\sum_` | 聚集区间统计量高于全天基准时，说明订单事件改变了常态量价结构，若该偏离由持续信息交易驱动，事件后价格或交易活跃度更可能延续同向变化。 |
+| 156 | 聪明交易成交额权重因子 | 通用 / 跨资产 | `\sum_{j=1}^{n_2} w_{2,j,t}\frac{a_{2,j,t}}{A_{2,t}}` | 若单位成交量冲击收益筛出的聪明交易携带增量信息，则其成交额占分钟总成交额的权重越高，Q信号对后续收益的预测能力越强。 |
+| 157 | 聪明价格冲击因子 | A股 / 股票 | `S_t=\frac{\lvert R_t\rvert}{V_t^{0.25}},\qquad \mathcal{T}_{\mathrm{impact}}=\left\{t\mid S_t\in\operatorname{` | 高S_t时刻若伴随显著前后收益差，说明交易已触发短时价格重定价；该信息冲击对未来横截面收益呈负向预测，持有周期为日频至短中期。 |
+| 158 | 聪明分钟因子 | 通用 / 跨资产 | `F_t=\frac{\lvert P_t-P_{t-1}\rvert}{\sqrt{V_t}}` | 当单分钟价格变动相对于成交量平方根显著偏大时，该分钟包含更强的信息冲击，随后价格更可能发生短期反转，信号强度随分钟窗口和交易时段而变化。 |
+| 159 | 聪明度指标S | A股 / 股票 | `S_t=\frac{\lvert R_t\rvert}{V_t^{0.25}},\qquad \frac{\sum_{t\in\mathcal{T}_{\mathrm{smart}}}V_t}{\sum_{t\in\ma` | 当分钟收益绝对值相对成交量显著偏高时，交易更可能由信息优势方驱动；按聪明度筛出的交易其价格水平对后续横截面收益呈负向预测，持有周期为日频至中短期。 |
+| 160 | 聪明钱成交量衰减因子 | 通用 / 跨资产 | `S_t=\frac{\lvert R_t\rvert}{V_t^{0.25}},\qquad \mathcal{T}_{\mathrm{decay}}=\left\{t\mid S_t\in\operatorname{H` | 高S_t价格反应后若成交量相对前序显著萎缩，后续收益信号更可能来自一次性信息介入而非散户跟风；该筛选因子对未来横截面收益呈负向预测，周期为日频至短中期。 |
+| 161 | 自适应粒度门控因子 | A股 / 股票 / 商品期货 / CTA | `g_t=\operatorname{sigmoid}\!\left(W_g[\sigma_t;\lambda_t]+b_g\right),\quad z_t=g_t\odot h_t^{\mathrm{fine}}+(1` | 局部波动率或交易频率升高时，门控权重应改变细粒度与粗粒度编码器的占比，从而在冲击期提高对短时盘口变化的响应能力。 |
+| 162 | 行业主买资金占比因子 | 通用 / 跨资产 | `\frac{B_{9,t}^{industry}}{B_{9,t}^{industry}+S_{9,t}^{industry}+\epsilon_{9}}` | 行业主买金额占比持续高于中性水平时，主动买方正在消耗卖方流动性，行业短期收益倾向为正，但信号周期受成交冲击快速衰减。 |
+| 163 | 行业情绪波动因子 | A股 / 股票 | `R_t=\frac{I^{\mathrm{industry}}_t}{I^{\mathrm{benchmark}}_t},\quad \mathrm{RSI}_{N,t}=100-\frac{100}{1+\mathrm` | 当行业层面的情绪或相对强弱指标快速下降时，资金行业观点分歧和板块β弱化往往上升，后续市场更易进入防御或高轮动状态；持续回升则对应风险偏好修复。 |
+| 164 | 行业成交额集中度 | A股 / 股票 | `\text{HHIt} = \left( \sum_{k} s_{k,t}^2 - \frac{1}{K_t} \right) / \left( 1 - \frac{1}{K_t} \right)` | 行业成交额集中度高的市场状态通常意味着资金集中在少数行业或主题上，导致因子的有效性降低。当市场资金集中在少数行业时，因子从广泛截面差异中获取信息的空间被压缩，导致因子的有效性下降。 |
+| 165 | 行业波动率相对差因子 | A股 / 股票 | `V^{\mathrm{up}}_t=\{r_{j,t}:r_{j,t}>0\},\quad V^{\mathrm{down}}_t=\{r_{j,t}:r_{j,t}<0\},\quad \sigma^{\mathrm{` | 当行业上涨波动率显著高于下跌波动率时，风险偏好扩散和追涨交易更强；当下跌波动率占优时，资金切换与风险收缩压力增强，未来方向取决于市场趋势状态。 |
+| 166 | 行业相对交易换手率 | A股 / 股票 | `\mathrm{RT}_{i,t}=\frac{\mathrm{Turnover}_{i,t}-\operatorname{median}_{j\in M}(\mathrm{Turnover}_{j,t})}{\oper` | 在高交易集中度行业中，IRT急升至自身历史高位意味着多空分歧和获利盘换手达到峰值，新增买盘被透支，行业未来收益倾向转弱。 |
+| 167 | 行业相对交易集中度 | A股 / 股票 | `\mathrm{RITC}_t=\frac{\sum_{i\in I}\mathrm{RTV}_i(t)}{\sum_{i\in M}\mathrm{RTV}_i(t)}` | 当行业超额成交额占全市场超额成交额的比例处于历史高位时，资金过度聚集将抬升拥挤风险，行业未来收益的风险收益比下降并更易阶段性调整。 |
+| 168 | 行业相对扩散指数 | A股 / 股票 | `\mathrm{CR}_{i,t}=\frac{\mathrm{Close}_{i,t}}{\mathrm{Close}_{i,t-1}}-1,\qquad \mathrm{BH}_t=\operatorname{med` | 当行业内较大市值股票广泛取得相对市场中位数的正累计超额收益时，行业交易情绪正在扩散，未来行业收益倾向延续；拥挤度过高时该关系可能失效。 |
+| 169 | 行业资金流五分钟加速度因子 | 通用 / 跨资产 | `\left(F_{10,t}^{5m}-F_{10,t-1}^{5m}\right)-\left(F_{10,t-1}^{5m}-F_{10,t-2}^{5m}\right)` | 当连续两个5分钟流量增量继续扩大时，主动交易压力与信息扩散正在加速，行业未来短周期收益倾向沿加速度方向延续，反向加速则预示价格动量转弱。 |
+| 170 | 行业资金流横截面分位因子 | 通用 / 跨资产 | `\frac{\operatorname{rank}_{11}(F_{11,t})-1}{N_{11,t}-1}` | 资金流横截面分位越高的行业，未来短期相对收益越可能占优，因为资金集中和订单冲击形成的行业间需求差异尚未完全反映在价格中。 |
+| 171 | 订单不平衡因子 | 通用 / 跨资产 | `OI_t=\frac{OF_t}{\sum_{k\in t}V_k}\in[-1,1]` | 季度开盘OI_t显著为正时，主动买单压力占优，未来4至12小时收益倾向上行，负值则对应相反压力，但方向会受库存吸收影响。 |
+| 172 | 订单价格距离不平衡因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{OID}_{t}=\frac{\sum_{i=1}^{L}\left(d^{ask}_{t,i}-d^{bid}_{t,i}\right)}{\sum_{i=1}^{L}\left(d^{ask}_{t,` | 当卖方各档距离相对买方更远时，买方流动性更接近中间价，短期上行概率提高，反向距离结构则对应下行压力，预测周期为数百毫秒至数分钟。 |
+| 173 | 订单平均数量不平衡因子 | A股 / 股票 / 商品期货 / CTA | `\mathrm{OIQ}_{t}=\frac{\sum_{i=1}^{L}\left(q^{bid}_{t}(D_i)-q^{ask}_{t}(D_i)\right)}{\sum_{i=1}^{L}\left(q^{bi` | 在相同相对价格距离内买方累计挂单量超过卖方时，买方深度更强，短期价格上行概率提高，信号有效期取决于盘口队列消耗速度。 |
+| 174 | 订单流创新波动率因子 | A股 / 股票 / 商品期货 / CTA | `\omega_f=\sqrt{\operatorname{Var}(\varepsilon^f_t)}` | 宏观公告临近时，交易者减少价格条件型订单，订单流结构创新波动率在公告前下降，发布后再随新信息和重新定价逐步恢复，方向具有事件状态依赖。 |
+| 175 | 象限相关性因子 | A股 / 股票 / 商品期货 / CTA | `\hat\tau_Q=\frac{1}{n}\sum_{j=1}^{n}\operatorname{sgn}\bigl((x_j-\tilde{x})(y_j-\tilde{y})\bigr)` | 在波动率随时间变化且存在离群收益时，局部收益符号持续同向的资产对将呈现较高相关性，象限估计应比幅度敏感的Pearson估计更稳定，方向本身不预设。 |
+| 176 | 负向跳跃方差因子（RJVN） | 通用 / 跨资产 | `J^{RJVN}_{i,t}=\sum_{k=1}^{n_t}\left(\min\left(\Delta p^{jump}_{i,t,k},0\right)\right)^2` | 当窗口内出现负向价格跳跃时，负跳跃平方和上升预示后续短周期下行风险、流动性恶化或风险厌恶增强，因子值越高，未来收益与市场质量越弱。 |
+| 177 | 负向跳跃累计收益因子（JNR） | A股 / 股票 | `J^{JNR}_{i,t}=\sum_{k=1}^{n_t}\min(\Delta p^{jump}_{i,t,k},0)` | 窗口内负向跳跃累计收益越低，说明突发卖压、负面信息或流动性撤单越集中，未来短期收益继续偏弱；若负跳跃消退，则该信号的下行预测力减弱。 |
+| 178 | 趋势信噪比(TSI)量化趋势的可交易性 | A股 / 股票 / 商品期货 / CTA | `\operatorname{TSI}_{t}(T)=\frac{\mu_{t}(T)}{\sigma_{t}(T)}` | 当滚动窗口内长期趋势强度相对噪声显著上升且ρ>0时，趋势信号应具有正向可交易性；TSI接近零时应减少趋势仓位或暂停入场。 |
+| 179 | 跨资产共同冲击残差因子 | 通用 / 跨资产 | `L^{shock}_t=\widehat{Cov}^{realized}_t-\widehat{Cov}^{Hawkes,idio}_t` | 若观测到的跨资产实现协方差超过个体跳跃与Hawkes内生依赖所能解释的部分，则剩余项应随延迟共同冲击增强，并预示短期波动、流动性压力或跨资产联动上升。 |
+| 180 | 跳空动量因子 | A股 / 股票 | `\text{跳空动量} = \frac{\text{高开跳空日收盘价} - \text{前一日收盘价}}{\text{前一日收盘价}}` | 高开跳空日的市场信号能够有效预测个股未来一段时间内的投资收益。 |
+| 181 | 跳跃偏度因子（Jump Skew） | 股指期货 / 期权 | `J^{skew}_{i,t}=\frac{n_t^{-1}\sum_{k=1}^{n_t}(\Delta p^{jump}_{i,t,k}-\bar j_{i,t})^3}{\left[n_t^{-1}\sum_{k=1` | 聚集事件内跳跃偏度为正表示少数上行跳跃主导，为负表示下行跳跃主导，其对后续收益的预测方向取决于信息冲击是否延续以及流动性是否完成修复。 |
+| 182 | 跳跃峰度因子（Jump Kurtosis） | 通用 / 跨资产 | `J^{kurt}_{i,t}=\frac{n_t^{-1}\sum_{k=1}^{n_t}(\Delta p^{jump}_{i,t,k}-\bar j_{i,t})^4}{\left[n_t^{-1}\sum_{k=1` | 聚集区间内跳跃收益峰度升高意味着价格冲击集中于少数极端跳跃，若信息订单持续进入，未来短周期收益与波动的延续性将增强，否则高峰度可能预示冲击衰竭。 |
+| 183 | 跳跃总方差因子（RJV） | 通用 / 跨资产 | `J^{RJV}_{i,t}=\sum_{k=1}^{n_t}\left(\Delta p^{jump}_{i,t,k}\right)^2` | 窗口内跳跃平方和越大，表示资产承受的离散冲击风险越强，后续短周期波动与流动性压力上升；在风险补偿存在时，高因子值应对应更高预期收益。 |
+| 184 | 跳跃方差偏向因子（SJ） | 通用 / 跨资产 | `J^{SJ}_{i,t}=\frac{J^{pos}_{i,t}-J^{neg}_{i,t}}{J^{abs}_{i,t}+\epsilon}` | 当正向跳跃方差超过负向跳跃方差时，买方信息冲击与订单流延续应推动后续短期收益偏正；反向偏离则预示下行动量与卖方流动性压力。 |
+| 185 | 跳跃波动率相对值因子（SRJV） | A股 / 股票 | `J^{SRJV}_{i,t}=\frac{\sqrt{J^{pos}_{i,t}}-\sqrt{J^{neg}_{i,t}}}{\sqrt{J^{pos}_{i,t}}+\sqrt{J^{neg}_{i,t}}+\eps` | 正向跳跃波动高于负向跳跃波动时，价格冲击方向具有短期延续性，未来收益偏正；负向波动占优则对应下行延续，预测周期集中在随后数个盘中区间。 |
+| 186 | 跳跃累计净值因子（JR） | 通用 / 跨资产 | `J^{JR}_{i,t}=\sum_{k=1}^{n_t}\Delta p^{jump}_{i,t,k}` | 窗口内跳跃收益累计为正时，买方信息与主动订单冲击若具有短期持续性，将预测下一周期正收益；累计为负时则预示下行延续，但冲击后的流动性修复可能造成反转。 |
+| 187 | 量价空间欧氏距离因子 | A股 / 股票 | `\operatorname{Euc\_Dist}(A,B)` | 当分钟成交笔数与成交金额或成交量的空间距离显著扩大时，流动性结构出现异常背离，主动资金集中或交易结构突变将推动后续收益上行。 |
+| 188 | 量价资金共振因子 | A股 / 股票 | `\operatorname{sign}(r_t)\operatorname{sign}(\Delta\ln V_t)` | 当分钟收益与成交量增减同号时，价格方向获得交易活跃度确认，短线趋势延续概率上升；若二者反向，价格变动更可能缺乏资金支持并出现回撤。 |
+| 189 | 量价预测残差因子 | A股 / 股票 | `\varepsilon_t=R_t-\hat\beta_tR_t^{\mathrm{mkt}}` | 若标的分钟收益持续偏离滚动市场暴露所能解释的水平，残差的极端方向将反映个股订单流或成交状态变化，并在下一分钟呈现状态依赖的收益差异。 |
+| 190 | 长期价格冲击因子 | A股 / 股票 / 商品期货 / CTA | `I_{rf}(\infty)=\sum_{h=0}^{\infty}\mathrm{IRF}_{rf}(h)` | 若OFI主要代表信息型需求，流量冲击的累计长期收益响应应保持显著正值；若主要是库存再平衡，短期冲击将快速反转，使长期价格影响接近零。 |
+| 191 | 长端DAR（Long DAR） | A股 / 股票 | `\text{Long DAR} = \frac{\text{AR}_t^{\text{short}} - \text{AR}_t^{\text{base}}}{\sigma_t}` | 当吸收率高于中长期风险中枢时，说明行业收益率的波动越来越多地由少数共同因子解释，市场从“分化交易”转向“共振交易”，系统性风险集中度上升；反之，当吸收率低于中长期风险中枢时，说明… |
+| 192 | 隔夜换手率因子 | A股 / 股票 | `NEW_Overnight = \frac{Overnight_part1 - \text{mean}(Overnight_part1)}{\text{std}(Overnight_part1)} + \frac{Ove` | 隔夜换手率较高的股票隔夜收益表现为动量，而隔夜换手率较低的股票隔夜收益表现为反转。 |
+| 193 | 隔夜日间相关性前50与后50相减因子 | A股 / 股票 | `f^{\mathrm{spread}}_t=\frac{1}{50}\sum_{i\in\mathcal{T}_{50,t}}\operatorname{Corr}_{\tau\in W}\left(r^{\mathrm` | 若前50与后50股票的隔夜日间相关性差值扩大，说明跨股票信息传导存在更强分层，前50群体的隔夜冲击更可能延续至日间，因子值上升预示相对收益增强。 |
+| 194 | 隔夜日间相关性前50只股票因子 | A股 / 股票 | `f^{\mathrm{top50}}_t=\frac{1}{50}\sum_{i\in\mathcal{T}_{50,t}}\operatorname{Corr}_{\tau\in W}\left(r^{\mathrm{` | 滚动窗口内隔夜收益与次日日间收益相关性位于截面前50的股票，隔夜信息对日间定价的传导更稳定，因子值越高，后续相对收益预期越强。 |
+| 195 | 隔夜日间相关性后50只股票因子 | A股 / 股票 | `f^{\mathrm{bottom50}}_t=\frac{1}{50}\sum_{i\in\mathcal{B}_{50,t}}\operatorname{Corr}_{\tau\in W}\left(r^{\math` | 当滚动窗口内隔夜收益与日间收益相关性位于截面后50时，隔夜价格冲击更可能被日间交易反向修正，因子走弱对应未来日间相对收益偏强，预测周期为周度至月度。 |
+| 196 | 隔夜日间相关性绝对值因子 | A股 / 股票 | `c_{ij,t}=\left\|\frac{\sum_{\tau\in W}\left(r^{\mathrm{ON}}_{i,\tau}-\bar r^{\mathrm{ON}}_i\right)\left(r^{\ma` | 隔夜收益与次日日间收益的绝对相关性越高，股票间的跨时段联动越强，越可能形成可识别的领先滞后网络，但其收益方向取决于传导持续或反转状态。 |
+| 197 | 隔夜跳空标准化因子 | 商品期货 / CTA / 海外股票 / 期货 | `G_t=\frac{O_t-C_{prev}}{\sigma_{overnight,t-1}}` | 当当日开盘相对前收盘的跳空幅度显著异常时，隔夜信息尚未充分完成连续交易定价，开盘后价格更可能出现补偿性回撤或波动扩张，方向取决于其与早盘冲击和成交量的共振。 |
+| 198 | 顶部切换日的切换动量 | A股 / 股票 | `\text{切换动量} = \frac{\text{顶部切换日后的收益}}{\text{顶部切换日前的收益}}` | 顶部切换日的切换动量因子捕捉市场顶部切换日的信号，预期在顶部切换日之后，个股的切换动量将影响其未来一段时间内的收益表现。 |
+| 199 | 首柱成交量基线偏离因子 | 商品期货 / CTA / 海外股票 / 期货 | `V_t>q_V\bigl(\mathcal{B}_{t-1}\bigr)` | 当开盘首根五分钟成交量显著高于近期首柱基线时，开盘订单集中度与信息到达强度同步上升，市场更可能进入特殊波动状态，但收益方向需依赖跳空与早盘价格冲击的共同确认。 |
+| 200 | 高成交量节点 | 通用 / 跨资产 | `HVN_t=\underset{p\in\mathcal{P}_t}{\operatorname{arg\,max}}\ V_t(p)` | 滚动窗口内成交量最大的价格水平代表交易者较一致接受的价值区域，价格回到该处时更易获得支撑或阻力，但突破后角色可能反转。 |
+| 201 | 高波动区间 | A股 / 股票 | `\mathrm{HighVolatilityRange}(X_{t-w+1:t})\in\{0,1\}` | 当图表激活高波动区间状态且其视觉近邻对应较高后续收益时，模型预测倾向偏正，但方向取决于波动形态与其他视觉状态的组合。单独高波动并不构成稳定的线性动量信号。 |
+| 202 | 高频动量反转差 | 通用 / 跨资产 | `MR_t=Mom_{short,t}-Mom_{long,t}` | 短期动量显著弱于长期动量时，上行趋势正在衰减并更易发生反转，短长动量差对下一阶段收益具有均值回复含义，方向需按差值符号解释。 |
+| 203 | 高频成交密度因子 | A股 / 股票 | `D_t=\frac{N_t}{\Delta t}` | 单位时间成交笔数突然升高意味着订单到达率和短期交易需求同步增强，若伴随价格方向性扩张，后续收益与波动将出现状态依赖的变化。 |
+| 204 | 高频波动率结构因子 | 通用 / 跨资产 | `VR_t=\frac{\sigma_{short,t}}{\sigma_{long,t}}` | 短窗口波动率相对长窗口快速抬升时，股票处于局部风险冲击或情绪切换阶段，未来收益方向取决于冲击后的延续与修复，因而呈现状态依赖的非线性预测。 |
+| 205 | 高频赫斯特持续性因子 | A股 / 股票 | `S_{45,t}=H_t-0.5` | H_t高于0.5时，未来短周期收益更可能延续并支持动量；低于0.5时，价格更可能反转并支持均值回复，信号方向取决于状态。 |
+| 206 | 高频量价协同 | 通用 / 跨资产 | `PV_t=\operatorname{Corr}(r_{1:n},\Delta v_{1:n})` | 窗口内收益与成交量变化呈正相关时，价格变动获得交易活跃度确认，信号可能支持趋势延续；相关性转负则提示量价背离和潜在反转，方向取决于市场状态。 |
 
 ## 小时频 (1h~4h)（87 条）
 
 | # | 名称 | 资产范围 | 核心公式 (LaTeX) | 核心假设 |
 |---:|---|---|---|---|
-| 1 | 151策略：BTC技术概率方向因子 | 通用 / 跨资产 | `B^{82}_t=\sigma\!\left(\sum_{j=1}^{p}w_jx_{j,t}+b\right)` | 用技术指标输入神经网络并经过Sigmoid输出BTC短期上涨概率，形成高频方向因子。 |
-| 2 | 151策略：BTC推文情绪概率因子 | 通用 / 跨资产 | `B^{84}_t=\Pr(Y_{t+1}=1\mid X_t)=\prod_{j=1}^{V}p_j^{x_j}(1-p_j)^{1-x_j}` | 用Bernoulli朴素贝叶斯将推文词袋映射为BTC上涨概率，捕捉社交媒体情绪对下一期方向的预测。 |
-| 3 | 151策略：BTC预测置信度因子 | 通用 / 跨资产 | `B^{83}_t=\|2\hat p_t-1\|` | 将ANN预测概率转换为距中性的置信度，只有高置信度时才放大BTC交易方向。 |
-| 4 | 22日波动率缩放价格变动 | 商品期货 / CTA | `Δ̃_{t,m}=Δ_{t,m}/σ_{22,t,m}` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 5 | ETF网格成交密度因子 | ETF / 基金 | `\frac{N_{95,t}^{fills}}{\Delta t_{95}(P_{95,t}^{high}-P_{95,t}^{low}+\epsilon_{95})}` | ETF网格成交密度因子能够将来源文档中的成交笔数、观察时长、区间高价信息转化为可回测信号。 |
-| 6 | K线实体波动比因子 | 通用 / 跨资产 | `\frac{\|C_{34,t}-O_{34,t}\|}{H_{34,t}-L_{34,t}+\epsilon_{34}}` | K线实体波动比因子能够将来源文档中的收盘价、开盘价、最高价、最低价信息转化为可回测信号。 |
-| 7 | K线收盘位置因子 | 通用 / 跨资产 | `\frac{C_{33,t}-L_{33,t}}{H_{33,t}-L_{33,t}+\epsilon_{33}}` | K线收盘位置因子能够将来源文档中的收盘价、最低价、最高价信息转化为可回测信号。 |
-| 8 | K线缺口延续因子 | 通用 / 跨资产 | `\frac{O_{35,t}-C_{35,t-1}}{C_{35,t-1}}\operatorname{sign}(C_{35,t}-O_{35,t})` | K线缺口延续因子能够将来源文档中的开盘价、前收盘、当前收盘信息转化为可回测信号。 |
-| 9 | K线趋势斜率因子 | 通用 / 跨资产 | `\frac{\sum_{j=0}^{9}(j-4.5)C_{36,t-j}}{\sum_{j=0}^{9}(j-4.5)^2+\epsilon_{36}}` | K线趋势斜率因子能够将来源文档中的历史收盘、序号、平滑项信息转化为可回测信号。 |
-| 10 | Lookback-straddle趋势分数 | 商品期货 / CTA | `T_{t,n}=Φ(ln(S_t/m_{t,n})/(σ_n√n))−Φ(ln(M_{t,n}/S_t)/(σ_n√n))` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 11 | 不平衡约束 | 商品期货 / CTA | `v_t-S_t^{\top}b_t=0` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 12 | 买卖价差状态 | 商品期货 / CTA | `Spread_t=Ask_t−Bid_t` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 13 | 交易成本项 | 商品期货 / CTA | `C_tc=Σ_{i,j} τ_i\|b_i\|+s_{i,j}b_i` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 14 | 价格未平仓量背离因子 | A股 / 股票 / 商品期货 / CTA | `P^{divOI}_t=\operatorname{sgn}(r_t)\operatorname{sgn}(\Delta OI_t)` | 该永续合约从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验价格未平仓量背离因子对后续收益、波动或流动性状态的解释能力。 |
-| 15 | 做市库存状态 | 商品期货 / CTA | `Inv_t=Inv_{t-1}+q_t^{buy}-q_t^{sell}` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 16 | 储能状态约束利用率因子 | 通用 / 跨资产 | `\frac{E_t-E_{min}}{E_{max}-E_{min}}_{7}` | 储能状态约束利用率因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 17 | 再平衡前成交提前量因子 | 通用 / 跨资产 | `\frac{N_{pre}}{N_{all}}_{85}` | 再平衡前成交提前量因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 18 | 再平衡预期价格漂移因子 | 通用 / 跨资产 | `\frac{P_{event}-P_{open}}{P_{open}}_{86}` | 再平衡预期价格漂移因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 19 | 加密货币多尺度收益波动因子 | 通用 / 跨资产 | `\sqrt{\sum_{m\in\mathcal{M}}w_m r_{m,t}^2}_{93}` | 加密货币多尺度收益波动因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 20 | 加密货币技术指标集成因子 | 通用 / 跨资产 | `\frac{1}{J}\sum_{j=1}^{J}w_jz_{j,t}` | 加密货币技术指标集成因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 21 | 单位波动价格差 | 商品期货 / CTA | `Δ̃_{t,m}=Δ_{t,m}/σ_{22,t,m}` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 22 | 回看最低价 | 商品期货 / CTA | `m_{t,n}=min_{t−n+1≤j≤t}S_j` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 23 | 回看最高价 | 商品期货 / CTA | `M_{t,n}=max_{t−n+1≤j≤t}S_j` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 24 | 国债期货短周期动量因子 | 债券 / 利率 | `\frac{P_{25,t}-P_{25,t-3}}{P_{25,t-3}}\cdot\exp(-\sigma_{25,t}^{10m})` | 国债期货短周期动量因子能够将来源文档中的期债价格、三期前价格、短波动率信息转化为可回测信号。 |
-| 25 | 多周期趋势复合 | 商品期货 / CTA | `F_Trend=(1/\|N\|)Σ_{n∈N}T_{t,n}` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 26 | 季节性期货收益信号 | 商品期货 / CTA | `SeasonalSignal_t=\hat{seasonal_component}(r_t)` | Estimate recurring seasonal components in commodity-futures returns using regression or s… |
-| 27 | 小时BTC双指数移动均线 | 商品期货 / CTA | `DEMA_t=2EMA_t−EMA(EMA)_t` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 28 | 小时BTC指数移动均线 | 商品期货 / CTA | `EMA_t=αY_t+(1−α)EMA_{t−1}, α=2/(N+1)` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 29 | 小时BTC简单移动均线 | 商品期货 / CTA | `SMA_N(t)=(1/N)Σ_{k=0}^{N−1}Y_{t−k}` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 30 | 小时分类置信度因子 | 通用 / 跨资产 | `\max_k P(y_t=k\mid x_t)_{55}` | 小时分类置信度因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 31 | 小时成交量季节性因子 | A股 / 股票 / 商品期货 / CTA | `L^{hvol}_t=\frac{V_t}{\operatorname{mean}(V\mid hour(t))+epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验小时成交量季节性因子对后续收益、波动或流动性状态的解释能力。 |
-| 32 | 小时技术动量因子 | 通用 / 跨资产 | `\frac{C_t-C_{t-4}}{C_{t-4}}_{56}` | 小时技术动量因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 33 | 小时换手成本调整收益因子 | 通用 / 跨资产 | `\sum_{h=1}^{H}(e_hr_h-c\|e_h-e_{h-1}\|)_{4}` | 小时换手成本调整收益因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 34 | 小时波动聚集因子 | 通用 / 跨资产 | `\frac{\sigma_{t}}{\sigma_{t-1}+1}_{95}` | 小时波动聚集因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 35 | 小时稀疏敞口因子 | 通用 / 跨资产 | `\frac{1}{H}\sum_{h=1}^{H}\|e_h\|_{3}` | 小时稀疏敞口因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 36 | 小时预测成本阈值因子 | A股 / 股票 / 商品期货 / CTA | `L^{abstain}_t=\mathbf{1}\{\|\hat r_{t+1}\|>c_{fee}+c_{slip}\}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验小时预测成本阈值因子对后续收益、波动或流动性状态的解释能力。 |
-| 37 | 小时预测方向命中率因子 | 通用 / 跨资产 | `\frac{1}{H}\sum_{h=1}^{H}\mathbf{1}(r_h\hat r_h>0)_{2}` | 小时预测方向命中率因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 38 | 小时预测绝对误差因子 | 通用 / 跨资产 | `\frac{\sum_{h=1}^{H}\|r_h-\hat r_h\|}{H}_{1}` | 小时预测绝对误差因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 39 | 小时预测误差尾部偏差因子 | A股 / 股票 / 商品期货 / CTA | `L^{errtail}_t=E[e_t\mid \|e_t\|>q_{0.9}]` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验小时预测误差尾部偏差因子对后续收益、波动或流动性状态的解释能力。 |
-| 40 | 小波中尺度能量因子 | A股 / 股票 / 商品期货 / CTA | `W^{E2}_t=\sum_{k}\|D_{2,t,k}(r)\|^2` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验小波中尺度能量因子对后续收益、波动或流动性状态的解释能力。 |
-| 41 | 小波低频趋势近似因子 | A股 / 股票 / 商品期货 / CTA | `W^{A}_t=\frac{1}{n}\sum_{k}A_{J,t,k}(r)` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验小波低频趋势近似因子对后续收益、波动或流动性状态的解释能力。 |
-| 42 | 小波生成元重构误差因子 | A股 / 股票 / 商品期货 / CTA | `W^{err}_t=\\|r_t-\hat r^{generator}_t\\|_2` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验小波生成元重构误差因子对后续收益、波动或流动性状态的解释能力。 |
-| 43 | 小波短尺度能量因子 | A股 / 股票 / 商品期货 / CTA | `W^{E1}_t=\sum_{k}\|D_{1,t,k}(r)\|^2` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验小波短尺度能量因子对后续收益、波动或流动性状态的解释能力。 |
-| 44 | 小波谱熵因子 | A股 / 股票 / 商品期货 / CTA | `W^{ent}_t=-\sum_{j}p_{j,t}\log(p_{j,t}+\epsilon)` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验小波谱熵因子对后续收益、波动或流动性状态的解释能力。 |
-| 45 | 小波赫斯特尺度因子 | A股 / 股票 / 商品期货 / CTA | `H^{wave}_t=\frac{\log(R_{j,t}/S_{j,t})}{\log(2^j)}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验小波赫斯特尺度因子对后续收益、波动或流动性状态的解释能力。 |
-| 46 | 小波跨尺度能量集中度因子 | A股 / 股票 / 商品期货 / CTA | `W^{conc}_t=\frac{E_{2,t}}{E_{1,t}+E_{2,t}+E_{3,t}+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验小波跨尺度能量集中度因子对后续收益、波动或流动性状态的解释能力。 |
-| 47 | 库存暴露斜率因子 | 通用 / 跨资产 | `\frac{I_t-I_{t-1}}{\Delta t}_{87}` | 库存暴露斜率因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 48 | 强平方向不平衡因子 | A股 / 股票 / 商品期货 / CTA | `P^{liqimb}_t=\frac{L^{long}_t-L^{short}_t}{L^{long}_t+L^{short}_t+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验强平方向不平衡因子对后续收益、波动或流动性状态的解释能力。 |
-| 49 | 快慢EWMA趋势信号 | 商品期货 / CTA | `s_raw(i,t;τ)=EWMA_τ[p_i(t−1)]−EWMA_{4τ}[p_i(t−1)]` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 50 | 提交概率跳变因子 | 通用 / 跨资产 | `\frac{Pr(A_t=1)-Pr(A_{t-1}=1)}{\Delta t}_{88}` | 提交概率跳变因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 51 | 日内价格路径偏斜因子 | 通用 / 跨资产 | `\frac{Q_{0.75,t}+Q_{0.25,t}-2Q_{0.5,t}}{Q_{0.75,t}-Q_{0.25,t}}_{8}` | 日内价格路径偏斜因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 52 | 日内分布预测分位距因子 | 通用 / 跨资产 | `\frac{Q_{0.9,t}-Q_{0.1,t}}{Q_{0.5,t}}_{6}` | 日内分布预测分位距因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 53 | 日内情绪资金流因子 | 商品期货 / CTA | `F_flow=f(sentiment flow, capital flow)` | Use the paper-described series and causal timing, compute the indicator, then test its fo… |
-| 54 | 日内流动性因子 | 商品期货 / CTA | `F_liquidity=f(spread,depth,turnover)` | Use the paper-described series and causal timing, compute the indicator, then test its fo… |
-| 55 | 日内电池价差收益因子 | 通用 / 跨资产 | `\frac{(P^s_t-P^b_t)q_t}{1}` | 日内电池价差收益因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 56 | 日内量价因子 | 商品期货 / CTA | `F_pricevol=f(price,volume,returns)` | Use the paper-described series and causal timing, compute the indicator, then test its fo… |
-| 57 | 日历价差收益 | 商品期货 / CTA | `Y_t^{c,d}=P_t^c−P_t^d` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 58 | 期限结构多空价差 | 商品期货 / CTA | `Spread_t=F_{near,t}−F_{far,t}` | Use the paper-described series and causal timing, compute the indicator, then test its fo… |
-| 59 | 期限结构展期收益 | 商品期货 / CTA | `Carry_t=F_{near,t}−F_{far,t}` | Use the paper-described series and causal timing, compute the indicator, then test its fo… |
-| 60 | 期限结构收敛收益 | 商品期货 / CTA | `ConvergencePnL=Spread_entry−Spread_exit` | Use the paper-described series and causal timing, compute the indicator, then test its fo… |
-| 61 | 未平仓量成交量调节比因子 | A股 / 股票 / 商品期货 / CTA | `P^{OIV}_t=\frac{OI_t}{DollarVolume_t+\epsilon}` | 该永续合约从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验未平仓量成交量调节比因子对后续收益、波动或流动性状态的解释能力。 |
-| 62 | 未平仓量报告偏差因子 | A股 / 股票 / 商品期货 / CTA | `P^{OIerr}_t=\frac{\|OI_{venue,t}-\operatorname{median}(OI_t)\|}{\operatorname{median}(OI_t)+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验未平仓量报告偏差因子对后续收益、波动或流动性状态的解释能力。 |
-| 63 | 永续合约基差速度因子 | A股 / 股票 / 商品期货 / CTA | `P^{basisv}_t=\left(\frac{P^{perp}_t}{P^{spot}_t}-1\right)-\left(\frac{P^{perp}_{t-1}}{P^{spot}_{t-1}}-1\right)` | 该永续合约从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验永续合约基差速度因子对后续收益、波动或流动性状态的解释能力。 |
-| 64 | 永续合约未平仓量变化因子 | A股 / 股票 / 商品期货 / CTA | `P^{dOI}_t=OI_t-OI_{t-1}` | 该永续合约从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验永续合约未平仓量变化因子对后续收益、波动或流动性状态的解释能力。 |
-| 65 | 永续合约现货相关性稳定因子 | A股 / 股票 / 商品期货 / CTA | `P^{corr}_t=\operatorname{Corr}_{30}(r^p_t+r^s_t)` | 该永续合约从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验永续合约现货相关性稳定因子对后续收益、波动或流动性状态的解释能力。 |
-| 66 | 永续合约现货领先回归因子 | A股 / 股票 / 商品期货 / CTA | `P^{lead}_t=\hat\beta_t\,r^{spot}_{t-1}-r^{perp}_t` | 该永续合约从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验永续合约现货领先回归因子对后续收益、波动或流动性状态的解释能力。 |
-| 67 | 永续合约资金费率水平因子 | A股 / 股票 / 商品期货 / CTA | `P^{FR}_t=FR_t+\epsilon` | 该永续合约从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验永续合约资金费率水平因子对后续收益、波动或流动性状态的解释能力。 |
-| 68 | 永续资金费率冲击因子 | 通用 / 跨资产 | `\frac{F_t-F_{t-1}}{\sigma_F+1}_{71}` | 永续资金费率冲击因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 69 | 波动率归一化趋势信号 | 商品期货 / CTA | `s_{i,t}^{τ}=s_raw(i,t;τ)/σ_i(t)` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 70 | 波动率标准化跳动点 | 商品期货 / CTA | `TickRatio_{i,m}=Ψ_i/σ_i` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 71 | 短期趋势复合 | 商品期货 / CTA | `F_ST=(T_{10}+T_{20}+T_{40}+T_{60})/4` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 72 | 社媒情绪技术交互因子 | 通用 / 跨资产 | `\frac{z^T_t z^S_t}{1+\|z^S_t\|}` | 社媒情绪技术交互因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 73 | 等风险趋势仓位 | 商品期货 / CTA | `w_i(t)∝s_{i,t}^{τ}/σ_i(t)` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 74 | 统计套利执行偏差因子 | 通用 / 跨资产 | `\frac{\|P_t-P^*_{t}\|}{P^*_{t}}_{91}` | 统计套利执行偏差因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 75 | 行业资金流持续性因子 | 通用 / 跨资产 | `\frac{1}{6}\sum_{h=1}^{6}\mathbf{1}\{F_{12,t-h}>0\}` | 行业资金流持续性因子能够将来源文档中的滞后流量、时间窗索引、指示函数信息转化为可回测信号。 |
-| 76 | 资金费率与基差套利因子 | A股 / 股票 / 商品期货 / CTA | `P^{carry}_t=FR_t-\operatorname{ann}\left(\frac{P^{perp}_t}{P^{spot}_t}-1\right)` | 该永续合约从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验资金费率与基差套利因子对后续收益、波动或流动性状态的解释能力。 |
-| 77 | 资金费率标准化因子 | A股 / 股票 / 商品期货 / CTA | `P^{FRz}_t=\frac{FR_t-\mu_{FR,30}}{\sigma_{FR,30}+\epsilon}` | 该永续合约从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验资金费率标准化因子对后续收益、波动或流动性状态的解释能力。 |
-| 78 | 资金费率滚动惊奇因子 | A股 / 股票 / 商品期货 / CTA | `P^{FRsur}_t=FR_t-\frac{1}{24}\sum_{k=1}^{24}FR_{t-k}` | 该永续合约从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验资金费率滚动惊奇因子对后续收益、波动或流动性状态的解释能力。 |
-| 79 | 赫斯特波动长期记忆因子 | A股 / 股票 / 商品期货 / CTA | `H^{vol}_t=H(\log RV_{t-n+1:t})-0.5` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验赫斯特波动长期记忆因子对后续收益、波动或流动性状态的解释能力。 |
-| 80 | 跨交易所资金费率离散因子 | A股 / 股票 / 商品期货 / CTA | `P^{FRdisp}_t=\sqrt{\frac{1}{M}\sum_{m=1}^{M}(FR_{m,t}-\bar{FR}_t)^2}` | 该永续合约从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验跨交易所资金费率离散因子对后续收益、波动或流动性状态的解释能力。 |
-| 81 | 跨尺度动量一致性因子 | 通用 / 跨资产 | `\frac{1}{M}\sum_{m=1}^{M}\mathbf{1}(r_{m,t}>0)_{94}` | 跨尺度动量一致性因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 82 | 路径变差因子 | 通用 / 跨资产 | `\sum_{t=1}^{T}\|\Delta X_t\|_{92}` | 路径变差因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 83 | 路径签名一阶增量因子 | 通用 / 跨资产 | `\\frac{X_T-X_0}{T}_{89}` | 路径签名一阶增量因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 84 | 路径签名二阶交互因子 | 通用 / 跨资产 | `\frac{1}{T}\sum_{t=1}^{T}X_t^2` | 路径签名二阶交互因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
-| 85 | 链上净流入压力因子 | A股 / 股票 / 商品期货 / CTA | `L^{netflow}_t=\frac{Inflow_t-Outflow_t}{Reserve_t+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验链上净流入压力因子对后续收益、波动或流动性状态的解释能力。 |
-| 86 | 长期趋势因子 | 商品期货 / CTA | `F_{LT,t}=T_{500,t}-T_{200,t}` | Construct from paper-defined data with causal lagging, normalize for risk, then rank or t… |
-| 87 | 高频收益尖峰因子 | 通用 / 跨资产 | `\frac{\|r_t\|^4}{(\sigma_t+1)^4}_{96}` | 高频收益尖峰因子能够把论文中的高频行为映射为下一时段可检验的方向或风险暴露。 |
+| 1 | 151策略：BTC技术概率方向因子 | 通用 / 跨资产 | `B^{82}_t=\sigma\!\left(\sum_{j=1}^{p}w_jx_{j,t}+b\right),\quad \sigma(z)=\frac{1}{1+e^{-z}}` | 当技术指标组合提供稳定的方向信息时，ANN输出的上涨概率高于阈值应对应下一小时正收益，低于反向阈值应对应负收益；效果依赖短期可重复的价格状态。 |
+| 2 | 151策略：BTC推文情绪概率因子 | 通用 / 跨资产 | `B^{84}_t=\Pr(Y_{t+1}=1\mid X_t)=\prod_{j=1}^{V}p_j^{x_j}(1-p_j)^{1-x_j}` | 当推文词袋中与上涨相关的词汇概率集中升高时，BTC下一小时上涨概率应上升并形成短周期动量，但情绪拥挤或消息反转会造成预测失效。 |
+| 3 | 151策略：BTC预测置信度因子 | 通用 / 跨资产 | `B^{83}_t=\lvert 2\hat{p}_t-1\rvert` | 当 ANN 预测 BTC 上涨概率显著偏离 0.5 时，模型方向信号的条件收益应高于中性预测期，置信度越高仓位越大；在市场状态切换时该关系可能反转。 |
+| 4 | 22日波动率缩放价格变动 | 商品期货 / CTA | `\widetilde{\Delta}_{t,m}=\frac{\Delta_{t,m}}{\sigma_{22,t,m}}` | 在控制近期风险后，标准化价格变动为正的期货市场更可能延续上行，为负者更可能延续下行；跨市场领先关系可进一步放大跟随者的趋势信号。 |
+| 5 | ETF网格成交密度因子 | A股 / 股票 / ETF / 基金 | `\frac{N_{95,t}^{fills}}{\Delta t_{95}\left(P_{95,t}^{high}-P_{95,t}^{low}+\epsilon_{95}\right)}` | 在网格间距和交易成本可控时，单位时间内成交越密集且价格波动区间越窄，意味着价格反复穿越网格的程度更高，未来网格收益应更强；单边放量时该关系会减弱。 |
+| 6 | K线实体波动比因子 | 通用 / 跨资产 | `\frac{\|C_{34,t}-O_{34,t}\|}{H_{34,t}-L_{34,t}+\epsilon_{34}}` | 当实体绝对幅度占整根K线振幅的比例较高时，收盘方向更可能由持续单边交易驱动，未来短周期延续概率上升，但该信号需由成交量与趋势环境确认。 |
+| 7 | K线收盘位置因子 | 通用 / 跨资产 | `\frac{C_{33,t}-L_{33,t}}{H_{33,t}-L_{33,t}+\epsilon_{33}}` | 收盘越接近小时最高价，买方控制权越强，下一短周期收益偏正；收盘越接近最低价则偏负，信号在趋势行情中应强于震荡行情。 |
+| 8 | K线缺口延续因子 | 通用 / 跨资产 | `\frac{O_{35,t}-C_{35,t-1}}{C_{35,t-1}}\operatorname{sign}(C_{35,t}-O_{35,t})` | 若当前开盘相对前收盘形成跳空，且当小时收盘与开盘同向，缺口方向在随后短周期更可能延续，反向收盘则提示缺口被回补和动量失效。 |
+| 9 | K线趋势斜率因子 | 通用 / 跨资产 | `\frac{\sum_{j=0}^{9}(j-4.5)C_{36,t-j}}{\sum_{j=0}^{9}(j-4.5)^2+\epsilon_{36}}` | 过去十根小时收盘对居中时间索引的回归斜率为正时，局部价格趋势具有向上延续倾向，斜率为负时则偏向下行，预测周期应短于窗口显著。 |
+| 10 | Lookback-straddle趋势分数 | 商品期货 / CTA | `T_{t,n}=\Phi\left(\frac{\ln(S_t/m_{t,n})}{\sigma_n\sqrt{n}}\right)-\Phi\left(\frac{\ln(M_{t,n}/S_t)}{\sigma_n\` | 现价相对滚动最低价的标准化距离大于其相对滚动最高价的距离时，T_{t,n}为正并预示上行漂移，反向情形则预示下行漂移。 |
+| 11 | 不平衡约束 | 商品期货 / CTA | `v_t-S_t^{\top}b_t=0` | 在电力拍卖中，若投标量必须满足预定交易量守恒，最优策略会优先分配可执行的买卖申报规模以降低非线性市场冲击，而不是单纯追逐日内套利价差。 |
+| 12 | 买卖价差状态 | 商品期货 / CTA | `\mathrm{Spread}_t=\mathrm{Ask}_t-\mathrm{Bid}_t` | 买卖价差扩大通常提高被动成交的潜在毛利，却也可能伴随流动性恶化和逆向选择上升；策略应结合波动率与订单簿状态择机报价，价差本身不决定单向价格方向。 |
+| 13 | 交易成本项 | 商品期货 / CTA | `C_{\mathrm{tc}}=\tau^{\top}(s\odot b)` | 当投标规模扩大或市场深度变薄时，交易成本会系统性侵蚀名义套利收益，纳入成本项后的最优仓位应随单位费用和成交方向调整并降低无效交易。 |
+| 14 | 价格未平仓量背离因子 | 商品期货 / CTA | `P^{divOI}_t=\operatorname{sgn}(r_t)\operatorname{sgn}(\Delta OI_t),\quad r_t=\ln\frac{Price_t}{Price_{t-1}},\q` | 价格与未平仓量同向变化通常代表趋势伴随新风险敞口，反向变化则暗示平仓、被动清算或趋势脆弱，反向状态的后续收益更易均值回归。 |
+| 15 | 做市库存状态 | 商品期货 / CTA | `\mathrm{Inv}_t=\mathrm{Inv}_{t-1}+q_t^{buy}-q_t^{sell}` | 连续买成交使库存上升，连续卖成交使库存下降，库存偏离目标区间后应提高反向报价倾向或减少继续增加该方向头寸的动作，库存本身不预设收益方向。 |
+| 16 | 储能状态约束利用率因子 | 通用 / 跨资产 | `U_t=\frac{E_t-E_{min}}{E_{max}-E_{min}}` | 荷电状态接近上限时放电能力增强但继续充电空间收窄，接近下限时买电搬移能力受限，因此该利用率对收益方向取决于当前价格机会与库存位置。 |
+| 17 | 再平衡前成交提前量因子 | ETF / 基金 | `\frac{N_{pre}}{N_{all}}_{85}` | 若再平衡前一小时成交数占事件窗口总成交数的比例上升，说明交易者提前调动库存或流动性供给，事件临近的价格压力与成交延续性可能增强。 |
+| 18 | 再平衡预期价格漂移因子 | ETF / 基金 | `\frac{P_{event}-P_{open}}{P_{open}}_{86}` | 公开且可信的承诺再平衡若诱发提前定位，事件价相对窗口起始价的累计漂移应延续事件方向，并在事件临近时反映执行需求与库存供给的共同作用。 |
+| 19 | 加密货币多尺度收益波动因子 | 通用 / 跨资产 | `\sqrt{\sum_{m\in\mathcal{M}}w_m r_{m,t}^{2}}` | 当多个时间尺度的收益平方同步抬升时，下一小时实现波动将延续并放大尾部风险；低值阶段则更可能对应平稳或均值回归环境。 |
+| 20 | 加密货币技术指标集成因子 | 通用 / 跨资产 | `\frac{1}{J}\sum_{j=1}^{J}w_j z_{j,t}` | 多数技术交易指标同向时，下一小时价格方向延续的概率上升，综合分数的绝对值越大，模型可利用的趋势状态越明确。 |
+| 21 | 单位波动价格差 | 商品期货 / CTA | `\widetilde{\Delta}_{t,m}=\frac{\Delta_{t,m}}{\sigma_{22,t,m}}` | 同等绝对价差下，单位波动价差更高的期限结构偏离包含更强的可交易信息，风险标准化后其方向预测应更具可比性。 |
+| 22 | 回看最低价 | 商品期货 / CTA | `m_{t,n}=\min_{t-n+1\le j\le t}S_j` | 当现价接近或跌破过去n期最低价时，下行趋势风险增强，最低价与最高价的相对位置将改变趋势分数的方向和幅度。 |
+| 23 | 回看最高价 | 商品期货 / CTA | `M_{t,n}=\max_{t-n+1\le j\le t}S_j` | 当现价接近或突破过去n期最高价时，上行趋势延续概率上升，突破距离越大，正向趋势分数的贡献越强。 |
+| 24 | 国债期货短周期动量因子 | 股指期货 / 期权 / 债券 / 利率 | `\frac{P_{25,t}-P_{25,t-3}}{P_{25,t-3}}\cdot\exp\left(-\sigma_{25,t}^{10m}\right)` | 过去三小时价格涨跌在短时实现波动较低时更可能延续，波动突然放大则降低追涨杀跌信号的可信度，持有周期集中于小时级别。 |
+| 25 | 多周期趋势复合 | 商品期货 / CTA | `F_{Trend,t}=\frac{1}{\lvert N\rvert}\sum_{n\in N}T_{t,n}` | 若同一方向的价格漂移跨越多个时间尺度，多周期等权平均应提高信号稳健性并减少单一窗口失效造成的收益波动。 |
+| 26 | 季节性期货收益信号 | 商品期货 / CTA | `S_t=\widehat{s}_t\!\left(r_{1:t-1}\right),\quad r_t=\log\!\left(\frac{P_t}{P_{t-1}}\right)` | 若收获、库存、天气与季节需求形成可重复的收益路径，滚动十年估计的季节信号应在扣除交易成本后改善方向判断；其收益方向和强度会随商品与时期变化。 |
+| 27 | 小时BTC双指数移动均线 | 商品期货 / CTA | `DEMA_t=2EMA_t-EMA(EMA)_t` | 当DEMA相对慢速趋势基准持续走强时，价格上行趋势的惯性足以抵消短期噪声，未来收益偏正；快速回落或下穿则要求降低多头暴露。 |
+| 28 | 小时BTC指数移动均线 | 商品期货 / CTA | `EMA_t=\alpha Y_t+(1-\alpha)EMA_{t-1},\quad \alpha=\frac{2}{N+1}` | 当近期价格变化推动EMA持续高于慢速趋势基准时，BTC上行冲击具备延续概率，信号偏多；EMA下行并跌破基准时，未来持有期收益偏弱。 |
+| 29 | 小时BTC简单移动均线 | 商品期货 / CTA | `SMA_N(t)=\frac{1}{N}\sum_{k=0}^{N-1}Y_{t-k}` | 当短周期小时BTC价格均线持续高于长周期均线时，上行趋势具有延续性，持有多头可获得正向趋势收益；反向交叉则预示下行阶段，持仓周期取决于两窗口长度。 |
+| 30 | 小时分类置信度因子 | 通用 / 跨资产 | `\max_k P\left(y_t=k\mid x_t\right)` | 当模型对上涨或下跌类别给出更高最大后验概率时，预测方向的条件准确率应高于无置信度筛选的基准，但收益优势取决于概率校准。 |
+| 31 | 小时成交量季节性因子 | 通用 / 跨资产 | `L_t^{\mathrm{hvol}}=\frac{V_t}{\operatorname{mean}\left(V\mid\operatorname{hour}(t)\right)+\varepsilon}` | 当当前小时成交量超过同一小时历史季节性基准时，市场参与和信息到达更强，随后收益绝对值或趋势延续概率应上升，但方向本身不预设。 |
+| 32 | 小时技术动量因子 | 通用 / 跨资产 | `\frac{C_t-C_{t-4}}{C_{t-4}}` | 过去四小时收盘收益为正时，下一小时上涨概率倾向提高，为负时下跌概率倾向提高，信号预测周期为一小时并具有动量方向。 |
+| 33 | 小时换手成本调整收益因子 | 通用 / 跨资产 | `R_H^{\mathrm{net}}=\sum_{h=1}^{H}\left(e_h r_h-c\lvert e_h-e_{h-1}\rvert\right)` | 当预测敞口方向正确且持续时间足以覆盖调仓摩擦时，成本调整收益应为正，并随换手频率上升而恶化，评估周期为逐小时至年度账户路径。 |
+| 34 | 小时波动聚集因子 | 通用 / 跨资产 | `\frac{\sigma_t}{\sigma_{t-1}+1}` | 当前小时波动相对前一小时显著升高时，下一小时波动仍有延续概率，但比值极高后更容易出现冲击衰减和均值回归。 |
+| 35 | 小时稀疏敞口因子 | 通用 / 跨资产 | `\bar E_H=\frac{1}{H}\sum_{h=1}^{H}\lvert e_h\rvert` | 若模型在不确定时主动弃权，则平均绝对敞口应较低，并减少成本暴露；但在存在持续趋势时，过度稀疏会牺牲可获得的方向收益。 |
+| 36 | 小时预测成本阈值因子 | 通用 / 跨资产 | `L^{abstain}_t=\mathbf{1}\left\{\left\|\hat r_{t+1}\right\|>c_{fee}+c_{slip}\right\}` | 当下一小时预测收益绝对值超过手续费与滑点总成本时，交易后的净收益才可能为正，因此仅在阈值外激活仓位，信号方向由预测收益决定，持有周期为一小时。 |
+| 37 | 小时预测方向命中率因子 | 通用 / 跨资产 | `A_H=\frac{1}{H}\sum_{h=1}^{H}\mathbf{1}\left(r_h\hat r_h>0\right)` | 若预测收益的符号包含可交易方向信息，则 r_h 与预测收益的乘积为正的小时比例应稳定高于随机基准，并在成本前先体现方向优势。 |
+| 38 | 小时预测绝对误差因子 | 通用 / 跨资产 | `\operatorname{MAE}_H=\frac{1}{H}\sum_{h=1}^{H}\left\lvert r_h-\hat r_h\right\rvert` | 若模型能校准下一小时收益幅度，则平均绝对误差应低于原点价格持平预测，并且误差较低的时期应具有更稳定的成本前交易表现。 |
+| 39 | 小时预测误差尾部偏差因子 | 通用 / 跨资产 | `L_t^{\mathrm{errtail}}=\mathbb{E}\left[e_t\mid\lvert e_t\rvert>q_{0.9}\right]` | 当预测偏离超过历史九十分位阈值时，误差条件均值的符号应揭示极端预测后的系统性修正方向，但该方向会随市场状态改变。 |
+| 40 | 小波中尺度能量因子 | 商品期货 / CTA | `W^{E2}_t=\sum_{k}\|D_{2,t,k}(r)\|^2` | 中尺度能量上升且持续时，价格波动在相应投资期限内更可能延续，未来多小时实现波动和绝对收益提高；其对收益方向的预测取决于该尺度是否存在相位持续。 |
+| 41 | 小波低频趋势近似因子 | 商品期货 / CTA | `W^{A}_t=\frac{1}{n}\sum_{k}A_{J,t,k}(r)` | 当低频近似项的滚动均值持续上升时，价格过程中的慢变量趋势占优，未来同方向收益在后续数个1小时周期内更可能延续；快速反转时该动量关系应减弱。 |
+| 42 | 小波生成元重构误差因子 | 通用 / 跨资产 | `W^{err}_t=\left\\|r_t-\hat r^{generator}_t\right\\|_2` | 当实际收益偏离由局部时间频率生成元重构的路径时，残差上升预示噪声过滤失败或新扰动进入，随后波动与尾部风险通常增加，收益方向本身不确定。 |
+| 43 | 小波短尺度能量因子 | 商品期货 / CTA | `W^{E1}_t=\sum_{k}\|D_{1,t,k}(r)\|^2` | 短尺度能量显著上升预示即时价格扰动和实现波动增加，未来数个1小时周期的风险暴露通常扩大；若短期冲击来自单次噪声，其方向收益预测力应接近零。 |
+| 44 | 小波谱熵因子 | 通用 / 跨资产 | `W^{ent}_t=-\sum_j p_{j,t}\log\left(p_{j,t}+\epsilon\right)` | 当小波能量在多个尺度间更均匀分散时，谱熵升高，市场状态更难由单一周期解释；熵下降表示能量集中，可能对应趋势、周期或局部事件主导。 |
+| 45 | 小波赫斯特尺度因子 | 通用 / 跨资产 | `H^{wave}_t=\frac{\log\left(R_{j,t}/S_{j,t}\right)}{\log\left(2^j\right)}` | 当尺度j上的小波系数能量相对局部离差显著上升时，收益在该周期段存在更强的持续性或结构性波动；不同尺度的信号方向应随市场状态而变。 |
+| 46 | 小波跨尺度能量集中度因子 | 商品期货 / CTA | `W^{conc}_t=\frac{E_{2,t}}{E_{1,t}+E_{2,t}+E_{3,t}+\epsilon}` | 当中尺度小波能量占总多尺度能量的比例上升时，市场更可能处于具有持续性的周期状态，未来同尺度波动或方向延续增强，信号有效期约为数个1小时采样周期。 |
+| 47 | 库存暴露斜率因子 | ETF / 基金 | `\frac{I_t-I_{t-1}}{\Delta t}_{87}` | 库存暴露在再平衡临近阶段快速增加时，交易者承担的方向性风险与后续被动调整压力上升，未来价格冲击方向取决于库存相对目标的偏离。 |
+| 48 | 强平方向不平衡因子 | 股指期货 / 期权 | `P^{liqimb}_t=\frac{L^{long}_t-L^{short}_t}{L^{long}_t+L^{short}_t+\epsilon}` | 多头强平金额占优意味着下跌驱动的被动去杠杆仍在释放，空头强平占优则对应上涨挤压，极端失衡后价格冲击趋于衰减并具有反转风险。 |
+| 49 | 快慢EWMA趋势信号 | 商品期货 / CTA | `s^{\mathrm{raw}}_{i,t}(\tau)=\left\langle p_i(t-1)\right\rangle_{\tau}-\left\langle p_i(t-1)\right\rangle_{4\t` | 若近期价格持续偏离较慢的历史中心，快均线高于慢均线应预示未来收益为正，反向偏离预示未来收益为负；信号周期越短，越依赖短期冲击可持续性。 |
+| 50 | 提交概率跳变因子 | ETF / 基金 | `\frac{\Pr(A_t=1)-\Pr(A_{t-1}=1)}{\Delta t}_{88}` | 再平衡激活概率突然上升时，市场参与者将更快动员库存和交易容量，事件相关价格压力及执行成本可能上升，但概率下降时可能出现流动性撤回或延迟。 |
+| 51 | 日内价格路径偏斜因子 | 通用 / 跨资产 | `S_t=\frac{Q_{0.75,t}+Q_{0.25,t}-2Q_{0.5,t}}{Q_{0.75,t}-Q_{0.25,t}}` | 当上下四分位数围绕中位预测呈非对称分布时，偏斜方向应改变充放电机会的风险权重，正负信号的收益效果取决于库存与可成交方向。 |
+| 52 | 日内分布预测分位距因子 | 通用 / 跨资产 | `D_t=\frac{Q_{0.9,t}-Q_{0.1,t}}{Q_{0.5,t}}` | 当预测价格的九成与一成分位距相对中位价格扩大时，未来价差不确定性上升，决策应降低对单一价格路径的依赖，单位风险收益倾向下降。 |
+| 53 | 日内情绪资金流因子 | A股 / 股票 / 债券 / 利率 | `F_{\mathrm{flow},t}=g_{\theta}\left(S_t,C_t\right)` | 当情绪流与资金流在短时间内形成一致或背离信号时，期货价格可能出现可预测的日内偏离。其未来方向取决于冲击延续还是流动性修复，源文献未确认固定符号。 |
+| 54 | 日内流动性因子 | A股 / 股票 / 债券 / 利率 | `F_{\mathrm{liq},t}=h_{\theta}\left(\mathrm{Spread}_t,\mathrm{Depth}_t,\mathrm{Turnover}_t\right)` | 当价差扩大、深度下降或换手异常时，流动性状态应改变短期交易信号的实现概率与成本，但源文献未证明该因子具有独立方向性收益。 |
+| 55 | 日内电池价差收益因子 | 通用 / 跨资产 | `R_t=(P^s_t-P^b_t)q_t` | 当未来可卖价格相对当前买入价格的价差足以覆盖效率损耗与交易成本时，充电后放电量越大，下一时段实现收益越高，预测周期为1小时。 |
+| 56 | 日内量价因子 | A股 / 股票 / 债券 / 利率 | `F_{\mathrm{pricevol},t}=f_{\theta}\left(P_t,V_t,R_t\right)` | 当价格、成交量与短周期收益共同出现可重复的异常组合时，机器学习模型可能识别未来数分钟至一小时的方向偏离，但源文献未确认其固定正向收益符号。 |
+| 57 | 日历价差收益 | 商品期货 / CTA | `Y_t^{c,d}=P_t^c-P_t^d` | 当近月与远月合约价格差出现可预测偏移时，做多相对强势合约并做空相对弱势合约，可在降低标的方向暴露的同时获得价差收益。 |
+| 58 | 期限结构多空价差 | 商品期货 / CTA | `Spread_t=F_{near,t}-F_{far,t}` | 当近月相对远月出现持续性高估或低估时，按价差方向配置跨月多空，预期收益来自曲线形态回归而非单一商品价格趋势，信号有效期覆盖持仓至换月。 |
+| 59 | 期限结构展期收益 | 商品期货 / CTA | `Carry_t=F_{near,t}-F_{far,t}` | 当远近月价格存在显著期限结构偏离时，同时买入相对便宜合约并卖出相对昂贵合约，随着到期临近价差收敛而获得正向展期收益，持有周期取决于曲线修复速度。 |
+| 60 | 期限结构收敛收益 | 商品期货 / CTA | `ConvergencePnL=Spread_{entry}-Spread_{exit}` | 若入场时跨月价差偏离具有收敛约束，则保持一多一空至退出时可获得Spread_entry与Spread_exit之差，价差收窄产生正收益，价差继续扩张则带来反向损失。 |
+| 61 | 未平仓量成交量调节比因子 | 商品期货 / CTA | `P^{OIV}_t=\frac{OI_t}{DollarVolume_t+\epsilon}` | 未平仓量相对美元成交量越高，存量风险敞口相对换手越拥挤，流动性冲击对价格的放大效应越强，后续风险调整收益趋弱。 |
+| 62 | 未平仓量报告偏差因子 | 股指期货 / 期权 | `P^{OIerr}_t=\frac{\left\lvert OI_{venue,t}-\operatorname{median}(OI_t)\right\rvert}{\operatorname{median}(OI_t` | 单一交易所未平仓量显著偏离跨所中位数时，报告错误、消息延迟或口径差异的概率上升，该异常状态应降低其数据用于交易信号和风险汇总的权重。 |
+| 63 | 永续合约基差速度因子 | A股 / 股票 / 股指期货 / 期权 | `P^{basisv}_t=\left(\frac{P^{perp}_t}{P^{spot}_t}-1\right)-\left(\frac{P^{perp}_{t-1}}{P^{spot}_{t-1}}-1\right)` | 当永续相对现货的基差在一小时内继续扩大时，杠杆需求、库存失衡或短期信息冲击尚未消退，下一小时基差方向及永续超额收益倾向延续；信号反向时预期相反。 |
+| 64 | 永续合约未平仓量变化因子 | 商品期货 / CTA | `P^{dOI}_t=OI_t-OI_{t-1}` | 小时未平仓量持续上升代表新多空头寸共同进入，若价格趋势同步且成交活跃，后续方向延续概率上升；未平仓量下降则表示去杠杆压力增强。 |
+| 65 | 永续合约现货相关性稳定因子 | 商品期货 / CTA | `P^{corr}_t=\operatorname{Corr}_{30}(r^p_t,r^s_t)` | 当永续与现货收益的滚动相关性较高时，两市场定价链条更稳定，基差冲击较易被吸收，后续价差风险较低，信号方向体现稳定性而非单调收益方向。 |
+| 66 | 永续合约现货领先回归因子 | 商品期货 / CTA | `P^{lead}_t=\hat\beta_t r^{spot}_{t-1}-r^{perp}_t` | 若现货价格领先永续一个小时，滞后现货收益对永续收益的预测系数乘积与永续当期收益之差应在短期内回补，残差方向指向永续相对现货的均值收敛。 |
+| 67 | 永续合约资金费率水平因子 | 商品期货 / CTA | `P^{FR}_t=FR_t+\epsilon` | 资金费率持续为正时，多头杠杆需求拥挤并向空头支付现金，未来永续多头的净持有收益偏弱，费率极端化后更易伴随溢价压缩或反转。 |
+| 68 | 永续资金费率冲击因子 | 通用 / 跨资产 | `\frac{F_t-F_{t-1}}{\sigma_F+1}` | 资金费率相对自身波动突然上升或下降时，拥挤方向的持仓成本会抑制后续同向交易，费率冲击越大，下一小时价格反转或活动回落的概率越高。 |
+| 69 | 波动率归一化趋势信号 | 商品期货 / CTA | `s^{\tau}_{i,t}=\frac{s^{\mathrm{raw}}_{i,t}(\tau)}{\operatorname{EWMSTD}_{\tau}\!\left(p_i(t-1)\right)}` | 经自身慢速波动率除后，较大的正趋势偏离应对应更强的后续多头暴露，较大的负偏离对应更强的空头暴露；标准化能提高跨合约信号的可比性。 |
+| 70 | 波动率标准化跳动点 | 商品期货 / CTA / 债券 / 利率 | `\operatorname{TickRatio}_{i,m}=\frac{\Psi_i}{\sigma_i}` | 波动率标准化跳动点越大，单位价格波动对应的最小报价步长越重要，限价簿更稀疏且可预测订单流更难被低成本吸收；趋势策略在该类合约中应更能保留收益。 |
+| 71 | 短期趋势复合 | 商品期货 / CTA | `F_{ST,t}=\frac{T_{t,10}+T_{t,20}+T_{t,40}+T_{t,60}}{4}` | 当10至60期趋势分数共同偏正时，短期价格漂移具有延续性，等权复合可降低单一短窗口对噪声和入场时点的敏感度。 |
+| 72 | 社媒情绪技术交互因子 | 通用 / 跨资产 | `\frac{z^{tech}_t z^{sent}_t}{1+\left\lvert z^{sent}_t\right\rvert}` | 技术指标与社媒情绪同向且情绪幅度较大时，下一小时上涨或下跌方向的可预测性增强，情绪单独偏离技术信号时交互贡献受到抑制。 |
+| 73 | 等风险趋势仓位 | 商品期货 / CTA | `w_i(t)\propto\frac{s^{\tau}_{i,t}}{\sigma_i(t)}` | 在趋势信号方向正确且风险估计稳定时，仓位按波动率倒数缩放能使不同期货对组合风险贡献更接近，从而提升趋势组合的风险调整收益稳定性。 |
+| 74 | 统计套利执行偏差因子 | 通用 / 跨资产 | `e_t=\frac{P_t-P_t^{*}}{P_t^{*}},\quad x_t=\operatorname{vec}\!\left(S^{\le N}(Z)_{0,t}\right),\quad v_t=Bx_t` | 实际价格相对理论价的偏离扩大时，若价差仍具均值回复性，策略应沿收敛方向调整交易速度，偏离收窄后逐步减仓。 |
+| 75 | 行业资金流持续性因子 | 通用 / 跨资产 | `\frac{1}{6}\sum_{h=1}^{6}\mathbf{1}\{F_{12,t-h}>0\}` | 过去六个小时中正资金流出现的比例越高，行业买方需求越连续，未来短期相对收益越倾向延续，但连续性下降会先于价格趋势反转。 |
+| 76 | 资金费率与基差套利因子 | 股指期货 / 期权 | `P^{carry}_t=FR_t-\operatorname{ann}\left(\frac{P^{perp}_t}{P^{spot}_t}-1\right)` | 资金费率相对年化基差越高，空永续对冲现货的现金补偿越可能覆盖价格溢价成本，错配会通过套利交易压缩并使该差额向零回归。 |
+| 77 | 资金费率标准化因子 | A股 / 股票 / 商品期货 / CTA | `P^{FRz}_t=\frac{FR_t-\mu_{FR,30}}{\sigma_{FR,30}+\epsilon}` | 当一小时资金费率显著高于其过去30小时均值时，多头杠杆与永续溢价已高度拥挤，后续永续相对收益和基差更可能回落；极低标准化值则对应相反压力。 |
+| 78 | 资金费率滚动惊奇因子 | 商品期货 / CTA | `P^{FRsur}_t=FR_t-\frac{1}{24}\sum_{k=1}^{24}FR_{t-k}` | 当前资金费率显著高于过去24小时均值时，多头拥挤和永续溢价的边际压力上升，后续资金成本与价格相对表现趋弱，惊奇项最终均值回归。 |
+| 79 | 赫斯特波动长期记忆因子 | 通用 / 跨资产 | `H^{vol}_t=H\left(\log RV_{t-n+1:t}\right)-0.5` | 当滚动波动序列的赫斯特指数高于零基准时，波动冲击具有持续性，未来波动偏高；低于零基准则更倾向反转，且该方向会随危机阶段改变。 |
+| 80 | 跨交易所资金费率离散因子 | 商品期货 / CTA | `P^{FRdisp}_t=\sqrt{\frac{1}{M}\sum_{m=1}^{M}\left(FR_{m,t}-\overline{FR}_t\right)^2},\quad \overline{FR}_t=\fr` | 跨交易所资金费率离散度升高意味着套利通道或保证金约束恶化，极端正负离散通常在价差收敛与资金费率再平衡后具有均值回归特征。 |
+| 81 | 跨尺度动量一致性因子 | 通用 / 跨资产 | `\frac{1}{M}\sum_{m=1}^{M}\mathbf{1}\left(r_{m,t}>0\right)` | 当多数时间尺度收益为正时，跨周期信息具有一致性，下一小时正收益概率与趋势延续性上升；方向分歧扩大时，动量信号应减弱。 |
+| 82 | 路径变差因子 | 通用 / 跨资产 | `\operatorname{TV}_{0,T}(X)=\sum_{j=1}^{T}\left\|X_{t_j}-X_{t_{j-1}}\right\|,\quad x_t=\operatorname{vec}\!\lef` | 相同净位移下总变差更高表示路径往返和执行摩擦更强，策略应降低激进交易速度，实际收益方向取决于趋势与均值回复状态。 |
+| 83 | 路径签名一阶增量因子 | 通用 / 跨资产 | `S^{(1)}(Z)_{0,t}=Z_t-Z_0,\quad x_t=\operatorname{vec}\!\left(S^{\le N}(Z)_{0,t}\right),\quad \alpha_t=Kx_t,\qu` | 时间增强市场路径的一阶签名若显示稳定净位移，预测信号与交易速度应随该历史方向调整，并在统计套利中改善执行后的收益效率。 |
+| 84 | 路径签名二阶交互因子 | 通用 / 跨资产 | `S^{(2)}_{a,b}(Z)_{0,t}=\int_{0<u_1<u_2<t}dZ^a_{u_1}\,dZ^b_{u_2},\quad x_t=\operatorname{vec}\!\left(S^{\le N}(` | 二阶签名交互项若识别出有利的价差与市场状态联动，执行策略应提高对应方向的交易速度，并改善单位换手收益。 |
+| 85 | 链上净流入压力因子 | 通用 / 跨资产 | `L_t^{\mathrm{netflow}}=\frac{\mathrm{Inflow}_t-\mathrm{Outflow}_t}{\mathrm{Reserve}_t+\varepsilon}` | 交易所或链上地址净流入相对储备显著上升时，可流通供给与潜在抛售能力增加，短期价格方向偏负；当净流出持续时，卖压缓解，负向预测应减弱。 |
+| 86 | 长期趋势因子 | 商品期货 / CTA | `F_{LT,t}=T_{500,t}-T_{200,t}` | 当500期趋势分数相对200期分数持续占优时，长期漂移更强且短期波动干扰较弱，因子应预测更持久的同向收益。 |
+| 87 | 高频收益尖峰因子 | 通用 / 跨资产 | `\frac{\lvert r_t\rvert^{4}}{(\sigma_t+1)^{4}}` | 小时收益相对同期波动出现异常放大时，未来短期尾部风险和反转压力上升，因子越高越应降低方向性敞口并提高风险缓冲。 |
 
-## 日频 (Daily)（411 条）
+## 日频 (Daily)（415 条）
 
 | # | 名称 | 资产范围 | 核心公式 (LaTeX) | 核心假设 |
 |---:|---|---|---|---|
-| 1 | 12-2 动量指标 | A股 / 股票 | `MOM = \frac{P_t - P_{t-250}}{P_{t-250}} - \frac{P_t - P_{t-20}}{P_{t-20}}` | 动量指标通过比较长期和短期价格来捕捉长期价格动量效应，预期标的在长期趋势中呈正向收益特征。 |
-| 2 | 151策略：Alpha组合交互因子 | A股 / 股票 | `B^{89}_t=\alpha^{mom}_t+\alpha^{value}_t-\lambda\alpha^{risk}_t` | 将动量、价值与风险Alpha按可调惩罚系数组合，得到可执行的多信号横截面排序。 |
-| 3 | 151策略：ETF均值回归 | ETF / 基金 | `z_{i,t}=\frac{R_{i,t}-\bar R_i}{\sigma_i},\\s_{i,t}=-z_{i,t}` | 151策略：ETF均值回归通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 4 | 151策略：ETF均线过滤动量 | ETF / 基金 | `\mathrm{MA}_T(t)=\frac{1}{T}\sum_{k=0}^{T-1}P_{t-k},\\\mathrm{Signal}_t=\mathbb{I}(P_t>\mathrm{MA}_{T\prime}(t` | 151策略：ETF均线过滤动量通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 5 | 151策略：FX Carry | 通用 / 跨资产 | `\mathrm{Carry}=r_d-r_f` | 151策略：FX Carry通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 6 | 151策略：FX HP滤波均线 | 通用 / 跨资产 | `\mathrm{Signal}_t=\mathbb{I}(\mathrm{MA}_{T_1}(\tilde P_t)>\mathrm{MA}_{T_2}(\tilde P_t)),\\\tilde P_t=\mathrm` | 151策略：FX HP滤波均线通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 7 | 151策略：FX三角套利 | 通用 / 跨资产 | `\mathrm{TriArb}=\ln S_{AB}+\ln S_{BC}+\ln S_{CA}` | 151策略：FX三角套利通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 8 | 151策略：FX高减低Carry | 通用 / 跨资产 | `D(t,T)=s(t)-f(t,T)` | 151策略：FX高减低Carry通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 9 | 151策略：KNN价格特征预测因子 | 通用 / 跨资产 | `B^{64}_t=\frac{1}{k}\sum_{j\in\mathcal N_k(x_t)}R_{t+1}^{(j)}` | 用当前技术特征的k个近邻样本下一期收益均值预测标的方向，形成可执行的机器学习信号。 |
-| 10 | 151策略：KNN成交量特征因子 | 通用 / 跨资产 | `B^{65}_t=\operatorname{median}_{j\in\mathcal N_k(v_t)}R_{t+1}^{(j)}` | 以成交量特征向量寻找历史近邻并取其下一期收益中位数，降低异常样本对预测的影响。 |
-| 11 | 151策略：VIX期货基差 | 商品期货 / CTA / 股指期货 / 期权 | `\mathrm{Basis}_t=F^{VIX}_t-VIX_t` | 151策略：VIX期货基差通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 12 | 151策略：VXX与VIX期货对冲 | 商品期货 / CTA / 股指期货 / 期权 | `\mathbf w=\frac{\Sigma^{-1}\mathbf c}{\mathbf 1^{\mathsf T}\Sigma^{-1}\mathbf c}` | 151策略：VXX与VIX期货对冲通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 13 | 151策略：保护性看涨损益因子 | 商品期货 / CTA | `\Pi^{2}_t=(S_t-S_0)+(K-S_t)^+-C_t` | 该因子把空头标的与看涨期权组合成保护性看涨结构，量化下跌保护成本和上行敞口的合成支付。 |
-| 14 | 151策略：债券Barbell组合 | 债券 / 利率 | `w_1+w_2=1,\\T_{\mathrm{barbell}}=w_1T_1+w_2T_2` | 151策略：债券Barbell组合通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 15 | 151策略：债券Bullet组合 | 债券 / 利率 | `P(t,T)=\sum_{k=1}^{n}\frac{C_k}{(1+Y(t,T))^{T_k}}` | 151策略：债券Bullet组合通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 16 | 151策略：债券免疫 | 债券 / 利率 | `\sum_iP_i=P,\\\sum_iP_iD_i=PD` | 151策略：债券免疫通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 17 | 151策略：债券梯形组合 | 债券 / 利率 | `w_i=\frac{1}{N},\\P_{\mathrm{ladder}}=\sum_{i=1}^{N}w_iP(t,T_i)` | 151策略：债券梯形组合通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 18 | 151策略：单组均值回归因子 | 通用 / 跨资产 | `B^{62}_t=-\frac{P_t-\bar P_{t,T}}{\sigma_{t,T}}` | 将价格相对T期均值的偏离标准化后取负，构造单组资产的均值回归信号。 |
-| 19 | 151策略：双ETN波动率carry | 通用 / 跨资产 | `\mathrm{Carry}=\frac{F_1-F_2}{F_2}` | 151策略：双ETN波动率carry通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 20 | 151策略：合成远期多头因子 | 商品期货 / CTA | `\Pi^{7}_t=C_t-P_t+K e^{-rT}-S_t` | 用同执行价看涨减看跌并加入贴现执行价，重建远期多头的定价偏离，因子反映合成远期与现货之间的基差。 |
-| 21 | 151策略：合成远期空头因子 | 商品期货 / CTA | `\Pi^{8}_t=P_t-C_t+S_t-K e^{-rT}` | 用看跌减看涨并反向加入现货和贴现执行价，形成合成远期空头的套利价差，方向与多头因子相反。 |
-| 22 | 151策略：多组均值回归排序因子 | 通用 / 跨资产 | `B^{63}_{i,t}=-z(P_{i,t}-\bar P_{i,t,T})` | 在多个资产组内分别标准化价格偏离并排序，避免组间尺度差异对反转信号的干扰。 |
-| 23 | 151策略：指数现金套利 | A股 / 股票 | `\mathrm{Basis}_t=F_t-S_t e^{r(T-t)}` | 151策略：指数现金套利通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 24 | 151策略：支撑阻力 | 通用 / 跨资产 | `\mathrm{Signal}_t=\begin{cases}1,&P_t\ge R_t\\-1,&P_t\le S_t\\0,&S_t<P_t<R_t\end{cases}` | 151策略：支撑阻力通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 25 | 151策略：收益率曲线滚降 | 债券 / 利率 | `\mathrm{RollDown}=Y(t,T)-Y(t+\Delta t,T-\Delta t)` | 151策略：收益率曲线滚降通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 26 | 151策略：方差互换实现方差因子 | 商品期货 / CTA | `B^{79}_t=F\sum_{u=1}^{T}R_u^2-K_{var}` | 用对数收益平方和年化得到实现方差，再减去方差执行水平，形成无需持续Delta对冲的波动信号。 |
-| 27 | 151策略：期权保护性看跌 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathrm{Payoff}_T=S_T+\max(K-S_{T,0})` | 151策略：期权保护性看跌通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 28 | 151策略：期权跨式组合 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathrm{Payoff}_T=\max(S_T-K,0)+\max(K-S_{T,0})` | 151策略：期权跨式组合通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 29 | 151策略：期货交叉对冲 | 商品期货 / CTA | `h^*=\frac{\mathrm{Cov}(\Delta S,\Delta F)}{\mathrm{Var}(\Delta F)}` | 151策略：期货交叉对冲通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 30 | 151策略：期货日历价差 | 商品期货 / CTA | `\mathrm{Spread}_t=F_{t,T_1}-F_{t,T_2}` | 151策略：期货日历价差通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 31 | 151策略：期货趋势动量 | 商品期货 / CTA | `\mathrm{Signal}_t=\operatorname{sign}\left(\sum_{k=1}^{T}R_{t-k}\right)` | 151策略：期货趋势动量通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 32 | 151策略：杠杆ETF漂移因子 | ETF / 基金 / 通用 / 跨资产 | `B^{71}_t=\log(L^{+}_t/L^{+}_0)+\log(L^{-}_t/L^{-}_0)` | 将同指数正向和反向杠杆ETF的累计对数收益相加，捕捉每日复位造成的长期漂移。 |
-| 33 | 151策略：波动率偏度风险逆转因子 | 商品期货 / CTA | `B^{78}_t=\sigma^{put}_{OTM,t}-\sigma^{call}_{OTM,t}` | 以相同距离的虚值看跌与看涨隐含波动率差刻画波动率偏度，捕捉下行保险溢价。 |
-| 34 | 151策略：波动率风险溢价 | 通用 / 跨资产 | `\mathrm{VRP}_t=\sigma_{\mathrm{impl},t}-\sigma_{\mathrm{real},t}` | 151策略：波动率风险溢价通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 35 | 151策略：熊市看涨价差衰减因子 | 商品期货 / CTA | `\Pi^{5}_t=-(S_t-K_1)^++(S_t-K_2)^++C_t` | 卖出低执行价看涨并买入高执行价看涨，收益在横盘或下跌时占优，公式显式保留有限损失与时间价值收入。 |
-| 36 | 151策略：熊市看涨阶梯尾部因子 | 商品期货 / CTA | `\Pi^{13}_t=-(S_t-K_1)^++(S_t-K_2)^+-(S_t-K_3)^++C_t` | 用三档看涨期权搭建偏空阶梯，先收取信用再牺牲极端上行，因子适合表达下跌或横盘预期。 |
-| 37 | 151策略：熊市看跌价差保护因子 | 商品期货 / CTA | `\Pi^{6}_t=-(K_1-S_t)^++(K_2-S_t)^+-D_t` | 买入高执行价看跌并卖出低执行价看跌，以净借记换取下行区间的收益，适合把方向性看空转为有限风险信号。 |
-| 38 | 151策略：熊市看跌阶梯尾部因子 | 商品期货 / CTA | `\Pi^{14}_t=-(K_1-S_t)^++(K_2-S_t)^+-(K_3-S_t)^+-D_t` | 以三档看跌形成偏空阶梯，净借记换取中段下跌收益，同时量化极端下跌的再度暴露。 |
-| 39 | 151策略：牛市看涨价差斜率因子 | 商品期货 / CTA | `\Pi^{3}_t=(S_t-K_1)^+-(S_t-K_2)^+-D_t` | 买入低执行价看涨并卖出高执行价看涨，以有限借记表达对温和上涨区间的暴露，并将两端执行价差纳入因子。 |
-| 40 | 151策略：牛市看涨阶梯尾部因子 | 商品期货 / CTA | `\Pi^{11}_t=(S_t-K_1)^+-(S_t-K_2)^++(S_t-K_3)^+-D_t` | 在低执行价买入、较高执行价卖出并再买入更高执行价看涨，构造带右尾敞口的阶梯支付并保留净成本。 |
-| 41 | 151策略：牛市看跌价差信用因子 | 商品期货 / CTA | `\Pi^{4}_t=-(K_1-S_t)^++(K_2-S_t)^++C_t` | 卖出较高执行价看跌并买入较低执行价看跌，使用净信用刻画偏多且有下方风险边界的收益。 |
-| 42 | 151策略：牛市看跌阶梯尾部因子 | 商品期货 / CTA | `\Pi^{12}_t=-(K_1-S_t)^++(K_2-S_t)^+-(K_3-S_t)^++C_t` | 以三档看跌期权形成牛市阶梯，因子同时记录下行保护、信用收入和极端尾部损失的非对称结构。 |
-| 43 | 151策略：看涨对角价差期限斜率因子 | 商品期货 / CTA | `\Pi^{17}_t=C(K_{2,T,2})_t-C(K_{1,T,1})_t-D_t` | 对角价差同时改变执行价和到期日，因子用两项看涨价格差提取期限斜率及执行价移动带来的收益。 |
-| 44 | 151策略：看涨日历价差时间价值因子 | 商品期货 / CTA | `\Pi^{15}_t=C^{long}_t-C^{short}_t-D_t` | 买入较长期同执行价看涨并卖出短期看涨，利用短期时间价值衰减和到期附近的峰值支付构造日历因子。 |
-| 45 | 151策略：看跌对角价差期限斜率因子 | 商品期货 / CTA | `\Pi^{18}_t=P(K_{1,T,1})_t-P(K_{2,T,2})_t-D_t` | 对角看跌价差改变执行价和期限，因子测量近端保护价值与远端看跌价值的相对定价偏离。 |
-| 46 | 151策略：看跌日历价差时间价值因子 | 商品期货 / CTA | `\Pi^{16}_t=P^{long}_t-P^{short}_t-D_t` | 买入较长期看跌并卖出短期同执行价看跌，因子隔离期限结构中的时间价值差和短腿到期附近的曲率。 |
-| 47 | 151策略：短宽跨式收敛因子 | 商品期货 / CTA | `\Pi^{22}_t=D_t-C(K_2)_t-P(K_1)_t` | 卖出两侧虚值期权收取净信用，因子在价格保持区间内时获得时间价值，适合表达隐含波动回落。 |
-| 48 | 151策略：短风险逆转偏度因子 | 商品期货 / CTA | `\Pi^{10}_t=P^{OTM}_t-C^{OTM}_t` | 卖出虚值看涨并买入虚值看跌，反向提取风险逆转价差，收益依赖偏度收敛和下行保护需求变化。 |
-| 49 | 151策略：统计套利协方差风险因子 | 通用 / 跨资产 | `B^{67}_t=\sqrt{w^\top C_t w}` | 用组合权重与样本协方差矩阵计算预期波动，作为统计套利中的风险控制因子。 |
-| 50 | 151策略：统计套利期望收益因子 | 通用 / 跨资产 | `B^{66}_t=\sum_{i=1}^{N}w_iE_i-\lambda\sum_{i,j}w_iC_{ij}w_j` | 在统计套利组合中以预期收益减协方差风险惩罚作为目标，提取风险调整后的横截面机会。 |
-| 51 | 151策略：统计套利美元中性因子 | 通用 / 跨资产 | `B^{68}_t=\sum_{i=1}^{N}w_iD_i` | 将每个标的美元持仓求和并约束为零，得到统计套利组合的美元中性偏离度。 |
-| 52 | 151策略：覆盖看涨收益因子 | 商品期货 / CTA | `\Pi^{1}_t=(S_t-K)^+-(S_t-S_0)+C_t` | 以持有标的并卖出虚值看涨期权的到期支付构造收益因子，捕捉权利金收入与上涨封顶之间的非线性权衡。 |
-| 53 | 151策略：配对交易 | A股 / 股票 | `z_t=\frac{\epsilon_t-\bar\epsilon}{\sigma_\epsilon},\\\epsilon_t=\ln P_A(t)-\beta\ln P_B(t)` | 151策略：配对交易通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 54 | 151策略：长Guts内在波动因子 | 商品期货 / CTA | `\Pi^{21}_t=C(K_1)_t+P(K_2)_t-D_t` | 长Guts使用不同执行价的实值看涨和看跌，因子比宽跨式更接近现价并放大内在波动敏感度。 |
-| 55 | 151策略：长宽跨式尾部因子 | 商品期货 / CTA | `\Pi^{20}_t=C(K_2)_t+P(K_1)_t-D_t` | 买入不同执行价的虚值看涨和看跌，因子记录低成本获取双尾跳跃暴露的支付结构。 |
-| 56 | 151策略：长跨式波动爆发因子 | 商品期货 / CTA | `\Pi^{19}_t=C^{ATM}_t+P^{ATM}_t-D_t` | 买入同执行价平值看涨与看跌，以总权利金衡量市场对大幅波动的定价，适合捕捉实现波动超过隐含波动的阶段。 |
-| 57 | 151策略：长风险逆转偏度因子 | 商品期货 / CTA | `\Pi^{9}_t=C^{OTM}_t-P^{OTM}_t` | 买入虚值看涨并卖出虚值看跌，以两侧权利金差测量风险逆转偏度，适合捕捉右尾需求相对左尾的变化。 |
-| 58 | 1年波动率缩放收益因子 | 通用 / 跨资产 | `r_{t-252:t}/\sigma_t` | 1年波动率缩放收益因子通过波动率标准化收益，刻画风险调整后的动量强度，并检验其对未来收益的解释能力。 |
-| 59 | 1日波动率缩放收益因子 | 通用 / 跨资产 | `r_{t-1:t}/\sigma_t` | 1日波动率缩放收益因子通过波动率标准化收益，刻画风险调整后的动量强度，并检验其对未来收益的解释能力。 |
-| 60 | 1月波动率缩放收益因子 | 通用 / 跨资产 | `r_{t-21:t}/\sigma_t` | 1月波动率缩放收益因子通过波动率标准化收益，刻画风险调整后的动量强度，并检验其对未来收益的解释能力。 |
-| 61 | 20日均线 | A股 / 股票 | `x_t > \text{MA}_{20}(x_t)` | 当价格站上20日均线时，表明长期趋势转多，该因子捕捉价格相对于长期均线的突破信号。 |
-| 62 | 20日滚动标准差 | A股 / 股票 | `\sigma_t = \sqrt{\frac{1}{20} \sum_{i=t-19}^{t} (r_i - \bar{r})^2} \bar{r} = \frac{1}{20} \sum_{i=t-19}^{t} r_` | 当市场波动性增加时，20日滚动标准差因子值上升，反之则下降。 |
-| 63 | 3月波动率缩放收益因子 | 通用 / 跨资产 | `r_{t-63:t}/\sigma_t` | 3月波动率缩放收益因子通过波动率标准化收益，刻画风险调整后的动量强度，并检验其对未来收益的解释能力。 |
-| 64 | 50日动量指标因子 | 通用 / 跨资产 | `m_t=\mathbf{1}\{P_t/P_{t-50}>1\}` | 50日动量指标因子通过公式刻画Forecast-to-Fill: Benchmark-Neutral Alpha and Billion-Dollar Capacity in G… |
-| 65 | 5日均线突破 | A股 / 股票 | `y = \mathbb{I}(\text{价格} > \text{5日均线})` | 当价格站上5日均线时，表明短期趋势转多，因子值为正；否则为负。 |
-| 66 | 6月波动率缩放收益因子 | 通用 / 跨资产 | `r_{t-126:t}/\sigma_t` | 6月波动率缩放收益因子通过波动率标准化收益，刻画风险调整后的动量强度，并检验其对未来收益的解释能力。 |
-| 67 | A/H对冲指数 | A股 / 股票 / 港股 / 港股通 | `S_t = \frac{R_{A,t} - R_{H,t}}{\sigma_t} \times 100\%` | 当A股相对港股处于超跌状态时，预期A股相对于港股将出现短期反弹或上涨趋势。 |
-| 68 | ADX二十日变化因子 | A股 / 股票 / 商品期货 / CTA | `A^{chg20}_t=ADX^{20}_t-ADX^{20}_{t-1}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验ADX二十日变化因子对后续收益、波动或流动性状态的解释能力。 |
-| 69 | ADX二十日趋势强度因子 | A股 / 股票 / 商品期货 / CTA | `A^{20}_t=\frac{1}{20}\sum_{k=0}^{19}ADX_{t-k}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验ADX二十日趋势强度因子对后续收益、波动或流动性状态的解释能力。 |
-| 70 | ADX强趋势过滤旗标因子 | A股 / 股票 / 商品期货 / CTA | `A^{flag}_t=\mathbf{1}\{ADX^{20}_t>25\}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验ADX强趋势过滤旗标因子对后续收益、波动或流动性状态的解释能力。 |
-| 71 | ATR网格步长因子 | 通用 / 跨资产 | `\alpha_{53}ATR_{53,t}^{14}` | ATR网格步长因子能够将来源文档中的步长系数、平均真实波幅、时点信息转化为可回测信号。 |
-| 72 | ATR网格触发距离因子 | 通用 / 跨资产 | `\frac{\|P_{54,t}-P_{54,last}\|}{ATR_{54,t}^{20}}` | ATR网格触发距离因子能够将来源文档中的当前价格、上次成交价、20日ATR信息转化为可回测信号。 |
-| 73 | Alpha158 一日远期收益因子 | A股 / 股票 / 商品期货 / CTA | `Q^{158,fwd}_t=\frac{C_{t+2}}{C_{t+1}}-1` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验Alpha158 一日远期收益因子对后续收益、波动或流动性状态的解释能力。 |
-| 74 | Alpha158 年份漂移因子 | A股 / 股票 / 商品期货 / CTA | `Q^{158,year}_t=\frac{\operatorname{year}(t)-2000}{30}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验Alpha158 年份漂移因子对后续收益、波动或流动性状态的解释能力。 |
-| 75 | Alpha158 星期编码因子 | A股 / 股票 / 商品期货 / CTA | `Q^{158,dow}_t=\frac{\operatorname{dow}(t)}{6}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验Alpha158 星期编码因子对后续收益、波动或流动性状态的解释能力。 |
-| 76 | Alpha158 月份周期因子 | A股 / 股票 / 商品期货 / CTA | `Q^{158,mon}_t=\sin\left(2\pi\frac{\operatorname{month}(t)}{12}\right)` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验Alpha158 月份周期因子对后续收益、波动或流动性状态的解释能力。 |
-| 77 | Alpha191 五日收益 | 通用 / 跨资产 | `C_t/C_{t-5}-1` | 五日收盘收益作为价格行为因子，直接衡量短期强弱。 |
-| 78 | Alpha191 特质波动率 | 通用 / 跨资产 | `std(ε_t), ε=r-β_M M-β_S S-β_V V` | 回归剔除大盘和风格暴露后，用残差波动衡量个股特质风险。 |
-| 79 | Alpha191 量价背离 | 通用 / 跨资产 | `-corr(ΔV_{t-5:t}, r_{t-5:t})` | 成交量变化与收益相关性取负，量价越同步得分越低，背离得分更高。 |
-| 80 | BDT瞬时波动率因子 | 商品期货 / CTA / 债券 / 利率 | `BDT^{vol}_t=\sqrt{p_t(1-p_t)}\,(u_t-d_t)/\sqrt{\Delta t}` | 以树节点概率和上下跳幅计算瞬时利率波动率，提取期限结构中快速上升后回落的波动形态。 |
-| 81 | BDT零息债市场价值偏离因子 | 商品期货 / CTA / 债券 / 利率 | `BDT^{gap}_t=\exp[-(T-t)Y_t(T)]-B^{market}_t` | 比较BDT树计算的零息债理论价格与市场价格，形成利率期限结构的定价偏离并捕捉均值回归。 |
-| 82 | BDT风险中性上行概率因子 | 商品期货 / CTA / 债券 / 利率 | `BDT^{q}_t=\frac{B^{u}_t/B_t-d}{u-d}` | 由上行和下行节点债券价格与树的上下乘数反推出风险中性上行概率，刻画利率树的定价倾向。 |
-| 83 | Buffer期权下行缓冲因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\max\left(0,\frac{K_{41}-S_{41,t}}{S_{41,t}}\right)-\pi_{41,t}` | Buffer期权下行缓冲因子能够将来源文档中的保护执行价、标的价格、权利金信息转化为可回测信号。 |
-| 84 | Buffer期权剩余收益空间因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\frac{K^{cap}_{42}-S_{42,t}}{S_{42,t}}\mathbf{1}\{S_{42,t}<K^{cap}_{42}\}` | Buffer期权剩余收益空间因子能够将来源文档中的收益上限、标的价格、时点信息转化为可回测信号。 |
-| 85 | CTA 截面动量 | 商品期货 / CTA | `rank(r_{i,n})-mean_i rank(r_{i,n})` | 在品种间按n期收益排序，多空最强与最弱品种。 |
-| 86 | CTA 时序动量 | 商品期货 / CTA | `TSM=sign(r_{t,n})·\|r_{t,n}\|` | 按单品种自身过去n期收益决定多空方向，趋势延续时获利。 |
-| 87 | CTA 趋势突破 | 商品期货 / CTA | `B_t = \mathbf{1}\left(P_t > \max_{u=t-n}^{t-1}P_u\right) - \mathbf{1}\left(P_t < \min_{u=t-n}^{t-1}P_u\right)` | 价格突破过去区间高低点触发开仓，配合止损退出。 |
-| 88 | CTA回撤过滤器 | 商品期货 / CTA | `DD_t=\frac{P_t-\max_{u\le t}P_u}{\max_{u\le t}P_u}` | CTA回撤过滤器通过公式刻画量化CTA因子研究：框架比代码重要100倍中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 89 | CTA均线交叉 | 商品期货 / CTA | `Cross_t=\mathbf{1}(EMA_s(P_t)>EMA_l(P_t))` | 短期均线上穿长期均线时产生趋势信号。 |
-| 90 | CTA多品种相关性惩罚因子 | 商品期货 / CTA | `\frac{R_{59,t}^{CTA}}{1+\lambda_{59}\bar{\rho}_{59,t}}` | CTA多品种相关性惩罚因子能够将来源文档中的CTA收益、平均相关、惩罚系数信息转化为可回测信号。 |
-| 91 | CTA波动率目标仓位因子 | 商品期货 / CTA | `\frac{\sigma_{58}^{target}}{\sigma_{58,t}^{real}+\epsilon_{58}}\operatorname{sign}(R_{58,t}^{trend})` | CTA波动率目标仓位因子能够将来源文档中的目标波动率、实现波动率、趋势收益信息转化为可回测信号。 |
-| 92 | CTA趋势信号一致性因子 | 商品期货 / CTA | `\frac{1}{4}\sum_{m\in\{10,20,60,120\}}\operatorname{sign}(EMA_{57,t}^{m}-EMA_{57,t}^{2m})` | CTA趋势信号一致性因子能够将来源文档中的短均线、窗口集合、方向函数信息转化为可回测信号。 |
-| 93 | CTA趋势反转过滤因子 | 商品期货 / CTA | `\mathbf{1}\{\|R_{60,t}^{5d}\|>q_{60,0.8}\}\mathbf{1}\{R_{60,t}^{20d}R_{60,t}^{5d}<0\}` | CTA趋势反转过滤因子能够将来源文档中的短期收益、中期收益、阈值信息转化为可回测信号。 |
-| 94 | CTA趋势强度 | 商品期货 / CTA | `Trend_t=\frac{EMA_s(P_t)-EMA_l(P_t)}{EMA_l(P_t)}` | 短长均线差相对长期均线的趋势强度指标。 |
-| 95 | DIF上行斜率因子 | A股 / 股票 / 商品期货 / CTA | `M^{slope}_t=DIF_t-DIF_{t-1}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验DIF上行斜率因子对后续收益、波动或流动性状态的解释能力。 |
-| 96 | DRet-NRet 因子：日内收益减隔夜收益 | A股 / 股票 | `\text{DRet-NRet} = \frac{(C_{\text{今}} - O_{\text{今}})}{C_{\text{昨}}} - \frac{(O_{\text{今}} - C_{\text{昨}})}{C` | DRet-NRet 因子通过计算日内收益率减去隔夜收益率，旨在捕捉开盘后的真实价格变化，以统一反转型日内收益与动量型隔夜收益。该因子利用开盘价、收盘价、最高价和最低价等关键价格信… |
-| 97 | EMA对数价格因子 | 通用 / 跨资产 | `\tilde y_t=\lambda\tilde y_{t-1}+(1-\lambda)y_t` | EMA对数价格因子通过公式刻画Forecast-to-Fill: Benchmark-Neutral Alpha and Billion-Dollar Capacity in G… |
-| 98 | EMA滞后因子 | 通用 / 跨资产 | `\operatorname{lag}(M_{E\alpha})=\tau(1-\alpha)/\alpha` | EMA滞后因子通过公式刻画A bounded operator approach to technical indicators without lag中的可观测市场现象，并用于… |
-| 99 | EMA递归水平因子 | 通用 / 跨资产 | `y_0=x_0,\ y_n=\alpha x_n+(1-\alpha)y_{n-1}` | EMA递归水平因子通过公式刻画A bounded operator approach to technical indicators without lag中的可观测市场现象，并… |
-| 100 | ERFS10相对流量冲击因子 | A股 / 股票 | `ETF 净申购份额𝑒,𝑡 \times PCF 成分股数量𝑖,𝑒,𝑡 \div 最小申购赎回单位𝑒,𝑡` | ETF净申购或赎回活动通过PCF清单影响个股交易需求，形成被动交易压力，导致个股价格偏离基本面。 |
-| 101 | ETF一日资金流因子 | ETF / 基金 | `Flow_{77,t}^{1d}/AUM_{77,t}` | ETF一日资金流因子能够将来源文档中的一日流入、基金规模、时点信息转化为可回测信号。 |
-| 102 | ETF五日资金流趋势因子 | ETF / 基金 | `\frac{Flow_{78,t}^{5d}-Flow_{78,t-5}^{5d}}{\|AUM_{78,t}\|+\epsilon_{78}}` | ETF五日资金流趋势因子能够将来源文档中的五日流入、前期五日流入、基金规模信息转化为可回测信号。 |
-| 103 | ETF净流入相对流通盘因子 | ETF / 基金 | `\frac{NF_{13,t}}{MC_{13,t}+\epsilon_{13}}` | ETF净流入相对流通盘因子能够将来源文档中的净流入、流通市值、平滑项信息转化为可回测信号。 |
-| 104 | ETF多周期流入一致性因子 | ETF / 基金 | `\mathbf{1}\{F_{79,t}^{1d}>0\}+\mathbf{1}\{F_{79,t}^{5d}>0\}+\mathbf{1}\{F_{79,t}^{20d}>0\}` | ETF多周期流入一致性因子能够将来源文档中的一日流入、五日流入、二十日流入信息转化为可回测信号。 |
-| 105 | ETF网格中枢偏离因子 | ETF / 基金 | `\frac{P_{93,t}-P_{93}^{grid}}{P_{93}^{grid}+\epsilon_{93}}` | ETF网格中枢偏离因子能够将来源文档中的ETF价格、网格中枢、平滑项信息转化为可回测信号。 |
-| 106 | ETF网格库存偏离因子 | ETF / 基金 | `\frac{Q_{55,t}-Q_{55}^{target}}{Q_{55}^{max}-Q_{55}^{min}+\epsilon_{55}}` | ETF网格库存偏离因子能够将来源文档中的当前持仓、目标持仓、上限持仓信息转化为可回测信号。 |
-| 107 | ETF网格波动带宽因子 | ETF / 基金 | `\frac{U_{94,t}^{grid}-L_{94,t}^{grid}}{P_{94,t}}` | ETF网格波动带宽因子能够将来源文档中的网格上界、网格下界、ETF价格信息转化为可回测信号。 |
-| 108 | ETF规模约束资金流因子 | ETF / 基金 | `\frac{I_{7,t}}{S_{7,t}^{0.5}+\epsilon_{7}}` | ETF规模约束资金流因子能够将来源文档中的净流入、基金规模、平滑项信息转化为可回测信号。 |
-| 109 | ETF资金流与持仓变化背离因子 | ETF / 基金 | `\frac{\Delta NF_{16,t}}{\|NF_{16,t-1}\|+\epsilon_{16}}-\frac{\Delta H_{16,t}}{\|H_{16,t-1}\|+\epsilon_{16}}` | ETF资金流与持仓变化背离因子能够将来源文档中的净流入变化、前日净流入、持仓变化信息转化为可回测信号。 |
-| 110 | ETF资金流规模弹性因子 | ETF / 基金 | `\frac{\partial Flow_{80,t}}{\partial AUM_{80,t}}\approx\frac{Flow_{80,t}-Flow_{80,t-1}}{AUM_{80,t}-AUM_{80,t-1` | ETF资金流规模弹性因子能够将来源文档中的资金流、基金规模、平滑项信息转化为可回测信号。 |
-| 111 | KPLUS 因子：结合PLUS20与隔夜收益率的选股因子 | A股 / 股票 | `\text{KPLUS} = \text{PLUS} - \text{NRet} = \frac{(2C_{\text{今}} - H_{\text{今}} - L_{\text{今}}) - (O_{\text{今}}` | KPLUS 因子通过结合PLUS20因子与隔夜收益率，旨在捕捉更纯粹的影线差信息。该因子通过比较收盘价相对日内高低点的位置，并减去隔夜收益率，以实现反转与动量信号的互补。 |
-| 112 | Kyle价格冲击因子（Lambda） | A股 / 股票 | `\lambda_t = \frac{p_t - p_{t-W}}{\sum_{\tau=t-W+1}^{t} b_\tau V_\tau}` | 当交易活动增加时，价格变动的幅度会相应增加，表明交易活动对价格的影响。 |
-| 113 | K线吞没形态 | 通用 / 跨资产 | `E_t = \\mathbf{1}(Body_t=1)` | 当日实体完全吞没前一日实体，作为反转候选信号。 |
-| 114 | K线形态统计检验 | 通用 / 跨资产 | `IR = \frac{\operatorname{mean}(s_t r_{t+1})}{\operatorname{std}(s_t r_{t+1})}` | 用样本外信息比率检验形态信号是否有稳定预测力。 |
-| 115 | K线锤子线 | 通用 / 跨资产 | `lower_shadow≫body, close≈high` | 下影线长且收盘接近高点，描述下跌后的反转形态。 |
-| 116 | MACD价格顶背离因子 | A股 / 股票 / 商品期货 / CTA | `M^{div}_t=\mathbf{1}\{C_t>C_{t-k}\}-\mathbf{1}\{MACD_t\le MACD_{t-k}\}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验MACD价格顶背离因子对后续收益、波动或流动性状态的解释能力。 |
-| 117 | MACD信号线斜率因子（DEA） | A股 / 股票 / 商品期货 / CTA | `M^{DEA}_t=0.8\,DEA_{t-1}+0.2\,DIF_t` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验MACD信号线斜率因子（DEA）对后续收益、波动或流动性状态的解释能力。 |
-| 118 | MACD动量输入因子 | 通用 / 跨资产 | `M_t(S,L)=EMA_S(P_t)-EMA_L(P_t)` | MACD动量输入因子通过公式刻画Slow Momentum with Fast Reversion: A Trading Strategy Using Deep Learning… |
-| 119 | MACD快慢线差因子（DIF） | A股 / 股票 / 商品期货 / CTA | `M^{DIF}_t=EMA_{12,t}-EMA_{26,t}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验MACD快慢线差因子（DIF）对后续收益、波动或流动性状态的解释能力。 |
-| 120 | MACD技术特征因子 | 通用 / 跨资产 | `M_t(S,L)=EMA_S(P_t)-EMA_L(P_t)` | MACD技术特征因子通过公式刻画Trading with the Momentum Transformer: An Intelligent and Interpretable A… |
-| 121 | MACD柱线正值旗标因子 | A股 / 股票 / 商品期货 / CTA | `M^{pos}_t=\mathbf{1}\left\{2(DIF_t-DEA_t)>0\right\}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验MACD柱线正值旗标因子对后续收益、波动或流动性状态的解释能力。 |
-| 122 | Nyquist移动平均因子 | 通用 / 跨资产 | `N_{p_{1,p,2}}=(1+a)M_{w_1}-aM_{w_2}\circ M_{w_1},\ a=(p_1-1)/(p_2-1)` | Nyquist移动平均因子通过公式刻画A bounded operator approach to technical indicators without lag中的可观测市场… |
-| 123 | PC3 主成分因子 | 债券 / 利率 | `PC3 = \sum_{i=2}^{30} \lambda_i \cdot r_i` | PC3 主成分因子代表美债收益率曲线的曲率，当收益率曲线曲率变化时，预期标的在日度周期呈特定收益特征。 |
+| 1 | 12-2 动量指标 | A股 / 股票 | `\mathrm{MOM}_t=\frac{P_{t-20}}{P_{t-250}}-1` | 若中期赢家具有持续性，则过去约一年至一个月前的涨幅越大，未来收益越高；但在文献测试期该趋势信号可能被短期反转或市场结构变化反转。 |
+| 2 | 151策略：Alpha组合交互因子 | A股 / 股票 | `B^{89}_t=\alpha^{mom}_t+\alpha^{value}_t-\lambda\alpha^{risk}_t` | 当动量与价值Alpha分别提供互补的横截面预测力，且风险Alpha能识别不利风险暴露时，组合信号应提高选股收益并降低单一风格失效造成的回撤。 |
+| 3 | 151策略：ETF均值回归 | ETF / 基金 | `\mathrm{IBS}_t=\frac{P_{C,t-1}-P_{MI,t-1}}{P_{MA,t-1}-P_{MI,t-1}}` | 当ETF收盘价接近当日高点时，次日收益偏负，接近低点时次日收益偏正。按IBS截面分组并持有至下一交易日，低IBS多头与高IBS空头应获得短周期均值回归收益。 |
+| 4 | 151策略：ETF均线过滤动量 | ETF / 基金 | `\mathrm{MA}_T(t)=\frac{1}{T}\sum_{k=0}^{T-1}P_{t-k},\quad \mathrm{Signal}_t=\mathbb{I}\left(P_t>\mathrm{MA}_{T` | 在ETF横截面动量排名形成后，仅持有价格高于长期均线的强势ETF、仅做空价格低于均线的弱势ETF，可减少动量组合中的趋势反转暴露。 |
+| 5 | 151策略：FX Carry | 通用 / 跨资产 | `\mathrm{Carry}=r_d-r_f` | 当本币无风险利率高于外币利率时，做多高息货币并融资低息货币可获得正Carry，但汇率贬值或利差反转会吞噬息差收益，方向随宏观 regime 变化。 |
+| 6 | 151策略：FX HP滤波均线 | 通用 / 跨资产 | `\mathrm{Signal}_t=\mathbb{I}\left(\mathrm{MA}_{T_1}(\tilde P_t)>\mathrm{MA}_{T_2}(\tilde P_t)\right),\quad \ti` | 经HP滤波后的外汇价格趋势若使短期均线高于长期均线，则未来汇率方向更可能延续，滤波应减少原始现货序列产生的假信号。 |
+| 7 | 151策略：FX三角套利 | 通用 / 跨资产 | `\mathrm{TriArb}=\ln S_{AB}+\ln S_{BC}+\ln S_{CA}` | 当三组货币报价的对数闭环偏离零且偏离幅度超过交易成本时，同时执行三腿兑换应获得确定性价差回收，信号方向由闭环偏离的正负决定。 |
+| 8 | 151策略：FX高减低Carry | 通用 / 跨资产 | `D(t,T)=s(t)-f(t,T)` | 远期汇率相对即期汇率的贴水或升水可排序不同货币的隐含利差，做多高Carry货币并做空低Carry货币预期获得跨期利差收益，但方向依赖风险偏好与汇率反转。 |
+| 9 | 151策略：KNN价格特征预测因子 | 通用 / 跨资产 | `B^{64}_t=\frac{1}{k}\sum_{j\in\mathcal{N}_k(x_t)}R_{t+1}^{(j)}` | 若当前价格特征与历史上具有相似状态的 k 个样本足够接近，则这些近邻的下一期收益均值可预测当前下一期方向；预测稳定性取决于状态重复而非线性参数。 |
+| 10 | 151策略：KNN成交量特征因子 | 通用 / 跨资产 | `B^{65}_t=\operatorname{median}_{j\in\mathcal{N}_k(v_t)}R_{t+1}^{(j)}` | 若当前成交量特征在历史样本中存在稳定的局部邻域结构，则相似样本的下一期收益中位数可预测当日后的方向，预测信号随邻域稳定性增强而持续。 |
+| 11 | 151策略：VIX期货基差 | 商品期货 / CTA / 股指期货 / 期权 | `\mathrm{Basis}_t=F^{\mathrm{VIX}}_t-\mathrm{VIX}_t` | 当VIX期货相对现货VIX出现持续升水或贴水时，基差具有均值回归倾向，方向性交易应押注期限结构恢复，持有周期受波动率冲击与合约到期约束。 |
+| 12 | 151策略：VXX与VIX期货对冲 | 商品期货 / CTA / 股指期货 / 期权 | `\mathbf w=\frac{\Sigma^{-1}\mathbf c}{\mathbf 1^{\mathsf T}\Sigma^{-1}\mathbf c}` | 在VXX与多期限VIX期货的相关结构相对稳定时，按协方差调整后的权重构建期货篮子，可更有效抵消VXX的共同波动暴露。 |
+| 13 | 151策略：保护性看涨损益因子 | 商品期货 / CTA | `\Pi^{2}_t=S_0-S_t+(S_t-K)^+-C_t` | 当标的下跌或维持弱势时，空头收益应覆盖看涨期权权利金，组合获利；当标的显著上涨并超过执行价时，看涨期权限制空头损失，收益呈非线性截断。 |
+| 14 | 151策略：债券Barbell组合 | 债券 / 利率 | `w_1+w_2=1,\qquad T_{\mathrm{barbell}}=w_1T_1+w_2T_2` | 在目标久期固定时，将债券配置于短端T_1和长端T_2而非中间期限，可提高组合凸性。若收益率出现较大幅度变动，Barbell组合应相对Bullet表现出更强的非线性价格保护。 |
+| 15 | 151策略：债券Bullet组合 | 债券 / 利率 | `P(t,T)=\sum_{k=1}^{n}\frac{C_k}{(1+Y(t,T))^{T_k}}` | 当投资者预期某一目标期限的收益率变化最具可预测性时，将债券现金流集中在该期限可获得清晰的久期暴露。若收益率曲线按预期移动，Bullet组合相对分散期限组合应产生更集中的资本利得或… |
+| 16 | 151策略：债券免疫 | 债券 / 利率 | `\sum_i P_i=P,\quad \sum_i P_iD_i=PD` | 当资产现值等于目标负债现值且资产久期等于负债久期时，小幅平行收益率变动对净资产的一级影响可相互抵消，免疫效果依赖再平衡与曲线稳定。 |
+| 17 | 151策略：债券梯形组合 | 债券 / 利率 | `w_i=\frac{1}{N},\qquad P_{\mathrm{ladder}}=\sum_{i=1}^{N}w_iP(t,T_i)` | 若未来利率变化难以准确预测，将资金均匀分布于多个到期日能降低单一期限押注和集中再投资风险。梯形组合通过债券陆续到期与滚动再投资，预期获得更稳定的现金流和久期路径。 |
+| 18 | 151策略：单组均值回归因子 | 通用 / 跨资产 | `B^{62}_t=-\frac{P_t-\bar P_{t,T}}{\sigma_{t,T}}` | 当价格偏离T期均值的幅度相对于自身波动率显著扩大时，未来收益倾向于向均值方向修复，标准化偏离的负值应具有正向预测力。 |
+| 19 | 151策略：双ETN波动率carry | 商品期货 / CTA / 股指期货 / 期权 | `\mathrm{Carry}=\frac{F_1-F_2}{F_2}` | 当短期限VIX期货处于升水并持续向现货收敛时，做空近月与次近月波动率ETN组合可获得正carry，期限结构倒挂时则应反向或退出。 |
+| 20 | 151策略：合成远期多头因子 | 商品期货 / CTA | `\Pi^{7}_t=C_t-P_t+K e^{-rT}-S_t` | 同执行价Call减Put并加回贴现执行价后若偏离现货价格，偏离将受无套利关系牵引而回归，方向由合成远期相对现货的高估或低估决定。 |
+| 21 | 151策略：合成远期空头因子 | 商品期货 / CTA | `\Pi^{8}_t=P_t-C_t+S_t-Ke^{-rT}` | 若看跌、看涨、现货和贴现执行价之间偏离无套利平价，残差应在交易成本覆盖后向零收敛；方向由残差符号决定，持有期通常跨至平价修复。 |
+| 22 | 151策略：多组均值回归排序因子 | 通用 / 跨资产 | `B^{63}_{i,t}=-z\!\left(P_{i,t}-\bar P_{i,t,T}\right)` | 当资产价格相对所属组内均值出现显著偏离且偏离具有短期可逆性时，做多负偏离、做空正偏离可在持有期获得反转收益。 |
+| 23 | 151策略：指数现金套利 | A股 / 股票 | `\mathrm{Basis}_t=F_t-S_t e^{r(T-t)}` | 当期货价格相对现货融资持有成本显著偏离时，套利交易将推动基差向理论均衡收敛，信号方向取决于升水或贴水，持有期通常覆盖至交割或换月。 |
+| 24 | 151策略：支撑阻力 | 通用 / 跨资产 | `\mathrm{Signal}_t=\begin{cases}1,&P_t\ge R_t\\-1,&P_t\le S_t\\0,&S_t<P_t<R_t\end{cases}` | 价格上穿阻力位时上涨突破概率上升，价格下穿支撑位时下跌压力增强，区间内部则维持空仓或原有状态，信号方向取决于突破是否真实。 |
+| 25 | 151策略：收益率曲线滚降 | 债券 / 利率 | `\mathrm{RollDown}=Y(t,T)-Y(t+\Delta t,T-\Delta t)` | 当收益率曲线保持相对稳定且向上倾斜时，债券剩余期限缩短后对应收益率下降，价格因折现率降低而上升。做多具有正滚降的期限段应获得持有期收益，曲线反转时该方向会消失。 |
+| 26 | 151策略：方差互换实现方差因子 | 商品期货 / CTA | `B^{79}_t=F\sum_{u=1}^{T}R_u^2-K_{var}` | 持有方差互换的收益由实现方差超过执行方差驱动，因此在未来实际波动持续高于定价水平时产生正收益，方向与标的涨跌本身近似无关。 |
+| 27 | 151策略：期权保护性看跌 | A股 / 股票 / 股指期货 / 期权 | `\mathrm{Payoff}_T=S_T+\max\left(K-S_T,0\right)` | 持有标的并买入执行价不高于现价的看跌期权，可牺牲确定性权利金换取下跌区间的损失封顶，适合看多但担忧尾部风险的持仓。 |
+| 28 | 151策略：期权跨式组合 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathrm{Payoff}_T=\max\left(S_T-K,0\right)+\max\left(K-S_T,0\right)` | 当预期到期标的绝对波动超过跨式组合的期权费盈亏平衡幅度时，同时买入ATM看涨和看跌应获得非线性收益，方向取决于价格偏离而非涨跌方向。 |
+| 29 | 151策略：期货交叉对冲 | 商品期货 / CTA | `h^*=\frac{\operatorname{Cov}(\Delta S,\Delta F)}{\operatorname{Var}(\Delta F)}` | 当标的价格变动与替代期货收益具有稳定协方差时，按h^*建立反向期货头寸可降低套保组合方差。协方差越高且期货自身波动越稳定，交叉对冲的风险削减越明显。 |
+| 30 | 151策略：期货日历价差 | 商品期货 / CTA | `\mathrm{Spread}_t=F_{t,T_1}-F_{t,T_2}` | 同一标的近远月期货价差偏离持有成本与库存均衡关系后会向正常期限结构回归，买入低估月份并卖出高估月份可获取相对价值收益。 |
+| 31 | 151策略：期货趋势动量 | 商品期货 / CTA | `\mathrm{Signal}_t=\operatorname{sign}\left(\sum_{k=1}^{T}R_{t-k}\right)` | 若过去T期累计收益为正，期货价格的趋势和持仓调整会延续到下一期，做多信号应获得正向收益；累计收益为负时做空。该预测主要针对持续数周至数月的趋势周期。 |
+| 32 | 151策略：杠杆ETF漂移因子 | ETF / 基金 / 通用 / 跨资产 | `B^{71}_t=\log\!\left(\frac{L^{+}_t}{L^{+}_0}\right)+\log\!\left(\frac{L^{-}_t}{L^{-}_0}\right)` | 若正向与反向杠杆ETF跟踪同一指数并每日复位，则其累计对数收益之和通常受路径波动拖累，可作为做空两者并配置低风险资产的漂移信号。 |
+| 33 | 151策略：波动率偏度风险逆转因子 | A股 / 股票 / 股指期货 / 期权 | `B^{78}_t=\sigma^{\mathrm{put}}_{\mathrm{OTM},t}-\sigma^{\mathrm{call}}_{\mathrm{OTM},t}` | 同一标的、同一到期和相近虚值距离下，虚值看跌隐含波动率高于虚值看涨时，下行保护需求已被计入价格，做多看涨并做空看跌可暴露于偏度回落，但标的下跌会造成方向性损失。 |
+| 34 | 151策略：波动率风险溢价 | 通用 / 跨资产 | `\mathrm{VRP}_t=\sigma_{\mathrm{impl},t}-\sigma_{\mathrm{real},t}` | 当隐含波动率显著高于未来实现波动率时，卖出波动率或收取波动率风险溢价应获得正收益，但在恐慌跳跃期可能反向亏损。 |
+| 35 | 151策略：熊市看涨价差衰减因子 | 商品期货 / CTA | `\Pi^{5}_t=-(S_t-K_1)^++(S_t-K_2)^++C_t,\quad K_2<K_1` | 在标的横盘或温和下跌、隐含波动率不再急升时，卖出低执行价看涨并买入高执行价看涨可获得净信用与时间价值，收益方向偏负且上行风险封顶。 |
+| 36 | 151策略：熊市看涨阶梯尾部因子 | 股指期货 / 期权 | `\Pi^{13}_t=-(S_t-K_1)^++(S_t-K_2)^++(S_t-K_3)^++C_t,\quad K_1<K_2<K_3` | 当标的横盘或下跌时，卖出近ATM看涨获得净信用并保留有限收益，当标的突破中高执行价后多头看涨腿开始主导，收益方向转为非线性上行。 |
+| 37 | 151策略：熊市看跌价差保护因子 | 商品期货 / CTA | `\Pi^{6}_t=-(K_1-S_t)^++(K_2-S_t)^+-D_t` | 标的跌破高执行价后，熊市看跌价差随下跌产生收益并在低执行价处封顶，只有下行幅度超过净借记对应门槛时才覆盖建仓成本。 |
+| 38 | 151策略：熊市看跌阶梯尾部因子 | 商品期货 / CTA | `\Pi^{14}_t=-(K_1-S_t)^++(K_2-S_t)^+-(K_3-S_t)^+-D_t` | 标的价格下跌至K_1与K_2之间时，长K_1看跌的收益超过两份短看跌的赔付，策略获得最大中段收益；继续跌破K_3后尾部损失重新扩大。 |
+| 39 | 151策略：牛市看涨价差斜率因子 | 商品期货 / CTA | `\Pi^{3}_t=(S_t-K_1)^+-(S_t-K_2)^+-D_t` | 标的上涨超过低执行价后，牛市看涨价差产生正收益并在高执行价处封顶，只有到期价格高于低执行价加净借记时才实现盈亏平衡。 |
+| 40 | 151策略：牛市看涨阶梯尾部因子 | 商品期货 / CTA | `\Pi^{11}_t=(S_t-K_1)^+-(S_t-K_2)^++(S_t-K_3)^+-D_t,\quad K_1<K_2<K_3` | 标的上涨突破中、高执行价时，阶梯组合的收益斜率发生分段变化，适合捕捉温和上行与极端上行之间的状态切换，方向暴露随价格区间非线性变化。 |
+| 41 | 151策略：牛市看跌价差信用因子 | 股指期货 / 期权 | `\Pi^{4}_t=-(K_2-S_t)^++(K_1-S_t)^++C_t,\quad K_1<K_2` | 当标的价格保持在较高执行价之上或温和上涨时，卖出高执行价看跌并买入低执行价看跌可保留净信用收益，标的急跌时损失被低执行价保护腿截断。 |
+| 42 | 151策略：牛市看跌阶梯尾部因子 | 商品期货 / CTA | `\Pi^{12}_t=-(K_1-S_t)^++(K_2-S_t)^+-(K_3-S_t)^++C_t,\quad K_1<K_2<K_3` | 标的横盘或温和上涨时，卖出近价Put收到的净信用提供收益；若标的大幅下跌，远价Put只能部分覆盖空头近价Put，组合在极端下行中呈现非线性损失。 |
+| 43 | 151策略：看涨对角价差期限斜率因子 | 商品期货 / CTA | `\Pi^{17}_t=C(K_1,T_1)_t-C(K_2,T_2)_t-D_t,\quad T_1>T_2` | 当长期深度实值Call相对短期虚值Call被低估时，买入长期腿并卖出短期腿可受益于期限衰减与曲面重定价，收益方向取决于标的趋势、波动率期限结构和剩余期限。 |
+| 44 | 151策略：看涨日历价差时间价值因子 | 商品期货 / CTA | `\Pi^{15}_t=C^{long}_t-C^{short}_t-D_t,\quad T<T'` | 当短期限Call的隐含时间价值相对过高且标的未发生剧烈跳升时，买入长期Call并卖出短期Call可从短腿加速衰减和期限结构回归中获利。 |
+| 45 | 151策略：看跌对角价差期限斜率因子 | 商品期货 / CTA | `\Pi^{18}_t=P(K_1,T_1)_t-P(K_2,T_2)_t-D_t` | 当近端高执行价看跌相对远端低执行价看跌被高估时，净借记调整后的对角价差应回归；收益方向取决于执行价差、期限衰减与隐含波动率曲面变化。 |
+| 46 | 151策略：看跌日历价差时间价值因子 | 商品期货 / CTA | `\Pi^{16}_t=P^{long}_t-P^{short}_t-D_t,\quad T<T'` | 当短期限Put的隐含波动率或时间价值相对偏高、标的未快速下跌时，长期Put减短期Put可受益于短腿衰减与期限结构回归，但极端下跌会改变收益方向。 |
+| 47 | 151策略：短宽跨式收敛因子 | 股指期货 / 期权 | `\Pi_T=D_t-(S_T-K_2)^+-(K_1-S_T)^+,\quad K_1<S_T<K_2\ \text{为初始区间}` | 当标的在两执行价之间震荡且实际波动低于隐含波动时，卖出虚值看涨与看跌可持续收取时间价值，标的大幅突破任一边界则收益迅速恶化。 |
+| 48 | 151策略：短风险逆转偏度因子 | 商品期货 / CTA | `\Pi^{10}_t=P^{OTM}_t-C^{OTM}_t` | 当虚值看跌权利金相对虚值看涨权利金过高时，买入看跌并卖出看涨可押注风险逆转价差收敛，但收益对下行跳跃和隐含偏度方向高度敏感。 |
+| 49 | 151策略：统计套利协方差风险因子 | A股 / 股票 | `B^{67}_t=V_t=\sqrt{\sum_{i,j=1}^{N}C_{ij,t}D_iD_j},\qquad P_t=\sum_{i=1}^{N}E_{i,t}D_i,\qquad S_t=\frac{P_t}{V` | 在预期收益相近的统计套利组合中，样本协方差推导的组合波动越高，未来实际回撤和风险调整收益越差，因此应降低高协方差组合的配置。 |
+| 50 | 151策略：统计套利期望收益因子 | A股 / 股票 | `P=\sum_{i=1}^{N}E_iD_i,\quad V^2=\sum_{i,j=1}^{N}C_{ij}D_iD_j,\quad S=\frac{P}{V}` | 当资产预期收益差异足以补偿协方差矩阵刻画的组合风险时，应提高相应权重并优化整体风险调整收益，风险惩罚增强则组合趋向低波动配置。 |
+| 51 | 151策略：统计套利美元中性因子 | A股 / 股票 | `P=\sum_{i=1}^{N}E_iD_i,\qquad V^2=\sum_{i,j=1}^{N}C_{ij}D_iD_j,\qquad S=\frac{P}{V},\qquad \sum_{i=1}^{N}D_i=0` | 在预期收益可识别的条件下，约束美元持仓净额并利用协方差控制风险，可把收益来源集中于相对定价偏差，降低整体市场方向暴露。 |
+| 52 | 151策略：覆盖看涨收益因子 | 商品期货 / CTA | `\Pi^{1}_t=(S_t-K)^+-(S_t-S_0)+C_t` | 标的温和上涨或横盘时，覆盖看涨组合通过收取Call权利金提高持有收益；若标的大幅上行，收益被执行价封顶，若下跌则仍承担主要现货损失。 |
+| 53 | 151策略：配对交易 | A股 / 股票 | `\epsilon_t=\ln P_A(t)-\beta\ln P_B(t),\qquad z_t=\frac{\epsilon_t-\bar\epsilon}{\sigma_\epsilon}` | 当两资产对数价差偏离其历史均值并形成极端 z 值时，价差将向均值回归，故买入相对便宜者并卖出相对昂贵者，持有至偏离收敛。 |
+| 54 | 151策略：长Guts内在波动因子 | 商品期货 / CTA | `\Pi^{21}_t=C(K_1)_t+P(K_2)_t-D_t` | 当标的出现足以覆盖净借记的双向大幅变动时，实值Call与实值Put的组合产生正收益；价格小幅波动时，较高初始内在价值和时间价值使损益受成本约束。 |
+| 55 | 151策略：长宽跨式尾部因子 | 商品期货 / CTA | `\Pi^{20}_t=C(K_2)_t+P(K_1)_t-D_t` | 若实现波动或尾部跳跃幅度超过期权组合支付的净借记D_t，买入双侧虚值期权将在大幅单边行情中获利，而窄幅震荡中损失受初始借记限制。 |
+| 56 | 151策略：长跨式波动爆发因子 | 商品期货 / CTA | `\Pi^{19}_t=C^{ATM}_t+P^{ATM}_t-D_t` | 当到期绝对价格变动超过总净借记时，长跨式产生正收益，方向无需预判，但实现波动低于隐含波动或价格长期停留在执行价附近会造成权利金损失。 |
+| 57 | 151策略：长风险逆转偏度因子 | 商品期货 / CTA | `\Pi^{9}_t=C^{OTM}_t-P^{OTM}_t` | 当虚值看涨相对虚值看跌更昂贵时，市场对上行尾部的需求或风险补偿更强，买入看涨并卖出看跌的风险逆转组合预期获得正向偏度暴露。 |
+| 58 | 1年波动率缩放收益因子 | 通用 / 跨资产 | `\frac{r_{t-252:t}}{\sigma_t}` | 过去约一年单位波动率收益较高的资产，在下一交易日仍倾向获得较高风险调整收益，前提是宏观趋势与跨资产资金配置尚未发生结构性逆转。 |
+| 59 | 1日波动率缩放收益因子 | 通用 / 跨资产 | `\frac{r_{t-1:t}}{\sigma_t}` | 若当日收益相对波动率显著为正或为负，下一交易日收益更可能沿同方向延续，前提是该冲击代表信息逐步扩散而非短期流动性反转。 |
+| 60 | 1月波动率缩放收益因子 | 通用 / 跨资产 | `\frac{r_{t-21:t}}{\sigma_t}` | 过去约一个月累计收益在波动率调整后为正的资产，下一交易日更可能延续原方向，信号应在趋势尚未被短期反转打断时呈正向预测力。 |
+| 61 | 20日均线 | A股 / 股票 | `x_t>MA_{20,t},\qquad MA_{20,t}=\frac{1}{20}\sum_{i=t-19}^{t}x_i` | 当收盘价高于二十日均线时，中期趋势偏向多头，未来数周收益分布倾向改善；跌破该均线则表明中期多头结构可能终止。 |
+| 62 | 20日滚动标准差 | A股 / 股票 | `\sigma_t=\sqrt{\frac{1}{20}\sum_{i=t-19}^{t}(r_i-\bar{r})^2},\quad \bar{r}=\frac{1}{20}\sum_{i=t-19}^{t}r_i` | 过去20个交易日收益率离散度上升预示短期风险水平抬升，下降则代表波动收敛；该指标更适合风险定价与仓位调整，方向性收益关系依赖波动状态。 |
+| 63 | 3月波动率缩放收益因子 | 通用 / 跨资产 | `\frac{r_{t-63:t}}{\sigma_t}` | 过去约三个月单位波动率收益较高的资产，下一交易日更可能继续获得正向风险调整收益，信号强度随趋势持续而增强。 |
+| 64 | 50日动量指标因子 | 通用 / 跨资产 | `m_t=\mathbf{1}\left\{\frac{P_t}{P_{t-50}}>1\right\}` | 当日结算价高于50个交易日前价格时，黄金期货处于中期上涨状态，未来数日至数周的收益倾向为正；价格未突破则不提供看涨确认。 |
+| 65 | 5日均线突破 | A股 / 股票 | `y_t=\mathbf{1}\left\{P_t>MA_{5,t}\right\},\qquad MA_{5,t}=\frac{1}{5}\sum_{i=t-4}^{t}P_i` | 当收盘价高于五日均线时，市场短线买方占优，下一交易日及近端收益倾向为正；跌破均线则应撤销多头暴露或转为防守。 |
+| 66 | 6月波动率缩放收益因子 | 通用 / 跨资产 | `\frac{r_{t-126:t}}{\sigma_t}` | 过去约半年累计收益经当期波动率调整后仍为正的资产，下一交易日更可能获得正的波动率调整收益，信号主要反映中期趋势延续。 |
+| 67 | A/H对冲指数 | A股 / 股票 / 港股 / 港股通 | `AH_t=100\left[\left(\frac{P_{A,t}}{P_{A,t-20}}-1\right)-\left(\frac{P_{H,t}}{P_{H,t-20}}-1\right)\right]` | 当A股相对港股的20日累计表现接近历史上沿，A股后续相对收益倾向回落；接近下沿则倾向修复，信号主要在偏离区间边缘时有效。 |
+| 68 | ADX二十日变化因子 | A股 / 股票 | `A^{\mathrm{chg20}}_t=A^{20}_t-A^{20}_{t-1},\qquad A^{20}_t=\frac{1}{20}\sum_{k=0}^{19}ADX_{t-k}` | ADX二十日均值上升表示方向性趋势正在增强，后续趋势延续概率和趋势策略收益应改善；下降则预示趋势衰减，择时信号应降低风险暴露。 |
+| 69 | ADX二十日趋势强度因子 | A股 / 股票 | `A^{20}_t=\frac{1}{20}\sum_{k=0}^{19}ADX_{t-k}` | 二十日ADX均值越高，市场方向性趋势越强，技术择时信号的趋势延续概率越高；但ADX本身不区分上涨与下跌方向，必须与方向信号联合使用。 |
+| 70 | ADX强趋势过滤旗标因子 | 通用 / 跨资产 | `\operatorname{TR}_t=\max\{H_t-L_t,\lvert H_t-C_{t-1}\rvert,\lvert L_t-C_{t-1}\rvert\},\quad +DI_t=100\frac{\op` | 当20日ADX超过25，市场已脱离弱趋势状态，顺着DI方向交易的后续收益和信号持续性应优于无过滤策略，适用周期为日线至波段。 |
+| 71 | ATR网格步长因子 | ETF / 基金 | `\Delta P_{53,t}=\alpha_{53}ATR_{53,t}^{14}` | 近期ATR升高时扩大网格步长可减少噪声交易，ATR降低时缩小步长可提高触发频率，合理系数下有利于提升单位成本后的网格收益。 |
+| 72 | ATR网格触发距离因子 | 通用 / 跨资产 | `\frac{\lvert P_{54,t}-P_{54,last}\rvert}{ATR_{54,t}^{20}}` | 当ETF收盘价相对上次网格成交价的距离超过常态波动尺度时，后续价格更可能触及下一网格并产生可实现的高抛低吸收益，信号周期为日频。 |
+| 73 | Alpha158 一日远期收益因子 | 通用 / 跨资产 | `Q^{158,fwd}_t=\frac{C_{t+2}}{C_{t+1}}-1` | 若T日信息支持在T+1日建仓，则T+1至T+2日收盘收益可作为无前视的一日预测标签，其正负方向由上游特征而非标签本身预设。 |
+| 74 | Alpha158 年份漂移因子 | 通用 / 跨资产 | `Q^{158,year}_t=\frac{\operatorname{year}(t)-2000}{30}` | 若市场收益、波动或交易制度存在缓慢年代漂移，则标准化年份变量可帮助模型吸收时间趋势，但其本身不应被解释为固定方向的交易信号。 |
+| 75 | Alpha158 星期编码因子 | 通用 / 跨资产 | `Q^{158,dow}_t=\frac{\operatorname{dow}(t)}{6}` | 若周一效应、周末前风险调整等周内模式具有稳定性，则星期编码应帮助模型区分不同交易日状态，但其收益方向会随市场制度变化。 |
+| 76 | Alpha158 月份周期因子 | 通用 / 跨资产 | `Q^{158,mon}_t=\sin\left(2\pi\frac{\operatorname{month}(t)}{12}\right)` | 若年度季节性在月份维度上连续变化，则月份正弦位置应改善对周期性收益或风险状态的预测，但影响方向与市场制度和年份阶段有关。 |
+| 77 | Alpha191 五日收益 | 通用 / 跨资产 | `R^{(5)}_t=\frac{C_t}{C_{t-5}}-1` | 过去五日收益较高的股票代表短期价格强势，未来可能延续动量，也可能因短期过度反应而反转，单凭该原始收益信号无法预先限定方向。 |
+| 78 | Alpha191 特质波动率 | 通用 / 跨资产 | `\sigma_{\varepsilon,t}=\operatorname{std}(\varepsilon_t),\qquad \varepsilon_t=r_t-\beta_{M,t}M_t-\beta_{S,t}S_` | 个股收益在剔除市场、规模和价值等风格共同波动后，残差标准差越高，表明特质信息不确定性越强，未来收益关系取决于风险溢价与信息修复状态。 |
+| 79 | Alpha191 量价背离 | 通用 / 跨资产 | `Divergence_t=-\operatorname{corr}(\Delta V_{t-5:t},r_{t-5:t})` | 当五日成交量变化与同期收益高度同步时，因子值偏低，当价格与成交量明显背离时因子值升高，背离股票随后更可能出现短期均值回复。 |
+| 80 | BDT瞬时波动率因子 | 债券 / 利率 | `BDT^{vol}_t=\sqrt{p_t(1-p_t)}\,\frac{u_t-d_t}{\sqrt{\Delta t}}` | 当上下状态跳幅扩大且风险中性上行概率接近中间水平时，瞬时波动率上升，随后若跳幅收窄或概率趋向单边，波动率将回落并呈现非线性状态依赖。 |
+| 81 | BDT零息债市场价值偏离因子 | 债券 / 利率 | `BDT^{gap}_t=\exp\!\left[-(T-t)Y_t(T)\right]-B^{\mathrm{market}}_t` | 当BDT框架下由到期收益率折现得到的零息债理论价格高于市场价格时，价格差应在套利约束和期限结构回归作用下收敛，反向差额对应相反方向。 |
+| 82 | BDT风险中性上行概率因子 | 债券 / 利率 | `BDT^{q}_t=\frac{B^{u}_t/B_t-d}{u-d}` | 在给定BDT树的上行与下行乘数后，实际零息债价格相对于节点状态的变化可反推出风险中性上行概率，该概率随利率市场定价状态变化而改变。 |
+| 83 | Buffer期权下行缓冲因子 | A股 / 股票 / 股指期货 / 期权 | `\max\left(0,\frac{K_{41}-S_{41,t}}{S_{41,t}}\right)-\pi_{41,t}` | 标的价格低于保护执行价且缓冲空间足够时，该指标越高，组合对下跌损失的吸收能力越强；权利金上升会侵蚀净保护价值，预测方向偏防御。 |
+| 84 | Buffer期权剩余收益空间因子 | A股 / 股票 / 股指期货 / 期权 | `\frac{K^{cap}_{42}-S_{42,t}}{S_{42,t}}\mathbf{1}\{S_{42,t}<K^{cap}_{42}\}` | 标的价格低于Cap执行价且剩余空间较大时，策略仍具备较高上行参与度，未来上涨阶段的收益损失较小，因子与后续策略收益正相关。 |
+| 85 | CTA 截面动量 | 商品期货 / CTA | `CSM_{i,t}=\operatorname{rank}_i(r_{i,n,t})-\operatorname{mean}_i\left[\operatorname{rank}_i(r_{i,n,t})\right]` | 在同一交易日横截面中，过去n期收益排名较高的品种未来收益应高于排名较低者；多头最高组、空头最低组的收益差是主要检验对象。 |
+| 86 | CTA 时序动量 | 商品期货 / CTA | `TSM_t=\operatorname{sign}(r_{t,n})\cdot\lvert r_{t,n}\rvert` | 当单品种过去n期累计收益为正时建立多头、为负时建立空头，并以收益幅度调节强度；趋势持续的市场中，信号应与未来收益同向。 |
+| 87 | CTA 趋势突破 | 商品期货 / CTA | `B_t=\mathbf{1}\left(P_t>\max_{u=t-n}^{t-1}P_u\right)-\mathbf{1}\left(P_t<\min_{u=t-n}^{t-1}P_u\right)` | 当收盘价突破过去 n 个交易日的最高点或跌破最低点时，趋势延续概率上升，分别持有多头或空头，收益主要在数日至数周的趋势阶段实现。 |
+| 88 | CTA回撤过滤器 | 商品期货 / CTA | `DD_t=\frac{P_t-\max_{u\le t}P_u}{\max_{u\le t}P_u}` | 当价格相对历史峰值的回撤持续扩大并突破预设阈值时，原有多头趋势的延续概率下降，应降低多头暴露或暂停趋势信号；回撤收窄则解除过滤。 |
+| 89 | CTA均线交叉 | 商品期货 / CTA | `\mathrm{Cross}_t=\mathbf{1}\left(\mathrm{EMA}_s(P_t)>\mathrm{EMA}_l(P_t)\right)` | 短期 EMA 上穿长期 EMA 后，未来若干交易日的收益应偏正，下穿后应偏负，信号优势来自价格趋势的持续性而非单日涨跌。 |
+| 90 | CTA多品种相关性惩罚因子 | 商品期货 / CTA / 股指期货 / 期权 | `S_{59,t}=\frac{R_{59,t}^{CTA}}{1+\lambda_{59}\bar{\rho}_{59,t}}` | 当多品种CTA收益相关性上升时，共同风险暴露和回撤传染风险增加，相关性惩罚应降低组合信号强度；相关性较低时，惩罚减弱并保留更多收益暴露。 |
+| 91 | CTA波动率目标仓位因子 | 商品期货 / CTA / ETF / 基金 | `w_t=\frac{\sigma_{58}^{target}}{\sigma_{58,t}^{real}+\epsilon_{58}}\operatorname{sign}(R_{58,t}^{trend})` | 趋势方向确定时，近期实现波动率上升应压低仓位、波动率下降应放大仓位，使不同波动状态下的风险贡献接近目标水平。 |
+| 92 | CTA趋势信号一致性因子 | 商品期货 / CTA / 股指期货 / 期权 | `S_{57,t}=\frac{1}{4}\sum_{m\in\{10,20,60,120\}}\operatorname{sign}(EMA_{57,t}^{m}-EMA_{57,t}^{2m})` | 若10、20、60和120日尺度的短均线普遍高于对应长均线，未来趋势延续概率应上升，信号越接近1表示方向一致性越强，反向则预示下行趋势。 |
+| 93 | CTA趋势反转过滤因子 | A股 / 股票 / 商品期货 / CTA | `F_{60,t}=\mathbf{1}\{\lvert R_{60,t}^{5d}\rvert>q_{60,0.8}\}\mathbf{1}\{R_{60,t}^{20d}R_{60,t}^{5d}<0\}` | 当五日收益绝对值超过历史80%分位且方向与二十日收益相反时，短期冲击更可能是过度反应，随后收益倾向向中期趋势方向或短期均值回归方向修复。 |
+| 94 | CTA趋势强度 | 商品期货 / CTA | `Trend_t=\frac{EMA_s(P_t)-EMA_l(P_t)}{EMA_l(P_t)}` | 当短期EMA相对长期EMA持续上移且偏离度扩大时，价格趋势具有延续性，未来若干交易日的收益方向与Trend_t同向；偏离收敛则动量减弱。 |
+| 95 | DIF上行斜率因子 | A股 / 股票 | `M^{slope}_t=DIF_t-DIF_{t-1}` | 当DIF_t-DIF_{t-1}大于零时，快慢均线价差正在扩大，短期上涨动能倾向增强，后续收益偏正；斜率转负则预示动能衰减。 |
+| 96 | DRet-NRet 因子：日内收益减隔夜收益 | A股 / 股票 | `\text{DRet-NRet}=\frac{C_{\text{今}}-O_{\text{今}}}{C_{\text{昨}}}-\frac{O_{\text{今}}-C_{\text{昨}}}{C_{\text{昨}}}` | 当开盘相对昨收的跳空涨幅较大而收盘从开盘回落时，DRet-NRet偏低，未来收益倾向较高。该信号预期在短期至月度横截面中表现为反转。 |
+| 97 | EMA对数价格因子 | 通用 / 跨资产 | `\tilde y_t=\lambda\tilde y_{t-1}+(1-\lambda)y_t` | 当当期价格状态持续偏离历史平滑轨迹时，平滑状态的方向变化应延续至未来数日或数周，正向变化对应正向收益倾向，负向变化对应下行或减仓信号。 |
+| 98 | EMA滞后因子 | 通用 / 跨资产 | `\operatorname{lag}(M_{E\alpha})=\tau\frac{1-\alpha}{\alpha},\quad 0<\alpha<1` | 在其他条件相同下，α越小或基础时间尺度τ越大，EMA滞后越长，趋势信号越晚；按公式识别并压缩滞后可改善方向切换时的执行时效。 |
+| 99 | EMA递归水平因子 | 通用 / 跨资产 | `y_0=x_0,\quad y_n=\alpha x_n+(1-\alpha)y_{n-1},\quad 0<\alpha<1` | 当收益具有持续趋势时，EMA水平相对价格的方向变化可提供动量过滤；α越大反应越快但噪声越强，α越小则信号更稳却更滞后。 |
+| 100 | ERFS10相对流量冲击因子 | A股 / 股票 / ETF / 基金 | `imp_{i,t}=\sum_{e}\frac{NetCreationShares_{e,t}}{CreationUnit_{e,t}}PCFShares_{i,e,t},\qquad ERFS10_{i,t}=\sum` | ETF赎回造成的个股被动卖压越强，未来数日价格越可能因非基本面冲击回吐；预测信息集中在冲击最强的头部区间，而非全截面线性有效。 |
+| 101 | ETF一日资金流因子 | ETF / 基金 | `\frac{Flow_{77,t}^{1d}}{AUM_{77,t}}` | 当日资金净流入占AUM比例为正且较大时，新增申购需求相对基金体量更强，短期内ETF及其跟踪指数的资金支撑应增强，预测周期偏向下一交易日到数日。 |
+| 102 | ETF五日资金流趋势因子 | ETF / 基金 | `\frac{Flow_{78,t}^{5d}-Flow_{78,t-5}^{5d}}{\|AUM_{78,t}\|+\epsilon_{78}}` | 当ETF近五日资金流相对前一五日窗口改善且规模归一化后仍为正时，申赎需求的边际增强将延续并支持下一阶段相对收益，预测周期为数日至数周。 |
+| 103 | ETF净流入相对流通盘因子 | A股 / 股票 / ETF / 基金 | `\frac{NF_{13,t}}{MC_{13,t}+\epsilon_{13}}` | ETF净流入占流通市值越高，短期配置需求对价格的推动越强，但在资金冲击被提前定价后，未来收益方向可能转为反转，持有期决定信号方向。 |
+| 104 | ETF多周期流入一致性因子 | ETF / 基金 | `\mathbf{1}\{F_{79,t}^{1d}>0\}+\mathbf{1}\{F_{79,t}^{5d}>0\}+\mathbf{1}\{F_{79,t}^{20d}>0\}` | 当一日、五日和二十日资金流同时为正时，ETF配置需求具有跨周期一致性，未来数日至数周的资金延续概率和相对表现应高于方向不一致的产品。 |
+| 105 | ETF网格中枢偏离因子 | A股 / 股票 / ETF / 基金 | `\frac{P_{93,t}-P_{93}^{grid}}{P_{93}^{grid}+\epsilon_{93}}` | ETF价格显著高于网格中枢时，网格卖出压力增加，后续收益应偏负；显著低于中枢时，买入与回归力量增强，后续收益应偏正，信号与未来收益呈均值回归关系。 |
+| 106 | ETF网格库存偏离因子 | ETF / 基金 | `\frac{Q_{55,t}-Q_{55}^{target}}{Q_{55}^{max}-Q_{55}^{min}+\epsilon_{55}}` | 实际持仓高于目标区间时后续再平衡倾向卖出，低于目标区间时倾向买入，库存偏离越大，均值回复式调仓压力越强。 |
+| 107 | ETF网格波动带宽因子 | A股 / 股票 / ETF / 基金 | `\frac{U_{94,t}^{grid}-L_{94,t}^{grid}}{P_{94,t}}` | 当ETF处于具有均值回归的震荡环境且网格带宽扩大时，价格穿越网格边界的机会与单次套利空间增加，因子上升应对应更高网格收益，但单边趋势中方向暴露会削弱该关系。 |
+| 108 | ETF规模约束资金流因子 | A股 / 股票 / ETF / 基金 | `\frac{I_{7,t}}{S_{7,t}^{0.5}+\epsilon_{7}}` | 相同净流入对小规模ETF产生更大的边际需求冲击，因此净流入除以规模平方根后越高，未来主题相对收益越强，预测周期偏向日度至周度。 |
+| 109 | ETF资金流与持仓变化背离因子 | ETF / 基金 | `\frac{\Delta NF_{16,t}}{\lvert NF_{16,t-1}\rvert+\epsilon_{16}}-\frac{\Delta H_{16,t}}{\lvert H_{16,t-1}\rvert` | 当ETF净流入变化显著快于持仓变化时，价格可能先受申赎与交易需求推升，随后在资金冲击消退后均值回归，信号预测周期以数日到数周为主。 |
+| 110 | ETF资金流规模弹性因子 | ETF / 基金 | `\frac{\partial Flow_{80,t}}{\partial AUM_{80,t}}\approx\frac{Flow_{80,t}-Flow_{80,t-1}}{AUM_{80,t}-AUM_{80,t-1` | 当资金流增量相对于AUM增量显著为正时，新增规模主要由主动申购推动而非价格上涨，后续资金需求与相对表现可能延续，但方向依赖规模变化来源。 |
+| 111 | KPLUS 因子：结合PLUS20与隔夜收益率的选股因子 | A股 / 股票 | `\text{KPLUS}=\text{PLUS}-\text{NRet}=\frac{(2C_{\text{今}}-H_{\text{今}}-L_{\text{今}})-(O_{\text{今}}-C_{\text{昨}` | 当股票收盘位于日内低点上方且隔夜涨幅较高时，KPLUS下降，未来横截面收益反而偏高。该反转效应主要在数周至月度周期延续。 |
+| 112 | Kyle价格冲击因子（Lambda） | A股 / 股票 | `\lambda_t = \frac{p_t-p_{t-W}}{\sum_{\tau=t-W+1}^{t}b_\tau V_\tau},\qquad b_\tau=\operatorname{sign}(p_\tau-p_` | 在窗口内价格对签名成交量的响应越大，表明单位订单流冲击越强，后续收益与波动风险通常更高，因而该因子对未来风险暴露呈正向识别能力。 |
+| 113 | K线吞没形态 | 通用 / 跨资产 | `E_t=\mathbf{1}\left(B_t>B_{t-1}\ \land\ \min(O_t,C_t)\le\min(O_{t-1},C_{t-1})\ \land\ \max(O_t,C_t)\ge\max(O_{` | 若当日实体完全覆盖前一日实体且两日方向相反，后续短期收益应更可能延续当日反转方向，原因是原有一方的价格控制权被另一方迅速夺取。 |
+| 114 | K线形态统计检验 | 通用 / 跨资产 | `IR=\frac{\operatorname{mean}(s_t r_{t+1})}{\operatorname{std}(s_t r_{t+1})}` | 若K线形态确实包含可重复的预测信息，真实序列上的形态策略收益应显著高于保持收益边际而打乱时间顺序的随机路径分布。 |
+| 115 | K线锤子线 | 通用 / 跨资产 | `\operatorname{Hammer}_t=\mathbf{1}\left(D_t=1\ \land\ \ell_t\ge 2b_t\ \land\ H_t-C_t\le\varepsilon(H_t-L_t)\ri` | 在既有下跌趋势中，若日K下影线至少为实体两倍且收盘接近最高价，次期收益应较无形态样本更偏向上行，反映低位卖压被买盘吸收后的短线反转。 |
+| 116 | MACD价格顶背离因子 | 通用 / 跨资产 | `M^{\mathrm{div}}_t=\mathbf{1}\{C_t>C_{t-k}\}\mathbf{1}\{MACD_t\le MACD_{t-k}\}` | 价格相对过去高点继续上行而MACD不再创新高时，后续收益偏负，顶背离越持久，趋势反转风险越高。 |
+| 117 | MACD信号线斜率因子（DEA） | 通用 / 跨资产 | `DEA_t=0.8\,DEA_{t-1}+0.2\,DIF_t` | 当DIF持续偏离并推动DEA上行时，后续收益更可能延续上涨，反向情形对应下行趋势，信号周期取决于DEA的平滑滞后。 |
+| 118 | MACD动量输入因子 | 通用 / 跨资产 | `M_t(S,L)=EMA_S(P_t)-EMA_L(P_t)` | 短周期EMA高于长周期EMA时，价格趋势具有正向延续倾向，差值扩大预示更强的动量暴露，差值反转则应降低或翻转仓位，预测周期取决于S与L。 |
+| 119 | MACD快慢线差因子（DIF） | 通用 / 跨资产 | `DIF_t=EMA_{12,t}-EMA_{26,t}` | DIF为正且扩大时，短期价格动能强于中期趋势，后续收益偏正；DIF为负且扩大则偏负，信号主要作用于趋势延续阶段。 |
+| 120 | MACD技术特征因子 | 商品期货 / CTA / 通用 / 跨资产 | `M_t(S,L)=\operatorname{EMA}_{S}(P_t)-\operatorname{EMA}_{L}(P_t),\qquad S<L` | 短周期EMA高于长周期EMA时，价格趋势和资本流入具有延续性，MACD应产生正向动量仓位；两者反转并持续扩大负差时，未来收益方向偏弱。 |
+| 121 | MACD柱线正值旗标因子 | A股 / 股票 | `M^{pos}_t=\mathbf{1}\left\{2\left(DIF_t-DEA_t\right)>0\right\}` | 当DIF高于DEA使MACD柱线为正时，短期趋势动能偏多，后续近端收益倾向为正；柱线转负则多头信号应退出。 |
+| 122 | Nyquist移动平均因子 | 海外股票 / 期货 / 通用 / 跨资产 | `N_{p_1,p_2}=(1+a)M_{w_1}-a\left(M_{w_2}\circ M_{w_1}\right),\quad a=\frac{p_1-1}{p_2-1}` | 当一阶移动平均仍滞后于持续趋势时，Nyquist组合应比单一均线更早捕捉方向切换并改善趋势交易收益；在高频反转中其领先效果可能转化为误报。 |
+| 123 | PC3 主成分因子 | 商品期货 / CTA / 债券 / 利率 | `PC3=\sum_{i=2}^{30}\lambda_i\cdot r_i` | 当PC3显著偏离历史均值时，曲线中段与短长端的相对定价将趋于修复，相关蝶式交易在日度至短期持有期内呈均值回归收益。 |
 | 124 | PCR看跌看涨比率 | A股 / 股票 / 股指期货 / 期权 | `PCR = \frac{\text{看跌期权交易量或持仓量}}{\text{看涨期权交易量或持仓量}}` | 当保护需求上升时，看跌期权交易量或持仓量相对看涨期权增加，表明投资者对市场风险的担忧加剧，可能预示着市场即将出现修复机会或防守压力。 |
-| 125 | PE估值分位 | A股 / 股票 | `\text{PE估值分位} = \frac{\text{当前PE值} - \text{历史PE最小值}}{\text{历史PE最大值} - \text{历史PE最小值}}` | 当PE估值分位较高时，市场可能处于高估状态，反之则可能处于低估状态。 |
-| 126 | PLUS20 因子：全天涨跌的更好代理变量 | A股 / 股票 | `\text{PLUS} = \frac{(C_{\text{今}} - L_{\text{今}}) - (H_{\text{今}} - C_{\text{今}})}{C_{\text{昨}}} = \frac{2C_{\` | PLUS20 因子捕捉了开盘后真实发生的价格变化，反映了盘中多空力量的净强弱。该因子通过计算今日收盘价与最高价、最低价的差值，提供了比传统收益率更完整的价格路径信息。 |
-| 127 | QTMRL SuperTrend距离因子 | A股 / 股票 / 商品期货 / CTA | `Q^{st}_t=\frac{C_t-(EMA_{10,t}-3ATR_{10,t})}{C_t+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验QTMRL SuperTrend距离因子对后续收益、波动或流动性状态的解释能力。 |
-| 128 | QTMRL布林带位置因子 | A股 / 股票 / 商品期货 / CTA | `Q^{bbpos}_t=\frac{C_t-(SMA_{20,t}-2STD_{20,t})}{4STD_{20,t}+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验QTMRL布林带位置因子对后续收益、波动或流动性状态的解释能力。 |
-| 129 | QTMRL趋势均线差因子 | A股 / 股票 / 商品期货 / CTA | `Q^{trend}_t=EMA_{20,t}-SMA_{60,t}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验QTMRL趋势均线差因子对后续收益、波动或流动性状态的解释能力。 |
-| 130 | SKEW偏度指数 | A股 / 股票 / 股指期货 / 期权 | `SKEW = \text{通过期货和期权市场中的尾部风险定价信号，捕捉投资者对尾部风险的保护需求变化}` | 当市场尾部风险保护需求升温时，SKEW偏度指数将上升，预示市场风险补偿增加，可能带来修复机会；反之，当保护需求下降时，预示风险累积，可能带来防守压力。 |
-| 131 | SOFR压力信号 | 商品期货 / CTA / 债券 / 利率 | `当SOFR > IORB \text{且} SOFR > EFFR \text{且} SOFR > FFRU \text{且} SOFR > OIS \text{时，} SOFR压力信号 = -1；否则，SOFR压力信号` | 当SOFR高于至少两个关键利率时，表明资金流动性趋紧，预期标的在日度周期呈负向收益特征。 |
-| 132 | Sharpe损失函数 | 通用 / 跨资产 | `L(\theta)=-\sqrt{252}\,E[R_t]/\sqrt{Var(R_t)}` | Sharpe损失函数通过公式刻画Slow Momentum with Fast Reversion: A Trading Strategy Using Deep Learning… |
-| 133 | Sharpe比率目标函数 | 通用 / 跨资产 | `L=-\sqrt{252}E[R]/\sqrt{Var(R)}` | Sharpe比率目标函数通过公式刻画Trading with the Momentum Transformer: An Intelligent and Interpretable… |
-| 134 | TR风险度信号 | 通用 / 跨资产 | `TR_t = \frac{High_t-Low_t}{Close_t}` | 以高低价区间相对收盘价定义技术风险度TR。 |
-| 135 | VWAP 交叉信号 | 通用 / 跨资产 | `s=sign(P_t-VWAP_t)` | 价格上穿/下穿VWAP形成简单日内方向信号，需配合成交量过滤。 |
-| 136 | VWAP 偏离 | 通用 / 跨资产 | `z=(P_t-VWAP_t)/σ(P-VWAP)` | 价格相对VWAP的标准化偏离，极端正值可用于均值回归或趋势过滤。 |
-| 137 | WMA（加权移动平均线） | 债券 / 利率 | `\sum_{i=1}^{n} w_i \cdot r_i` | 当10年期国债收益率降至WMA以下时，预期债券价格将上涨；反之，当收益率升至WMA以上时，预期债券价格将下跌。 |
-| 138 | WTI收益率冲击传导因子 | 商品期货 / CTA / 债券 / 利率 | `IRF_{a,h}=\frac{\partial Y_{t+h}(a)}{\partial X_t^{shock}}` | 计算WTI期限结构冲击对未来h期国债收益率的脉冲响应，区分短暂冲击与持久冲击的债券风险。 |
-| 139 | WTI收益率曲线函数回归因子 | 商品期货 / CTA / 债券 / 利率 | `Y_t(a)=\beta_0(a)+\int_{0}^{1}\beta(s,a)X_t(s)\,ds+\varepsilon_t(a)` | 用函数系数核将WTI期限结构曲线映射到国债收益率曲线，因子为给定期限a的预测收益率贡献。 |
-| 140 | WTI期限结构短期潜变量因子 | 商品期货 / CTA / 债券 / 利率 | `X^{short}_t=\sum_{p=1}^{P}u_{1p}\log F_{p,t}` | 把WTI各到期合约对数价格投影到第一核主成分，提取短期波动潜变量并用于收益率联动交易。 |
-| 141 | WTI期限结构长期均衡因子 | 商品期货 / CTA / 债券 / 利率 | `X^{long}_t=\sum_{p=1}^{P}u_{2p}\log F_{p,t}` | 以第二潜在因子近似WTI长期均衡价格水平，识别期货曲线整体抬升或下移对债券收益率的传导。 |
-| 142 | Wilder RSI-14超买阈值因子 | 海外股票 / 期货 | `RSI_{14,t}=100-\frac{100}{1+RS_{14,t}},\quad RS_{14,t}=\frac{EMA_{14}(gain_t)}{EMA_{14}(loss_t)},\quad I_t=\ma` | 当RSI-14大于70时，预期标的在日度周期呈负向收益特征。 |
-| 143 | Wilder RSI-14超卖阈值因子 | A股 / 股票 / 海外股票 / 期货 | `RSI_{14,t}=100-\frac{100}{1+RS_{14,t}},\quad RS_{14,t}=\frac{EMA_{14}(gain_t)}{EMA_{14}(loss_t)},\quad I_t=\ma` | 当RSI-14指标低于30时，预期标的资产在日度周期内将出现反转，呈现正向收益特征。 |
-| 144 | Wilder RSI-2超买阈值因子 | 海外股票 / 期货 | `RSI_{2,t}=100-\frac{100}{1+RS_{2,t}},\quad RS_{2,t}=\frac{EMA_{2}(gain_t)}{EMA_{2}(loss_t)},\quad I_t=\mathbf{` | 当RSI-2指标超过90时，预期标的在日度周期呈负向收益特征。 |
-| 145 | WorldQuant Alpha#001：条件波动率极值截面排序因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{rank}\left(\operatorname{tsargmax}\left(\operatorname{signedpower}\left(\left(\begin{cases} \ope` | 捕捉下跌状态下波动率冲击与价格状态切换，极大值位置靠前的股票具有不同于常态价格排序的短期反转风险。若成立，条件波动率极值截面排序的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 146 | WorldQuant Alpha#002：成交量对数变化与开盘跳幅相关因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{corr}\left(\operatorname{rank}\left(\operatorname{delta}\left(\operatorname{log}\left(\` | 识别成交量加速与日内开盘跳幅是否同步，负相关组合反映交易拥挤后的价格修正。若成立，成交量对数变化与开盘跳幅相关的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 147 | WorldQuant Alpha#003：开盘价成交量秩相关反转因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{corr}\left(\operatorname{rank}\left(\mathrm{O}\right), \operatorname{rank}\left(\mathrm` | 当高开股票同时放量时，价格与交易活跃度的联动会暴露拥挤方向，负相关信号倾向于捕捉后续均值回归。若成立，开盘价成交量秩相关反转的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 148 | WorldQuant Alpha#004：低点时序秩压力因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{tsrank}\left(\operatorname{rank}\left(\mathrm{L}\right), 9\right)` | 近期低点在自身历史排序中越靠前，代表下探压力或超卖状态，负号把极端低点映射为反弹方向。若成立，低点时序秩压力因子的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 149 | WorldQuant Alpha#006：开盘成交量十期相关反转因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{corr}\left(\mathrm{O}, \mathrm{V}, 10\right)` | 开盘价格和成交量的持续同向变化代表信息冲击被快速交易，负相关信号押注冲击后的回归。若成立，开盘成交量十期相关反转的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 150 | WorldQuant Alpha#007：超平均成交量七日动量条件因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases} \left(-1 \cdot \operatorname{tsrank}\left(\operatorname{abs}\left(\operatorname{delta}\left(\mat` | 放量确认时对七期价格变化进行条件反转，普通成交量则输出固定负值若成立，超平均成交量七日动量条件因子的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 151 | WorldQuant Alpha#008：开盘收益乘积十期延迟差因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{rank}\left(\left(\left(\operatorname{sum}\left(\mathrm{O}, 5\right) \cdot \operatorname` | 开盘水平与近期收益共同抬升且相对十期前加速时，信号反向反映短期拥挤若成立，开盘收益乘积十期延迟差的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 152 | WorldQuant Alpha#009：五期连续涨跌条件反转因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases} \operatorname{delta}\left(\mathrm{C}, 1\right) & \text{if } 0 < \operatorname{tsmin}\left(\opera` | 连续单边走势与混合走势采用不同处理，避免把震荡日误判成趋势若成立，五期连续涨跌条件反转的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 153 | WorldQuant Alpha#010：四期连续涨跌截面排序因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{rank}\left(\left(\begin{cases} \operatorname{delta}\left(\mathrm{C}, 1\right) & \text{if } 0 < \` | 短窗口连续走势的方向经过截面秩后形成可比较的反转强度若成立，四期连续涨跌截面排序的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 154 | WorldQuant Alpha#012：成交量方向驱动的收盘反转因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{sign}\left(\operatorname{delta}\left(\mathrm{V}, 1\right)\right) \cdot \left(-1 \cdot \operatorn` | 成交量扩张伴随上涨时形成反向压力，缩量下跌则对应相反仓位若成立，成交量方向驱动的收盘反转的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 155 | WorldQuant Alpha#013：收盘成交量协方差反转因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{rank}\left(\operatorname{cov}\left(\operatorname{rank}\left(\mathrm{C}\right), \operato` | 价格和成交活跃度的协同变化反映交易拥挤，负协方差排名指向反转若成立，收盘成交量协方差反转的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 156 | WorldQuant Alpha#014：收益变化与开盘成交量相关复合因子 | A股 / 股票 / 海外股票 / 期货 | `\left(-1 \cdot \operatorname{rank}\left(\operatorname{delta}\left(\mathrm{r}, 3\right)\right)\right) \cdot \op` | 收益加速与开盘量价协同共同刻画短期交易压力，乘积保留两条证据的一致性若成立，收益变化与开盘成交量相关复合的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 157 | WorldQuant Alpha#015：高点成交量相关累加反转因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{sum}\left(\operatorname{rank}\left(\operatorname{corr}\left(\operatorname{rank}\left(\m` | 高点与成交量的短期同步若持续增强，往往对应价格冲高后的回撤风险若成立，高点成交量相关累加反转的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 158 | WorldQuant Alpha#016：高点成交量协方差反转因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{rank}\left(\operatorname{cov}\left(\operatorname{rank}\left(\mathrm{H}\right), \operato` | 高点抬升伴随放量的协方差是冲高拥挤度的直接代理若成立，高点成交量协方差反转的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 159 | WorldQuant Alpha#017：收盘时序位置二阶变化与量比因子 | A股 / 股票 / 海外股票 / 期货 | `\left(\left(-1 \cdot \operatorname{rank}\left(\operatorname{tsrank}\left(\mathrm{C}, 10\right)\right)\right) \` | 价格所处历史位置、加速度和异常成交量共同决定趋势反转强度若成立，收盘时序位置二阶变化与量比的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 160 | WorldQuant Alpha#018：实体波动与开收盘相关反转因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{rank}\left(\left(\left(\operatorname{stddev}\left(\operatorname{abs}\left(\left(\mathrm` | 实体幅度与开收协同同时异常时，价格冲击更容易出现短期回归若成立，实体波动与开收盘相关反转的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 161 | WorldQuant Alpha#019：七期延迟收益与长期收益调节因子 | A股 / 股票 / 海外股票 / 期货 | `\left(-1 \cdot \operatorname{sign}\left(\left(\left(\mathrm{C} - \operatorname{delay}\left(\mathrm{C}, 7\right` | 短期价格回撤方向由长期累计收益状态调节，形成带长期背景的反转信号若成立，七期延迟收益与长期收益调节的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 162 | WorldQuant Alpha#020：隔夜开盘相对前日三价差因子 | A股 / 股票 / 海外股票 / 期货 | `\left(\left(-1 \cdot \operatorname{rank}\left(\left(\mathrm{O} - \operatorname{delay}\left(\mathrm{H}, 1\right` | 开盘跳空相对前日价格区间的位置能区分延续与缺口回补若成立，隔夜开盘相对前日三价差的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 163 | WorldQuant Alpha#021：均线波动带与成交量状态分支因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases} -1 \cdot 1 & \text{if } \left(\left(\operatorname{sum}\left(\mathrm{C}, 8\right) / 8\right) + \o` | 短期均值穿越波动带且成交量异常时切换趋势方向，平稳状态给出固定方向若成立，均线波动带与成交量状态分支的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 164 | WorldQuant Alpha#022：高点量相关变化乘波动率因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \left(\operatorname{delta}\left(\operatorname{corr}\left(\mathrm{H}, \mathrm{V}, 5\right), 5\right) \` | 量价相关性变化在高波动股票上更具定价含义，负号捕捉相关性回落后的修正若成立，高点量相关变化乘波动率的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 165 | WorldQuant Alpha#023：高点突破后的二日回撤因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases} -1 \cdot \operatorname{delta}\left(\mathrm{H}, 2\right) & \text{if } \left(\operatorname{sum}\le` | 高点相对均值突破后的继续抬升可能过热，信号押注两日回撤若成立，高点突破后的二日回撤的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 166 | WorldQuant Alpha#024：百期均线低增长回归因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases} -1 \cdot \left(\mathrm{C} - \operatorname{tsmin}\left(\mathrm{C}, 100\right)\right) & \text{if }` | 长期价格均值增长停滞时采用区间回归，增长较快时改用短期反转若成立，百期均线低增长回归的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 167 | WorldQuant Alpha#026：成交量高点时序相关峰值因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{tsmax}\left(\operatorname{corr}\left(\operatorname{tsrank}\left(\mathrm{V}, 5\right), \` | 量与高点同步走强的近期峰值体现冲高拥挤，负信号用于回撤若成立，成交量高点时序相关峰值的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 168 | WorldQuant Alpha#028：adv低点相关与中点价偏离因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{scale}\left(\left(\left(\operatorname{corr}\left(\mathrm{ADV_{20}}, \mathrm{L}, 5\right) + \left` | 流动性与低点联动及收盘相对日内中点的位置共同刻画收盘压力若成立，adv低点相关与中点价偏离的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 169 | WorldQuant Alpha#029：嵌套价格反转与延迟收益因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{min}\left(\operatorname{product}\left(\operatorname{rank}\left(\operatorname{rank}\left(\operato` | 极端价格变化经过非线性压缩后与延迟收益共同识别复杂反转状态若成立，嵌套价格反转与延迟收益的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 170 | WorldQuant Alpha#030：三日符号一致性与成交量占比因子 | A股 / 股票 / 海外股票 / 期货 | `\left(\left(1.0 - \operatorname{rank}\left(\left(\left(\operatorname{sign}\left(\left(\mathrm{C} - \operatorna` | 连续同向日的符号结构与近期成交量集中度共同衡量短期趋势拥挤若成立，三日符号一致性与成交量占比的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 171 | WorldQuant Alpha#031：衰减价格动量与adv低点相关因子 | A股 / 股票 / 海外股票 / 期货 | `\left(\operatorname{rank}\left(\operatorname{rank}\left(\operatorname{rank}\left(\operatorname{decaylinear}\le` | 衰减后的价格加速度结合短期反转和流动性低点联动，形成复合方向若成立，衰减价格动量与adv低点相关的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 172 | WorldQuant Alpha#033：开收盘比例反转排序因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{rank}\left(\left(-1 \cdot \left(\left(1 - \left(\mathrm{O} / \mathrm{C}\right)\right)^{1}\right)` | 开盘相对收盘的日内跌幅直接表达缺口回补方向若成立，开收盘比例反转排序的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 173 | WorldQuant Alpha#034：收益波动比与一日动量双秩因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{rank}\left(\left(\left(1 - \operatorname{rank}\left(\left(\operatorname{stddev}\left(\mathrm{r},` | 短期波动收缩配合下跌或上涨动量时，信号区分拥挤反转与延续若成立，收益波动比与一日动量双秩的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 174 | WorldQuant Alpha#035：成交量与日内区间双时序秩因子 | A股 / 股票 / 海外股票 / 期货 | `\left(\operatorname{tsrank}\left(\mathrm{V}, 32\right) \cdot \left(1 - \operatorname{tsrank}\left(\left(\left(` | 放量、窄区间和弱收益的组合体现吸收或潜在反转若成立，成交量与日内区间双时序秩的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 175 | WorldQuant Alpha#037：延迟开收差与收盘相关因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{rank}\left(\operatorname{corr}\left(\operatorname{delay}\left(\left(\mathrm{O} - \mathrm{C}\righ` | 长期相关背景与当日实体方向共同刻画价格延续或反转若成立，延迟开收差与收盘相关的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 176 | WorldQuant Alpha#038：收盘时序位置与收开比例因子 | A股 / 股票 / 海外股票 / 期货 | `\left(-1 \cdot \operatorname{rank}\left(\operatorname{tsrank}\left(\mathrm{C}, 10\right)\right)\right) \cdot \` | 高位收盘且收开比偏高的股票呈现短期过热，组合取反若成立，收盘时序位置与收开比例的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 177 | WorldQuant Alpha#039：七日动量与衰减量比调节因子 | A股 / 股票 / 海外股票 / 期货 | `\left(-1 \cdot \operatorname{rank}\left(\left(\operatorname{delta}\left(\mathrm{C}, 7\right) \cdot \left(1 - \` | 短期动量在成交量异常且长期趋势不同的股票上有不同持续性若成立，七日动量与衰减量比调节的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 178 | WorldQuant Alpha#040：高点波动与成交量相关反转因子 | A股 / 股票 / 海外股票 / 期货 | `\left(-1 \cdot \operatorname{rank}\left(\operatorname{stddev}\left(\mathrm{H}, 10\right)\right)\right) \cdot \` | 高点波动扩大且放量同步时，冲高风险集中若成立，高点波动与成交量相关反转的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 179 | WorldQuant Alpha#043：成交量异常与七日反向动量因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{tsrank}\left(\left(\mathrm{V} / \mathrm{ADV_{20}}\right), 20\right) \cdot \operatorname{tsrank}\` | 异常成交量与中期下跌位置共同放大反弹信号若成立，成交量异常与七日反向动量的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 180 | WorldQuant Alpha#044：高点与成交量秩相关反转因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{corr}\left(\mathrm{H}, \operatorname{rank}\left(\mathrm{V}\right), 5\right)` | 高点上涨伴随放量的相关性越高，短期冲高回撤风险越大若成立，高点与成交量秩相关反转的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 181 | WorldQuant Alpha#045：延迟收盘均值与双相关复合因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \left(\left(\operatorname{rank}\left(\left(\operatorname{sum}\left(\operatorname{delay}\left(\mathrm{` | 价格趋势、短期量价协同与多尺度均值相关共同识别拥挤若成立，延迟收盘均值与双相关复合的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 182 | WorldQuant Alpha#046：斜率差阈值分段反转因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases} -1 \cdot 1 & \text{if } 0.25 < \left(\left(\left(\operatorname{delay}\left(\mathrm{C}, 20\right)` | 不同斜率状态代表趋势加速、趋势反转或平稳，分段避免线性外推若成立，斜率差阈值分段反转的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 183 | WorldQuant Alpha#048：子行业中性化自相关动量因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{indneutralize}\left(\left(\left(\operatorname{corr}\left(\operatorname{delta}\left(\mathrm{C}, 1` | 控制子行业暴露后，收益自相关决定短期动量强度若成立，子行业中性化自相关动量的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 184 | WorldQuant Alpha#049：斜率差负阈值一日反转因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases} 1 & \text{if } \left(\left(\left(\operatorname{delay}\left(\mathrm{C}, 20\right) - \operatorname` | 明显下行斜率差触发固定反弹仓位，其他状态保留反转信号若成立，斜率差负阈值一日反转的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 185 | WorldQuant Alpha#051：斜率差负五个百分点阈值因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases} 1 & \text{if } \left(\left(\left(\operatorname{delay}\left(\mathrm{C}, 20\right) - \operatorname` | 较温和的下行斜率差阈值提供比Alpha49更敏感的反弹开关若成立，斜率差负五个百分点阈值的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 186 | WorldQuant Alpha#052：低点回升与长期收益成交量确认因子 | A股 / 股票 / 海外股票 / 期货 | `\left(\left(\left(-1 \cdot \operatorname{tsmin}\left(\mathrm{L}, 5\right)\right) + \operatorname{delay}\left(\` | 低点回升、长期相对收益和放量共同确认反转的可交易性若成立，低点回升与长期收益成交量确认的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 187 | WorldQuant Alpha#053：收盘在日内区间位置变化因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{delta}\left(\left(\left(\left(\mathrm{C} - \mathrm{L}\right) - \left(\mathrm{H} - \math` | 收盘靠近高点还是低点的区间位置变化揭示短期买卖压力转折若成立，收盘在日内区间位置变化的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 188 | WorldQuant Alpha#054：高次开收盘价比形态因子 | A股 / 股票 / 海外股票 / 期货 | `\left(-1 \cdot \left(\left(\mathrm{L} - \mathrm{C}\right) \cdot \left(\mathrm{O}^{5}\right)\right)\right) / \l` | 开收盘价的高次幂放大日内位置差异，形成对极端K线形态敏感的比值若成立，高次开收盘价比形态因子的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 189 | WorldQuant Alpha#055：十二期区间位置与成交量相关因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{corr}\left(\operatorname{rank}\left(\left(\left(\mathrm{C} - \operatorname{tsmin}\left(` | 收盘区间位置与成交量的同步变化刻画突破或吸收，负号用于反转若成立，十二期区间位置与成交量相关的极端读数应在后续短持有期呈现可重复的方向性收益差。 |
-| 190 | WorldQuant Alpha#056：十日收益和短期收益聚合比值与收益市值乘积的双重横截面排名 | A股 / 股票 | `(0 - (1 * (rank((sum(returns, 10) / sum(sum(returns, 2), 3))) * rank((returns * cap)))))` | Alpha#056利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 191 | WorldQuant Alpha#057：收盘价相对VWAP偏离并按三十日收盘极值位置衰减 | A股 / 股票 | `(0 - (1 * ((close - vwap) / decay_linear(rank(ts_argmax(close, 30)), 2))))` | Alpha#057利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 192 | WorldQuant Alpha#058：行业中性VWAP与成交量相关性经线性衰减后的时序排名 | A股 / 股票 | `(-1 * Ts_Rank(decay_linear(correlation(IndNeutralize(vwap, IndClass.sector), volume, 3.92795), 7.89291), 5.503` | Alpha#058利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 193 | WorldQuant Alpha#059：行业中性VWAP与成交量相关性的衰减时序排名 | A股 / 股票 | `(-1 * Ts_Rank(decay_linear(correlation(IndNeutralize(((vwap * 0.728317) + (vwap * (1 - 0.728317))), IndClass.i` | Alpha#059利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 194 | WorldQuant Alpha#060：价位区间成交量排名与收盘极值时序排名的缩放差 | A股 / 股票 | `(0 - (1 * ((2 * scale(rank(((((close - low) - (high - close)) / (high - low)) * volume)))) - scale(rank(ts_arg` | Alpha#060利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 195 | WorldQuant Alpha#061：VWAP距十六日低点的排名与VWAP和ADV180相关性排名比较 | A股 / 股票 | `(rank((vwap - ts_min(vwap, 16.1219))) < rank(correlation(vwap, adv180, 17.9282)))` | Alpha#061利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 196 | WorldQuant Alpha#062：VWAP与ADV20聚合相关性和开盘价相对中点排序关系的比较 | A股 / 股票 | `((rank(correlation(vwap, sum(adv20, 22.4101), 9.91009)) < rank(((rank(open) + rank(open)) < (rank(((high + low` | Alpha#062利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 197 | WorldQuant Alpha#063：行业中性收盘变化衰减排名减去VWAP与ADV180相关性衰减排名 | A股 / 股票 | `((rank(decay_linear(delta(IndNeutralize(close, IndClass.industry), 2.25164), 8.22237)) - rank(decay_linear(cor` | Alpha#063利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 198 | WorldQuant Alpha#064：加权开盘低价与ADV120相关性排名和中点VWAP变化排名比较 | A股 / 股票 | `((rank(correlation(sum(((open * 0.178404) + (low * (1 - 0.178404))), 12.7054), sum(adv120, 12.7054), 16.6208))` | Alpha#064利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 199 | WorldQuant Alpha#065：开盘VWAP与ADV60相关性排名和开盘距低点排名比较 | A股 / 股票 | `((rank(correlation(((open * 0.00817205) + (vwap * (1 - 0.00817205))), sum(adv60, 8.6911), 6.40374)) < rank((op` | Alpha#065利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 200 | WorldQuant Alpha#066：VWAP变化衰减排名叠加低价相对中点偏离时序排名 | A股 / 股票 | `((rank(decay_linear(delta(vwap, 3.51013), 7.23052)) + Ts_Rank(decay_linear(((((low * 0.96633) + (low * (1 - 0.` | Alpha#066利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 201 | WorldQuant Alpha#067：高价距近期低点排名的相关性幂与行业中性VWAP成交量相关性 | A股 / 股票 | `((rank((high - ts_min(high, 2.14593)))^rank(correlation(IndNeutralize(vwap, IndClass.sector), IndNeutralize(ad` | Alpha#067利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 202 | WorldQuant Alpha#068：高价与ADV15相关性时序排名和收盘低价加权变化的比较 | A股 / 股票 | `((Ts_Rank(correlation(rank(high), rank(adv15), 8.91644), 13.9333) < rank(delta(((close * 0.518371) + (low * (1` | Alpha#068利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 203 | WorldQuant Alpha#069：行业中性VWAP变化极值排名与加权收盘VWAP和ADV20相关性幂 | A股 / 股票 | `((rank(ts_max(delta(IndNeutralize(vwap, IndClass.industry), 2.72412), 4.79344))^Ts_Rank(correlation(((close * ` | Alpha#069利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 204 | WorldQuant Alpha#070：VWAP变化排名与行业中性收盘和ADV50相关性时序排名幂 | A股 / 股票 | `((rank(delta(vwap, 1.29456))^Ts_Rank(correlation(IndNeutralize(close, IndClass.industry), adv50, 17.8256), 17.` | Alpha#070利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 205 | WorldQuant Alpha#071：收盘和ADV180相关性衰减排名与低开相对VWAP偏离排名取最大 | A股 / 股票 | `max(Ts_Rank(decay_linear(correlation(Ts_Rank(close, 3.43976), Ts_Rank(adv180, 12.0647), 18.0175), 4.20501), 15` | Alpha#071利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 206 | WorldQuant Alpha#072：中高价与ADV40相关性排名除以VWAP成交量相关性衰减排名 | A股 / 股票 | `(rank(decay_linear(correlation(((high + low) / 2), adv40, 8.93345), 10.1519)) / rank(decay_linear(correlation(` | Alpha#072利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 207 | WorldQuant Alpha#073：VWAP变化衰减排名与开低加权收益变化衰减排名取最大 | A股 / 股票 | `(max(rank(decay_linear(delta(vwap, 4.72775), 2.91864)), Ts_Rank(decay_linear(((delta(((open * 0.147155) + (low` | Alpha#073利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 208 | WorldQuant Alpha#074：收盘与ADV30相关性排名和高价VWAP成交量相关性排名比较 | A股 / 股票 | `((rank(correlation(close, sum(adv30, 37.4843), 15.1365)) < rank(correlation(rank(((high * 0.0261661) + (vwap *` | Alpha#074利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 209 | WorldQuant Alpha#075：VWAP成交量相关性排名和低价ADV50相关性排名比较 | A股 / 股票 | `(rank(correlation(vwap, volume, 4.24304)) < rank(correlation(rank(low), rank(adv50), 12.4413)))` | Alpha#075利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 210 | WorldQuant Alpha#076：VWAP变化衰减排名与行业中性低价ADV81相关性时序排名取最大 | A股 / 股票 | `(max(rank(decay_linear(delta(vwap, 1.24383), 11.8259)), Ts_Rank(decay_linear(Ts_Rank(correlation(IndNeutralize` | Alpha#076利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 211 | WorldQuant Alpha#077：高低价与VWAP价差衰减排名和中点ADV40相关性排名取最小 | A股 / 股票 | `min(rank(decay_linear(((((high + low) / 2) + high) - (vwap + high)), 20.0451)), rank(decay_linear(correlation(` | Alpha#077利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 212 | WorldQuant Alpha#078：低价VWAP聚合与ADV40相关性排名的幂 | A股 / 股票 | `(rank(correlation(sum(((low * 0.352233) + (vwap * (1 - 0.352233))), 19.7428), sum(adv40, 19.7428), 6.83313))^r` | Alpha#078利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 213 | WorldQuant Alpha#079：行业中性加权收开价变化排名与VWAP和ADV150相关性比较 | A股 / 股票 | `(rank(delta(IndNeutralize(((close * 0.60733) + (open * (1 - 0.60733))), IndClass.sector), 1.23438)) < rank(cor` | Alpha#079利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 214 | WorldQuant Alpha#080：行业中性开高价变化符号排名与高价ADV10相关性时序排名幂 | A股 / 股票 | `((rank(Sign(delta(IndNeutralize(((open * 0.868128) + (high * (1 - 0.868128))), IndClass.industry), 4.04545)))^` | Alpha#080利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 215 | WorldQuant Alpha#081：VWAP与ADV10相关性排名乘积对数和VWAP成交量相关性排名比较 | A股 / 股票 | `((rank(Log(product(rank((rank(correlation(vwap, sum(adv10, 49.6054), 8.47743))^4)), 14.9655))) < rank(correlat` | Alpha#081利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 216 | WorldQuant Alpha#082：开盘变化衰减排名与行业中性成交量开盘相关性时序排名取最小 | A股 / 股票 | `(min(rank(decay_linear(delta(open, 1.46063), 14.8717)), Ts_Rank(decay_linear(correlation(IndNeutralize(volume,` | Alpha#082利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 217 | WorldQuant Alpha#083：延迟二日高低价幅度排名与成交量排名相对价差归一化 | A股 / 股票 | `((rank(delay(((high - low) / (sum(close, 5) / 5)), 2)) * rank(rank(volume))) / (((high - low) / (sum(close, 5)` | Alpha#083利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 218 | WorldQuant Alpha#084：VWAP距十五日高点的时序排名按收盘变化做有符号幂 | A股 / 股票 | `SignedPower(Ts_Rank((vwap - ts_max(vwap, 15.3217)), 20.7127), delta(close, 4.96796))` | Alpha#084利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 219 | WorldQuant Alpha#085：高收价与ADV30相关性排名和中点成交量相关性排名的幂 | A股 / 股票 | `(rank(correlation(((high * 0.876703) + (close * (1 - 0.876703))), adv30, 9.61331))^rank(correlation(Ts_Rank(((` | Alpha#085利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 220 | WorldQuant Alpha#086：收盘与ADV20相关性时序排名和收盘VWAP偏离排名比较 | A股 / 股票 | `((Ts_Rank(correlation(close, sum(adv20, 14.7444), 6.00049), 20.4195) < rank(((open + close) - (vwap + open))))` | Alpha#086利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 221 | WorldQuant Alpha#087：收盘VWAP加权变化衰减排名与行业中性ADV81收盘相关性绝对值排名取最大 | A股 / 股票 | `(max(rank(decay_linear(delta(((close * 0.369701) + (vwap * (1 - 0.369701))), 1.91233), 2.65461)), Ts_Rank(deca` | Alpha#087利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 222 | WorldQuant Alpha#088：开低排名减高收排名衰减与收盘ADV60相关性时序排名取最小 | A股 / 股票 | `min(rank(decay_linear(((rank(open) + rank(low)) - (rank(high) + rank(close))), 8.06882)), Ts_Rank(decay_linear` | Alpha#088利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 223 | WorldQuant Alpha#089：低价ADV10相关性衰减时序排名减行业中性VWAP变化排名 | A股 / 股票 | `(Ts_Rank(decay_linear(correlation(((low * 0.967285) + (low * (1 - 0.967285))), adv10, 6.94279), 5.51607), 3.79` | Alpha#089利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 224 | WorldQuant Alpha#090：收盘距短期高点排名与行业中性ADV40低价相关性时序排名幂 | A股 / 股票 | `((rank((close - ts_max(close, 4.66719)))^Ts_Rank(correlation(IndNeutralize(adv40, IndClass.subindustry), low, ` | Alpha#090利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 225 | WorldQuant Alpha#091：行业中性收盘成交量相关性双重衰减排名减VWAP ADV30相关性排名 | A股 / 股票 | `((Ts_Rank(decay_linear(decay_linear(correlation(IndNeutralize(close, IndClass.industry), volume, 9.74928), 16.` | Alpha#091利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 226 | WorldQuant Alpha#092：高低收与低开比较的衰减排名和低价ADV30相关性排名取最小 | A股 / 股票 | `min(Ts_Rank(decay_linear(((((high + low) / 2) + close) < (low + open)), 14.7221), 18.8683), Ts_Rank(decay_line` | Alpha#092利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 227 | WorldQuant Alpha#093：行业中性VWAP与ADV81相关性时序排名除以收盘VWAP加权变化排名 | A股 / 股票 | `(Ts_Rank(decay_linear(correlation(IndNeutralize(vwap, IndClass.industry), adv81, 17.4193), 19.848), 7.54455) /` | Alpha#093利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 228 | WorldQuant Alpha#094：VWAP距低点排名与VWAP ADV60相关性时序排名幂 | A股 / 股票 | `((rank((vwap - ts_min(vwap, 11.5783)))^Ts_Rank(correlation(Ts_Rank(vwap, 19.6462), Ts_Rank(adv60, 4.02992), 18` | Alpha#094利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 229 | WorldQuant Alpha#095：开盘距低点排名与中点ADV40相关性排名五次幂的时序排名比较 | A股 / 股票 | `(rank((open - ts_min(open, 12.4105))) < Ts_Rank((rank(correlation(sum(((high + low) / 2), 19.1351), sum(adv40,` | Alpha#095利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 230 | WorldQuant Alpha#096：VWAP成交量相关性衰减排名与相关性极值位置衰减排名取最大 | A股 / 股票 | `(max(Ts_Rank(decay_linear(correlation(rank(vwap), rank(volume), 3.83878), 4.16783), 8.38151), Ts_Rank(decay_li` | Alpha#096利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 231 | WorldQuant Alpha#097：行业中性低价VWAP变化排名减低价ADV60相关性嵌套排名 | A股 / 股票 | `((rank(decay_linear(delta(IndNeutralize(((low * 0.721001) + (vwap * (1 - 0.721001))), IndClass.industry), 3.37` | Alpha#097利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 232 | WorldQuant Alpha#098：VWAP与ADV5相关性衰减排名减开盘ADV15相关性极小值位置排名 | A股 / 股票 | `(rank(decay_linear(correlation(vwap, sum(adv5, 26.4719), 4.58418), 7.18088)) - rank(decay_linear(Ts_Rank(Ts_Ar` | Alpha#098利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 233 | WorldQuant Alpha#099：中点ADV60相关性排名和低价成交量相关性排名比较 | A股 / 股票 | `((rank(correlation(sum(((high + low) / 2), 19.8975), sum(adv60, 19.8975), 8.8136)) < rank(correlation(low, vol` | Alpha#099利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 234 | WorldQuant Alpha#100：行业中性价位区间成交量缩放与收盘ADV20相关性极小值的加权差 | A股 / 股票 | `(0 - (1 * (((1.5 * scale(indneutralize(indneutralize(rank(((((close - low) - (high - close)) / (high - low)) *` | Alpha#100利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 235 | WorldQuant Alpha#101：日内收盘开盘收益按日内高低价振幅标准化 | A股 / 股票 | `((close - open) / ((high - low) + .001))` | Alpha#101利用价格路径与成交量流动性之间的时序关系捕捉股票横截面预期收益差异，排名或中性化步骤旨在隔离规模与行业暴露。 |
-| 236 | 三项式树隐含参数曲面因子 | 股指期货 / 期权 | `\hat{\theta}_t=\arg\min_{\theta}\sum_{j=1}^{J}(C^{tree}_j(\theta)-C^{mkt}_j)^2` | 复制组合把风险中性参数与真实世界漂移和方向概率联系起来，参数曲面变化携带期权风险信息。 |
-| 237 | 中国国债主成分VaR因子 | 商品期货 / CTA / 债券 / 利率 | `VaR_t=z_{\alpha}\sqrt{\mathbf D_t^{\top}\Sigma_{f,t}\mathbf D_t}` | 用主成分久期向量和主成分协方差矩阵估计债券组合VaR，集中反映水平、斜率和曲率的联合风险。 |
-| 238 | 中国国债主成分久期敏感度因子 | 商品期货 / CTA / 债券 / 利率 | `D^{PC}_{k,t}=-\frac{1}{P_t}\frac{\partial P_t}{\partial f_{k,t}}` | 以债券价格对第k个主成分状态的偏导除以价格，得到主成分久期，直接量化组合对曲线因子的敏感度。 |
-| 239 | 中国国债主成分凸性因子 | 商品期货 / CTA / 债券 / 利率 | `C^{PC}_{k,t}=\frac{1}{P_t}\frac{\partial^2P_t}{\partial f_{k,t}^2}` | 计算债券价格对主成分状态的二阶偏导并归一化，刻画大幅曲线移动下的非线性利率风险。 |
-| 240 | 中国国债收益率曲线曲率主成分因子 | 商品期货 / CTA / 债券 / 利率 | `PCA^{C}_t=\sum_{i=1}^{N}u_{3i}\,\Delta y_{i,t}` | 以第三主成分载荷投影收益率变化，提取中段相对两端的曲率变动，补充水平和斜率风险。 |
-| 241 | 中国国债收益率曲线水平主成分因子 | 商品期货 / CTA / 债券 / 利率 | `PCA^{L}_t=\sum_{i=1}^{N}u_{1i}\,\Delta y_{i,t}` | 以收益率变化在第一主成分载荷上的投影提取曲线水平移动，捕捉中国国债全期限同步变动。 |
-| 242 | 中国国债零息价格贴现因子 | 商品期货 / CTA / 债券 / 利率 | `P_t=F\,e^{-r_t\,\tau_t}` | 按论文的零息债定价式将面值以连续复利贴现，形成可复核的国债价格基准和利率敏感度输入。 |
+| 125 | PE估值分位 | A股 / 股票 | `\mathrm{PEPercentile}_t=\frac{\mathrm{PE}_t-\min(\mathrm{PE}_{t-L:t-1})}{\max(\mathrm{PE}_{t-L:t-1})-\min(\mat` | 当前PE越接近历史高位，未来相对收益越容易受估值压缩拖累，越接近历史低位则潜在均值回归空间越大，但盈利周期变化会改变该方向。 |
+| 126 | PLUS20 因子：全天涨跌的更好代理变量 | A股 / 股票 | `\text{PLUS}=\frac{(C_{\text{今}}-L_{\text{今}})-(H_{\text{今}}-C_{\text{今}})}{C_{\text{昨}}}=\frac{2C_{\text{今}}-H` | 收盘越接近日内低点且远离日内高点，PLUS越低，后续横截面收益越高。该关系反映盘中冲高回落或过度卖压后的均值回归，周期约为数周至月度。 |
+| 127 | QTMRL SuperTrend距离因子 | A股 / 股票 / 海外股票 / 期货 | `Q^{st}_t=\frac{C_t-(EMA_{10,t}-3ATR_{10,t})}{C_t+\epsilon}` | 当收盘价持续高于由10日EMA下移3倍ATR形成的动态下轨时，距离扩大预示上行趋势延续，信号对未来数日收益具有正向动量解释力。 |
+| 128 | QTMRL布林带位置因子 | A股 / 股票 / 海外股票 / 期货 | `Q^{bbpos}_t=\frac{C_t-(SMA_{20,t}-2STD_{20,t})}{4STD_{20,t}+\epsilon}` | 收盘价接近布林带上沿或下沿时，若缺乏趋势突破确认，极端位置将提高向20日均值回归的概率，因此因子高低值与后续收益呈反向关系。 |
+| 129 | QTMRL趋势均线差因子 | A股 / 股票 / 海外股票 / 期货 | `Q^{trend}_t=EMA_{20,t}-SMA_{60,t}` | 当20日EMA高于60日SMA且差值扩大时，短期价格重心正在上移，趋势延续概率上升，因子对未来数日至数周收益应呈正向预测。 |
+| 130 | SKEW偏度指数 | A股 / 股票 / 股指期货 / 期权 | `SKEW_t` | 当SKEW处于高位且宽基指数位于高位、动能转弱时，尾部保护需求上升，未来收益分布左偏并支持降仓；单独使用SKEW不构成交易方向。 |
+| 131 | SOFR压力信号 | 商品期货 / CTA / 债券 / 利率 | `N_t=\sum_{j\in\{\mathrm{IORB},\mathrm{EFFR},\mathrm{FFRU},\mathrm{OIS}\}}\mathbf{1}(\mathrm{SOFR}_t>j_t),\qqua` | 当SOFR同时高于IORB、EFFR、FFRU和OIS中的至少两个利率时，非银融资与回购市场承压，流动性敏感资产随后更易出现负向收益与回撤。 |
+| 132 | Sharpe损失函数 | 商品期货 / CTA / 通用 / 跨资产 | `\mathcal{L}=-\sqrt{252}\,\frac{\mathbb{E}[R_t]}{\sqrt{\operatorname{Var}(R_t)}}` | 若模型仓位能提高组合日收益均值并控制收益方差，Sharpe损失将下降，训练出的信号应在样本外表现为更高风险调整收益，而非仅提高名义收益。 |
+| 133 | Sharpe比率目标函数 | 商品期货 / CTA / 通用 / 跨资产 | `L=-\sqrt{252}\,\frac{\mathbb{E}[R]}{\sqrt{\operatorname{Var}(R)}}` | 模型应选择能提高样本内外组合Sharpe的信号幅度与方向，而非单纯最大化平均收益；当交易成本和波动变化显著时，最优仓位会主动压低高换手或高风险暴露。 |
+| 134 | TR风险度信号 | A股 / 股票 / 港股 / 港股通 | `TR_t=\frac{High_t-Low_t}{Close_t}` | TR处于历史极端高位且价格同步走弱时，后续更可能出现超跌修复或波动回落；TR高位伴随趋势上行则可能对应追涨风险，方向必须由价格位置与动量共同确认。 |
+| 135 | VWAP 交叉信号 | 通用 / 跨资产 | `s_t=\operatorname{sign}(P_t-\mathrm{VWAP}_t)` | 价格从VWAP下方切换至上方时，买方可能重新取得短线控制权并延续上行；反向切换预示下行，持有周期主要为后续分钟至当日。 |
+| 136 | VWAP 偏离 | 通用 / 跨资产 | `z_t=\frac{P_t-\mathrm{VWAP}_t}{\sigma(P_t-\mathrm{VWAP}_t)}` | 当价格相对日内VWAP的标准化偏离显著为正时，短线买压可能衰竭，未来价格倾向回落；显著为负时则倾向反弹，持有周期为分钟至日内。 |
+| 137 | WMA（加权移动平均线） | 债券 / 利率 | `\operatorname{WMA}_t^{(n)}=\frac{\sum_{i=1}^{n}i\,r_{t-n+i}}{\sum_{i=1}^{n}i},\qquad r_t<\operatorname{WMA}_t^` | 当十年期国债收益率低于WMA时增配债券，高于WMA时减配债券，利率趋势延续足以覆盖滞后、换手及融资成本时策略获得正超额。 |
+| 138 | WTI收益率冲击传导因子 | 商品期货 / CTA / 债券 / 利率 | `IRF_{a,h}=\frac{\partial Y_{t+h}(a)}{\partial X_t^{shock}}` | WTI的暂时或持久冲击会产生期限异质且随时间衰减的国债收益率响应，响应符号与幅度取决于通胀、增长和避险渠道的相对占优。 |
+| 139 | WTI收益率曲线函数回归因子 | 商品期货 / CTA / 债券 / 利率 | `Y_t(a)=\beta_0(a)+\int_{0}^{1}\beta(s,a)X_t(s)\,ds+\varepsilon_t(a)` | WTI期限结构的形状变化将通过函数系数映射至不同期限国债收益率，模型预测收益率对未来曲线变化具有方向性解释力，短端传导应更显著。 |
+| 140 | WTI期限结构短期潜变量因子 | 商品期货 / CTA / 债券 / 利率 | `X_t^{short}=\sum_{p=1}^{P}u_{1p}\log F_{p,t}` | 第一潜在因子上升代表WTI多期限价格的共同短期波动增强，若冲击主要由需求或风险偏好驱动，则能源价格与相关收益率风险暴露将阶段性同向延续。 |
+| 141 | WTI期限结构长期均衡因子 | 商品期货 / CTA / 债券 / 利率 | `X_t^{long}=\sum_{p=1}^{P}u_{2p}\log F_{p,t}` | 第二潜在因子显著上升代表WTI期限结构的长期均衡水平抬升，若通胀与增长传导占优，则中长期国债收益率承受上行压力。 |
+| 142 | Wilder RSI-14超买阈值因子 | 海外股票 / 期货 | `RSI_{14,t}=100-\frac{100}{1+RS_{14,t}},\quad RS_{14,t}=\frac{EMA_{14}(gain_t)}{EMA_{14}(loss_t)},\quad I_t=\ma` | 当日收盘RSI-14超过70时，次日收益应因短期超买而转负，若信息驱动趋势占主导，则该信号将表现为继续上涨而非反转。 |
+| 143 | Wilder RSI-14超卖阈值因子 | A股 / 股票 / 海外股票 / 期货 | `RSI_{14,t}=100-\frac{100}{1+RS_{14,t}},\quad RS_{14,t}=\frac{EMA_{14}(gain_t)}{EMA_{14}(loss_t)},\quad I_t=\ma` | 当RSI-14低于30时，次日收益应转正并高于阈值邻近状态，前提是下跌主要由短期情绪冲击而非基本面信息驱动。 |
+| 144 | Wilder RSI-2超买阈值因子 | 海外股票 / 期货 | `RSI_{2,t}=100-\frac{100}{1+RS_{2,t}},\quad RS_{2,t}=\frac{EMA_{2}(gain_t)}{EMA_{2}(loss_t)},\quad I_t=\mathbf{` | 当RSI-2超过90时，极短期连续上涨应引发次日回落，若市场存在短周期动量或信息延续，则做空信号将产生负收益。 |
+| 145 | WorldQuant Alpha#001：条件波动率极值截面排序因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{rank}\left(\operatorname{tsargmax}_{5}\left(\operatorname{signedpower}\left(\begin{cases}\operat` | 当负收益股票以20期波动率替代价格状态并在五期窗口形成极端位置时，其后续收益应出现短期反转或风险重定价，方向由极值位置决定。 |
+| 146 | WorldQuant Alpha#002：成交量对数变化与开盘跳幅相关因子 | A股 / 股票 / 海外股票 / 期货 | `-\operatorname{corr}_{6}\left(\operatorname{rank}\left(\Delta_2\log V_t\right),\operatorname{rank}\left(\frac{` | 成交量对数变化与开盘至收盘涨幅的六期相关性越低，价格与交易参与度越可能错配，随后收益更倾向于向相反方向修正。 |
+| 147 | WorldQuant Alpha#003：开盘价成交量秩相关反转因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{Corr}\left(\operatorname{rank}\left(O\right),\operatorname{rank}\left(V\right),10\right` | 若十日内开盘价秩与成交量秩持续同向，开盘定价可能承载拥挤订单而非充分信息，则负相关信号应预测后续短期均值回归。 |
+| 148 | WorldQuant Alpha#004：低点时序秩压力因子 | A股 / 股票 / 海外股票 / 期货 | `-\operatorname{TsRank}\left(\operatorname{rank}\left(\mathrm{L}\right),9\right)` | 股票当日低点在全市场截面排名较低且在自身最近9日低点序列中处于极端位置时，价格压力可能超调。负向时序秩信号预期随后出现短期反弹。 |
+| 149 | WorldQuant Alpha#006：开盘成交量十期相关反转因子 | A股 / 股票 / 海外股票 / 期货 | `-\operatorname{corr}\left(\mathrm{O},\mathrm{V},10\right)` | 过去10日开盘价与成交量呈显著同向或反向联动时，交易活动集中反映的信息冲击可能被过度定价。负相关信号预期在随后数日产生均值回归收益。 |
+| 150 | WorldQuant Alpha#007：超平均成交量七日动量条件因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases}\left(-1\cdot\operatorname{tsrank}\left(\left\lvert\operatorname{delta}(\mathrm{C},7)\right\rvert` | 当当日成交量超过20日均量时，七日价格变动越大，反转暴露越强；成交量未超过均量时信号固定为负一，预期短期收益方向由条件分支决定。 |
+| 151 | WorldQuant Alpha#008：开盘收益乘积十期延迟差因子 | A股 / 股票 / 海外股票 / 期货 | `-1\cdot\operatorname{rank}\left(\left(\operatorname{sum}(\mathrm{O},5)\cdot\operatorname{sum}(\mathrm{r},5)\ri` | 五期开盘水平与五期累计收益的乘积相对十期前明显上升时，短期价格与交易状态可能同步拥挤，信号预期对随后收益形成反向预测。 |
+| 152 | WorldQuant Alpha#009：五期连续涨跌条件反转因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases}\operatorname{delta}(\mathrm{C},1),&\text{if }0<\operatorname{tsmin}(\operatorname{delta}(\mathrm` | 五日一日差分全正或全负时顺势保留最近变化，路径混合时反转最近变化，预期用连续性区分趋势延续与短期噪声回归。 |
+| 153 | WorldQuant Alpha#010：四期连续涨跌截面排序因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{rank}\left(\begin{cases}\operatorname{delta}(\mathrm{C},1),&\text{if }0<\operatorname{tsmin}(\op` | 四日收益全正或全负时保留最近变动方向，混合走势时反转最近变动，随后经截面排序形成可比信号，预期识别趋势延续与震荡反转的状态差异。 |
+| 154 | WorldQuant Alpha#012：成交量方向驱动的收盘反转因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{sign}\left(\operatorname{delta}\left(V,1\right)\right) \cdot \left(-1 \cdot \operatorname{delta}` | 若成交量较前日增加或减少分别改变价格冲击的解释，成交量扩张后的价格变动应更易回吐，信号在下一交易日表现为短周期反转。 |
+| 155 | WorldQuant Alpha#013：收盘成交量协方差反转因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{rank}\left(\operatorname{Cov}\left(\operatorname{rank}\left(C\right),\operatorname{rank` | 若五日内收盘价格秩与成交量秩持续同向变化，价格上涨可能依赖拥挤交易而非新增信息，则负协方差秩应预测随后短期反向收益。 |
+| 156 | WorldQuant Alpha#014：收益变化与开盘成交量相关复合因子 | A股 / 股票 / 海外股票 / 期货 | `\left(-\operatorname{rank}\left(\operatorname{delta}(\mathrm{r},3)\right)\right)\cdot\operatorname{corr}(\math` | 若三期收益变化偏强且开盘价与成交量同步性高，短线交易压力可能过度集中，负秩项应预测后续回撤；成交量联动反向时信号方向随乘积改变。 |
+| 157 | WorldQuant Alpha#015：高点成交量相关累加反转因子 | A股 / 股票 / 海外股票 / 期货 | `-\operatorname{sum}\left(\operatorname{rank}\left(\operatorname{corr}\left(\operatorname{rank}(\mathrm{H}),\op` | 若高点与成交量的秩相关在连续短窗内保持较高，价格上行可能受到拥挤交易推动，负向累加信号应预测随后回撤；相关性走弱则反转压力下降。 |
+| 158 | WorldQuant Alpha#016：高点成交量协方差反转因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{rank}\left(\operatorname{Cov}\left(\operatorname{rank}\left(H\right),\operatorname{rank` | 若五日内最高价秩与成交量秩同步走高，盘中上冲可能由追涨交易拥挤推动，则负协方差秩应预测短期高点回落与反向收益。 |
+| 159 | WorldQuant Alpha#017：收盘时序位置二阶变化与量比因子 | A股 / 股票 / 海外股票 / 期货 | `\left(-1 \cdot \operatorname{rank}\left(\operatorname{tsrank}(\mathrm{C},10)\right)\right) \cdot \operatorname` | 当收盘价处于十期历史高位、近两日价格加速度为正且成交量相对20日均量异常时，短期上涨更可能拥挤并回撤，信号预期对未来收益呈反向关系。 |
+| 160 | WorldQuant Alpha#018：实体波动与开收盘相关反转因子 | A股 / 股票 / 海外股票 / 期货 | `-1\cdot\operatorname{rank}\left(\operatorname{stddev}\left(\left\lvert\mathrm{C}-\mathrm{O}\right\rvert,5\righ` | 开收盘实体波动增大、当日收盘相对开盘偏移且十期开收盘协同性异常时，日内冲击更可能暂时性过度，信号预期在短持有期反向修正。 |
+| 161 | WorldQuant Alpha#019：七期延迟收益与长期收益调节因子 | A股 / 股票 / 海外股票 / 期货 | `-1\cdot\operatorname{sign}\left(\left(\mathrm{C}-\operatorname{delay}(\mathrm{C},7)\right)+\operatorname{delta` | 七期价格变化的方向被长期累计收益状态加权，长期上涨背景下的短期上行冲击具有更高反转权重，预期未来数日收益与信号呈负向关系。 |
+| 162 | WorldQuant Alpha#020：隔夜开盘相对前日三价差因子 | A股 / 股票 / 海外股票 / 期货 | `\left(-1 \cdot \operatorname{rank}\left(\mathrm{O}-\operatorname{delay}(\mathrm{H},1)\right)\right) \cdot \ope` | 开盘价同时偏离前日最高、收盘和最低价时，隔夜信息冲击已被集中定价，缺口越极端，随后日内越可能出现反向修正。 |
+| 163 | WorldQuant Alpha#021：均线波动带与成交量状态分支因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases}-1 & \text{if } \frac{\sum(C,8)}{8}+\operatorname{stddev}(C,8)<\frac{\sum(C,2)}{2}\\1 & \text{if ` | 短期均值突破八日波动带时延续既有方向，未突破而成交量放大时偏向反转，信号应在随后数日产生方向性收益差。 |
+| 164 | WorldQuant Alpha#022：高点量相关变化乘波动率因子 | A股 / 股票 / 海外股票 / 期货 | `-\Delta_{5}\left(\operatorname{corr}_{5}(H_t,V_t)\right)\cdot\operatorname{rank}\left(\operatorname{stddev}_{2` | 高点与成交量相关性快速上升或下降所代表的冲高交易结构，在高波动股票中更易发生过度定价，负号应使信号指向后续价格修正。 |
+| 165 | WorldQuant Alpha#023：高点突破后的二日回撤因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases}-\operatorname{delta}(\mathrm{H},2),&\text{if }\dfrac{\operatorname{sum}(\mathrm{H},20)}{20}<\mat` | 当今日最高价高于二十日最高价均值时，若突破缺乏持续信息支持，最高价两期增量应被反向交易；未突破时信号严格为零。 |
+| 166 | WorldQuant Alpha#024：百期均线低增长回归因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases}-(C-\operatorname{tsmin}(C,100)) & \text{if } \frac{\operatorname{delta}(\sum(C,100)/100,100)}{\o` | 百日均线增长率不超过5%时，价格偏离百日低点越远越倾向回落；增长率更高时，前三日上涨越强，随后反转幅度越大。 |
+| 167 | WorldQuant Alpha#026：成交量高点时序相关峰值因子 | A股 / 股票 / 海外股票 / 期货 | `-\operatorname{tsmax}_{3}\left(\operatorname{corr}_{5}\left(\operatorname{tsrank}_{5}(V_t),\operatorname{tsran` | 成交量与最高价的五期时序秩相关性近期达到峰值，表明资金参与集中于冲高阶段，随后价格更可能回撤，因此信号方向偏向均值回归。 |
+| 168 | WorldQuant Alpha#028：adv低点相关与中点价偏离因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{scale}\left(\operatorname{corr}\left(\mathrm{ADV}_{20},\mathrm{L},5\right)+\frac{\mathrm{H}+\mat` | 若成交量与低点的五期联动增强且收盘低于由相关性和日内中点构成的基准，因子应偏正并预测价格修复；反向偏离则预测回落。 |
+| 169 | WorldQuant Alpha#029：嵌套价格反转与延迟收益因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{min}\left(\operatorname{product}\left(\operatorname{rank}\left(\operatorname{rank}\left(\operato` | 五日价格冲击经截面秩、对数和滚动乘积压缩后，与六日滞后负收益共同识别超调，极端复合值应在短期出现反向收益。 |
+| 170 | WorldQuant Alpha#030：三日符号一致性与成交量占比因子 | A股 / 股票 / 海外股票 / 期货 | `\left(1-\operatorname{rank}\left(\operatorname{sign}(C-\operatorname{delay}(C,1))+\operatorname{sign}(\operato` | 连续同向收盘变化叠加五日成交量占比升高代表趋势拥挤，截面秩越高的符号一致性越应对应后续反向收益。 |
+| 171 | WorldQuant Alpha#031：衰减价格动量与adv低点相关因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{rank}\left(\operatorname{rank}\left(\operatorname{rank}\left(\operatorname{decaylinear}\left(-\o` | 十日价格变化的负向秩经线性衰减后，与三日反转和ADV20—最低价相关方向共同决定短期收益，信号极端时应出现反向预测力。 |
+| 172 | WorldQuant Alpha#033：开收盘比例反转排序因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{rank}\left(-1 \cdot \left(1-\frac{O}{C}\right)^{1}\right)` | 若收盘相对开盘显著走弱，日内卖压可能造成暂时性价格偏离，则该信号应提高后续反向配置，预测短期收盘后的均值回归。 |
+| 173 | WorldQuant Alpha#034：收益波动比与一日动量双秩因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{rank}\left(1-\operatorname{rank}\left(\frac{\operatorname{stddev}(r,2)}{\operatorname{stddev}(r,` | 短期波动相对五期波动收缩且前一日收盘下跌的股票，若卖压已被价格消化，随后短持有期应获得正向反转收益。 |
+| 174 | WorldQuant Alpha#035：成交量与日内区间双时序秩因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{tsrank}(\mathrm{V},32)\cdot\left(1-\operatorname{tsrank}\left((\mathrm{C}+\mathrm{H})-\mathrm{L}` | 成交量处于高位而日内区间和近期收益处于低位时，交易可能表现为被动吸收而非趋势扩散，信号越高预期后续收益越偏向反转。 |
+| 175 | WorldQuant Alpha#037：延迟开收差与收盘相关因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{rank}\left(\operatorname{corr}_{200}\left(\operatorname{delay}_{1}(O_t-C_t),C_t\right)\right)+\o` | 前一日开收差与当前收盘的长期相关性，结合当日开收差的截面位置，可识别重复性日内方向压力，随后短期收益预期向该结构的反方向修正。 |
+| 176 | WorldQuant Alpha#038：收盘时序位置与收开比例因子 | A股 / 股票 / 海外股票 / 期货 | `\left(-1 \cdot \operatorname{rank}\left(\operatorname{TsRank}\left(C,10\right)\right)\right) \cdot \operatorna` | 若股票收盘位于近十日高位且收盘价相对开盘价偏高，日内买压已被价格充分反映，则下一交易日收益倾向转负，信号持有期为数日内。 |
+| 177 | WorldQuant Alpha#039：七日动量与衰减量比调节因子 | A股 / 股票 / 海外股票 / 期货 | `-\operatorname{rank}\left(\operatorname{delta}(\mathrm{C},7)\cdot\left[1-\operatorname{rank}\left(\operatornam` | 七日涨跌在成交量异常程度较低或较高时具有不同持续性，因子先对调整后的动量取负，再由250日累计收益排名放大或削弱，预期捕捉短期反转与长期趋势交互。 |
+| 178 | WorldQuant Alpha#040：高点波动与成交量相关反转因子 | A股 / 股票 / 海外股票 / 期货 | `-\operatorname{rank}\left(\operatorname{stddev}(\mathrm{H},10)\right)\cdot\operatorname{corr}(\mathrm{H},\math` | 若最高价十期波动率处于截面高位且高点与成交量同步上升，冲高可能由拥挤交易驱动，因子应指向后续回撤；相关性为负时该反转强度减弱或反向。 |
+| 179 | WorldQuant Alpha#043：成交量异常与七日反向动量因子 | A股 / 股票 / 海外股票 / 期货 | `\operatorname{tsrank}_{20}\left(\frac{V_t}{\operatorname{ADV}_{20,t}}\right)\cdot\operatorname{tsrank}_{8}\lef` | 成交量相对20期均值处于高位且七日收盘变化为负时，异常交易伴随的下跌更可能是过度反应，随后短期收益预期向上修复。 |
+| 180 | WorldQuant Alpha#044：高点与成交量秩相关反转因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{Corr}\left(H,\operatorname{rank}\left(V\right),5\right)` | 若五日内最高价与成交量秩呈正向联动，盘中上探伴随追价资金集中，则其后短期收益更可能回撤，负相关信号应产生反转暴露。 |
+| 181 | WorldQuant Alpha#045：延迟收盘均值与双相关复合因子 | A股 / 股票 / 海外股票 / 期货 | `-\left[\operatorname{rank}\left(\frac{\operatorname{sum}(\operatorname{delay}(\mathrm{C},5),20)}{20}\right)\cd` | 高位迟滞均值、短窗价格成交量相关与多尺度价格相关共同升高时，复合信号转负，预期识别拥挤交易并捕捉其短期回撤。 |
+| 182 | WorldQuant Alpha#046：斜率差阈值分段反转因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases}-1 & \text{if } 0.25<\left(\frac{\operatorname{delay}(C,20)-\operatorname{delay}(C,10)}{10}-\frac` | 中长期斜率差大于0.25时固定反转，斜率差为负时给出正向状态信号，其余情形反转最近一日变动，分段预测应优于线性外推。 |
+| 183 | WorldQuant Alpha#048：子行业中性化自相关动量因子 | A股 / 股票 / 海外股票 / 期货 | `\frac{\operatorname{indneutralize}\left(\frac{\operatorname{corr}\left(\operatorname{delta}(C,1),\operatorname` | 日收益自相关越正，当前收益方向越可能延续；经子行业中性化并按250日累计平方收益归一化后，该动量强度应预测下一期收益。 |
+| 184 | WorldQuant Alpha#049：斜率差负阈值一日反转因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases}1,&\text{if }\left(\frac{\operatorname{delay}(\mathrm{C},20)-\operatorname{delay}(\mathrm{C},10)}` | 当二十日至十日、十日至当日两段平均变化的差值低于−0.1时，因子固定做多，否则反向交易当日涨跌，预期捕捉短期过度下跌后的次日修复。 |
+| 185 | WorldQuant Alpha#051：斜率差负五个百分点阈值因子 | A股 / 股票 / 海外股票 / 期货 | `\begin{cases}1,&\text{if }\left(\frac{\operatorname{delay}(\mathrm{C},20)-\operatorname{delay}(\mathrm{C},10)}` | 当两段十日平均变化差低于−0.05时固定做多，否则反向交易一日收盘变化，较Alpha#49更早响应下行加速，预期提高反弹捕捉率但增加误触发。 |
+| 186 | WorldQuant Alpha#052：低点回升与长期收益成交量确认因子 | A股 / 股票 / 海外股票 / 期货 | `\left[-\operatorname{tsmin}(\mathrm{L},5)+\operatorname{delay}(\operatorname{tsmin}(\mathrm{L},5),5)\right]\cd` | 五日低点较五日前低点回升、长期收益排名较高且成交量处于近期高位时，信号增强，预期识别回撤后的资金回流与反弹延续。 |
+| 187 | WorldQuant Alpha#053：收盘在日内区间位置变化因子 | A股 / 股票 / 海外股票 / 期货 | `-1\cdot\operatorname{delta}\left(\frac{(\mathrm{C}-\mathrm{L})-(\mathrm{H}-\mathrm{C})}{\mathrm{C}-\mathrm{L}}` | 若收盘相对日内区间的位置连续上移，短线买压可能透支，因子应转为负值并预测随后数日收益回落；位置下移则对应相反的反弹方向。 |
+| 188 | WorldQuant Alpha#054：高次开收盘价比形态因子 | A股 / 股票 / 海外股票 / 期货 | `-\frac{(\mathrm{L}-\mathrm{C})\mathrm{O}^{5}}{(\mathrm{L}-\mathrm{H})\mathrm{C}^{5}}` | 若开收盘价比值与高低点差异形成极端K线形态，价格偏离的非线性放大应预示短期回归；信号方向由低点至收盘的位置和开收盘尺度共同决定。 |
+| 189 | WorldQuant Alpha#055：十二期区间位置与成交量相关因子 | A股 / 股票 / 海外股票 / 期货 | `-1 \cdot \operatorname{corr}\left(\operatorname{rank}\left(\frac{\mathrm{C}-\operatorname{tsmin}(\mathrm{L},12` | 当收盘价处于十二日高低区间的极端位置且成交量同步扩张或收缩时，价格更可能经历流动性吸收后的短期反转，信号预期在未来数日呈负向收益关系。 |
+| 190 | WorldQuant Alpha#056：十日收益和短期收益聚合比值与收益市值乘积的双重横截面排名 | A股 / 股票 | `-\operatorname{rank}\left(\frac{\operatorname{sum}(\mathrm{returns},10)}{\operatorname{sum}(\operatorname{sum}` | 十日累计收益相对近期五日累计收益越强，且当期收益乘市值越高的股票，后续横截面收益越可能回落。两个截面秩的乘积取负，形成对共同强势暴露的反向筛选。 |
+| 191 | WorldQuant Alpha#057：收盘价相对VWAP偏离并按三十日收盘极值位置衰减 | A股 / 股票 | `-\frac{\mathrm{close}-\mathrm{VWAP}}{\operatorname{decay\_linear}\left(\operatorname{rank}\left(\operatorname{` | 收盘价相对VWAP越高，且三十日最高收盘位置越靠近当前日，短期追价与顶部拥挤越明显。负向偏离信号预期随后压回成交重心，峰值位置通过衰减权重调节强度。 |
+| 192 | WorldQuant Alpha#058：行业中性VWAP与成交量相关性经线性衰减后的时序排名 | A股 / 股票 | `-\operatorname{TsRank}\left(\operatorname{decay\_linear}\left(\operatorname{corr}\left(\operatorname{IndNeutra` | 行业中性VWAP与成交量的短期相关性持续处于较高或较低的历史位置时，行业共同价格因素已被剥离，剩余参与强度可能预示个股短期反转。负向时序秩信号预期均值回归。 |
+| 193 | WorldQuant Alpha#059：行业中性VWAP与成交量相关性的衰减时序排名 | A股 / 股票 | `-\operatorname{TsRank}\left(\operatorname{decay\_linear}\left(\operatorname{corr}\left(\operatorname{IndNeutra` | 行业中性VWAP与成交量的相关性若在约4.25期内形成异常，并在约16.23期衰减后仍处于约8.20期历史极端，个股交易拥挤可能延续后反转。负向时序秩给出反向暴露。 |
+| 194 | WorldQuant Alpha#060：价位区间成交量排名与收盘极值时序排名的缩放差 | A股 / 股票 | `-\left(2\cdot\operatorname{scale}\left(\operatorname{rank}\left(\frac{(\mathrm{close}-\mathrm{low})-(\mathrm{h` | 收盘价相对当日高低区间的位置与成交量共同形成强烈偏斜，且收盘接近十日极值时，短期价格冲击更可能过度。双重缩放差取负，预期捕捉后续反转。 |
+| 195 | WorldQuant Alpha#061：VWAP距十六日低点的排名与VWAP和ADV180相关性排名比较 | A股 / 股票 | `\mathbf{1}\!\left(\operatorname{rank}\!\left(\operatorname{vwap}_t-\operatorname{tsmin}(\operatorname{vwap},16` | 当VWAP相对十六日低点的横截面位置低于其与ADV180联动性的横截面排名时，股票短期相对收益偏弱，信号预期在未来数个交易日反转或延续，方向由原始布尔值决定。 |
+| 196 | WorldQuant Alpha#062：VWAP与ADV20聚合相关性和开盘价相对中点排序关系的比较 | A股 / 股票 | `-\mathbf{1}\!\left(\operatorname{rank}\!\left(\operatorname{corr}\!\left(\operatorname{vwap},\operatorname{sum` | 当VWAP与ADV20聚合序列的相关性排名低于开盘价相对日内高低中点的排序关系时，股票后续收益呈现论文定义的反向倾向，负号将触发条件映射为做空式信号。 |
+| 197 | WorldQuant Alpha#063：行业中性收盘变化衰减排名减去VWAP与ADV180相关性衰减排名 | A股 / 股票 | `-\left[\operatorname{rank}\!\left(\operatorname{decay}_{8.22237}\!\left(\Delta_{2.25164}\!\left(\operatorname{` | 行业中性收盘价变化的衰减排名越高而VWAP—ADV180相关性衰减排名越低，组合信号越偏正；公式负号使该错位对应反向持仓，预测周期为数个交易日。 |
+| 198 | WorldQuant Alpha#064：加权开盘低价与ADV120相关性排名和中点VWAP变化排名比较 | A股 / 股票 | `-\mathbf{1}\!\left(\operatorname{rank}\!\left(\operatorname{corr}\!\left(\operatorname{sum}\!\left(0.178404\op` | 当开盘与低价混合序列对ADV120的相关性排名低于中点与VWAP混合价格的变化排名时，负号触发反向信号，预期收益来自日内价格确认不足后的短期修正。 |
+| 199 | WorldQuant Alpha#065：开盘VWAP与ADV60相关性排名和开盘距低点排名比较 | A股 / 股票 | `-\mathbf{1}\!\left(\operatorname{rank}\!\left(\operatorname{corr}\!\left(0.00817205\operatorname{open}+\left(1` | 当开盘—VWAP混合价格与ADV60的相关性排名低于开盘价脱离13.635期低点的排名时，负号形成反向交易信号，预期捕捉价格上冲而资金确认不足的短期回落。 |
+| 200 | WorldQuant Alpha#066：VWAP变化衰减排名叠加低价相对中点偏离时序排名 | A股 / 股票 | `-\left[\operatorname{rank}\!\left(\operatorname{decay}_{7.23052}\!\left(\Delta_{3.51013}(\operatorname{vwap})\` | VWAP近期变化排名与低价—VWAP相对开盘—区间中点偏离的时序排名同时升高时，负号预期后续收益转弱，信号针对日内价格过度延伸而非单纯趋势方向。 |
+| 201 | WorldQuant Alpha#067：高价距近期低点排名的相关性幂与行业中性VWAP成交量相关性 | A股 / 股票 | `-\left[\operatorname{rank}\!\left(\operatorname{high}-\operatorname{tsmin}(\operatorname{high},2.14593)\right)` | 高价相对短期低点的排名越高，且行业中性VWAP—ADV20相关性越强，幂函数放大的结果越高；整体负号预期随后出现价格回撤，持有期为短期日频。 |
+| 202 | WorldQuant Alpha#068：高价与ADV15相关性时序排名和收盘低价加权变化的比较 | A股 / 股票 | `-\mathbf{1}\!\left(\operatorname{TsRank}_{13.9333}\!\left(\operatorname{corr}\!\left(\operatorname{rank}(\oper` | 当高价与ADV15相关性的时序排名低于收盘—低价混合价格的短期变化排名时，负号触发反向信号，预期利用日内价格上移而资金联动不足的回撤。 |
+| 203 | WorldQuant Alpha#069：行业中性VWAP变化极值排名与加权收盘VWAP和ADV20相关性幂 | A股 / 股票 | `\left(\operatorname{rank}\left(\operatorname{ts\_max}\left(\operatorname{delta}\left(\operatorname{IndNeutrali` | 行业中性VWAP在短窗内快速上移且加权价格与ADV20相关性处于高位时，价格冲击更可能包含拥挤交易或流动性补偿，未来短周期收益倾向反转，信号持有约数日。 |
+| 204 | WorldQuant Alpha#070：VWAP变化排名与行业中性收盘和ADV50相关性时序排名幂 | A股 / 股票 | `\left(\operatorname{rank}\left(\operatorname{delta}(\operatorname{vwap},1.29456)\right)^{\operatorname{Ts\_Ran` | VWAP发生短期跃迁且行业中性收盘价与ADV50的相关性处于历史高位时，成交容量可能放大价格偏离，未来短期收益倾向反向修正，信号方向由整体负号确定。 |
+| 205 | WorldQuant Alpha#071：收盘和ADV180相关性衰减排名与低开相对VWAP偏离排名取最大 | A股 / 股票 | `\max\left(\operatorname{Ts\_Rank}\left(\operatorname{decay\_linear}\left(\operatorname{correlation}\left(\oper` | 当收盘价排名与ADV180排名的相关性持续增强，或开低相对双倍VWAP的偏离经平方放大后处于高位时，短期价格压力更强，负向信号倾向指向后续反转。 |
+| 206 | WorldQuant Alpha#072：中高价与ADV40相关性排名除以VWAP成交量相关性衰减排名 | A股 / 股票 | `\frac{\operatorname{rank}\left(\operatorname{decay\_linear}\left(\operatorname{correlation}\left(\frac{\operat` | 中高价与ADV40的滚动共变经衰减后相对更强，而VWAP与成交量排名共变较弱时，比值上升并预示价格—容量错配，未来短期收益更可能出现反向修正。 |
+| 207 | WorldQuant Alpha#073：VWAP变化衰减排名与开低加权收益变化衰减排名取最大 | A股 / 股票 | `\max\left(\operatorname{rank}\left(\operatorname{decay\_linear}\left(\operatorname{delta}(\operatorname{vwap},` | VWAP变化排名或开低加权基准的负收益变化处于高位时，任一价格压力分支均可能主导信号，整体负号预期捕捉短期过度下跌后的反向收益。 |
+| 208 | WorldQuant Alpha#074：收盘与ADV30相关性排名和高价VWAP成交量相关性排名比较 | A股 / 股票 | `-\mathbf{1}\left(\operatorname{rank}\left(\operatorname{correlation}\left(\operatorname{close},\operatorname{s` | 当收盘与累计ADV30的相关性排名低于高价VWAP组合与成交量排名的相关性排名时，交易结构显示价格确认不足，因子触发负向标记并预期捕捉后续短期修正。 |
+| 209 | WorldQuant Alpha#075：VWAP成交量相关性排名和低价ADV50相关性排名比较 | A股 / 股票 | `\mathbf{1}\left(\operatorname{rank}\left(\operatorname{correlation}(\operatorname{vwap},\operatorname{volume},` | 当VWAP与成交量的短窗相关性排名低于低价与ADV50排名的中窗相关性排名时，价格重心缺乏成交确认，条件信号预期反映短期价格修正而非连续趋势。 |
+| 210 | WorldQuant Alpha#076：VWAP变化衰减排名与行业中性低价ADV81相关性时序排名取最大 | A股 / 股票 | `\max\left(\operatorname{rank}\left(\operatorname{decay\_linear}\left(\operatorname{delta}(\operatorname{vwap},` | VWAP变化衰减排名或行业中性低价与ADV81的相关性时序排名出现高值时，任一价格—流动性压力均可能主导，整体负号预期捕捉短期过度定价后的回归。 |
+| 211 | WorldQuant Alpha#077：高低价与VWAP价差衰减排名和中点ADV40相关性排名取最小 | A股 / 股票 | `\min\left(\operatorname{rank}\left(\operatorname{decay\_linear}\left(\frac{high+low}{2}-vwap,20.0451\right)\ri` | 当价格中点与ADV40的联动增强，且高低价结构相对VWAP的偏离持续时，横截面收益排序将出现可交易差异，信号方向由两项排名的较低者决定，持有周期偏短。 |
+| 212 | WorldQuant Alpha#078：低价VWAP聚合与ADV40相关性排名的幂 | A股 / 股票 | `\left[\operatorname{rank}\left(\operatorname{correlation}\left(\operatorname{sum}\left(0.352233\,low+0.647767\` | 当低价与VWAP合成价格的累计变化和ADV40累计变化高度同步，且VWAP与成交量的秩相关较强时，信号应放大该股票的横截面预测权重，方向由原始排名关系决定。 |
+| 213 | WorldQuant Alpha#079：行业中性加权收开价变化排名与VWAP和ADV150相关性比较 | A股 / 股票 | `\mathbf{1}\left(\operatorname{rank}\left(\operatorname{delta}\left(\operatorname{IndNeutralize}\left(0.60733\,` | 若行业中性收开加权价格的单期变化排名低于VWAP与ADV150秩序联动排名，二元信号触发并形成方向性持仓，预测对象是短期横截面收益差异。 |
+| 214 | WorldQuant Alpha#080：行业中性开高价变化符号排名与高价ADV10相关性时序排名幂 | A股 / 股票 | `-\left[\operatorname{rank}\left(\operatorname{Sign}\left(\operatorname{delta}\left(\operatorname{IndNeutralize` | 行业中性开高加权价格的变化符号排名越高，且高价与ADV10相关性越强，反向信号幅度越大，预期捕捉短期价格过度反应后的回归。 |
+| 215 | WorldQuant Alpha#081：VWAP与ADV10相关性排名乘积对数和VWAP成交量相关性排名比较 | A股 / 股票 | `-\mathbf{1}\left(\operatorname{rank}\left(\operatorname{Log}\left(\operatorname{product}\left(\left[\operatorn` | 当VWAP与累计ADV10的相关性结构经复合放大后仍低于VWAP与成交量的秩相关，反向二元信号触发，预期利用短期成交结构错配。 |
+| 216 | WorldQuant Alpha#082：开盘变化衰减排名与行业中性成交量开盘相关性时序排名取最小 | A股 / 股票 | `-\min\left(\operatorname{rank}\left(\operatorname{decay\_linear}\left(\operatorname{delta}(open,1.46063),14.87` | 开盘价变化排名与行业中性成交量和开盘价相关结构共同偏弱时，取两者较小值并反向配置，预期捕捉开盘冲击后的短期均值回归。 |
+| 217 | WorldQuant Alpha#083：延迟二日高低价幅度排名与成交量排名相对价差归一化 | A股 / 股票 | `\frac{\operatorname{rank}\left(\operatorname{delay}\left(\frac{high-low}{\operatorname{sum}(close,5)/5},2\righ` | 两日前高低价幅度较大且成交量排名较高的股票，若当日VWAP与收盘价偏离显著，归一化信号将放大其短期反转或价格发现机会。 |
+| 218 | WorldQuant Alpha#084：VWAP距十五日高点的时序排名按收盘变化做有符号幂 | A股 / 股票 | `\operatorname{SignedPower}\left(\operatorname{Ts\_Rank}\left(vwap-\operatorname{ts\_max}(vwap,15.3217),20.7127` | 当VWAP低于近期高点且收盘变化方向改变时，信号通过有符号幂调整偏离强度，预期捕捉短期趋势延续与回撤反应之间的非线性差异。 |
+| 219 | WorldQuant Alpha#085：高收价与ADV30相关性排名和中点成交量相关性排名的幂 | A股 / 股票 | `\operatorname{rank}\!\left(\operatorname{correlation}\!\left(0.876703\,high+0.123297\,close,adv30,9.61331\righ` | 当高价收盘组合与ADV30的短期相关性较强，且价格中点排名与成交量排名同步时，股票未来相对收益存在可预测差异，信号方向由两层排名幂共同决定，持有期为数日。 |
+| 220 | WorldQuant Alpha#086：收盘与ADV20相关性时序排名和收盘VWAP偏离排名比较 | A股 / 股票 | `\mathbf{1}\!\left(\operatorname{Ts\_Rank}\!\left(\operatorname{correlation}\!\left(close,\operatorname{sum}(ad` | 当收盘与累计ADV20的短期联动排名低于收盘相对VWAP偏离排名时，信号取负值，预期利用价格位置与流动性状态错配捕捉未来数日的横截面反转或延续。 |
+| 221 | WorldQuant Alpha#087：收盘VWAP加权变化衰减排名与行业中性ADV81收盘相关性绝对值排名取最大 | A股 / 股票 | `-\max\!\left(\operatorname{rank}\!\left(\operatorname{decay\_linear}\!\left(\operatorname{delta}\!\left(0.3697` | 当混合价格的短期变化或行业中性ADV81与收盘的联动强度处于高位时，最大值分支决定信号并取负，预期捕捉短期价格压力过度集中后的回撤风险。 |
+| 222 | WorldQuant Alpha#088：开低排名减高收排名衰减与收盘ADV60相关性时序排名取最小 | A股 / 股票 | `\min\!\left(\operatorname{Ts\_Rank}\!\left(\operatorname{decay\_linear}\!\left(\operatorname{rank}(open)+\oper` | 当开低排名相对高收排名偏弱，或收盘与ADV60的时序联动异常时，取两条衰减排名中的较小值，预期识别价格路径疲弱与流动性确认不足的股票。 |
+| 223 | WorldQuant Alpha#089：低价ADV10相关性衰减时序排名减行业中性VWAP变化排名 | A股 / 股票 | `\operatorname{Ts\_Rank}\!\left(\operatorname{decay\_linear}\!\left(\operatorname{correlation}\!\left(low,adv10` | 当低价与ADV10的短期联动排名高于行业中性VWAP变化排名时，信号偏高，预期反映流动性驱动的低位价格状态相对缺乏成交重心确认，随后可能出现均值回归。 |
+| 224 | WorldQuant Alpha#090：收盘距短期高点排名与行业中性ADV40低价相关性时序排名幂 | A股 / 股票 | `-\left[\operatorname{rank}\!\left(close-\operatorname{ts\_max}(close,4.66719)\right)\right]^{\operatorname{Ts\` | 当收盘价相对4.66719日高点的距离排名与行业中性ADV40低价相关性排名共同形成极端状态时，幂运算并取负，预期高位价格压力在数日内向均值回归。 |
+| 225 | WorldQuant Alpha#091：行业中性收盘成交量相关性双重衰减排名减VWAP ADV30相关性排名 | A股 / 股票 | `-\left[\operatorname{Ts\_Rank}\!\left(\operatorname{decay\_linear}\!\left(\operatorname{decay\_linear}\!\left(` | 当行业中性收盘与成交量的平滑联动排名相对VWAP与ADV30联动排名偏高时，整体信号转负，预期反映量价同步过度或成交重心确认不足后的短期回撤。 |
+| 226 | WorldQuant Alpha#092：高低收与低开比较的衰减排名和低价ADV30相关性排名取最小 | A股 / 股票 | `\min\!\left(\operatorname{Ts\_Rank}\!\left(\operatorname{decay\_linear}\!\left(\mathbf{1}\!\left(\frac{high+lo` | 当日内高低收组合弱于低开基准，或低价与ADV30的排名相关性异常时，两个衰减时序排名中的较小值决定信号，预期捕捉价格路径和流动性共同不支持的状态。 |
+| 227 | WorldQuant Alpha#093：行业中性VWAP与ADV81相关性时序排名除以收盘VWAP加权变化排名 | A股 / 股票 | `\frac{\operatorname{TsRank}_{7.54455}\!\left(\operatorname{decay\_linear}_{19.848}\!\left(\operatorname{correl` | 当行业中性VWAP与ADV81的滚动相关性处于高位且持续增强，而收盘—VWAP加权价格变化排名偏低时，股票未来短期相对收益倾向上升，持有周期约为数个交易日。 |
+| 228 | WorldQuant Alpha#094：VWAP距低点排名与VWAP ADV60相关性时序排名幂 | A股 / 股票 | `-\operatorname{rank}\!\left(\mathrm{vwap}-\operatorname{ts\_min}_{11.5783}(\mathrm{vwap})\right)^{\operatornam` | 当VWAP相对其11.5783日最低值的横截面排名较高，且VWAP与ADV60时序排名相关性的近期状态较强时，负号构造的信号倾向做空相对高位标的，捕捉短期回撤。 |
+| 229 | WorldQuant Alpha#095：开盘距低点排名与中点ADV40相关性排名五次幂的时序排名比较 | A股 / 股票 | `\mathbf{1}\!\left(\operatorname{rank}\!\left(\mathrm{open}-\operatorname{ts\_min}_{12.4105}(\mathrm{open})\rig` | 当开盘价距12.4105日低点的横截面排名低于中点价格与ADV40相关性的五次幂排名时，二元条件触发，负向持仓用于捕捉开盘相对弱势与流动性定价错配。 |
+| 230 | WorldQuant Alpha#096：VWAP成交量相关性衰减排名与相关性极值位置衰减排名取最大 | A股 / 股票 | `-\max\!\left\{\operatorname{TsRank}_{8.38151}\!\left(\operatorname{decay\_linear}_{4.16783}\!\left(\operatorna` | 当VWAP与成交量的秩相关性持续较强，或收盘价与ADV60相关性的历史极大值近期出现时，负号选择相对弱势标的，假设量价同步与极值记忆对应短期拥挤后的回撤风险。 |
+| 231 | WorldQuant Alpha#097：行业中性低价VWAP变化排名减低价ADV60相关性嵌套排名 | A股 / 股票 | `-\left[\operatorname{rank}\!\left(\operatorname{decay\_linear}_{20.4523}\!\left(\operatorname{delta}_{3.3705}\` | 当行业中性低价—VWAP混合序列的近期变化排名高于低价与ADV60相关性的持续排名时，负号使信号偏向做空，假设价格冲动未获得相应流动性确认后会回撤。 |
+| 232 | WorldQuant Alpha#098：VWAP与ADV5相关性衰减排名减开盘ADV15相关性极小值位置排名 | A股 / 股票 | `\operatorname{rank}\!\left(\operatorname{decay\_linear}_{7.18088}\!\left(\operatorname{correlation}_{4.58418}\` | 当VWAP与累计ADV5的滚动联动排名高于开盘价与ADV15相关性的历史极小值位置排名时，信号为正，反之转弱，旨在捕捉短期流动性改善与开盘量价失配之间的相对变化。 |
+| 233 | WorldQuant Alpha#099：中点ADV60相关性排名和低价成交量相关性排名比较 | A股 / 股票 | `-\mathbf{1}\!\left(\operatorname{rank}\!\left(\operatorname{correlation}_{8.8136}\!\left(\operatorname{sum}_{1` | 当中点价格与ADV60相关性的横截面排名低于低价与成交量相关性的排名时，负号触发正向信号，假设低价成交量耦合强于中期流动性确认后存在相对收益机会。 |
+| 234 | WorldQuant Alpha#100：行业中性价位区间成交量缩放与收盘ADV20相关性极小值的加权差 | A股 / 股票 | `-\left[1.5\,\operatorname{scale}\!\left(\operatorname{IndNeutralize}\!\left(\operatorname{IndNeutralize}\!\lef` | 当行业中性价位区间成交量信号高于收盘—ADV20相关性与收盘极小值位置的中性化组合时，1.5倍加权差经成交量占ADV20放大后取负，预期捕捉短期过度买入或流动性冲击后的回撤。 |
+| 235 | WorldQuant Alpha#101：日内收盘开盘收益按日内高低价振幅标准化 | A股 / 股票 | `\frac{\mathrm{close}-\mathrm{open}}{(\mathrm{high}-\mathrm{low})+0.001}` | 当股票收盘高于开盘且日内高低价振幅有限时，收盘位置反映持续买压而非单纯宽幅震荡，信号在次日开盘后预期收益为正，持有周期约为一个交易日。 |
+| 236 | 三项式树隐含参数曲面因子 | A股 / 股票 / 股指期货 / 期权 | `\hat{\theta}_t=\arg\min_{\theta}\sum_{j=1}^{J}\left(C^{\mathrm{tree}}_j(\theta)-C^{\mathrm{mkt}}_j\right)^2` | 当股票与永续衍生品的联合价格变化改变期权定价误差时，隐含真实世界参数会同步迁移，并在不同到期与虚实值区间预示风险中性定价偏差的方向。 |
+| 237 | 中国国债主成分VaR因子 | 债券 / 利率 | `\mathrm{VaR}_{c}=V_0z_c\sqrt{\sum_{i=h,s,c}\mathrm{PCD}(i)^2}` | 当水平、斜率和曲率因子波动扩大时，主成分久期暴露越大且协方差越高的组合VaR越高，风险估计应随因子相关结构同步变化。 |
+| 238 | 中国国债主成分久期敏感度因子 | 债券 / 利率 | `D^{PC}_{k,t}=-\frac{1}{P_t}\frac{\partial P_t}{\partial f_{k,t}}` | 当某一曲线主成分发生冲击时，主成分久期绝对值越高的债券价格变动越大，利率上行通常对应价格下跌，且该敏感度可用于跨期限风险归因。 |
+| 239 | 中国国债主成分凸性因子 | 债券 / 利率 | `C^{PC}_{k,t}=\frac{1}{P_t}\frac{\partial^2P_t}{\partial f_{k,t}^2}` | 当主成分利率冲击幅度增大时，具有更高主成分凸性的债券价格损益偏离线性久期近似，凸性将决定上行与下行冲击的非对称修正。 |
+| 240 | 中国国债收益率曲线曲率主成分因子 | 债券 / 利率 | `PCA^{C}_t=\sum_{i=1}^{N}u_{3i}\,\Delta y_{i,t}` | 当中期限收益率相对短端和长端出现非同步变动时，第三主成分投影将显著变化，并补充水平与斜率因子无法解释的曲线形状风险。 |
+| 241 | 中国国债收益率曲线水平主成分因子 | 债券 / 利率 | `PCA^{L}_t=\sum_{i=1}^{N}u_{1i}\,\Delta y_{i,t}` | 当多数期限收益率同向变化时，收益率变化在第一主成分载荷上的投影应显著放大，从而有效表征曲线整体上移或下移及其对应的利率风险状态。 |
+| 242 | 中国国债零息价格贴现因子 | 债券 / 利率 | `P_t=F\,e^{-r_t\,\tau_t}` | 在给定面值和到期时间下，即期利率上升会通过指数贴现降低零息债价格，到期时间越长，价格对利率变化越敏感。 |
 | 243 | 中小买大卖因子 | A股 / 股票 | `\text{中小买大卖} = \frac{\text{中小订单成交量} - \text{中小订单成交量的滚动均值}}{\text{中小订单成交量的滚动标准差}}` | 中小订单承接大单卖出的行为反映了卖出供给是否得到充分消化，当中小订单能够有效承接大单卖出时，表明卖压衰竭，流动性修复。 |
-| 244 | 中期限插值缺口因子 | 股指期货 / 期权 / 通用 / 跨资产 | `G=\sigma_{mid}-\mathrm{Interp}(\sigma_{ends})` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 245 | 中证1000指数期权动量择时因子 | A股 / 股票 / 股指期货 / 期权 | `\operatorname{sign}(R_{89,t}^{10d})\left\|R_{89,t}^{10d}\right\|^{0.5}` | 中证1000指数期权动量择时因子能够将来源文档中的十日收益、时点、方向函数信息转化为可回测信号。 |
-| 246 | 中证1000期权隐含波动率择时因子 | A股 / 股票 / 股指期货 / 期权 | `IV_{85,t}^{30d}-RV_{85,t}^{30d}` | 中证1000期权隐含波动率择时因子能够将来源文档中的隐含波动率、实现波动率、时点信息转化为可回测信号。 |
-| 247 | 主成分因子PC1 | 债券 / 利率 | `PC1 = \sum_{i=1}^{n} \lambda_i \cdot r_i` | PC1因子捕捉美债收益率曲线的整体水平变化，当收益率曲线水平上升时，预期标的在日度周期呈正向收益特征。 |
+| 244 | 中期限插值缺口因子 | 股指期货 / 期权 / 通用 / 跨资产 | `G=\sigma_{mid}-\mathrm{Interp}(\sigma_{ends})` | 当中期限隐含波动率高于端点插值时，期限结构存在局部凸起，预示中期方差风险被重新定价；该缺口应在期限供需失衡或中期事件风险上升时扩大。 |
+| 245 | 中证1000指数期权动量择时因子 | A股 / 股票 / 股指期货 / 期权 | `\operatorname{sign}(R_{89,t}^{10d})\left\|R_{89,t}^{10d}\right\|^{0.5}` | 中证1000十日收益为正时倾向做多期权方向，为负时倾向做空或配置看跌方向，收益幅度以平方根压缩以降低极端趋势对仓位的支配。 |
+| 246 | 中证1000期权隐含波动率择时因子 | A股 / 股票 / 股指期货 / 期权 | `IV_{85,t}^{30d}-RV_{85,t}^{30d}` | 当30日隐含波动率显著高于实现波动率时，期权市场对未来风险的定价偏贵，卖出波动或降低多头期权暴露在随后阶段应获得正向收益，持有周期以日频滚动择时为主。 |
+| 247 | 主成分因子PC1 | 商品期货 / CTA / 债券 / 利率 | `PC1=\sum_{i=1}^{n}\lambda_i\cdot r_i` | 当PC1上升并代表各期限收益率同步上移时，久期资产承受一致性价格压力，相关利率交易在日度方向上应呈现与PC1一致的共同因子暴露。 |
 | 248 | 二十期情绪极端度因子 | 商品期货 / CTA | `\text{net\_z\_20} = \frac{\text{net\_sentiment} - \text{rolling\_mean(net\_sentiment, 20)}}{\text{rolling\_std` | 机构群体的情绪分布特征能够反映市场情绪的极端程度，当情绪极端度较高时，预期标的在日度周期呈正向收益特征。 |
-| 249 | 五期情绪持续性因子 | 商品期货 / CTA | `\begin{cases} 1 & \text{若连续5期评级均为看多} \\ -1 & \text{若连续5期评级均为看空} \\ 0 & \text{否则} \end{cases}` | 该因子捕捉机构评级数据中的情绪持续性特征，预期在持续看多或持续看空的市场环境中，情绪持续性因子能够提供有效的预测信号。 |
-| 250 | 交易所未平仓量集中度因子 | A股 / 股票 / 商品期货 / CTA | `P^{HHI}_t=\sum_{m=1}^{M}\left(\frac{OI_{m,t}}{\sum_jOI_{j,t}}\right)^2` | 该永续合约从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验交易所未平仓量集中度因子对后续收益、波动或流动性状态的解释能力。 |
-| 251 | 仓单数据环比同比 | 商品期货 / CTA | `\text{环比同比} = \frac{\text{本期仓单数据} - \text{去年同期仓单数据}}{\text{去年同期仓单数据}}` | 当仓单数据环比同比变化显著时，预期标的在日度周期呈正向收益特征。 |
-| 252 | 价格区间因子 | A股 / 股票 | `F = 0.25 \cdot VH80TAW + 0.25 \cdot MIH80TAW + 0.50 \cdot VPML10TAW` | 高价格区间成交量与成交量笔数因子与未来收益呈现显著的负相关性，而低价格区间每笔成交量因子与未来收益呈现显著的正相关性。 |
-| 253 | 价格站上10日均线 | A股 / 股票 | `P_t > \frac{1}{10} \sum_{i=t-9}^{t} P_i` | 当价格站上10日均线时，表明中期趋势转多。该因子捕捉价格相对于10日均线的相对位置，以判断市场趋势。 |
+| 249 | 五期情绪持续性因子 | 商品期货 / CTA | `\mathrm{net\_persist}_{5,t}=\begin{cases}1,&\text{if }G_{t-4}=G_{t-3}=G_{t-2}=G_{t-1}=G_t=1\\-1,&\text{if }G_{` | 连续五期均为看多或看空时，机构共识已形成稳定状态，信号主要用于区分持续趋势与震荡阶段；方向反转初期，持续性读数预期滞后并产生均值回归风险。 |
+| 250 | 交易所未平仓量集中度因子 | 股指期货 / 期权 | `P^{HHI}_t=\sum_{m=1}^{M}\left(\frac{OI_{m,t}}{\sum_{j=1}^{M}OI_{j,t}}\right)^2` | 未平仓量集中于少数交易所时，平台流动性、保证金制度或数据异常对全市场的传导更强，集中度升高预示更高的尾部损失与流动性折价。 |
+| 251 | 仓单数据环比同比 | 商品期货 / CTA | `\text{仓单同比}_t=\frac{\text{本期仓单数据}_t-\text{去年同期仓单数据}_t}{\text{去年同期仓单数据}_t}` | 仓单同比持续增加意味着可交割库存和潜在卖压上升，通常压制期货收益；仓单同比下降则反映库存去化与现货趋紧，价格方向可能改善，但交割季节性会改变信号强度。 |
+| 252 | 价格区间因子 | A股 / 股票 | `F=0.25\,VH80TAW+0.25\,MIH80TAW+0.50\,VPML10TAW` | 高价格区间成交量和成交笔数越低、低价格区间平均每笔成交量越高，未来收益越偏正；三者按指定权重合成后应保留低位大资金承接与高位拥挤的相反信息。 |
+| 253 | 价格站上10日均线 | A股 / 股票 | `P_t>MA_{10,t},\qquad MA_{10,t}=\frac{1}{10}\sum_{i=t-9}^{t}P_i` | 当收盘价首次稳定高于十日收盘均值时，短中期价格趋势偏向上行，未来若干交易日收益倾向为正；跌回均线下方则看多状态失效。 |
 | 254 | 价量背离因子 | A股 / 股票 | `Corr_{PV} = \text{Corr}(P_t, V_t) \\ Corr_{PM} = \text{Corr}(P_t, M_t) \\ Factor = \frac{1}{2} (Corr_{PV} + Co` | 当股票价格与成交量的相关性较低时，未来上涨的可能性较高。 |
-| 255 | 信用债Carry利差因子 | 商品期货 / CTA / 债券 / 利率 | `CR^{carry}_t=\Delta t\,[c_t-y_t^{rf}-s_t^{cr}]` | 按收益率不变假设计算持有期Carry，将票息减去无风险融资和信用利差成本，识别静态持有回报。 |
-| 256 | 信用债Par调整利差因子 | 商品期货 / CTA / 债券 / 利率 | `CR^{par}_t=s^{raw}_t-\phi\,(P_t-100)` | 对偏离面值的债券利差加入价格校正项，缓解高价债券机械性高利差的par/non-par偏差。 |
-| 257 | 信用债危险率损失率交互因子 | 商品期货 / CTA / 债券 / 利率 | `CR^{haz}_t=1-e^{-h_t(1-L_t)\tau_t}` | 将危险率和损失给付率共同映射为期间违约损失概率，强调两参数的非线性交互而不是简单相加折现。 |
-| 258 | 信用债相对价值利差因子 | 商品期货 / CTA / 债券 / 利率 | `CR^{RV}_t=s^{bond}_t-\widehat{s}^{curve}_t(T)` | 用债券观测利差减去同发行人参数曲线在该期限的拟合利差，提取信用债相对价值残差并等待回归。 |
-| 259 | 信用利差曲线历史斜率因子 | 商品期货 / CTA / 债券 / 利率 | `CR^{slope}_t=\widehat{s}_t(T_{long})-\widehat{s}_t(T_{short})` | 比较参数化信用曲线长短期限利差，判断当前曲线相对历史的陡峭或平坦状态并构造期限交易信号。 |
-| 260 | 信用曲线Rolldown收益因子 | 商品期货 / CTA / 债券 / 利率 | `CR^{roll}_t=P(y_{t+\Delta t},T-\Delta t)-P(y_{t,T})` | 在信用曲线保持不变的条件下让债券期限缩短，计算价格变化得到Rolldown收益，适合陡峭曲线环境。 |
-| 261 | 信用曲线生存概率贴现因子 | 商品期货 / CTA / 债券 / 利率 | `V_t=\int_{0}^{T}c\,B(t,u)Q(u)\,du+F\,B(t,T)Q(T)+R_t` | 将票息和本金分别乘无风险贴现因子与生存概率，并加入回收价值，得到信用债理论价值以提取曲线偏离。 |
-| 262 | 信用评级曲线单调性因子 | 商品期货 / CTA / 债券 / 利率 | `CR^{mono}_t=\sum_{r=1}^{R-1}\max\!\left(0,\widehat{s}_{r+1,t}-\widehat{s}_{r,t}\right)` | 惩罚拟合曲线中低评级利差低于高评级的违背单调性情形，保证评级风险溢价排序合理。 |
-| 263 | 修复前套利违反计数因子 | 股指期货 / 期权 / 通用 / 跨资产 | `N_{arb,t}^{pre}=\sum_{j=1}^{J}\mathbf1\{A_{j,t}<0\}` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 264 | 修复后Delta离散因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathrm{SD}(\{\Delta^{(j)}\})` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 265 | 修复后VaR离散因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathrm{SD}(\{VaR^{(j)}\})` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 266 | 修复后Vega离散因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathrm{SD}(\{\nu^{(j)}\})` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 267 | 修复后对冲比率离散因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathrm{SD}(\{h^{(j)}\})` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 268 | 修复后隐含波动率离散因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathrm{SD}(\{\sigma^{(j)}\})` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 269 | 偏最小二乘择时得分 | 通用 / 跨资产 | `Score_t = \sum_{j=1}^{k}w_j z_{j,t}` | 通过偏最小二乘将多个择时信号聚合为单因子得分。 |
+| 255 | 信用债Carry利差因子 | 债券 / 利率 | `CR^{carry}_t=\Delta t\,[c_t-y_t^{rf}-s_t^{cr}]` | 当票息收入高于无风险融资和信用利差所要求的收益补偿时，静态持有Carry为正，若信用曲线和收益率在持有期内稳定，该补偿可转化为正的持有期损益。 |
+| 256 | 信用债Par调整利差因子 | 债券 / 利率 | `CR^{par}_t=s^{raw}_t-\phi\,(P_t-100)` | 同期限同信用风险下，原始收益率或利差随债券价格偏离面值而产生系统偏差；经过Par调整后，偏离值更能反映真实信用定价，并具有相对价值回归倾向。 |
+| 257 | 信用债危险率损失率交互因子 | 债券 / 利率 | `CR^{haz}_t=1-e^{-h_t(1-L_t)\tau_t}` | 在给定期限内，危险率升高或损失率上升都会提高预期违约损失，二者的乘积通过指数映射产生非线性放大；该指标上升通常对应信用债定价压力与负向持有收益。 |
+| 258 | 信用债相对价值利差因子 | 债券 / 利率 | `CR^{RV}_t=s^{bond}_t-\widehat{s}^{curve}_t(T)` | 债券观测利差显著高于同发行人曲线对应期限的拟合利差时，债券相对便宜并具有利差收窄潜力；显著低于曲线时则偏贵，未来相对收益预期较弱。 |
+| 259 | 信用利差曲线历史斜率因子 | 债券 / 利率 | `CR^{slope}_t=\widehat{s}_t(T_{long})-\widehat{s}_t(T_{short}),\quad T_{long}>T_{short}` | 长端拟合利差高于短端时，曲线处于正斜率状态，期限结构交易可偏向获取Rolldown；若短端风险快速上升导致曲线倒挂，则应降低长久期信用暴露。 |
+| 260 | 信用曲线Rolldown收益因子 | 债券 / 利率 | `CR^{roll}_t=P(y_{t+\Delta t},T-\Delta t)-P(y_{t,T})` | 在信用曲线保持不变且通常向上倾斜时，债券剩余期限缩短会沿曲线移动至更低收益率点，从而产生正Rolldown；曲线倒挂时该收益预期转负。 |
+| 261 | 信用曲线生存概率贴现因子 | 债券 / 利率 | `V_t=\int_{0}^{T}c\,B(t,u)Q(u)\,du+F\,B(t,T)Q(T)+R_t` | 当市场价格低于生存概率贴现模型价值时，债券承受的信用补偿可能过高，未来价格或总回报具有上行空间，信号适用于中短期相对价值交易。 |
+| 262 | 信用评级曲线单调性因子 | 债券 / 利率 | `CR^{mono}_t=\sum_{r=1}^{R-1}\max\!\left(0,\widehat{s}_{r+1,t}-\widehat{s}_{r,t}\right)` | 若低评级拟合利差低于相邻高评级利差，曲线交叉将反映评级信息滞后、样本噪声或定价失序。惩罚值越高，后续相对价值信号越偏向低评级债券利差修复，日频观察。 |
+| 263 | 修复前套利违反计数因子 | 股指期货 / 期权 / 通用 / 跨资产 | `N_{arb,t}^{pre}=\sum_{j=1}^{J}\mathbf{1}\{A_{j,t}<0\}` | 修复前无套利违例越多，原始报价越偏离可交易曲面，越可能伴随估值不稳定和流动性摩擦，因此该计数应作为风险压力或数据质量的反向收益信号。 |
+| 264 | 修复后Delta离散因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathrm{SD}\left(\{\Delta^{(j)}\}_{j=1}^{J}\right)` | 当报价约束允许多种曲面形状时，修复间Delta离散扩大，意味着标的方向暴露对曲面处理敏感，随后对冲调整与方向性风险更可能出现偏差。 |
+| 265 | 修复后VaR离散因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathrm{SD}\left(\{\operatorname{VaR}^{(j)}\}_{j=1}^{J}\right)` | 当修复规则改变曲面形状并传导至重估组合时，修复间VaR离散上升，表明尾部风险判断依赖报价修复，风险预算和资本配置的不确定性同步增强。 |
+| 266 | 修复后Vega离散因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathrm{SD}\left(\{\nu^{(j)}\}_{j=1}^{J}\right)` | 当平滑惩罚在同一无套利集合内选择不同价格形状时，修复间Vega离散会扩大，表明波动率冲击下的头寸敏感度依赖修复规则并具有更高模型风险。 |
+| 267 | 修复后对冲比率离散因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathrm{SD}\left(\{h^{(j)}\}_{j=1}^{J}\right)` | 当报价区间和执行价网格允许多个可行曲面时，修复间对冲比率离散上升，预示静态对冲调整不一致，并可能转化为更大的次日风险缺口。 |
+| 268 | 修复后隐含波动率离散因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathrm{SD}\left(\{\sigma^{(j)}\}_{j=1}^{J}\right)` | 当同一报价面存在较宽买卖价区间或稀疏执行价网格时，不同可行修复会产生显著IV离散，离散度上升预示曲面估值与后续风险参数的不稳定性增强。 |
+| 269 | 偏最小二乘择时得分 | 通用 / 跨资产 | `\mathrm{Score}_t=\sum_{j=1}^{k}w_j z_{j,t}` | 偏最小二乘估计的加权信号得分越高，目标因子下一期表现越可能优于其无择时基准，因此可据此动态增加因子配置并降低失效阶段暴露。 |
 | 270 | 全球央行政策利率扩散指数 | 商品期货 / CTA / 债券 / 利率 | `\text{扩散指数} = \sum_{i=1}^{27} \text{净宽松度}_i \quad \text{其中} \quad \text{净宽松度}_i = \text{降息次数}_i - \text{加息次数}_` | 全球央行政策利率扩散指数能够有效预警流动性风险，提升资产组合的风险调整后收益。 |
-| 271 | 净多空情绪因子 | 商品期货 / CTA | `bull_ratio - bear_ratio` | 当机构群体整体多空倾向偏向看多时，预期标的在日度周期呈正向收益特征。 |
-| 272 | 前5%成交额集中度 | 通用 / 跨资产 | `Concentration_t=\frac{\sum_{i\in Top5\%}Amount_{i,t}}{\sum_i Amount_{i,t}}` | 全A股票中成交额排名前5%个股的成交额占比，用于监测微观交易结构集中。 |
-| 273 | 加权移动平均因子（WMA） | 通用 / 跨资产 | `y_n=\sum_{j=0}^{p-1}w_jx_{n-p+1+j},\ \sum_jw_j=1` | 加权移动平均因子（WMA）通过公式刻画A bounded operator approach to technical indicators without lag中的可观测市场… |
-| 274 | 动量/趋势因子 | 通用 / 跨资产 | `MOM_t = P_t / P_{t-k} - 1; Signal_t = sign(MOM_t)` | 动量/趋势因子通过公式刻画行业动量分域视角：再论行业轮动模型的因子化——申万金工因子观察第4期20260226中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 275 | 动量分布偏度 | 通用 / 跨资产 | `Skew_m = \frac{E[(m-\mu_m)^3]}{s_m^3}` | 股票截面动量分布的偏度，描述强动量尾部的非对称程度。 |
-| 276 | 卖出反弹价格偏离因子 | A股 / 股票 | `LCP = \begin{cases}   \text{卖出订单成交后价格反弹偏离程度} & \text{当卖出订单成交后} \\   0 & \text{否则} \end{cases}` | 卖出反弹价格偏离因子捕捉了市场中的行为偏差或情绪变化，当卖出订单成交后，价格反弹偏离程度越大，未来上涨的概率越大。 |
-| 277 | 卡尔曼创新冲击因子（Kalman Innovation） | A股 / 股票 / 商品期货 / CTA | `K^{innov}_t=y_t-H\hat x_{t\|t-1}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验卡尔曼创新冲击因子（Kalman Innovation）对后续收益、波动或流动… |
-| 278 | 卡尔曼布林带标准化价差因子 | A股 / 股票 / 商品期货 / CTA | `K^{bb}_t=\frac{K^{pair}_t-\mu_{20,t}}{\sigma_{20,t}+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验卡尔曼布林带标准化价差因子对后续收益、波动或流动性状态的解释能力。 |
-| 279 | 卡尔曼平滑收益因子 | A股 / 股票 / 商品期货 / CTA | `K^{smooth}_t=\frac{\hat x_t-\hat x_{t-1}}{\hat x_{t-1}+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验卡尔曼平滑收益因子对后续收益、波动或流动性状态的解释能力。 |
-| 280 | 卡尔曼极值位置因子 | A股 / 股票 / 商品期货 / CTA | `K^{ext}_t=\frac{\hat x_t-\min_{n}\hat x}{\max_{n}\hat x-\min_{n}\hat x+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验卡尔曼极值位置因子对后续收益、波动或流动性状态的解释能力。 |
-| 281 | 卡尔曼滤波斜率状态因子（Kalman Slope） | A股 / 股票 / 商品期货 / CTA | `K^{slope}_t=s_t-s_{t-1}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验卡尔曼滤波斜率状态因子（Kalman Slope）对后续收益、波动或流动性状态… |
-| 282 | 卡尔曼滤波水平状态因子（Kalman Level） | A股 / 股票 / 商品期货 / CTA | `K^{level}_t=\ell_t-\ell_{t-1}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验卡尔曼滤波水平状态因子（Kalman Level）对后续收益、波动或流动性状态… |
-| 283 | 历史波动率 HV | 通用 / 跨资产 | `HV=√(annual)·std(log(P_t/P_{t-1}))` | 由历史对数收益标准差年化得到实现波动率。 |
-| 284 | 双均线交叉 | A股 / 股票 / ETF / 基金 | `\text{MACROSSt} = \text{TSMOMfast} - \text{TSMOMslow}` | 双均线交叉因子捕捉的是趋势的启动与加速阶段，当短期移动平均线从下穿过多长期移动平均线时，表明趋势可能开始反转或加速。 |
-| 285 | 变点严重度因子 | 通用 / 跨资产 | `\nu_t=1-(1+e^{-(nlml_C-nlml_M)})^{-1}` | 变点严重度因子通过公式刻画Slow Momentum with Fast Reversion: A Trading Strategy Using Deep Learning an… |
-| 286 | 变点位置因子 | 通用 / 跨资产 | `\gamma_t=(c-(t-l))/l` | 变点位置因子通过公式刻画Slow Momentum with Fast Reversion: A Trading Strategy Using Deep Learning and… |
-| 287 | 可转债估值偏离因子 | 债券 / 利率 | `\frac{P_{29,t}^{cb}-P_{29,t}^{model}}{P_{29,t}^{model}}` | 可转债估值偏离因子能够将来源文档中的转债价格、模型价格、时点信息转化为可回测信号。 |
-| 288 | 可转债双低排序因子 | 债券 / 利率 | `Rank_{81,t}^{dual}=Rank_{81,t}^{price}+Rank_{81,t}^{premium}` | 可转债双低排序因子能够将来源文档中的价格排名、溢价排名、时点信息转化为可回测信号。 |
-| 289 | 可转债择时低仓位信号因子 | 债券 / 利率 | `\frac{1}{1+\exp\left[-(z_{30,t}^{trend}-z_{30,t}^{risk})\right]}` | 可转债择时低仓位信号因子能够将来源文档中的趋势分数、风险分数、时点信息转化为可回测信号。 |
-| 290 | 商品期货基差动量因子 | 商品期货 / CTA / 股指期货 / 期权 | `\left(\frac{F_{72,t}-S_{72,t}}{S_{72,t}}\right)-\left(\frac{F_{72,t-5}-S_{72,t-5}}{S_{72,t-5}}\right)` | 商品期货基差动量因子能够将来源文档中的期货价格、现货价格、五日前期货信息转化为可回测信号。 |
-| 291 | 商品期货展期收益因子 | 商品期货 / CTA | `\frac{F_{69,t}^{near}-F_{69,t}^{far}}{S_{69,t}}` | 商品期货展期收益因子能够将来源文档中的近月期货、远月期货、现货价格信息转化为可回测信号。 |
-| 292 | 商品期货换月跳空修正因子（Roll-Jump Rule） | 商品期货 / CTA | `\Delta \text{price}(\hat{y}_{t,q}) = -E[\hat{y}_{t,q}^2] + 2E[\hat{y}_{t,q}R_{t,q}] - E[R_{t,q}^2] \quad \text` | 通过调整期货合约的滚动跳跃规则，可以减少预测误差，提高预测精度。 |
-| 293 | 商品期货期限结构斜率因子 | 商品期货 / CTA | `\frac{\ln F_{70,t}^{far}-\ln F_{70,t}^{near}}{T_{70}^{far}-T_{70}^{near}}` | 商品期货期限结构斜率因子能够将来源文档中的远月价格、近月价格、远月到期信息转化为可回测信号。 |
-| 294 | 回购利率变动因子 | 债券 / 利率 | `\Delta Repo_{63,t}^{7d}=Repo_{63,t}^{7d}-Repo_{63,t-1}^{7d}` | 回购利率变动因子能够将来源文档中的七日回购利率、前日回购利率、差分算子信息转化为可回测信号。 |
-| 295 | 因子下期收益择时信号 | 通用 / 跨资产 | `T_t = Corr_t` | 用择时信号与因子下期多头收益的滚动相关衡量择时方向。 |
-| 296 | 国债收益率曲线斜率因子 | 商品期货 / CTA / 债券 / 利率 | `Y_{62,t}^{30y}-Y_{62,t}^{1y}` | 国债收益率曲线斜率因子能够将来源文档中的30年收益率、1年收益率、时点信息转化为可回测信号。 |
-| 297 | 国债期货CTD净基差因子 | 股指期货 / 期权 / 债券 / 利率 | `NB_t=P^{bond}_t-(F^{fut}_t\,CF_t+AI_t)` | 计算债券现货价格与期货价格乘转换因子加应计利息之差，最低净基差债券定义为最便宜可交割券。 |
-| 298 | 国债期货交割选择权价值因子 | 债券 / 利率 | `OP^{del}_t=\max_{j\in\mathcal D}\{-NB_{j,t}\}-\min_{j\in\mathcal D}\{-NB_{j,t}\}` | 比较可交割券净基差的最优与次优差异，近似衡量空头交割选择权价值和CTD切换风险。 |
-| 299 | 国债期货基差年化收益因子 | 股指期货 / 期权 / 债券 / 利率 | `BA_t=\frac{P^{bond}_t-F^{fut}_tCF_t}{F^{fut}_tCF_t}\frac{365}{d_t}` | 将现货与转换后期货价格差除以期货价值并年化，衡量持有至交割的基差收益机会。 |
-| 300 | 国债期货转换因子偏差因子 | 债券 / 利率 | `CF_t=\frac{P_{6\%,t}}{100}` | 用6%标准收益率下可交割债券价格除以100得到转换因子，比较实际收益率曲线下的交割定价偏差。 |
-| 301 | 备兑ETF波动率收益因子 | ETF / 基金 / 通用 / 跨资产 | `Premium_{48,t}\cdot\sigma_{48,t}^{impl}-c_{48}Turn_{48,t}` | 备兑ETF波动率收益因子能够将来源文档中的权利金、隐含波动率、换手率信息转化为可回测信号。 |
-| 302 | 备兑策略下行缓冲率因子 | 通用 / 跨资产 | `\frac{Premium_{47,t}}{\|R_{47,t}^{under}\|+\epsilon_{47}}` | 备兑策略下行缓冲率因子能够将来源文档中的期权金、标的跌幅、平滑项信息转化为可回测信号。 |
-| 303 | 备兑认购上行牺牲因子 | 通用 / 跨资产 | `\frac{\max(S_{46,t}-K_{46,t},0)}{S_{46,t}}` | 备兑认购上行牺牲因子能够将来源文档中的标的价格、执行价、时点信息转化为可回测信号。 |
-| 304 | 备兑认购权利金收益因子 | 通用 / 跨资产 | `\frac{Premium_{45,t}}{S_{45,t}}-\frac{\max(S_{45,t}-K_{45,t},0)}{S_{45,t}}` | 备兑认购权利金收益因子能够将来源文档中的权利金、标的价格、执行价信息转化为可回测信号。 |
-| 305 | 多空组合权重 | 通用 / 跨资产 | `w_i∝score_i/σ_i` | 因子分数与波动率共同决定头寸，控制单品种风险。 |
-| 306 | 大买大卖因子 | A股 / 股票 | `\text{大买大卖} = \frac{\text{每日大买订单成交量}}{\text{滚动均值} + \text{滚动标准差}}` | 大买大卖因子捕捉卖压释放后的流动性修复机会，当长期卖盘逐渐缩量时，短期内仍有部分交易者因资金需求或风险约束而卖出，随着这部分筹码被承接，市场进入阶段性的“卖无可卖”状态，边际卖压… |
-| 307 | 大单净买入因子 | A股 / 股票 | `\text{大单净买入} = \sum_{i=1}^{N} \mathbb{I}(\text{订单成交量} > \mu + k\sigma) \cdot (\text{买入量} - \text{卖出量})` | 大单集中净买入在短期内形成价格冲击，部分需求提前兑现，随着买盘减弱，价格容易出现一定回吐，因此与后续短期收益呈弱负相关；在更长时间维度上，持续净买入则可能反映资金配置方向及基本面… |
-| 308 | 宏观动量因子 | A股 / 股票 | `\text{宏观动量} = \begin{cases} \text{底部反弹日动量} & \text{当市场出现底部反弹时} \\ \text{顶部切换日动量} & \text{当市场出现顶部切换时} \\ \text{` | 宏观经济数据公布日的市场信号能够有效指导未来一段时间的投资，通过时点动量的概念，捕捉市场转折点和事件冲击日的信号，可以提高投资收益。 |
-| 309 | 实现方差虚值速率函数因子 | 股指期货 / 期权 / 通用 / 跨资产 | `I_{OTM}(x)=\inf_{\phi}\mathcal{I}(\phi)` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 310 | 对数收益因子 | 通用 / 跨资产 | `r_t=\log(P_t)-\log(P_{t-1})` | 对数收益因子通过公式刻画The Quarter-Hour Effect: Periodic Algorithmic Trading and Return Predictabili… |
-| 311 | 市场流动性压力信号 | 商品期货 / CTA / 债券 / 利率 | `当综合压力得分超过滚动阈值上限的天数达到一定阈值时，判定市场流动性趋紧。具体计算方式如下： \begin{cases} -1 & \text{当综合压力得分超过滚动阈值上限的天数大于等于2天} \\ 1 & \text{` | 当市场流动性趋紧时，多资产的分散化效果会阶段性失灵，导致资产组合面临较大的回撤风险。通过监测多资产隐含波动率的异常跳升情况，可以提前预警流动性风险，规避资产普跌时期。 |
-| 312 | 带符号订单流因子 | 通用 / 跨资产 | `OF_t=\sum_{k\in t}V_kD_k` | 带符号订单流因子通过公式刻画The Quarter-Hour Effect: Periodic Algorithmic Trading and Return Predictabi… |
-| 313 | 平值方差展开系数因子 | 股指期货 / 期权 / 通用 / 跨资产 | `c_{ATM}=\partial^2 C_{var}/\partial k^2\|_{0}` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 314 | 平值隐含偏度因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\partial\sigma_{imp}/\partial k\|_{k=0}` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 315 | 平均融资持有天数 | A股 / 股票 | `AFHDt = Avg(融资偿还额,60)` | 当融资持有天数较长时，表明资金持有股票的时间较长，可能预示着股价的长期趋势。 |
-| 316 | 强顶分型 | A股 / 股票 | `K3 < rac{K1 + K2}{2}` | 当第三根K线的收盘价低于第一根K线的中间部位时，表明空方力量非常坚决，下跌动能强。 |
-| 317 | 微价差偏移 | A股 / 股票 / 海外股票 / 期货 | `\text{微价差偏移} = \frac{\mu - m}{m}` | 微价差偏移因子通过评估限价订单填单时机的毒性成本，捕捉最佳填单时机，提高交易质量。 |
-| 318 | 微笑曲率因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\partial^2\sigma_{imp}/\partial k^2\|_{k=0}` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 319 | 微观结构价差 | 通用 / 跨资产 | `spread=(ask-bid)/mid` | 买卖价差相对中间价衡量交易成本与流动性。 |
-| 320 | 持仓量分析 | 商品期货 / CTA / 债券 / 利率 | `\text{持仓量变化} = \begin{cases} \text{增加} & \text{短期平均持仓量} > \text{长期平均持仓量} \\ \text{减少} & \text{短期平均持仓量} < \text` | 持仓量分析因子捕捉了市场参与者在不同时间窗口内的持仓变化，通过比较短期与长期持仓量的变化，可以预测市场的趋势变化。 |
-| 321 | 持续上升趋势 | A股 / 股票 | `SustainedUptrend = \begin{cases} 1 & \text{if price path shows sustained uptrend} \\ 0 & \text{otherwise} \end` | 持续上升趋势的几何特征能够预测未来收益，通过识别这些特征，可以捕捉到市场的上升趋势。 |
-| 322 | 指数加权移动平均 | A股 / 股票 | `c_s = \alpha^s` | 当市场处于趋势主导状态时，指数加权移动平均能够有效捕捉短期趋势，而在随机游走或短期反转主导的市场状态下，该因子的表现较弱。 |
-| 323 | 方差期权隐含波动率因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\sigma_{var}(K,T)=\sqrt{\frac{K}{T}}` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 324 | 无滞后加权移动平均因子 | 通用 / 跨资产 | `P(M_w)=2M_w-M_w^2` | 无滞后加权移动平均因子通过公式刻画A bounded operator approach to technical indicators without lag中的可观测市场现象… |
-| 325 | 无风险利率微笑二次系数因子 | 股指期货 / 期权 / 债券 / 利率 | `\sigma^2(m)=a_0+a_1m+a_2m^2` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 326 | 日内 VWAP | 通用 / 跨资产 | `VWAP_t=Σ(P_iV_i)/ΣV_i` | 成交量加权平均价作为日内公允价格基准。 |
-| 327 | 日度动量收益因子 | 通用 / 跨资产 | `\hat r_{t-1,t}=r_{t-1,t}/\sigma_t` | 日度动量收益因子通过公式刻画Trading with the Momentum Transformer: An Intelligent and Interpretable Arc… |
-| 328 | 月内季节性收益因子（Day-of-Month） | 商品期货 / CTA | `\text{sk}(t) = \sum_{j=1}^{T} \frac{\kappa_b(x_k(j) - x_k(t))}{\sum_{i=1}^{T} \kappa_b(x_k(i) - x_k(t))} \cdot` | 月末前的几天通常显示正收益，而月初则显示负收益，这种效应可能与机构驱动的政策再平衡和可预测的月末现金流量有关。 |
-| 329 | 期债持仓变化压力因子 | 债券 / 利率 | `\frac{\Delta OI_{26,t}}{OI_{26,t-1}+\epsilon_{26}}\operatorname{sign}(R_{26,t})` | 期债持仓变化压力因子能够将来源文档中的持仓变化、前日持仓、期债收益信息转化为可回测信号。 |
-| 330 | 期债量价共振因子 | 债券 / 利率 | `\operatorname{sign}(R_{27,t}^{5d})\operatorname{sign}(\Delta V_{27,t}^{5d})\left\|R_{27,t}^{5d}\right\|` | 期债量价共振因子能够将来源文档中的五日收益、成交量变化、成交量信息转化为可回测信号。 |
-| 331 | 期权IV分位反转因子 | 股指期货 / 期权 / 通用 / 跨资产 | `Q_{87,0.8}(IV)-IV_{87,t}` | 期权IV分位反转因子能够将来源文档中的高分位IV、当前IV、时点信息转化为可回测信号。 |
-| 332 | 期权偏度因子 | A股 / 股票 / 股指期货 / 期权 | `\text{期权偏度} = \text{上证50ETF110比90偏度}` | 期权偏度因子通过衡量期权市场的偏度来捕捉短期反转机会，特别是在超跌后的反弹场景下表现较好。 |
-| 333 | 期权偏度风险溢价因子 | 股指期货 / 期权 / 通用 / 跨资产 | `IV^{put}_{50,t}-IV^{call}_{50,t}-\lambda_{50}R_{50,t}^{skew}` | 期权偏度风险溢价因子能够将来源文档中的认沽IV、认购IV、偏度收益信息转化为可回测信号。 |
-| 334 | 期权到期日拥挤度因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\frac{\sum_{k\in\mathcal T_{92}}OI_{92,k,t}}{\sum_{k}OI_{92,k,t}+\epsilon_{92}}` | 期权到期日拥挤度因子能够将来源文档中的合约持仓、临近到期集合、平滑项信息转化为可回测信号。 |
-| 335 | 期权成交量未平仓量比因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\frac{Vol_{91,t}^{opt}}{OI_{91,t}^{opt}+\epsilon_{91}}` | 期权成交量未平仓量比因子能够将来源文档中的期权成交量、未平仓量、平滑项信息转化为可回测信号。 |
-| 336 | 期权持仓沽购比 | A股 / 股票 / 股指期货 / 期权 | `\text{期权持仓沽购比} = \frac{\text{期权持仓量中的购比}}{\text{期权持仓量中的沽比}}` | 期权持仓沽购比通过比较期权持仓量中的购沽比来衡量长期趋势，当购沽比高时，表明市场预期看涨，反之则看跌。 |
-| 337 | 期权时间价值衰减因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\frac{\Theta_{52,t+1}-\Theta_{52,t}}{\Delta t_{52}}` | 期权时间价值衰减因子能够将来源文档中的Theta、下一期Theta、时间间隔信息转化为可回测信号。 |
-| 338 | 期权杠杆效率因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\frac{\|\Delta_{51,t}\|S_{51,t}}{Premium_{51,t}+\epsilon_{51}}` | 期权杠杆效率因子能够将来源文档中的Delta、标的价格、权利金信息转化为可回测信号。 |
-| 339 | 期权波动率曲面热力图梯度因子 | A股 / 股票 / 股指期货 / 期权 | `G_t=\sqrt{(\partial_k\sigma_{imp,t})^2+(\partial_T\sigma_{imp,t})^2}` | 曲面局部梯度反映市场对不同执行价和期限未来波动的非均衡预期。 |
-| 340 | 期权组合凸性暴露因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\Gamma_{44,t}S_{44,t}^{2}+\mathrm{Vega}_{44,t}\sigma_{44,t}` | 期权组合凸性暴露因子能够将来源文档中的Gamma、标的价格、Vega、隐含波动率信息转化为可回测信号。 |
-| 341 | 期权跨式隐含波动率因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\frac{IV^{call}_{49,t}+IV^{put}_{49,t}}{2}-IV^{atm}_{49,t}` | 期权跨式隐含波动率因子能够将来源文档中的认购IV、认沽IV、平值IV信息转化为可回测信号。 |
-| 342 | 期权隐含偏度择时因子 | 股指期货 / 期权 / 通用 / 跨资产 | `Skew_{90,t}^{25d}-\operatorname{median}_{60}(Skew_{90})` | 期权隐含偏度择时因子能够将来源文档中的25日偏度、滚动中位数、时点信息转化为可回测信号。 |
-| 343 | 期权隐波期限溢价因子 | 股指期货 / 期权 / 通用 / 跨资产 | `IV_{86,t}^{90d}-IV_{86,t}^{30d}` | 期权隐波期限溢价因子能够将来源文档中的长端IV、短端IV、时点信息转化为可回测信号。 |
-| 344 | 期货MACD柱线斜率因子 | 商品期货 / CTA | `\left[(EMA_{38,t}^{12}-EMA_{38,t}^{26})-DEA_{38,t}\right]-\left[(EMA_{38,t-1}^{12}-EMA_{38,t-1}^{26})-DEA_{38,` | 期货MACD柱线斜率因子能够将来源文档中的快线、慢线、信号线信息转化为可回测信号。 |
-| 345 | 期货会员持仓 | A股 / 股票 / 商品期货 / CTA | `\text{持仓变化} = \frac{\text{当前持仓} - \text{前一日持仓}}{\text{前一日持仓}}` | 期货会员持仓因子通过捕捉机构投资者的持仓变化，反映其交易行为偏差，预期在趋势跟踪和拐点识别上表现优异。 |
-| 346 | 期货均线乖离率因子 | 商品期货 / CTA | `\frac{P_{37,t}-MA_{37,t}^{20}}{MA_{37,t}^{20}+\epsilon_{37}}` | 期货均线乖离率因子能够将来源文档中的期货价格、20日均线、平滑项信息转化为可回测信号。 |
-| 347 | 期货多因子标准化 | 商品期货 / CTA | `z_i=(x_i-median_i)/MAD_i` | 对各因子做稳健截面标准化，降低极端值影响后合成。 |
-| 348 | 期货支撑阻力突破因子 | 商品期货 / CTA | `\mathbf{1}\{P_{39,t}>R_{39,t}^{20}\}-\mathbf{1}\{P_{39,t}<S_{39,t}^{20}\}` | 期货支撑阻力突破因子能够将来源文档中的价格、阻力位、支撑位信息转化为可回测信号。 |
-| 349 | 期货趋势波动调整因子 | 商品期货 / CTA | `\frac{EMA_{40,t}^{10}-EMA_{40,t}^{30}}{ATR_{40,t}^{14}+\epsilon_{40}}` | 期货趋势波动调整因子能够将来源文档中的短均线、长均线、平均真实波幅信息转化为可回测信号。 |
-| 350 | 机构持仓占比变化 | A股 / 股票 | `F_t = \frac{P_t - P_{t-1}}{P_{t-1}} \times 100\%` | 机构持仓占比变化因子捕捉机构资金的流入流出情况，当机构资金流入某股票时，该股票未来收益有望提高。 |
-| 351 | 标准化斜率因子 | 通用 / 跨资产 | `z_t=(\Delta\tilde y_t-\mu_{train})/\sigma_{train}` | 标准化斜率因子通过公式刻画Forecast-to-Fill: Benchmark-Neutral Alpha and Billion-Dollar Capacity in Gol… |
-| 352 | 波动率×动量二维分域 | 通用 / 跨资产 | `G_{ij}=\mathbf{1}(\sigma\in i,m\in j)` | 将股票按波动率与动量二者交叉分组形成二维分域标签。 |
-| 353 | 波动率分位回归因子 | 通用 / 跨资产 | `\frac{\sigma_{68,t}-Q_{68,0.5}}{Q_{68,0.9}-Q_{68,0.1}+\epsilon_{68}}` | 波动率分位回归因子能够将来源文档中的当前波动率、中位数、高分位信息转化为可回测信号。 |
-| 354 | 波动率分布偏度 | 通用 / 跨资产 | `Skew_\sigma = \frac{E[(\sigma-\mu_\sigma)^3]}{s_\sigma^3}` | 股票截面波动率分布的三阶标准化矩，衡量高波尾部不对称性。 |
-| 355 | 波动率尾部失衡因子 | 通用 / 跨资产 | `\frac{Q_{66,0.95}(R)-Q_{66,0.05}(R)}{Q_{66,0.75}(R)-Q_{66,0.25}(R)+\epsilon_{66}}` | 波动率尾部失衡因子能够将来源文档中的上尾分位、下尾分位、上四分位信息转化为可回测信号。 |
-| 356 | 波动率缩放收益输入因子 | 通用 / 跨资产 | `\hat r_{t-t\prime,t}=r_{t-t\prime,t}/\sigma_{t\prime}` | 波动率缩放收益输入因子通过波动率标准化收益，刻画风险调整后的动量强度，并检验其对未来收益的解释能力。 |
-| 357 | 注意力核因子 | 通用 / 跨资产 | `k(x_{q,x,k})=\exp(\langle W_qx_{q,W,k}x_k\rangle/\sqrt{d_{att}})` | 注意力核因子通过公式刻画Trading with the Momentum Transformer: An Intelligent and Interpretable Archi… |
-| 358 | 滚动资金流实时标准化因子 | 通用 / 跨资产 | `\frac{X_{6,t}-\operatorname{mean}_{20}(X_{6})}{\operatorname{std}_{20}(X_{6})+\epsilon_{6}}` | 滚动资金流实时标准化因子能够将来源文档中的资金流序列、滚动均值、滚动标准差信息转化为可回测信号。 |
-| 359 | 滚动赫斯特趋势因子（Hurst） | A股 / 股票 / 商品期货 / CTA | `H_t=\frac{\log(R_t/S_t)}{\log n}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验滚动赫斯特趋势因子（Hurst）对后续收益、波动或流动性状态的解释能力。 |
-| 360 | 独立于期限结构的流动性因子 | 商品期货 / CTA | `\frac{EMA15(CVS_t)}{Std60(CVS_t)} \cdot \frac{1}{1 + \max\left(\frac{Mean10(Amihud_t)}{Mean60(Amihud_t)}, 0\ri` | 当近三周收盘价持续偏离结算价且近期价格冲击相对偏低、成交额波动平稳时，标的资产的未来收益将呈现正向特征。 |
-| 361 | 相对正跳跃方差因子（RRJVP） | A股 / 股票 / 商品期货 / CTA | `J^{RRJVP}_{i,t}=\frac{\sum_k(\max(\Delta p^{jump}_{i,t,k},0))^2}{RV_{i,t}+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验相对正跳跃方差因子（RRJVP）对后续收益、波动或流动性状态的解释能力。 |
-| 362 | 相对跳跃方差因子（RRJV） | A股 / 股票 / 商品期货 / CTA | `J^{RRJV}_{i,t}=\frac{\sum_k(\Delta p^{jump}_{i,t,k})^2}{\sum_k(\Delta p_{i,t,k})^2+\epsilon}` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验相对跳跃方差因子（RRJV）对后续收益、波动或流动性状态的解释能力。 |
-| 363 | 看涨组合因子 | 通用 / 跨资产 | `p_{bull}=0.6p_{trend}+0.4m_t` | 看涨组合因子通过公式刻画Forecast-to-Fill: Benchmark-Neutral Alpha and Billion-Dollar Capacity in Gold… |
-| 364 | 短中期动量综合信号 | 通用 / 跨资产 | `M_t = w_s Mom_{s,t}+w_l Mom_{l,t}` | 按权重合成短期与中期动量形成技术择时分数。 |
-| 365 | 神经增强卡尔曼价差因子 | A股 / 股票 / 商品期货 / CTA | `K^{pair}_t=\hat\beta_t X_t-Y_t` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验神经增强卡尔曼价差因子对后续收益、波动或流动性状态的解释能力。 |
-| 366 | 稳健期权价格上界因子 | 股指期货 / 期权 / 通用 / 跨资产 | `U(C)=\sup_{P\in\mathcal{M}}E_P[C]` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 367 | 稳健期权价格下界因子 | 股指期货 / 期权 / 通用 / 跨资产 | `L(C)=\inf_{P\in\mathcal{M}}E_P[C]` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 368 | 筹码分布因子 | 通用 / 跨资产 | `ChipConcentration = 1 - (Q90 - Q10) / MedianPrice` | 筹码分布因子通过公式刻画长江金工丨神经网络因子挖掘（六）：筹码分布因子中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 369 | 筹码差连续性 | A股 / 股票 | `当机构筹码成本高于散户且连续扩大时，表明机构在更高价格区间完成建仓，预示市场可能上涨；反之则可能下跌。具体计算公式如下： \begin{cases} \text{连续2/3/4周多头筹码差为正} & \text{机构筹码` | 当机构筹码成本高于散户且连续扩大时，表明机构在更高价格区间完成建仓，预示市场可能上涨；反之则可能下跌。 |
-| 370 | 筹码成本分位 | 通用 / 跨资产 | `Cost_q=quantile(chip_{cost,q})` | 给定q分位对应的持仓成本价格，用于识别套牢区。 |
-| 371 | 筹码留存比例 | A股 / 股票 | `survival_ratio = 1 - \frac{turnover}{100}` | 筹码留存比例较高的股票，表明其旧筹码继续留存程度高，可能反映了市场对该股票的长期看好态度，预期其未来价格表现较好。 |
-| 372 | 筹码获利比例 | 通用 / 跨资产 | `Winner_t = \frac{\sum_{c\le P_t} Chips_t(c)}{\sum_c Chips_t(c)}` | 筹码获利比例通过公式刻画量化交易中，筹码分布指标如何计算【邢不行】中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 373 | 筹码集中度 | 通用 / 跨资产 | `Con_t=\frac{Q_{90,t}-Q_{10,t}}{Q_{50,t}}` | 以筹码成本分位跨度相对中位数衡量持仓成本集中程度。 |
-| 374 | 粗糙波动率Hurst指数因子 | 股指期货 / 期权 / 通用 / 跨资产 | `H_t\in\left(0,\tfrac{1}{2}\right)` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 375 | 组合波动率偏度因子 | 通用 / 跨资产 | `\frac{E[(R_{65,t}-\bar R_{65})^{3}]}{\left(E[(R_{65,t}-\bar R_{65})^{2}]\right)^{3/2}+\epsilon_{65}}` | 组合波动率偏度因子能够将来源文档中的组合收益、均值收益、平滑项信息转化为可回测信号。 |
-| 376 | 组合波动率加权暴露因子 | 通用 / 跨资产 | `\sum_{i=1}^{N_{67}}w_{67,i}\sigma_{67,i}-\sigma_{67}^{portfolio}` | 组合波动率加权暴露因子能够将来源文档中的资产权重、资产波动率、组合波动率信息转化为可回测信号。 |
-| 377 | 网格候选池更新稳定因子 | 通用 / 跨资产 | `1-\frac{\|U_{56,t}^{1d}-U_{56,t}^{60d}\|}{\|U_{56,t}^{60d}\|+\epsilon_{56}}` | 网格候选池更新稳定因子能够将来源文档中的短窗候选池、长窗候选池、平滑项信息转化为可回测信号。 |
-| 378 | 网格策略回撤恢复因子 | 通用 / 跨资产 | `\frac{NAV_{96,t}-NAV_{96}^{trough}}{NAV_{96}^{peak}-NAV_{96}^{trough}+\epsilon_{96}}` | 网格策略回撤恢复因子能够将来源文档中的当前净值、谷值净值、峰值净值信息转化为可回测信号。 |
-| 379 | 美债收益率曲线斜率因子PC2 | 债券 / 利率 | `PC2 = \sum_{i=1}^{n} \lambda_i \cdot r_i` | PC2因子捕捉美债收益率曲线的斜率变化，当收益率曲线斜率上升时，预期标的在日度周期呈正向收益特征。 |
-| 380 | 股指择时波动率阈值因子 | 商品期货 / CTA | `\mathbf{1}\{\sigma_{21,t}^{20d}<q_{21,0.6}\}\operatorname{sign}(R_{21,t}^{5d})` | 股指择时波动率阈值因子能够将来源文档中的20日波动率、分位阈值、五日收益信息转化为可回测信号。 |
-| 381 | 股指择时趋势一致性因子 | 商品期货 / CTA | `\frac{1}{3}\sum_{h\in\{5,20,60\}}\operatorname{sign}(R_{23,t}^{h})` | 股指择时趋势一致性因子能够将来源文档中的多周期收益、周期集合、方向函数信息转化为可回测信号。 |
-| 382 | 股指期货基差收益因子 | 股指期货 / 期权 | `\frac{F_{22,t}-S_{22,t}}{S_{22,t}}-\frac{F_{22,t-5}-S_{22,t-5}}{S_{22,t-5}}` | 股指期货基差收益因子能够将来源文档中的期货价格、现货指数、五日前期货信息转化为可回测信号。 |
-| 383 | 股指策略换手惩罚因子 | 商品期货 / CTA | `R_{24,t}^{signal}-c_{24}Turn_{24,t}-f_{24}Lev_{24,t}` | 股指策略换手惩罚因子能够将来源文档中的信号收益、换手率、杠杆倍数信息转化为可回测信号。 |
-| 384 | 股汇对冲指数 | A股 / 股票 | `\text{股汇对冲指数} = \text{汇率变动} - \text{股市变动}` | 当汇率下跌而股市上涨时，表明市场可能存在资金流入股市的迹象，反之则可能表明资金流出股市。 |
-| 385 | 融资买入额 | A股 / 股票 | `\text{融资买入额} = \frac{\text{当日融资买入额}}{\text{当日总交易额}}` | 当市场情绪高涨，融资买入额增加时，预期标的在日度周期呈正向收益特征。 |
-| 386 | 融资比率变动 | A股 / 股票 | `FBCR_t = MR_t - MR_{t-20}` | 当市场情绪过于高涨、融资盘在短期内快速累积时，股价往往在随后阶段出现回调或回归的可能性更大。 |
-| 387 | 行业低位反弹空间因子 | A股 / 股票 | `\frac{C_t-\min_{j<w}C_{t-j}}{\max_{j<w}C_{t-j}-\min_{j<w}C_{t-j}+\varepsilon}` | 行业低位反弹空间因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 388 | 行业短线技术强度因子 | A股 / 股票 | `\frac{X_t-\operatorname{mean}_w(X_t)}{\operatorname{std}_w(X_t)+\varepsilon}` | 行业短线技术强度因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 389 | 行业趋势确认因子 | A股 / 股票 | `\frac{C_t-\max_{j=1}^{w}C_{t-j}}{\operatorname{ATR}_w+\varepsilon}` | 行业趋势确认因子的极端读数反映短周期订单、成交或价格状态变化，随后收益存在可重复的方向性差异。 |
-| 390 | 观点熵因子 | 商品期货 / CTA | `-\sum_{i} p_i \cdot \log p_i / \log(3)` | 当评级分布均匀时，表明机构群体对某一品种的看法分歧较大，此时该品种的未来价格走势不确定性较高。 |
-| 391 | 订单流响应报价 | A股 / 股票 | `\text{报价} = \text{订单流} + \text{信息泄漏} - \text{逆向选择成本}` | 订单流对报价的响应机制揭示了市场中的信息泄漏和逆向选择成本，当市场报价反映订单流时，市场中的信息泄漏会增加逆向选择成本。 |
-| 392 | 订单类型转换概率 | A股 / 股票 | `G = 2 \sum_{i,j} (O_{ij} \log \frac{O_{ij}}{E_{ij}}) \quad \text{where} \quad E_{ij} = \frac{\sum_{i=1}^n O_{i` | 高市值股票的订单类型转换概率较高，表明在高市值股票中，连续提交相同订单的情况更为普遍。 |
-| 393 | 负跳跃响应不对称因子 | 股指期货 / 期权 / 通用 / 跨资产 | `J_{asym,t}=J_{neg,t}-J_{pos,t}` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 394 | 资金流入持续性 | 通用 / 跨资产 | `persist=mean(sign(NF_{t-k:t}))` | 统计连续多日资金方向，过滤单日噪声并识别持续买入。 |
-| 395 | 资金面利率预测偏离因子 | 债券 / 利率 | `Y_{61,t}^{3m}-\widehat{Y}_{61,t}^{3m}(X_{61,t})` | 资金面利率预测偏离因子能够将来源文档中的三月利率、预测利率、资金面变量信息转化为可回测信号。 |
-| 396 | 赫尔移动平均线（HMA） | 债券 / 利率 | `\sum_{i=1}^{n} w_i x_i  \sum_{i=1}^{n} w_i` | 当利率趋势发生时，预期赫尔移动平均线（HMA）在每日信号中呈正向收益特征。 |
-| 397 | 赫斯特动量阈值因子 | A股 / 股票 / 商品期货 / CTA | `H^{mom}_t=\mathbf{1}\{H_t>x\}(H_t-x)` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验赫斯特动量阈值因子对后续收益、波动或流动性状态的解释能力。 |
-| 398 | 赫斯特均值回复因子 | A股 / 股票 / 商品期货 / CTA | `H^{mr}_t=\mathbf{1}\{H_t<0.5\}(0.5-H_t)` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验赫斯特均值回复因子对后续收益、波动或流动性状态的解释能力。 |
-| 399 | 趋势星级 | 商品期货 / CTA / 债券 / 利率 | `\text{趋势星级} = \begin{cases} -5 & \text{看跌趋势强烈} \\ -4 & \text{看跌趋势较强} \\ -3 & \text{看跌趋势中等} \\ -2 & \text{看跌趋势较` | 趋势星级通过结合多个技术指标和持仓量、成交量的变化情况，能够捕捉到市场的趋势变化，预期在看涨趋势下，标的资产价格将上涨；在看跌趋势下，标的资产价格将下跌。 |
-| 400 | 趋势突破距离 | 通用 / 跨资产 | `Break_t=\frac{P_t-\max_{u=t-n}^{t-1}P_u}{P_t}` | 当前价格相对过去n期高点的突破距离。 |
-| 401 | 趋势置信度因子 | 通用 / 跨资产 | `p_{trend}=(\min(\max(z_t,-3),3)+3)/6` | 趋势置信度因子通过公式刻画Forecast-to-Fill: Benchmark-Neutral Alpha and Billion-Dollar Capacity in Gol… |
-| 402 | 趋势资金净流入 | 通用 / 跨资产 | `NF_t=BuyFlow_t-SellFlow_t` | 以趋势资金主动净流入刻画资金方向，可截面排序选股。 |
-| 403 | 跳跃后隐含波动响应因子 | 股指期货 / 期权 / 通用 / 跨资产 | `J_\tau=IV_{t+\tau}-IV_{t^-}` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 404 | 跳跃响应半衰期因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\tau_{1/2}=\ln(2)/\lambda` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 405 | 转债组合回撤防守因子 | 债券 / 利率 | `-\max_{u\in[t-20,t]}\left(\frac{NAV_{32,u}}{\max_{v\le u}NAV_{32,v}}-1\right)` | 转债组合回撤防守因子能够将来源文档中的组合净值、回撤时点、历史时点信息转化为可回测信号。 |
-| 406 | 转债股性债性切换因子 | 债券 / 利率 | `\frac{\Delta C_{31,t}}{\Delta P_{31,t}+\epsilon_{31}}\mathbf{1}\{\Delta P_{31,t}>0\}` | 转债股性债性切换因子能够将来源文档中的正股变化、转债变化、平滑项信息转化为可回测信号。 |
-| 407 | 转移熵 | A股 / 股票 | `Ehb(pt) \leq hB = Ehb(E[pt \| Gt-1]) \leq hb(P(Xt > 0))` | 当另一个流的信息能够改善条件预测时，转移熵将显著提高。 |
-| 408 | 递推筹码分布 | 通用 / 跨资产 | `C_t(p)=C_{t-1}(p)(1-turn_t)+turn_t·1[p=avgP_t]` | 按换手率衰减旧筹码并将新增成交分配到当日均价。 |
-| 409 | 量价选股复合 | 通用 / 跨资产 | `score=z(return)+z(NF)+z(turnover)` | 将收益、资金流和换手标准化后合成高阶量价分数。 |
-| 410 | 隐含波动率 IV | 股指期货 / 期权 | `IV=σ solving C_BS(σ)=C_market` | 使Black–Scholes价格等于市场期权价格的波动率。 |
-| 411 | 高频成交资金净流入绝对值 | A股 / 股票 | `nir_abs = \|active_buy - active_sell\|` | 高频成交资金净流入绝对值因子能够捕捉资金流动的剧烈程度，当资金流动越剧烈时，股票的未来收益表现越差。 |
+| 271 | 共同目标对齐因子 | A股 / 股票 / ETF / 基金 | `\gamma_{it}=\langle s_{it},y_t\rangle_t` | 单个预测在横截面上与标准化实现目标的相关性越高，其相对评分风险越低，组合中提高平均对齐度应改善预测表现，但只有对齐收益超过组合离散度时才可能击败零信息基准。 |
+| 272 | 净多空情绪因子 | 商品期货 / CTA | `\mathrm{net\_sentiment}_t=\mathrm{bull\_ratio}_t-\mathrm{bear\_ratio}_t` | 当看多机构覆盖率超过看空覆盖率时，群体观点形成正向信息聚合，标的未来20至60个交易日的相对收益倾向上升，短期1日预测力较弱。 |
+| 273 | 前5%成交额集中度 | A股 / 股票 | `\operatorname{Concentration}_t=\frac{\sum_{i\in\operatorname{Top5\%}_t}\operatorname{Amount}_{i,t}}{\sum_{i\in` | 当全A成交额前5%个股占比突破其历史阈值，市场交易者结构趋同和热门资产拥挤加剧，随后风格切换或阶段性调整概率上升，但长期方向仍取决于景气和DDM变化。 |
+| 274 | 加权移动平均因子（WMA） | 通用 / 跨资产 | `y_n=\sum_{j=0}^{p-1}w_jx_{n-p+1+j},\quad \sum_{j=0}^{p-1}w_j=1` | 若近期价格变化具有持续性，较高近期权重的WMA应更快跟随趋势并产生正向动量信号；若价格主要由短期噪声驱动，权重集中会降低预测稳定性。 |
+| 275 | 动量/趋势因子 | A股 / 股票 | `MOM_{g,t}=\frac{P_{g,t}}{P_{g,t-k}}-1,\quad S_{i,t}=MOM_{g(i),t},\quad \operatorname{RankIC}_t=\operatorname{c` | 行业动量排名较高的行业中，个股动量与反转因子更容易形成共振，直接将行业动量因子化并纳入指数增强，应改善上行阶段收益和超额回撤。 |
+| 276 | 动量分布偏度 | A股 / 股票 | `\operatorname{Skew}_{m}=\frac{E\left[(m-\mu_{m})^3\right]}{s_{m}^{3}}` | 当动量分布右偏且强动量股票集中于少数尾部时，全面按动量分组约束可能牺牲收益，优先对动量得分前10%股票实施中性约束更可能改善超额收益与回撤。 |
+| 277 | 卖出反弹价格偏离因子 | A股 / 股票 | `LCP_t=\begin{cases}\dfrac{P_{t+h}-P_t}{\lvert P_t-P_{t-1}\rvert},&\text{卖出订单在时点 }t\text{ 成交且分母大于零}\\0,&\text{否` | 卖出订单成交后价格反弹偏离越大，说明抛售冲击被迅速吸收且卖方压力耗尽，未来短周期收益偏正，因子与后续收益存在反向价格压力修复关系。 |
+| 278 | 卡尔曼创新冲击因子（Kalman Innovation） | 商品期货 / CTA / 海外股票 / 期货 | `K^{innov}_t=y_t-H\hat x_{t\|t-1}` | 当实际价格相对卡尔曼先验预测出现持续同向偏离时，创新项的方向预示下一期价格延续；孤立的大幅创新更可能代表噪声或突发冲击，信号应在短周期内衰减。 |
+| 279 | 卡尔曼布林带标准化价差因子 | 通用 / 跨资产 | `z_t=\frac{\Delta y_t}{\sigma_t^y}` | 当卡尔曼滤波得到的配对价差偏离其动态中心超过正常波动范围时，价差将于日频内向中心收敛，偏离方向决定反向交易方向，持有周期取决于回归速度。 |
+| 280 | 卡尔曼平滑收益因子 | 商品期货 / CTA / 海外股票 / 期货 | `K^{smooth}_t=\frac{\hat x_t-\hat x_{t-1}}{\hat x_{t-1}+\epsilon}` | 当滤波价格的相对变化为正且连续时，下一期收益倾向为正；负向变化倾向对应负收益，信号强度在趋势持续时增加并在反转时快速衰减。 |
+| 281 | 卡尔曼极值位置因子 | 商品期货 / CTA / 海外股票 / 期货 | `K^{ext}_t=\frac{\hat x_t-\min_{n}\hat x}{\max_{n}\hat x-\min_{n}\hat x+\epsilon}` | 当滤波价格位于滚动区间高位且趋势方向向上时，后续价格更可能延续上行；位于低位且趋势向下时更可能延续下行，信号接近中部时应降低仓位。 |
+| 282 | 卡尔曼滤波斜率状态因子（Kalman Slope） | 商品期货 / CTA / 海外股票 / 期货 | `K^{slope}_t=s_t-s_{t-1}` | 当卡尔曼估计的趋势斜率持续为正或负并进一步扩大时，价格动量将延续至下一期；斜率快速回落或变号预示趋势衰减与反转风险。 |
+| 283 | 卡尔曼滤波水平状态因子（Kalman Level） | 商品期货 / CTA / 海外股票 / 期货 | `K^{level}_t=\ell_t-\ell_{t-1}` | 当滤波价格水平连续上移或下移时，下一期价格更可能沿同方向运行，水平变化适合捕捉低频趋势；在震荡市场中其预测力应明显减弱。 |
+| 284 | 历史波动率 HV | 通用 / 跨资产 | `r_t=\ln\left(\frac{P_t}{P_{t-1}}\right),\quad \mathrm{HV}_t=\sqrt{252}\sqrt{\frac{1}{29}\sum_{j=0}^{29}\left(r` | 当近30日对数收益标准差持续抬升时，未来短期波动风险与期权定价不确定性通常同步上升，HV对波动状态变化具有非线性识别能力。 |
+| 285 | 双均线交叉 | A股 / 股票 / ETF / 基金 | `\operatorname{MACROSS}_{t}=\operatorname{TSMOM}_{\mathrm{fast},t}-\operatorname{TSMOM}_{\mathrm{slow},t}` | 当短期收益均值上穿长期收益均值且市场短期惯性为正时，价格趋势更可能延续，因子应在趋势启动与加速阶段产生同向信号，持有周期取决于慢线窗口。 |
+| 286 | 变点严重度因子 | 商品期货 / CTA / 通用 / 跨资产 | `\nu_t=1-\left(1+e^{-({\rm nlml}_C-{\rm nlml}_M)}\right)^{-1}` | 当变点核相对普通核显著降低负对数边际似然时，ν_t上升，表示当前序列更可能处于生成机制切换阶段，策略应缩短反应速度并减轻原趋势方向暴露。 |
+| 287 | 变点位置因子 | 商品期货 / CTA / 通用 / 跨资产 | `\gamma_t=\frac{c-(t-l)}{l}` | 变点越接近当前时点，γ_t越高，趋势模型越应快速调整仓位；若变点远离窗口末端，其对当前交易的影响应逐步减弱，信号响应周期随窗口长度变化。 |
+| 288 | 可转债估值偏离因子 | 债券 / 利率 | `\frac{P_{29,t}^{cb}-P_{29,t}^{model}}{P_{29,t}^{model}}` | 当转债市场价格高于考虑赎回、下修、回售、退市与信用风险后的理论价格时，偏离度为正并存在估值回归压力；负偏离则对应潜在修复空间。 |
+| 289 | 可转债双低排序因子 | 债券 / 利率 | `Rank_{81,t}^{dual}=Rank_{81,t}^{price}+Rank_{81,t}^{premium}` | 价格与转股溢价排名之和较低的转债，同时具备较低绝对价格和较低期权溢价，后续相对收益可能更高，预测周期为日频至中短期持有期。 |
+| 290 | 可转债择时低仓位信号因子 | 债券 / 利率 | `\frac{1}{1+\exp\left[-\left(z_{30,t}^{trend}-z_{30,t}^{risk}\right)\right]}` | 当30日趋势标准分高于30日风险标准分时，择时概率应上升并支持增仓；风险分数占优时信号向低仓位收缩，持有周期以日频更新的短中期状态为主。 |
+| 291 | 商品期货基差动量因子 | 商品期货 / CTA / 股指期货 / 期权 | `\left(\frac{F_{72,t}-S_{72,t}}{S_{72,t}}\right)-\left(\frac{F_{72,t-5}-S_{72,t-5}}{S_{72,t-5}}\right)` | 若五个交易日内基差扩大，说明期货相对现货的预期或风险溢价正在上升，后续价格延续概率可能增加；供需冲击消退或基差回归时则存在反转风险。 |
+| 292 | 商品期货展期收益因子 | 商品期货 / CTA | `\frac{F_{69,t}^{near}-F_{69,t}^{far}}{S_{69,t}}` | 近月价格低于远月时该因子为负，通常对应contango与潜在负展期收益；近月相对远月更强时因子为正，滚动持仓的展期贡献可能改善。 |
+| 293 | 商品期货换月跳空修正因子（Roll-Jump Rule） | 商品期货 / CTA | `\Delta \mathrm{price}(\hat y_{t,q})=-E[\hat y_{t,q}^{2}]+2E[\hat y_{t,q}R_{t,q}]-E[R_{t,q}^{2}],\qquad R_{t,q}` | 当预测终点跨越换月且未调整连续报价含有可预见跳空时，显式加入换月跳跃预测能优于零变化基准；若不跨换月，修正项应退化为零并保持原预测比较。 |
+| 294 | 商品期货期限结构斜率因子 | 商品期货 / CTA | `\frac{\ln F_{70,t}^{far}-\ln F_{70,t}^{near}}{T_{70}^{far}-T_{70}^{near}}` | 期限结构斜率显著为负时，近月价格高于远月，通常对应库存紧张和便利收益上升，商品后续现货表现可能较强；显著为正时则需警惕供给充裕与展期拖累。 |
+| 295 | 回购利率变动因子 | 债券 / 利率 | `\Delta Repo_{63,t}^{7d}=Repo_{63,t}^{7d}-Repo_{63,t-1}^{7d}` | 七日回购利率单日上升代表资金成本边际收紧，通常压低债券净价并预示收益率上行；利率下降则对应资金宽松和债券价格支撑，预测周期集中在短期。 |
+| 296 | 因子下期收益择时信号 | 通用 / 跨资产 | `T_t=\operatorname{Corr}_t` | 某择时信号与目标因子下期多头收益的滚动相关为正时，提高该因子暴露更有利，相关转负时应降低暴露，预测周期为下一交易期。 |
+| 297 | 国债收益率曲线斜率因子 | 债券 / 利率 | `Y_{62,t}^{30y}-Y_{62,t}^{1y}` | 当30年与1年国债收益率利差扩大时，若长端上行反映期限溢价抬升，长久期债券未来净价偏弱；若利差扩大源于短端下行，则信号方向可能相反，需结合利率状态识别。 |
+| 298 | 国债期货CTD净基差因子 | 股指期货 / 期权 / 债券 / 利率 | `NB_t=P^{bond}_t-(F^{fut}_t\,CF_t+AI_t)` | 当债券净价显著偏离期货转换后交割价值时，套利交易将推动净基差回归；偏离越大，未来收益越倾向于反向修复，持有周期通常延续至交割或价差收敛。 |
+| 299 | 国债期货交割选择权价值因子 | 债券 / 利率 | `OP^{del}_t=\max_{j\in\mathcal{D}}\{-NB_{j,t}\}-\min_{j\in\mathcal{D}}\{-NB_{j,t}\}` | 可交割券净基差的最优与次优差距扩大时，空头拥有更高的交割选择价值且CTD切换风险上升；差距收窄则表明交割券竞争加剧，选择权价值趋于下降。 |
+| 300 | 国债期货基差年化收益因子 | 股指期货 / 期权 / 债券 / 利率 | `BA_t=\frac{P^{bond}_t-F^{fut}_tCF_t}{F^{fut}_tCF_t}\frac{365}{d_t}` | 当年化基差收益显著为正且超过融资、保证金与交易成本时，买入现金债券并卖出期货的基差交易应获得正向持有收益；收益机会随距交割时间缩短而重新定价。 |
+| 301 | 国债期货转换因子偏差因子 | 债券 / 利率 | `CF_t=\frac{P_{6\%,t}}{100}` | 转换因子相对实际交割价值的系统偏差会在收益率曲线和期限结构变化时重估；当该偏差被套利交易推离合理区间，后续应向合约规定的标准交割尺度回归。 |
+| 302 | 备兑ETF波动率收益因子 | A股 / 股票 / 股指期货 / 期权 | `Premium_{48,t}\cdot\sigma_{48,t}^{impl}-c_{48}Turn_{48,t}` | 当隐含波动率抬升并带来更高权利金、而调仓换手成本受控时，备兑组合的现金流收益增强；若换手过高或波动率主要体现为跳跃风险，因子上升未必改善相对纯多头表现。 |
+| 303 | 备兑策略下行缓冲率因子 | 股指期货 / 期权 / ETF / 基金 | `\frac{Premium_{47,t}}{\left\lvert R_{47,t}^{under}\right\rvert+\epsilon_{47}}` | 在标的下跌阶段，权利金相对跌幅越高，备兑组合的下行损失越容易被现金收入覆盖，未来相对回撤应更小；无下跌或跳跃式下跌时该比率的解释力有限。 |
+| 304 | 备兑认购上行牺牲因子 | 股指期货 / 期权 / ETF / 基金 | `\frac{\max\left(S_{46,t}-K_{46,t},0\right)}{S_{46,t}}` | 标的价格高于认购执行价越多，备兑策略让渡的上涨空间越大，相对纯多头的未来表现越弱；该损失在快速单边上涨中最显著，在平盘或下跌时为零。 |
+| 305 | 备兑认购权利金收益因子 | 股指期货 / 期权 / ETF / 基金 | `\frac{Premium_{45,t}}{S_{45,t}}-\frac{\max\left(S_{45,t}-K_{45,t},0\right)}{S_{45,t}}` | 当认购权利金超过标的高于执行价部分的潜在执行损失时，备兑策略相对现货的超额收益应为正；快速上涨或行权价过低会使上行让渡压过权利金。 |
+| 306 | 多空组合权重 | 通用 / 跨资产 | `w_i\propto\frac{\mathrm{score}_i}{\sigma_i}` | 在预期收益方向由score_i决定且波动率可预测时，按score_i除以σ_i配置能减少高波动品种对组合风险的支配，并提升单位风险的信号暴露；方向取决于分数正负。 |
+| 307 | 大买大卖因子 | A股 / 股票 | `\text{大买大卖} = \frac{\text{每日大买订单成交量}}{\text{滚动均值} + \text{滚动标准差}}` | 大买大卖因子捕捉卖压释放后的流动性修复机会，当长期卖盘逐渐缩量时，短期内仍有部分交易者因资金需求或风险约束而卖出，随着这部分筹码被承接，市场进入阶段性的“卖无可卖”状态，边际卖压… |
+| 308 | 大单净买入因子 | A股 / 股票 | `\mathrm{LNB}_d=\sum_{i=1}^{N}\mathbf{1}\left(Q_{i,d}>\mu_{d}+k\sigma_{d}\right)\left(B_{i,d}-S_{i,d}\right)` | 大单净买入在行业中可能短期造成价格冲击与回吐，持续观察期拉长后才可能转化为配置资金和基本面预期驱动的正向收益，方向必须按行业和持有期判定。 |
+| 309 | 宏观动量因子 | A股 / 股票 | `M_t=\begin{cases}\text{反弹动量}_t,&\text{底部反弹日触发}\\\text{切换动量}_t,&\text{顶部切换日触发}\\\text{突破动量}_t,&\text{三角突破日触发}\\` | CPI或PPI公布且低于预期等外部冲击日形成的行业相对强弱，若伴随关键行情转折信号，未来持有期仍将延续，行业多空收益应呈正向区分。 |
+| 310 | 实现方差虚值速率函数因子 | 股指期货 / 期权 / 通用 / 跨资产 | `I_{OTM}(x)=\inf_{\phi\in\mathcal{A}(x)}\mathcal{I}(\phi)` | OTM方差期权价格对目标实现方差水平的短期限衰减率越高，市场越重视该方差状态的尾部偏离风险，相关风险溢价可能在相同期限内继续扩大。 |
+| 311 | 对数收益因子 | 通用 / 跨资产 | `r_t=\log(P_t)-\log(P_{t-1})` | 季度开盘的历史对数收益若含有算法同步造成的序列依赖，则其滞后值能够预测开盘后短期收益，且预测力应在真实边界相位最强。 |
+| 312 | 市场流动性压力信号 | 商品期货 / CTA / 债券 / 利率 | `P_t=\begin{cases}-1,&D_t\ge 2\\1,&D_t<2\end{cases}` | 当多类资产隐含波动率形成持续性的综合异常，而非单日跳升时，做市商报价深度收缩与价格冲击同步放大，流动性敏感资产应转入负向风险状态。 |
+| 313 | 带符号订单流因子 | 通用 / 跨资产 | `OF_t=\sum_{k\in t}V_kD_k` | 在季度边界或其他高活跃窗口，正的带符号订单流代表主动买方占优，若信息交易主导则推动后续收益延续，若库存调整主导则可能反转。 |
+| 314 | 平值方差展开系数因子 | 股指期货 / 期权 / 通用 / 跨资产 | `c_{ATM}=\left.\frac{\partial^2 C_{var}(k,T)}{\partial k^2}\right\|_{k=0}` | ATM方差期权价格曲率上升，表示平值附近实现方差分布更集中或局部风险暴露更强，短期限内应对应更高的方差风险定价与波动率曲面凸性。 |
+| 315 | 平值隐含偏度因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\left.\frac{\partial\sigma_{\mathrm{imp}}}{\partial k}\right\|_{k=0},\qquad S(T)\propto a(H)T^{b(H-\frac{1}{2}` | 在其他条件相近时，平值隐含偏度绝对值加深意味着市场对现货下跌与波动率上升共振的定价更强，短期限风险溢价和后续波动风险随之升高。 |
+| 316 | 平均融资持有天数 | A股 / 股票 | `AFHD_t=\frac{MR_t}{\frac{1}{60}\sum_{k=1}^{60}Repayment_{t-k}}` | 融资余额相对于近60日平均偿还额越高，意味着杠杆持仓更耐久、短线平仓压力更低，股票未来相对收益倾向更高，预测周期为日频至中短期。 |
+| 317 | 强顶分型 | A股 / 股票 | `K_3<\frac{K_1+K_2}{2}` | 在满足顶分型几何关系的三根K线中，右侧K线收盘低于左侧K线中部时，空方反攻强度足以压过原上行结构，未来短周期收益偏负。 |
+| 318 | 微价差偏移 | A股 / 股票 / 海外股票 / 期货 | `\mathrm{microprice\ offset}_t=\frac{\mu_t-m_t}{m_t}` | 微价高于中间价时，买方一档深度与成交方向压力应提高后续上行风险，微价低于中间价时则提高下行风险；该信号主要作用于极短持有期。 |
+| 319 | 微笑曲率因子 | 股指期货 / 期权 / 债券 / 利率 | `\kappa(T)=\left.\frac{\partial^2\sigma_{\mathrm{imp}}(T,k)}{\partial k^2}\right\|_{k=0}` | 在固定到期日和标准化货币性的RFR期权曲面上，平值附近隐含波动率对货币性的二阶导数越高，市场定价的两翼凸性越强，尾部风险补偿与分散度需求越显著。 |
+| 320 | 微观结构价差 | 通用 / 跨资产 | `\mathrm{spread}_t=\frac{\mathrm{ask}_t-\mathrm{bid}_t}{\mathrm{mid}_t},\qquad \mathrm{mid}_t=\frac{\mathrm{ask` | 相对价差扩大意味着执行成本、库存风险或逆向选择上升，短期价格方向本身不稳定，但未来收益波动和风险溢价可能上升；该指标主要用于流动性筛选与风险控制。 |
+| 321 | 持仓量分析 | 债券 / 利率 | `\text{持仓量变化}=\begin{cases}\text{增加},&\overline{OI}_{\mathrm{short}}>\overline{OI}_{\mathrm{long}}\\\text{减少},&` | 短期平均持仓量高于长期平均值时，新增合约参与和资金承接增强，趋势延续概率上升；低于长期均值时趋势动能减弱，预测周期为日度至数周。 |
+| 322 | 持续上升趋势 | A股 / 股票 | `\mathrm{SustainedUptrend}(X_{t-w+1:t})\in\{0,1\}` | 当当前价格图形被视觉编码器判定为持续上升趋势，并与历史高后续收益图形接近时，未来收益预测应偏正。该效应依赖形态相似性而非单一均线阈值。 |
+| 323 | 指数加权移动平均 | A股 / 股票 | `c_s=\alpha^s` | 当新信息沿趋势方向逐步扩散且短期惯性为正时，指数衰减权重应提升近期收益对信号的贡献，较等权均值更早捕捉趋势启动；反转主导时该优势消失。 |
+| 324 | 换手率成本侵蚀因子 | A股 / 股票 | `R_{\mathrm{net}}=R_{\mathrm{gross}}-C_{\mathrm{fee}}` | 在毛收益和信号质量相近时，换手率越高的组合承担越大的手续费拖累，理论收益与真实收益之间的差距应随换手规模扩大而扩大。 |
+| 325 | 方差期权隐含波动率因子 | 股指期货 / 期权 / 通用 / 跨资产 | `RV_{T,n}=\frac{1}{n\tau}\sum_{i=1}^{n}\log^2\left(\frac{S_i}{S_{i-1}}\right),\qquad \sigma_{var}(K,T)=\sqrt{\f` | 短期限方差期权隐含波动率上升，意味着市场定价的未来实现方差风险增强，随后高波动状态或方差风险溢价更可能延续，信号预测周期为期权剩余期限内。 |
+| 326 | 无滞后加权移动平均因子 | 通用 / 跨资产 | `P(M_w)=2M_w-M_w^2` | 当加权均线对持续价格变化产生稳定延迟时，二次平滑项可作为延迟代理，2M_w−M_w^2应更快贴近当前水平；快速反转时超调风险上升。 |
+| 327 | 无风险利率微笑二次系数因子 | 股指期货 / 期权 / 债券 / 利率 | `\sigma_{\mathrm{eff}}^2(T,m)=a_0(T)+a_1(T)m+a_2(T)m^2` | 固定期限下有效方差的二次系数a_2越大，RFR caplet隐含波动率曲面越呈凸形，表明市场对利率远端情景要求更高的非线性风险补偿。 |
+| 328 | 日内 VWAP | 通用 / 跨资产 | `\mathrm{VWAP}_t=\frac{\sum_{i=1}^{t}P_iV_i}{\sum_{i=1}^{t}V_i}` | 成交量集中的价格区间应比等时间采样更能代表市场共识成本，价格偏离该锚后可用于判断日内相对强弱与回归空间，周期为分钟至当日。 |
+| 329 | 日度动量收益因子 | 商品期货 / CTA / 通用 / 跨资产 | `\hat r_{t-1,t}=\frac{r_{t-1,t}}{\sigma_t}` | 过去一日收益在波动率调整后仍显著为正或负时，方向信息应延续到下一交易期；同等收益在高波动状态下的信号权重应低于低波动状态。 |
+| 330 | 月内季节性收益因子（Day-of-Month） | 商品期货 / CTA | `\text{sk}(t) = \sum_{j=1}^{T} \frac{\kappa_b(x_k(j) - x_k(t))}{\sum_{i=1}^{T} \kappa_b(x_k(i) - x_k(t))} \cdot` | 月末前的几天通常显示正收益，而月初则显示负收益，这种效应可能与机构驱动的政策再平衡和可预测的月末现金流量有关。 |
+| 331 | 期债持仓变化压力因子 | 债券 / 利率 | `\frac{\Delta OI_{26,t}}{OI_{26,t-1}+\epsilon_{26}}\operatorname{sign}(R_{26,t})` | 价格上涨同时伴随未平仓量增加时，多头新仓扩张应延续正向压力；价格下跌且持仓增加时，空头新仓占优并预示负向压力，信号持续期偏短。 |
+| 332 | 期债量价共振因子 | 股指期货 / 期权 / 债券 / 利率 | `\operatorname{sign}(R_{27,t}^{5d})\operatorname{sign}(\Delta V_{27,t}^{5d})\left\lvert R_{27,t}^{5d}\right\rve` | 五日收益与五日成交量变化同号时，价格趋势获得交易参与度确认，信号沿收益方向延续；价格与成交量背离时不应把涨跌视为可靠动量。 |
+| 333 | 期权IV分位反转因子 | A股 / 股票 / 股指期货 / 期权 | `Q_{87,0.8}(IV)-IV_{87,t}` | 当前隐含波动率低于历史80%分位时，分位差为正并预示波动率向高位回归，偏好波动率多头，当前隐波高于该阈值时则倾向反向配置。 |
+| 334 | 期权偏度因子 | A股 / 股票 / 股指期货 / 期权 | `\mathrm{Skew}_{110/90,t}=\frac{\mathrm{IV}_{110,t}}{\mathrm{IV}_{90,t}}` | 上证50ETF高低执行价隐含波动率比值出现极端偏离时，期权市场的尾部定价与情绪拥挤预示短期均值回归，超跌阶段偏向看多反弹；趋势持续时信号可靠性下降。 |
+| 335 | 期权偏度风险溢价因子 | 股指期货 / 期权 / 通用 / 跨资产 | `IV^{put}_{50,t}-IV^{call}_{50,t}-\lambda_{50}R_{50,t}^{skew}` | 认沽IV相对认购IV偏高且偏度组合近期收益无法解释该差额时，下行保险需求与风险补偿更突出，卖出或对冲偏度的后续收益存在可检验溢价。 |
+| 336 | 期权到期日拥挤度因子 | A股 / 股票 / 股指期货 / 期权 | `\frac{\sum_{k\in\mathcal T_{92}}OI_{92,k,t}}{\sum_{k}OI_{92,k,t}+\epsilon_{92}}` | 临近到期合约持仓占比升高时，Delta和Gamma调整、展期交易及逼仓风险集中，未来标的收益与期权价格更容易出现反向修正或波动放大。 |
+| 337 | 期权成交量未平仓量比因子 | A股 / 股票 / 股指期货 / 期权 | `\frac{Vol_{91,t}^{opt}}{OI_{91,t}^{opt}+\epsilon_{91}}` | 期权成交量相对未平仓量显著升高时，市场正在快速换手或重建仓位，随后方向收益与波动率变化更可能放大，但方向需结合PCR和价格信号判定。 |
+| 338 | 期权持仓沽购比 | A股 / 股票 / 股指期货 / 期权 | `\mathrm{PCR}^{\mathrm{OI}}_t=\frac{\mathrm{PutOI}_t}{\mathrm{CallOI}_t}` | 当ETF看跌期权相对看涨期权的持仓量PCR持续走低，市场风险偏好与趋势预期转强，未来中期收益偏正；PCR走高则预示下行压力，信号周期以日频更新并延续至趋势反转。 |
+| 339 | 期权时间价值衰减因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\frac{\Theta_{52,t+1}-\Theta_{52,t}}{\Delta t_{52}}` | 在标的价格与隐含波动率变化有限时，下一交易日Theta相对当前Theta的变化揭示时间价值损耗速度，卖方更可能受益于稳定衰减，买方则承担负向持有成本。 |
+| 340 | 期权杠杆效率因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\frac{\lvert\Delta_{51,t}\rvert S_{51,t}}{Premium_{51,t}+\epsilon_{51}}` | 在权利金相近的期权中，单位资金获得的绝对Delta标的暴露越高，杠杆效率越强，标的同向变动时收益弹性越大，但损失和流动性风险也同步放大。 |
+| 341 | 期权波动率曲面热力图梯度因子 | 股指期货 / 期权 / 通用 / 跨资产 | `G_t=\sqrt{\left(\frac{\partial\sigma_{\mathrm{imp},t}}{\partial k}\right)^2+\left(\frac{\partial\sigma_{\mathr` | 隐含波动率曲面在执行价或期限方向的局部梯度异常增大，代表尾部风险、期限风险或供需压力集中，随后期权相对定价和标的波动更可能呈现非线性调整。 |
+| 342 | 期权组合凸性暴露因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\Gamma_{44,t}S_{44,t}^{2}+\mathrm{Vega}_{44,t}\sigma_{44,t}` | Gamma或Vega暴露较高时，标的价格大幅变动或隐含波动率上升对组合价值的影响更强，收益方向取决于多空腿符号与冲击方向，呈现非线性。 |
+| 343 | 期权跨式隐含波动率因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\frac{IV^{call}_{49,t}+IV^{put}_{49,t}}{2}-IV^{atm}_{49,t}` | 认购与认沽隐含波动率均高于平值基准时，市场对双向大幅波动或事件跳跃的定价增强，未来实现波动率上升的概率提高。 |
+| 344 | 期权隐含偏度择时因子 | A股 / 股票 / 股指期货 / 期权 | `Skew_{90,t}^{25d}-\operatorname{median}_{60}(Skew_{90})` | 25日隐含偏度高于60日中位数时，保护性需求与下行尾部溢价偏贵，随后偏度趋于回落；低于中枢时则存在相反修复压力。 |
+| 345 | 期权隐波期限溢价因子 | A股 / 股票 / 股指期货 / 期权 | `IV_{86,t}^{90d}-IV_{86,t}^{30d}` | 90日隐含波动率高于30日隐含波动率时，市场将更多风险定价在远期，期限溢价可能延续并支持远期波动率配置，曲线倒挂时则预示短期风险冲击。 |
+| 346 | 期货MACD柱线斜率因子 | 商品期货 / CTA | `\left[(EMA_{38,t}^{12}-EMA_{38,t}^{26})-DEA_{38,t}\right]-\left[(EMA_{38,t-1}^{12}-EMA_{38,t-1}^{26})-DEA_{38,` | MACD柱线较前一交易日上升时，短期动能改善并倾向支持同方向价格延续；柱线下降则预示动能衰减或下行压力增强，预测周期为未来数日。 |
+| 347 | 期货会员持仓 | A股 / 股票 / 商品期货 / CTA | `\Delta\mathrm{OI}_t=\frac{\mathrm{OI}_t-\mathrm{OI}_{t-1}}{\mathrm{OI}_{t-1}}` | 股指期货会员持仓方向或其变化显著偏向一侧时，专业机构的风险配置会对现货趋势和阶段拐点形成可观测先导，信号更可能在左侧预判和趋势延续阶段有效。 |
+| 348 | 期货均线乖离率因子 | 商品期货 / CTA | `\frac{P_{37,t}-MA_{37,t}^{20}}{MA_{37,t}^{20}+\epsilon_{37}}` | 当收盘价相对20日均线出现显著正乖离时，短期超买压力提高并倾向回落，当显著负乖离时则存在反弹倾向；预测周期约为未来数个交易日。 |
+| 349 | 期货多因子标准化 | 商品期货 / CTA | `z_i=\frac{x_i-\operatorname{median}(x)}{\operatorname{MAD}(x)},\qquad \operatorname{MAD}(x)=\operatorname{medi` | 在同一交易日，经过中位数和MAD缩放的因子分数仍能稳定区分期货品种的相对强弱；稳健尺度降低极端行情对排序的扭曲，从而改善多因子合成的可比性。 |
+| 350 | 期货支撑阻力突破因子 | 商品期货 / CTA | `\mathbf{1}\{P_{39,t}>R_{39,t}^{20}\}-\mathbf{1}\{P_{39,t}<S_{39,t}^{20}\}` | 收盘价突破过去20日阻力位时，买方承接与止损触发可能推动后续上涨，跌破20日支撑位时则倾向下行；信号持续至价格重新回到区间内。 |
+| 351 | 期货趋势波动调整因子 | 商品期货 / CTA | `\frac{EMA_{40,t}^{10}-EMA_{40,t}^{30}}{ATR_{40,t}^{14}+\epsilon_{40}}` | 当10日EMA高于30日EMA且两者差距相对14日ATR扩大时，未来数日趋势延续概率上升；负值则对应下行趋势，信号强度随波动调整后的均线差扩大。 |
+| 352 | 机构持仓占比变化 | A股 / 股票 / ETF / 基金 | `F_t=\frac{P_t-P_{t-1\mathrm{y}}}{P_{t-1\mathrm{y}}}\times100\%` | 若机构持仓占比相对上一披露周期上升，股票未来收益本应受配置需求支撑；但在披露完成后统一计算时，信息已被价格吸收，信号方向可能减弱甚至反转。 |
+| 353 | 标准化斜率因子 | 通用 / 跨资产 | `z_t=\frac{\Delta\tilde y_t-\mu_{train}}{\sigma_{train}}` | 当平滑价格变化超过训练期均值且相对于训练期波动显著为正时，未来收益方向偏正；负向异常斜率则预示下行风险或多头仓位应收缩。 |
+| 354 | 波动率×动量二维分域 | A股 / 股票 | `G_{ij}=\mathbf{1}\left(\sigma\in i,\ m\in j\right)` | 当股票同时处于高波动高动量或低波动低动量交叉区域时，组合应分别放松或收紧个股偏离约束，以补足单一波动率分域对动量暴露纠偏不足的问题。 |
+| 355 | 波动率分位回归因子 | A股 / 股票 / 通用 / 跨资产 | `\frac{\sigma_{68,t}-Q_{68,0.5}}{Q_{68,0.9}-Q_{68,0.1}+\epsilon_{68}}` | 当前波动率高于历史中位数且接近上分位时，波动率均值回归压力增强，未来风险水平趋向回落；低于中位数时该压力减弱，预测周期为数日至数周。 |
+| 356 | 波动率分布偏度 | A股 / 股票 | `\operatorname{Skew}_{\sigma}=\frac{E\left[(\sigma-\mu_{\sigma})^3\right]}{s_{\sigma}^{3}}` | 当截面波动率分布右偏时，高波动股票的尾部暴露更集中，组合应放松其个股偏离约束并收紧低波动组，以改善基准偏离、超额收益与回撤的综合权衡。 |
+| 357 | 波动率尾部失衡因子 | A股 / 股票 / 通用 / 跨资产 | `\frac{Q_{66,0.95}(R)-Q_{66,0.05}(R)}{Q_{66,0.75}(R)-Q_{66,0.25}(R)+\epsilon_{66}}` | 当95%与5%分位间距相对四分位间距异常扩大时，收益尾部风险或非对称跳跃正在增强，后续风险调整收益趋弱；极端尾部收窄则可能支持风险承受度回升，周期为日频至数周。 |
+| 358 | 波动率缩放收益输入因子 | 通用 / 跨资产 | `\hat r_{t-t',t}=\frac{r_{t-t',t}}{\sigma_{t'}}` | 相同名义收益在低波动状态下代表更强趋势信息，波动率缩放后的区间收益越高，未来同方向收益延续概率越大，预测周期与输入区间一致或略短。 |
+| 359 | 注意力核因子 | 商品期货 / CTA / 通用 / 跨资产 | `k(x_q,x_k)=\exp\!\left(\frac{\langle W_qx_q,W_kx_k\rangle}{\sqrt{d_{att}}}\right)` | 当前查询与历史键的投影相似度越高，指数核赋予该历史状态的权重越大；若相似状态的后续收益方向稳定，注意力汇总将产生可交易的条件预测。 |
+| 360 | 滚动资金流实时标准化因子 | A股 / 股票 / ETF / 基金 | `\frac{X_{6,t}-\operatorname{mean}_{20}(X_{6})}{\operatorname{std}_{20}(X_{6})+\epsilon_{6}}` | 当当期资金流显著高于或低于自身20日历史均值时，标准化偏离将反映新的主题资金冲击，正向偏离预示短期相对收益，负向偏离预示相反方向。 |
+| 361 | 滚动赫斯特趋势因子（Hurst） | A股 / 股票 | `r_t=\ln p_t-\ln p_{t-1},\qquad H_t=\frac{\log(R_t/S_t)}{\log n}` | 滚动窗口内的Hurst指数高于0.5时，收益序列更具持续性并支持趋势延续，低于0.5时则更可能出现反持续与均值回复，状态应随市场阶段切换。 |
+| 362 | 独立于期限结构的流动性因子 | 商品期货 / CTA | `V_{01,t}=\frac{\operatorname{EMA}_{15}(CVS_t)}{\operatorname{Std}_{60}(CVS_t)}\cdot\frac{1}{1+\max\left(\frac{` | 当收盘价连续偏离日内结算均价，且近期价格冲击较低、成交额波动平稳时，该偏离包含可延续的横截面信息，未来收益与因子方向同向。 |
+| 363 | 目标正交残差强度因子 | A股 / 股票 / ETF / 基金 | `\lVert u_{it}\rVert_t^2=1-\gamma_{it}^2` | 预测脱离共同目标的正交残差越强，其相对评分风险和组合离散度越高；在目标对齐度相近时，优先选择正交残差较低的预测可减少组合稀释。 |
+| 364 | 相对正跳跃方差因子（RRJVP） | A股 / 股票 | `J^{RRJVP}_{i,t}=\frac{\sum_k(\max(\Delta p^{jump}_{i,t,k},0))^2}{RV_{i,t}+\epsilon}` | 正向跳跃方差相对于同期实现波动越高，说明上行异常冲击在总风险中的占比越大，未来短期收益和波动延续倾向增强。 |
+| 365 | 相对跳跃方差因子（RRJV） | 通用 / 跨资产 | `J^{RRJV}_{i,t}=\frac{\sum_k\left(\Delta p^{jump}_{i,t,k}\right)^2}{\sum_k\left(\Delta p_{i,t,k}\right)^2+\epsi` | 当跳跃平方和占总收益平方和的比例升高时，价格风险由离散事件主导，未来波动与跳跃到达概率上升；在风险补偿充分的资产中，该状态可能对应更高的预期收益。 |
+| 366 | 看涨组合因子 | 通用 / 跨资产 | `p_{bull}=0.6p_{trend}+0.4m_t` | 当p_{trend}较高且50日价格方向为正时，p_{bull}应接近1并支持增加多头风险预算；任一证据转弱都会限制仓位，低于中性区间则应减仓或退出。 |
+| 367 | 短中期动量综合信号 | A股 / 股票 / 港股 / 港股通 | `M_t=w_s\operatorname{Mom}_{s,t}+w_l\operatorname{Mom}_{l,t}` | 短期与中期收益方向一致且共同转强时，后续持有期更可能延续原趋势；两者明显背离时，动量信号应降权或转为观望，以避免短期反转和中期趋势错配。 |
+| 368 | 神经增强卡尔曼价差因子 | 通用 / 跨资产 | `K^{pair}_t=\hat\beta_tX_t-Y_t` | 当动态对冲后的价差显著偏离其长期中心时，偏离方向应预测两资产未来相对收益反转，且动态\(\hat\beta_t\)比固定对冲系数更能适应关系漂移。 |
+| 369 | 稳健期权价格上界因子 | 股指期货 / 期权 / 通用 / 跨资产 | `U(C)=\sup_{P\in\mathcal{M}}E_P[C]` | 当可行风险中性分布集合扩大或市场约束减弱时，上界升高，表明尾部波动与模型风险更强；其变化主要用于风险预警和定价区间判断，方向依赖市场状态。 |
+| 370 | 稳健期权价格下界因子 | 股指期货 / 期权 / 通用 / 跨资产 | `L(C)=\inf_{P\in\mathcal{M}}E_P[C]` | 当可行模型允许的尾部状态增多或市场约束变弱时，下界降低，表明索赔价值的最不利情形扩大；它主要预警定价脆弱性，方向取决于约束与波动状态。 |
+| 371 | 筹码分布因子 | A股 / 股票 | `\mathrm{ChipConcentration}_t=1-\frac{Q90_t-Q10_t}{\mathrm{MedianPrice}_t}` | 筹码价格分布越集中，持仓成本越接近，价格突破时抛压区间更窄；分布越分散，套牢与获利盘并存，未来收益的方向性减弱并更依赖趋势和盈亏分层结构。 |
+| 372 | 筹码差连续性 | A股 / 股票 | `D_t=H_{\mathrm{inst},t}-H_{\mathrm{retail},t},\quad S_t^{(k,+)}=\mathbf{1}\left(D_t>q_{0.01}^{+},\ldots,D_{t-k` | 机构成本相对散户连续为高且达到历史极端时，看涨胜率上升，反向极端对应看跌信号，但空头方向的稳定性弱于多头。 |
+| 373 | 筹码成本分位 | 通用 / 跨资产 | `C_{q,t}=\operatorname{quantile}\left(Chips_t(c),q\right)` | 当当前价格低于高分位筹码成本时，上方套牢筹码形成供给阻力，反弹收益受限；价格突破并站稳高分位成本后，阻力转化为支撑，信号方向随位置关系切换。 |
+| 374 | 筹码留存比例 | A股 / 股票 | `\mathrm{survival\_ratio}_t=1-\frac{\mathrm{turnover}_t}{100}` | 换手率较低意味着旧筹码大部分留存，成本结构与持仓关系更稳定，可能支持趋势延续或低供给溢价，但在沉淀筹码集中于解套区时也可能积累潜在抛压。 |
+| 375 | 筹码获利比例 | 通用 / 跨资产 | `Winner_t=\frac{\sum_{c\le P_t}Chips_t(c)}{\sum_cChips_t(c)}` | 获利筹码比例快速升高且接近极端水平时，持仓浮盈扩大并可能带来兑现压力，未来收益趋弱；比例低位且价格企稳时，抛压释放后反转概率上升。 |
+| 376 | 筹码集中度 | 通用 / 跨资产 | `Con_t=\frac{Q_{90,t}-Q_{10,t}}{Q_{50,t}}` | 当Q_{90,t}−Q_{10,t}相对Q_{50,t}扩大时，持仓成本分散、潜在抛压区间变宽，价格突破所需成交冲击增大；集中度收窄时，成本共振和关键价位反应更强。 |
+| 377 | 粗糙波动率Hurst指数因子 | 股指期货 / 期权 / 通用 / 跨资产 | `H_t\in\left(0,\tfrac{1}{2}\right)` | H_t低于二分之一表示波动率路径更粗糙，若粗糙性持续存在，则短期限隐含偏度和波动风险定价更显著，粗糙度信号对未来风险溢价的预测应呈正向关联。 |
+| 378 | 组合波动率偏度因子 | A股 / 股票 / 通用 / 跨资产 | `\frac{E\left[(R_{65,t}-\bar R_{65})^{3}\right]}{\left(E\left[(R_{65,t}-\bar R_{65})^{2}\right]\right)^{3/2}+\e` | 组合偏度显著为负时，下行尾部风险占优，未来回撤概率和风险补偿要求上升；显著为正时，上行跳跃占优，但持续性取决于趋势与流动性，预测周期为日频至数周。 |
+| 379 | 组合波动率加权暴露因子 | A股 / 股票 / 通用 / 跨资产 | `\sum_{i=1}^{N_{67}} w_{67,i}\sigma_{67,i}-\sigma_{67}^{portfolio}` | 当持仓加权个体波动率显著高于组合实现波动率时，组合存在分散化或相关性错估，未来风险暴露可能上升，应降低该信号对应的风险预算，观察周期为日频至数周。 |
+| 380 | 网格候选池更新稳定因子 | ETF / 基金 | `1-\frac{\lvert U_{56,t}^{1d}-U_{56,t}^{60d}\rvert}{\lvert U_{56,t}^{60d}\rvert+\epsilon_{56}}` | 短期候选池规模接近长期规模时，标的筛选规则处于稳定状态，组合换仓冲击较小，后续网格策略的风险收益更可持续。 |
+| 381 | 网格策略回撤恢复因子 | 通用 / 跨资产 | `\frac{NAV_{96,t}-NAV_{96}^{trough}}{NAV_{96}^{peak}-NAV_{96}^{trough}+\epsilon_{96}}` | 网格组合净值越接近回撤前峰值，说明价格往返与仓位管理已修复既有损失，未来策略稳定性应更高；恢复停滞或重新走弱则预示均值回归失效与回撤延续风险。 |
+| 382 | 美债收益率曲线斜率因子PC2 | 商品期货 / CTA / 债券 / 利率 | `PC2=\sum_{i=1}^{n}\lambda_i\cdot r_i` | 当PC2向正方向移动且长端载荷高于短端时，曲线相对陡峭化应主导期限间收益差异，PC2对冲组合在日度至短期周期内获得方向性或相对价值收益。 |
+| 383 | 股指择时波动率阈值因子 | 商品期货 / CTA | `\mathbf{1}\{\sigma_{21,t}^{20d}<q_{21,0.6}\}\operatorname{sign}(R_{21,t}^{5d})` | 当21号指数的20日实现波动率低于其历史60%分位数时，5日收益方向具有更强延续性，沿该方向持仓；波动率突破阈值则停止趋势暴露。 |
+| 384 | 股指择时趋势一致性因子 | 商品期货 / CTA | `\frac{1}{3}\sum_{h\in\{5,20,60\}}\operatorname{sign}(R_{23,t}^{h})` | 5日、20日和60日收益中多数同号时，趋势持续概率上升，因子应沿多数方向配置；三周期方向分裂则信号接近零并降低交易暴露。 |
+| 385 | 股指期货基差收益因子 | 股指期货 / 期权 | `\frac{F_{22,t}-S_{22,t}}{S_{22,t}}-\frac{F_{22,t-5}-S_{22,t-5}}{S_{22,t-5}}` | 五日内期货相对现货的基差扩大或收窄反映资金需求、风险溢价与套利压力变化，基差收益为正时偏向做多相关指数择时，反向变化则降低或反转暴露。 |
+| 386 | 股指策略换手惩罚因子 | A股 / 股票 / 股指期货 / 期权 | `R_{24,t}^{signal}-c_{24}Turn_{24,t}-f_{24}Lev_{24,t}` | 只有信号收益足以覆盖换手成本与杠杆融资或保证金成本时，策略才具有可实现的正净收益；换手和杠杆上升会压低收益并放大回撤。 |
+| 387 | 股汇对冲指数 | A股 / 股票 | `HFX_t=100\left(R_{A,t}^{(20)}-R_{FX,t}^{(20)}\right),\qquad R_{A,t}^{(20)}=\frac{P_{A,t}}{P_{A,t-20}}-1,\qquad` | 20个交易日内若A股上涨而汇率走弱，指数升破35后股汇背离达到极端，短线继续追涨的风险上升；跌破−35则对应相反背离，方向信号呈区间非线性。 |
+| 388 | 融资买入额 | A股 / 股票 | `\mathrm{MarginBuyShare}_t=\frac{\mathrm{MarginBuyAmt}_t}{\mathrm{TotalTurnover}_t}` | 融资买入额占总成交额的比例持续升高，表示杠杆资金参与和风险偏好增强，短期更可能支持上涨趋势延续；在高位拥挤或去杠杆阶段，该信号会转化为反向风险提示。 |
+| 389 | 融资比率变动 | A股 / 股票 | `FBCR_t=MR_t-MR_{t-20}` | 当股票融资比率在20个交易日内快速上升，杠杆追涨和情绪拥挤增强，未来收益倾向下降；融资余额收缩则对应较低的短期反转压力。 |
+| 390 | 行业低位反弹空间因子 | A股 / 股票 | `\frac{C_t-\min_{j<w}C_{t-j}}{\max_{j<w}C_{t-j}-\min_{j<w}C_{t-j}+\varepsilon}` | 行业价格长期大幅回落并在滚动区间低位形成双底或头肩底时，价格脱离区间低点且未接近上沿，后续反弹概率可能上升，但接近颈线后空间判断转为压力测试。 |
+| 391 | 行业短线技术强度因子 | A股 / 股票 | `\frac{X_t-\operatorname{mean}_w(X_t)}{\operatorname{std}_w(X_t)+\varepsilon}` | 当行业指数放量突破箱体、均线转为多头排列且日周月MACD同步金叉时，短期上涨概率与趋势延续性提高，但临近颈线压力位时先出现震荡的概率上升。 |
+| 392 | 行业趋势确认因子 | A股 / 股票 | `\frac{C_t-\max_{j=1}^{w}C_{t-j}}{\operatorname{ATR}_w+\varepsilon}` | 当收盘价超过w期历史高点且超越幅度相对ATR显著时，行业上行趋势的确认度提高，后续动量延续概率上升；若突破幅度不足一个波动尺度，则更易回落。 |
+| 393 | 观点熵因子 | 商品期货 / CTA | `\mathrm{entropy}_t=-\frac{\sum_{i=1}^{3}p_{i,t}\log p_{i,t}}{\log(3)}` | 评级概率越均匀，机构分歧越强，未来价格方向的不确定性越高；高熵状态应降低方向信号的可靠性，并更适合风险过滤或非线性条件交易。 |
+| 394 | 订单流响应报价 | A股 / 股票 | `\text{报价} = \text{订单流} + \text{信息泄漏} - \text{逆向选择成本}` | 订单流对报价的响应机制揭示了市场中的信息泄漏和逆向选择成本，当市场报价反映订单流时，市场中的信息泄漏会增加逆向选择成本。 |
+| 395 | 订单类型转换概率 | A股 / 股票 | `G = 2 \sum_{i,j} (O_{ij} \log \frac{O_{ij}}{E_{ij}}) \quad \text{where} \quad E_{ij} = \frac{\sum_{i=1}^n O_{i` | 高市值股票的订单类型转换概率较高，表明在高市值股票中，连续提交相同订单的情况更为普遍。 |
+| 396 | 负跳跃响应不对称因子 | 股指期货 / 期权 / 海外股票 / 期货 | `J_{\mathrm{asym},\tau}^{(m,T)}=J_{\mathrm{neg},\tau}^{(m,T)}-J_{\mathrm{pos},\tau}^{(m,T)},\qquad J_{s,\tau}^{` | 在相同跳跃尺度和期权区域下，负收益跳跃后的隐含波动率响应大于正收益跳跃，差值越高，表示下行风险信息引发的重定价迟滞越强。 |
+| 397 | 资金流入持续性 | 通用 / 跨资产 | `\mathrm{persist}_{t}=\operatorname{mean}\!\left(\operatorname{sign}\!\left(\mathrm{NF}_{t-k:t}\right)\right)` | 当趋势资金净流入连续多日为正时，持续建仓和信息扩散尚未完成，未来收益偏正且强于单日净流入信号，反向持续流出则对应相对弱势。 |
+| 398 | 资金面利率预测偏离因子 | 债券 / 利率 | `Y_{61,t}^{3m}-\widehat{Y}_{61,t}^{3m}(X_{61,t})` | 三个月同业存单发行利率高于资金面变量所隐含的预测值时，银行负债压力或流动性紧张超出常态，未来短期利率上行、7—10年国债净价走弱的概率增加。 |
+| 399 | 赫尔移动平均线（HMA） | 债券 / 利率 | `\sum_{i=1}^{n} w_i x_i  \sum_{i=1}^{n} w_i` | 当利率趋势发生时，预期赫尔移动平均线（HMA）在每日信号中呈正向收益特征。 |
+| 400 | 赫斯特动量阈值因子 | A股 / 股票 | `H^{\mathrm{mom}}_t=\mathbf{1}\{H_t>0.5\}(H_t-0.5)` | 当H_t高于0.5时，H_t超出基准的幅度越大，近期收益方向延续的条件概率越高，趋势仓位应随超额持续性增强。 |
+| 401 | 赫斯特均值回复因子 | A股 / 股票 | `H^{\mathrm{mr}}_t=\mathbf{1}\{H_t<0.5\}(0.5-H_t)` | 当H_t低于0.5时，H_t距离0.5越远，前期收益反转的条件概率越高，因子应增强反向仓位并在H_t回升至阈值附近时收敛。 |
+| 402 | 趋势星级 | 商品期货 / CTA / 债券 / 利率 | `\text{趋势星级}=\begin{cases}-5&\text{看跌趋势强烈}\\-4&\text{看跌趋势较强}\\-3&\text{看跌趋势中等}\\-2&\text{看跌趋势较弱}\\-1&\text{看跌趋势` | 综合技术信号形成高于零的趋势星级时，未来价格收益应偏正，低于零时应偏负，评分绝对值越大代表方向强度越高，周期为日度至中短期。 |
+| 403 | 趋势突破距离 | 通用 / 跨资产 | `\mathrm{Break}_t=\frac{P_t-\max_{u=t-n}^{t-1}P_u}{P_t}` | 当前价格相对过去 n 期高点的正向距离越大，趋势延续与多头动能越强，负向距离则应对应更弱的后续收益或空头延续。 |
+| 404 | 趋势置信度因子 | 通用 / 跨资产 | `p_{trend}=\frac{\min(\max(z_t,-3),3)+3}{6}` | 标准化斜率越高，未来上涨状态的可信度越强，但超过三倍训练期波动后不再增加信号权重；因此该因子应呈有界的趋势动量关系。 |
+| 405 | 趋势资金净流入 | 通用 / 跨资产 | `\mathrm{NF}_{t}=\mathrm{BuyFlow}_{t}-\mathrm{SellFlow}_{t}` | 趋势资金主动买入额超过主动卖出额时，代表买方资金正在推动价格趋势，未来横截面收益偏正，净流出则对应相对负向表现，预测周期为日频至短中期。 |
+| 406 | 跨渲染波动预测漂移因子 | ETF / 基金 / 通用 / 跨资产 | `R_{\mathrm{style}}=\exp\left(\left\|f(I_a)-f(I_b)\right\|\right)` | 同一市场记录在不同图表风格下产生的预测漂移越大，模型越依赖颜色、背景和间距等渲染伪特征，其波动率预警越不稳定。 |
+| 407 | 跳跃后隐含波动响应因子 | 股指期货 / 期权 / 海外股票 / 期货 | `J_{\tau}^{(m,T)}=IV_{t+\tau}(m,T)-IV_{t^-}(m,T),\qquad m=\frac{K}{S_t},\qquad \Delta IV_t=IV_t-IV_{t^-}` | 基础资产出现收益跳跃后，ATM与OTM看跌期权的隐含波动率不会瞬时完成重定价，而会在后续分钟内持续朝新水平移动，形成正向跳后响应。 |
+| 408 | 跳跃响应半衰期因子 | 股指期货 / 期权 / 海外股票 / 期货 | `J_{\tau}=A e^{-\lambda\tau},\qquad \tau_{1/2}=\frac{\ln(2)}{\lambda},\qquad J_{\tau}=IV_{t+\tau}-IV_{t^-}` | 若跳跃后的隐含波动率偏离按指数衰减，调整速率λ越小，半衰期越长，说明市场吸收跳跃信息越慢，后续风险溢价与定价偏离持续时间越长。 |
+| 409 | 转债组合回撤防守因子 | 债券 / 利率 | `-\max_{u\in[t-20,t]}\left(\frac{NAV_{32,u}}{\max_{v\le u}NAV_{32,v}}-1\right)` | 当组合净值相对历史峰值的回撤扩大时，防守信号应增强并压低风险资产暴露；回撤修复后信号逐步解除，主要服务于日频风险控制而非方向择股。 |
+| 410 | 转债股性债性切换因子 | 债券 / 利率 | `\frac{\Delta C_{31,t}}{\Delta P_{31,t}+\epsilon_{31}}\mathbf{1}\left\{\Delta P_{31,t}>0\right\}` | 当转债价格在31日窗口内上涨且正股同步走强时，正股变化相对转债变化的比率上升，表明股性驱动增强，后续方向暴露倾向于正向。 |
+| 411 | 转移熵 | A股 / 股票 | `T_{Y\to X}=I\left(X_t;Y_{t-1}^{(l)}\mid X_{t-1}^{(k)}\right)=H\left(X_t\mid X_{t-1}^{(k)}\right)-H\left(X_t\mi` | 在已控制目标序列自身历史后，若引入另一数据流的滞后信息可降低目标收益符号的条件熵，则该数据流具有方向性信息增益，未来预测能力应为正。 |
+| 412 | 递推筹码分布 | 通用 / 跨资产 | `C_t(p)=C_{t-1}(p)(1-turn_t)+turn_t\cdot\mathbf{1}[p=avgP_t]` | 当换手率较低且价格持续上行时，旧筹码缓慢衰减并形成低位成本支撑，价格远离筹码峰后趋势延续概率上升；高换手阶段旧分布快速重置，信号方向减弱。 |
+| 413 | 量价选股复合 | 通用 / 跨资产 | `\mathrm{score}_{t}=z(\mathrm{return}_{t})+z(\mathrm{NF}_{t})+z(\mathrm{turnover}_{t})` | 当个股收益、趋势资金净流入和换手率同时处于截面高位时，主动资金参与与价格确认相互强化，未来横截面收益应高于低分组，持有周期为日频至月频。 |
+| 414 | 隐含波动率 IV | 股指期货 / 期权 | `\mathrm{IV}_t=\sigma_t\ \text{such that}\ C_{\mathrm{BS}}\left(S_t,K,T_t,r_t,q_t,\sigma_t\right)=C_{\mathrm{ma` | 在其他定价输入相近时，期权市场价格上升会推高反解的IV，表明市场对剩余期限内波动的预期增强，IV极端偏离HV后更可能发生均值回归或风险补偿变化。 |
+| 415 | 高频成交资金净流入绝对值 | A股 / 股票 | `nir_{\mathrm{abs},t}=\left\|ActiveBuy_t-ActiveSell_t\right\|` | 当主动买入与主动卖出金额差的绝对值升高，说明资金方向性交易极端、价格预期更可能被透支，股票未来收益倾向下降，且该关系具有非线性反转特征。 |
 
 ## 周频 (Weekly)（44 条）
 
 | # | 名称 | 资产范围 | 核心公式 (LaTeX) | 核心假设 |
 |---:|---|---|---|---|
-| 1 | 151策略：ETF主动轮动残差因子 | ETF / 基金 / 通用 / 跨资产 | `B^{90}_{i,t}=\alpha_{i,t}-\bar\alpha_t` | 从ETF回归Alpha中扣除横截面平均值，形成相对Alpha残差并做多高残差品种。 |
-| 2 | 151策略：ETF低R平方选择性因子 | ETF / 基金 / 通用 / 跨资产 | `B^{70}_{i,t}=1-R^2_{i,t}` | 以一减R平方定义ETF选择性，优先选择与共同因子相关性较低而Alpha较高的品种。 |
-| 3 | 151策略：ETF回归Alpha因子 | ETF / 基金 / 通用 / 跨资产 | `B^{69}_{i,t}=R_{i,t}-\beta_{i,t}^{\top}F_t` | 用ETF收益减去因子暴露解释的部分提取回归Alpha，按Alpha排序形成行业或主题轮动信号。 |
-| 4 | 151策略：商品Roll收益率因子 | 商品期货 / CTA | `B^{41}_t=\frac{F_{1,t}}{F_{2,t}}-1` | 用近月与次月期货价格比测量Backwardation或Contango，因子直接映射换月时的Roll收益方向。 |
-| 5 | 151策略：商品交叉套保因子 | 商品期货 / CTA | `B^{52}_t=\Delta P^{target}_t-h_t\Delta P^{proxy}_t` | 当目标商品缺少流动期货时，以相关代理期货交叉套保，因子量化目标与代理价格变化的残差。 |
-| 6 | 151策略：商品价值期限偏离因子 | 商品期货 / CTA | `B^{48}_t=\log(F_{1,t}/S_t)-\overline{\log(F_1/S)}` | 比较期货对现货的对数基差与历史均值，提取商品相对估值偏离并等待回归。 |
-| 7 | 151策略：商品估值模型残差因子 | 商品期货 / CTA | `B^{50}_t=P^{mkt}_t-P^{model}_t` | 将市场期货价格与估值模型价格相减，构造模型误差因子并在残差收敛时交易。 |
-| 8 | 151策略：商品偏度溢价因子 | 商品期货 / CTA | `B^{49}_t=\sigma^{put}_{t}-\sigma^{call}_{t}` | 以同一商品虚值看跌和看涨的隐含波动率差测量偏度溢价，捕捉尾部保险需求。 |
-| 9 | 151策略：商品利率风险套保因子 | 债券 / 利率 | `B^{53}_t=\Delta V^{bond}_t-h_t\Delta V^{fut}_t` | 把利率敏感资产的价值变化与期货价值变化配对，提取套保后的净利率风险暴露。 |
-| 10 | 151策略：商品反转收益因子 | 商品期货 / CTA | `B^{56}_t=-\frac{1}{N}\sum_{i=1}^{N}R_{i,t-1:t-T}` | 对过去窗口收益取负并等权聚合，在商品期货横截面上表达短期反转交易。 |
-| 11 | 151策略：商品对冲投机压力差因子 | 商品期货 / CTA | `B^{46}_t=HP^{hedger}_t-HP^{spec}_t` | 将对冲者和投机者压力相减，识别两类参与者对Backwardation或Contango的分歧。 |
-| 12 | 151策略：商品对冲者压力因子 | 商品期货 / CTA | `B^{44}_t=\frac{L^{hedger}_t}{L^{hedger}_t+S^{hedger}_t}` | 根据COT报告计算对冲者多头占比，高占比对应更强的商品套保需求和期限结构信息。 |
-| 13 | 151策略：商品市场活动反转因子 | 商品期货 / CTA | `B^{57}_t=-z(\Delta V_t+\Delta OI_t)` | 把成交量和未平仓量的变化标准化后取负，识别交易活动激增后的价格反转。 |
-| 14 | 151策略：商品投机者压力因子 | 商品期货 / CTA | `B^{45}_t=\frac{L^{spec}_t}{L^{spec}_t+S^{spec}_t}` | 计算投机者多头在总持仓中的比例，提取投机资金拥挤度并与未来商品收益关联。 |
-| 15 | 151策略：商品日历价差标准化因子 | 商品期货 / CTA | `B^{55}_t=\frac{(F_{near,t}-F_{far,t})-\mu_t}{\sigma_t}` | 将日历价差减去滚动均值并除以滚动标准差，得到可跨商品比较的标准化价差信号。 |
-| 16 | 151策略：商品期限结构斜率因子 | 商品期货 / CTA | `B^{42}_t=\frac{\log F_{n,t}-\log F_{1,t}}{T_n-T_1}` | 以对数远近月价格差除以期限距离构造期限结构斜率，区分库存紧张的Backwardation与宽松的Contango。 |
-| 17 | 151策略：商品直接期货套保因子 | 商品期货 / CTA | `B^{51}_t=\Delta P^{spot}_t-h_t\Delta P^{fut}_t` | 用期货头寸抵消未来现货采购或销售价格变化，因子记录套保后剩余基差风险。 |
-| 18 | 151策略：商品趋势动量因子 | 商品期货 / CTA | `B^{58}_t=\operatorname{sign}(R_{i,t-T:t})\frac{\|R_{i,t-T:t}\|}{\sigma_{i,t}}` | 按过去T期收益方向持仓，并用波动率归一化仓位，形成跨商品时间序列动量因子。 |
-| 19 | 151策略：商品趋势风险调整因子 | 商品期货 / CTA | `B^{59}_t=\frac{\operatorname{sign}(R_{t-T:t})}{\sigma_t}\|R_{t-T:t}\|` | 将趋势方向与绝对收益结合后除以波动率，强调稳定趋势并抑制高波动品种的权重。 |
-| 20 | 151策略：商品近远月价格比因子 | 商品期货 / CTA | `B^{43}_t=\log(F_{1,t}/F_{m,t})` | 使用近月对中远月的对数价格比捕捉库存和便利收益变化，适合做跨合约相对价值排序。 |
-| 21 | 151策略：商品风险因子均衡权重 | 商品期货 / CTA | `B^{47}_t=\sum_{j=1}^{M}\frac{1/\sigma_{j,t}}{\sum_k1/\sigma_{k,t}}R_{j,t}` | 按各商品风险倒数分配权重，再聚合收益，降低单一能源或金属品种的波动集中度。 |
-| 22 | 151策略：多资产趋势一致性因子 | 通用 / 跨资产 | `B^{72}_t=\frac{1}{M}\sum_{i=1}^{M}\operatorname{sign}(R_{i,t-T:t})` | 统计多资产过去窗口收益方向的一致性，信号越高表示跨资产趋势越同步。 |
-| 23 | 151策略：指数成分波动离散因子 | 通用 / 跨资产 | `B^{73}_t=\sum_iw_i\sigma_{i,t}-\sigma_{I,t}` | 比较成分股加权隐含波动与指数隐含波动，提取指数期权相对成分期权的离散定价差。 |
-| 24 | 151策略：指数目标波动权重因子 | 通用 / 跨资产 | `B^{76}_t=\frac{\sigma^*}{\sigma_t}` | 以目标波动率除以当前指数波动率设置风险资产权重，自动降低高波动期的配置。 |
-| 25 | 151策略：指数相关性折价因子 | 通用 / 跨资产 | `B^{74}_t=\tilde\sigma_{I,t}^2-\sum_{i,j}w_iw_j\sigma_{i,t}\sigma_{j,t}\rho_{ij,t}` | 用成分波动和相关矩阵推导理论指数方差，再与市场指数波动比较，识别相关性溢价。 |
-| 26 | 151策略：目标波动阈值换仓因子 | 通用 / 跨资产 | `B^{77}_t=\mathbf{1}_{\|\sigma_t-\sigma^*\|>\kappa}\frac{\sigma^*}{\sigma_t}` | 只有当实现波动偏离目标超过阈值时才调整权重，降低频繁再平衡和交易成本。 |
-| 27 | 151策略：离散子组合波动因子 | 通用 / 跨资产 | `B^{75}_t=\sigma^{subset}_{t}-\sigma^{index}_{t}` | 只在选定成分子集上计算波动差，降低全指数交易成本并保留离散交易的核心相对价值。 |
-| 28 | 151策略：能源Spark价差因子 | 商品期货 / CTA | `B^{60}_t=P^{product}_t-P^{crude}_t-P^{gas}_t` | 用成品油价格减去原油与天然气投入成本构造Spark或Crack类能源加工价差，捕捉炼化利润周期。 |
-| 29 | PC2期限利差因子 | 债券 / 利率 | `\text{PC2} = \sum_{i=2Y}^{50Y} \lambda_i (y_i - \mu_i^{(252)}) / \sigma_i^{(252)}` | PC2期限利差因子反映长短端相对定价信息，当长短端相对定价偏离时，持有PC2暴露并在偏离收敛时获得收益。 |
-| 30 | 公开市场净投放脉冲因子 | 债券 / 利率 | `\frac{OMO_{64,t}-\operatorname{median}_{20}(OMO_{64})}{\operatorname{MAD}_{20}(OMO_{64})+\epsilon_{64}}` | 公开市场净投放脉冲因子能够将来源文档中的净投放、滚动中位数、绝对中位差信息转化为可回测信号。 |
-| 31 | 可转债持仓集中度风险因子 | 债券 / 利率 | `\sum_{j=1}^{M_{84}}w_{84,j,t}^{2}` | 可转债持仓集中度风险因子能够将来源文档中的个券权重、持仓数量、个券索引信息转化为可回测信号。 |
-| 32 | 可转债行业权重约束因子 | 债券 / 利率 | `\min\left(w_{82,j,t},\frac{L_{82}}{\sum_{k\in j}w_{82,k,t}}w_{82,j,t}\right)` | 可转债行业权重约束因子能够将来源文档中的个券权重、行业上限、行业索引信息转化为可回测信号。 |
-| 33 | 周度换仓资金流动量因子 | 通用 / 跨资产 | `\sum_{h=1}^{4}2^{-h}R_{8,t-h}^{flow}` | 周度换仓资金流动量因子能够将来源文档中的历史流量收益、滞后周数、衰减权重信息转化为可回测信号。 |
-| 34 | 商业净多持仓 | 通用 / 跨资产 | `CommNet_t = Long_t^{commercial}-Short_t^{commercial}` | 商业套保参与者净多持仓，反映产业资金方向。 |
-| 35 | 市场情绪得分因子 | 通用 / 跨资产 | `0.5z_{75,t}^{breadth}+0.3z_{75,t}^{volume}+0.2z_{75,t}^{advance}` | 市场情绪得分因子能够将来源文档中的涨跌广度、成交量情绪、上涨强度信息转化为可回测信号。 |
-| 36 | 投机多头占比 | 通用 / 跨资产 | `SpecLong_t = \frac{Long_t^{managed}}{OI_t^{managed}}` | 投机多头占比通过公式刻画宏观经济深度报告：当宏大叙事遇到微观持仓：基于CFTC数据的黄金择时策略中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 37 | 期债风险偏好综合评分因子 | 债券 / 利率 | `0.4z_{28,t}^{liq}+0.35z_{28,t}^{sent}-0.25z_{28,t}^{infl}` | 期债风险偏好综合评分因子能够将来源文档中的流动性评分、情绪评分、通胀评分信息转化为可回测信号。 |
-| 38 | 期限可预测系数因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\beta_T=\mathrm{Cov}(\sigma_T,\hat\sigma_T)/\mathrm{Var}(\hat\sigma_T)` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 39 | 滚动隐含波动率预测误差因子 | 股指期货 / 期权 / 通用 / 跨资产 | `FE_t=\sigma_t-\hat\sigma_t` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 40 | 滚动预测R平方因子 | 股指期货 / 期权 / 通用 / 跨资产 | `R^2_{OOS}=1-\mathrm{SSE}/\mathrm{SST}` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
-| 41 | 行业涨跌趋势共识因子 | 通用 / 跨资产 | `\frac{1}{N_{73,t}}\sum_{i=1}^{N_{73,t}}\mathbf{1}\{R_{73,i,t}^{20d}>0\}` | 行业涨跌趋势共识因子能够将来源文档中的行业数、行业收益、行业索引信息转化为可回测信号。 |
-| 42 | 行业趋势与情绪背离因子 | 通用 / 跨资产 | `z_{76,t}^{trend}-z_{76,t}^{sentiment}` | 行业趋势与情绪背离因子能够将来源文档中的趋势分数、情绪分数、时点信息转化为可回测信号。 |
-| 43 | 行业趋势拐点因子 | 通用 / 跨资产 | `\Delta Trend_{74,t}=Trend_{74,t}-Trend_{74,t-1}` | 行业趋势拐点因子能够将来源文档中的趋势分数、前期趋势、差分算子信息转化为可回测信号。 |
-| 44 | 跨商品波动率共性因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathrm{Corr}(\Delta\sigma_i,\Delta\sigma_j)` | Higher values indicate stronger option-implied volatility risk or dispersion signal. |
+| 1 | 151策略：ETF主动轮动残差因子 | ETF / 基金 / 通用 / 跨资产 | `B^{90}_{i,t}=\alpha_{i,t}-\bar{\alpha}_t,\quad R_i(t)=\alpha_i+\beta_{1,i}MKT(t)+\beta_{2,i}SMB(t)+\beta_{3,i}` | 当ETF回归Fama-French因子后的截距显著高于横截面均值时，其未被市场、规模与价值因子解释的主动收益将在后续轮动周期延续，做多高残差ETF可获得相对收益。 |
+| 2 | 151策略：ETF低R平方选择性因子 | ETF / 基金 / 通用 / 跨资产 | `B^{70}_{i,t}=1-R^2_{i,t}` | 当ETF收益对共同基准的回归R平方较低时，其表现更可能由独立资产暴露或主动选择驱动，按一减R平方加权有望提高组合的选择性收益。 |
+| 3 | 151策略：ETF回归Alpha因子 | ETF / 基金 / 通用 / 跨资产 | `R_i(t)=\alpha_i+\beta_{1,i}MKT(t)+\beta_{2,i}SMB(t)+\beta_{3,i}HML(t)+\epsilon_i(t)` | 控制市场、规模和价值因子后，截距Alpha持续为正的ETF具有相对强势延续概率，应在截面上优先配置并定期轮换，弱Alpha资产则相对回避。 |
+| 4 | 151策略：商品Roll收益率因子 | 商品期货 / CTA | `B^{41}_t=\frac{F_{1,t}}{F_{2,t}}-1` | 近月价格高于次月时，期限结构处于Backwardation，持有并展期多头预期获得正Roll收益；近月低于次月时则偏向空头或规避多头。 |
+| 5 | 151策略：商品交叉套保因子 | 商品期货 / CTA | `B^{52}_t=\Delta P^{target}_t-h_t\Delta P^{proxy}_t,\quad h_t=\frac{\operatorname{Cov}_t(\Delta P^{target},\Del` | 当目标商品与代理期货存在稳定的共同价格驱动时，按动态套保比持有代理期货可降低目标价格风险，剩余残差反映不可消除的基差变化并应趋于收敛。 |
+| 6 | 151策略：商品价值期限偏离因子 | 商品期货 / CTA | `v=\frac{P_5}{P_0}` | 若当前现货价格相对五年前水平显著偏低，商品价值比率较高并倾向获得正向相对收益；若比率较低，则未来表现相对较弱，信号按月度分组交易。 |
+| 7 | 151策略：商品估值模型残差因子 | 商品期货 / CTA | `B^{50}_t=P^{\mathrm{mkt}}_t-P^{\mathrm{model}}_t,\qquad X(t)=\ln S(t),\qquad dX(t)=\kappa\bigl(a-X(t)\bigr)dt+` | 当市场期货价格高于由现货对数价格均值回复模型推导的理论价格时，正残差将向零收敛并带来空头收益，负残差则对应相反方向，前提是模型参数稳定。 |
+| 8 | 151策略：商品偏度溢价因子 | 商品期货 / CTA | `B^{49}_t=\sigma^{\mathrm{put}}_t-\sigma^{\mathrm{call}}_t` | 同一商品、同期限和相近虚值程度下，看跌隐含波动率相对看涨隐含波动率越高，说明下行保险需求越强，未来期货收益的条件分布与风险溢价可能发生非线性变化。 |
+| 9 | 151策略：商品利率风险套保因子 | 债券 / 利率 | `B^{53}_t=\Delta V^{bond}_t-h_t\Delta V^{fut}_t` | 若债券与利率期货对利率冲击的敏感度可由h_t近似匹配，组合价值变化\Delta V^{bond}_t-h_t\Delta V^{fut}_t应显著小于未套保债券变动。 |
+| 10 | 151策略：商品反转收益因子 | 商品期货 / CTA | `B^{56}_t=-\frac{1}{N}\sum_{i=1}^{N}R_{i,t-1:t-T}` | 若商品期货近期累计收益显著上升或下降，随后一周的超额收益将分别倾向于转负或转正，等权反向持仓可在短周期内获得反转收益。 |
+| 11 | 151策略：商品对冲投机压力差因子 | 商品期货 / CTA | `B^{46}_t=HP^{hedger}_t-HP^{spec}_t` | 当套保者与投机者的压力指标出现显著差异时，市场定价包含非同质交易动机，随后商品价格或期限结构更可能向分歧收敛方向调整。 |
+| 12 | 151策略：商品对冲者压力因子 | 商品期货 / CTA | `B^{44}_t=\frac{L^{hedger}_t}{L^{hedger}_t+S^{hedger}_t}` | 对冲者多头占比持续升高意味着产业套保需求和现货压力增强，结合COT持仓变化可预测商品期货期限结构或价格的后续调整方向。 |
+| 13 | 151策略：商品市场活动反转因子 | 商品期货 / CTA | `v_i=\ln\left(\frac{V_i}{V'_i}\right),\qquad u_i=\ln\left(\frac{U_i}{U'_i}\right)` | 成交量或未平仓量相对前一周显著扩张后，若价格冲击主要由拥挤交易或短期流动性需求造成，随后收益更倾向反向修正；活动筛选应增强基础均值回归。 |
+| 14 | 151策略：商品投机者压力因子 | 商品期货 / CTA | `B^{45}_t=\frac{L^{\mathrm{spec}}_t}{L^{\mathrm{spec}}_t+S^{\mathrm{spec}}_t}` | 投机者多头合约占其多空总持仓的比例持续上升时，投机资金方向性压力增强，商品后续收益更可能延续同向；极端拥挤阶段则需警惕反转。 |
+| 15 | 151策略：商品日历价差标准化因子 | 商品期货 / CTA | `B^{55}_t=\frac{(F_{near,t}-F_{far,t})-\mu_t}{\sigma_t}` | 近远月价差显著高于滚动均值时，供需或库存冲击造成的异常升水应回落，显著低于均值时应反弹，方向由偏离符号决定而非固定多空。 |
+| 16 | 151策略：商品期限结构斜率因子 | 商品期货 / CTA | `B^{42}_t=\frac{\log F_{n,t}-\log F_{1,t}}{T_n-T_1}` | 期限结构斜率为负时，近月相对远月升水通常对应库存紧张并支持多头展期收益，斜率为正时则倾向空头或谨慎持有，收益周期覆盖换月过程。 |
+| 17 | 151策略：商品直接期货套保因子 | 商品期货 / CTA | `B^{51}_t=\Delta P^{spot}_t-h_t\Delta P^{fut}_t` | 若期货与现货价格对同一商品冲击同步反应，选择合适的h_t可使\Delta P^{spot}_t-h_t\Delta P^{fut}_t接近零，残差主要反映基差而非现货方向。 |
+| 18 | 151策略：商品趋势动量因子 | 商品期货 / CTA | `B^{58}_t=\operatorname{sign}(R_{i,t-T:t})\frac{\lvert R_{i,t-T:t}\rvert}{\sigma_{i,t}}` | 若商品期货在形成窗口内累计收益为正，未来持有期仍偏向延续上涨，负收益则偏向延续下跌；波动率缩放后该效应应跨品种持续存在。 |
+| 19 | 151策略：商品趋势风险调整因子 | 商品期货 / CTA | `B^{59}_t=\frac{\operatorname{sign}(R_{t-T:t})}{\sigma_t}\lvert R_{t-T:t}\rvert` | 若商品期货过去T期的收益方向具有持续性，持有其方向并按\sigma_t反向缩放可延续趋势收益，同时降低高波动品种对组合损益的支配。 |
+| 20 | 151策略：商品近远月价格比因子 | 商品期货 / CTA | `B^{43}_t=\log(F_{1,t}/F_{m,t})` | 近月期货相对中远月升水越高，商品越可能处于低库存或高便利收益状态，按该比值做多高值品种并做空低值品种可获取期限结构相关收益。 |
+| 21 | 151策略：商品风险因子均衡权重 | 商品期货 / CTA | `B^{47}_t=\sum_{j=1}^{M}\frac{1/\sigma_{j,t}}{\sum_{k=1}^{M}1/\sigma_{k,t}}R_{j,t}` | 若商品收益具有异质波动且跨品种相关性有限，按形成期波动率倒数配置可降低组合风险集中，并在同等风险预算下获得更稳定的商品收益暴露。 |
+| 22 | 151策略：多资产趋势一致性因子 | 通用 / 跨资产 | `B^{72}_t=\frac{1}{M}\sum_{i=1}^{M}\operatorname{sign}(R_{i,t-T:t})` | 当多数资产在形成窗口内同向上涨或下跌时，B^{72}_t的绝对值升高，跨资产趋势更可能延续；接近零则表示方向分歧，趋势信号应降低风险暴露。 |
+| 23 | 151策略：指数成分波动离散因子 | 通用 / 跨资产 | `B^{73}_t=\sum_i w_i\sigma_{i,t}-\sigma_{I,t}` | 当成分股加权隐含波动率高于指数隐含波动率时，做多成分波动并做空指数波动可赚取相关性与分散效应定价差，相关性跃升时该溢价收缩。 |
+| 24 | 151策略：指数目标波动权重因子 | 通用 / 跨资产 | `B^{76}_t=\frac{\sigma^*}{\sigma_t}` | 当指数实现波动率上升时，按目标波动率反向缩减指数权重可降低组合波动与尾部回撤；当波动率快速跳升或存在波动聚集时，周度调仓会产生滞后。 |
+| 25 | 151策略：指数相关性折价因子 | 通用 / 跨资产 | `B^{74}_t=\tilde{\sigma}_{I,t}^{2}-\sum_{i,j}w_iw_j\sigma_{i,t}\sigma_{j,t}\rho_{ij,t}` | 若市场指数隐含波动率高于由成分波动率和相关矩阵推导的理论指数波动，卖出指数波动并买入成分波动可获取相关性风险溢价。 |
+| 26 | 151策略：目标波动阈值换仓因子 | 通用 / 跨资产 | `B^{77}_t=\mathbf{1}_{\lvert\sigma_t-\sigma^*\rvert>\kappa}\frac{\sigma^*}{\sigma_t}` | 当实现波动率偏离目标超过阈值κ时，按σ^*/σ_t调整风险资产权重；高波动期降杠杆、低波动期增暴露，长期组合风险应回归目标水平。 |
+| 27 | 151策略：离散子组合波动因子 | 股指期货 / 期权 / 通用 / 跨资产 | `B^{75}_t=\sigma^{\mathrm{subset}}_t-\sigma^{\mathrm{index}}_t` | 当缺失期权或流动性较差的指数成分被剔除后，子组合波动率相对指数波动率的偏离将阶段性扩大，并在相关性恢复或风险偏好稳定时均值收敛。 |
+| 28 | 151策略：能源Spark价差因子 | 商品期货 / CTA | `B^{60}_t=P^{product}_t-P^{crude}_t-P^{gas}_t` | 当成品能源价格相对原油与天然气成本上升时，炼化或发电利润扩张，Spark或Crack价差随后倾向于维持正向，直至供需再平衡，适合周度配置。 |
+| 29 | PC2期限利差因子 | 债券 / 利率 | `\mathrm{PC2}=\sum_{i=2Y}^{50Y}\lambda_i\frac{y_i-\mu_i^{(252)}}{\sigma_i^{(252)}}` | 当PC2相对其均衡中心显著偏离且首次出现向均值移动时，长短端相对定价将按中低频尺度收敛，持有与回归方向一致的期限篮子可获得相对价值收益。 |
+| 30 | 公开市场净投放脉冲因子 | 债券 / 利率 | `\frac{OMO_{64,t}-\operatorname{median}_{20}(OMO_{64})}{\operatorname{MAD}_{20}(OMO_{64})+\epsilon_{64}}` | 公开市场净投放显著高于20周常态且超过历史波动尺度时，资金面边际趋松，短期利率下行和债券净价走强概率上升，信号持续性主要取决于投放能否覆盖到期回笼。 |
+| 31 | 可转债持仓集中度风险因子 | 债券 / 利率 | `\sum_{j=1}^{M_{84}}w_{84,j,t}^{2}` | 当组合权重向少数转债集中时，权重平方和上升，组合对单券信用、正股波动及流动性冲击的敏感度增强，未来风险调整收益趋弱，预测周期为周度。 |
+| 32 | 可转债行业权重约束因子 | 债券 / 利率 | `\min\left(w_{82,j,t},\frac{L_{82}}{\sum_{k\in j}w_{82,k,t}}w_{82,j,t}\right)` | 当某行业权重超过上限时，按行业总权重比例压缩该行业个券配置，可降低单一行业冲击对组合的影响，但对收益方向本身不形成稳定预测。 |
+| 33 | 周度换仓资金流动量因子 | A股 / 股票 / ETF / 基金 | `\sum_{h=1}^{4}2^{-h}R_{8,t-h}^{flow}` | 若最近四周资金流收益持续同向，指数衰减加权后的动量分值将延续原方向，下一周相对收益倾向与近期资金流方向一致，适合周度换仓。 |
+| 34 | 商业净多持仓 | 商品期货 / CTA | `CommNet_t=Long_t^{commercial}-Short_t^{commercial}` | 商业参与者净多持仓显著上升，尤其在价格承压阶段，预示产业套保压力缓解或逢低承接，黄金后续下行风险可能收敛；净空扩大则信号偏弱。 |
+| 35 | 市场情绪得分因子 | A股 / 股票 | `0.5z_{75,t}^{breadth}+0.3z_{75,t}^{volume}+0.2z_{75,t}^{advance}` | 广度、成交量情绪和上涨强度同步改善时，市场风险偏好与短期上涨动能增强，未来收益倾向为正；若成交放量缺乏广度确认，信号可靠性下降。 |
+| 36 | 投机多头占比 | 商品期货 / CTA | `SpecLong_t=\frac{Long_t^{managed}}{OI_t^{managed}}` | 管理基金多头占比上升至极端水平时，黄金投机多头趋于拥挤，未来收益与回撤风险取决于其他持仓信号是否共振；该比例本身不应被解释为稳定单向预测。 |
+| 37 | 期债风险偏好综合评分因子 | 债券 / 利率 | `0.4z_{28,t}^{liq}+0.35z_{28,t}^{sent}-0.25z_{28,t}^{infl}` | 当流动性评分和债券情绪评分相对偏高、通胀评分偏低时，期债综合评分上升并支持多头或风险偏好改善判断，信号主要作用于周度至短中期周期。 |
+| 38 | 期限可预测系数因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\beta_T=\frac{\mathrm{Cov}(\sigma_T,\hat{\sigma}_T)}{\mathrm{Var}(\hat{\sigma}_T)}` | 当期限可预测系数显著为正时，预测隐含波动率上升能够同步传导至实际期限结构，表明该期限的动态信息具有持续性，未来波动率变化方向与预测一致。 |
+| 39 | 滚动隐含波动率预测误差因子 | 股指期货 / 期权 / 通用 / 跨资产 | `FE_t=\sigma_t-\hat{\sigma}_t` | 当实际隐含波动率高于滚动模型预测时，正向预测误差反映新信息冲击或风险补偿上升，未来短期波动率仍偏高，信号预期为正向并在周度上衰减。 |
+| 40 | 滚动预测R平方因子 | 股指期货 / 期权 / 通用 / 跨资产 | `R^2_{OOS}=1-\frac{\mathrm{SSE}}{\mathrm{SST}}` | 滚动样本外R平方持续为正且高于基准时，说明模型捕捉到可迁移的曲面动态，后续隐含波动率预测误差与风险定价偏差应下降，信号方向为正。 |
+| 41 | 行业涨跌趋势共识因子 | A股 / 股票 | `\frac{1}{N_{73,t}}\sum_{i=1}^{N_{73,t}}\mathbf{1}\{R_{73,i,t}^{20d}>0\}` | 20日收益为正的行业占比上升，表示行业间方向共识增强和市场β扩散，未来短期市场风险偏好与趋势延续概率提高；占比极端高位时需警惕拥挤反转。 |
+| 42 | 行业趋势与情绪背离因子 | A股 / 股票 | `z_{76,t}^{trend}-z_{76,t}^{sentiment}` | 趋势分数显著高于情绪分数时，价格上涨缺乏交易参与确认，未来更易均值回归；情绪高于趋势时则可能先行透支，需结合背离方向和极端程度反向配置。 |
+| 43 | 行业趋势拐点因子 | A股 / 股票 | `\Delta Trend_{74,t}=Trend_{74,t}-Trend_{74,t-1}` | 行业趋势分数的周度增量转正且幅度扩大，意味着趋势改善和资金观点修复，未来短期收益具有动量延续倾向；增量转负则预示趋势恶化。 |
+| 44 | 跨商品波动率共性因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\mathrm{Corr}(\Delta\sigma_i,\Delta\sigma_j)` | 当不同商品隐含波动率变化的相关性升高时，宏观风险或金融化冲击正在主导局部波动率，跨商品共同风险应延续至短期并提高组合层面的波动率暴露。 |
 
-## 月频 (Monthly)（36 条）
+## 月频 (Monthly)（39 条）
 
 | # | 名称 | 资产范围 | 核心公式 (LaTeX) | 核心假设 |
 |---:|---|---|---|---|
-| 1 | 151策略：CDS基差均值回归因子 | 股指期货 / 期权 / 债券 / 利率 | `B^{33}_t=s^{CDS}_t-(y^{bond}_t-r^f_t)` | 用CDS利差减去债券相对无风险利差得到基差，负基差表示债券相对便宜，正基差表示CDS相对昂贵。 |
-| 2 | 151策略：CDS对冲分层Carry因子 | 债券 / 利率 | `B^{37}_t=c^{tranche}_t-h_t s^{CDS}_t` | 以CDS利差对冲分层信用敞口，提取分层Carry与保险成本之间的净差。 |
-| 3 | 151策略：ETF双动量 | ETF / 基金 | `M_{j,T}=\prod_{t=1}^{T}(1+R_j(t))-1,\\\mathrm{Signal}_j=\mathbb{I}(M_{j,T}>0)` | 151策略：ETF双动量通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 4 | 151策略：FX动量Carry合成因子 | 通用 / 跨资产 | `B^{81}_t=\frac{1}{N}\sum_{i=1}^{N}(m_{i,t}+d_{i,t})` | 把各货币的价格动量分数与远期折价Carry相加，等权形成FX动量与Carry合成排序。 |
-| 5 | 151策略：MBS提前偿付凸性因子 | 债券 / 利率 | `B^{38}_t=\frac{\partial P^{MBS}_t}{\partial R^{swap}_t}+\lambda\frac{\partial^2P^{MBS}_t}{\partial (R^{swap}_t` | 用MBS价格对五年掉期利率的一阶和二阶导数刻画久期及负凸性，反映利率下降触发再融资的提前偿付风险。 |
-| 6 | 151策略：久期美元中性蝶式因子 | 债券 / 利率 | `B^{25}_t=P_1+P_3-P_2,\quad P_1D_1+P_3D_3-P_2D_2=0` | 以零成本和久期美元中性约束配置两端Barbell并做空中段Bullet，因子专注收益率曲线曲率而隔离平行移动。 |
-| 7 | 151策略：五五蝶式曲率因子 | 债券 / 利率 | `B^{26}_t=0.5y_{T_{1,t}}-y_{T_{2,t}}+0.5y_{T_{3,t}}` | 对短、中、长三点收益率做五五加权，提取中点相对两端的曲率变化，适用于曲线形状交易。 |
-| 8 | 151策略：价值B/P | A股 / 股票 | `\mathrm{B/P}_i=\frac{\mathrm{Book}_i}{\mathrm{MarketCap}_i}` | 151策略：价值B/P通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 9 | 151策略：价格动量 | 通用 / 跨资产 | `R_i(t)=\frac{P_i(t+1)}{P_i(t)}-1\\R_{i,\mathrm{acum}}=\prod_{t=S}^{S+T-1}(1+R_i(t))-1` | 151策略：价格动量通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 10 | 151策略：低波动异常 | A股 / 股票 | `\sigma_i=\sqrt{\frac{1}{T-1}\sum_{t=1}^{T}(R_i(t)-\bar R_i)^2}` | 151策略：低波动异常通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 11 | 151策略：债券Carry票息滚动因子 | 债券 / 利率 | `B^{31}_t=c_t-y_t\Delta t+\Delta P_{roll,t}` | 将票息收入、收益率变化造成的价格损益和滚动价格变化合并，提取持有债券的Carry与Roll收益。 |
-| 12 | 151策略：债券价值收益率倒数因子 | 债券 / 利率 | `B^{30}_t=\frac{1}{y_t}-\frac{1}{\bar y_t}` | 比较当前收益率倒数与历史均值倒数，强调相对便宜债券的估值修复潜力。 |
-| 13 | 151策略：债券低风险波动因子 | 债券 / 利率 | `B^{29}_t=-\sqrt{\frac{1}{n-1}\sum_{j=1}^{n}(r_{t-j}-\bar r)^2}` | 以债券收益率变动的历史标准差取负，形成低风险偏好因子，优先配置波动更小的债券。 |
-| 14 | 151策略：全球固定收益Carry因子 | 债券 / 利率 | `B^{87}_t=\sum_{i=1}^{N}w_i(y_{i,t}-r^f_t)` | 将各国债券收益率相对全球无风险利率的超额Carry按权重聚合，形成全球固定收益配置信号。 |
-| 15 | 151策略：全球通胀对冲因子 | 通用 / 跨资产 | `B^{86}_t=R^{realasset}_t-\beta_\pi\pi_t` | 以实际资产收益减通胀率暴露构造全球通胀对冲残差，评估资产在通胀冲击下的保护能力。 |
-| 16 | 151策略：分层对冲Carry因子 | 债券 / 利率 | `B^{36}_t=c^{tranche}_t-h_t c^{index}_t` | 持有分层产品并用指数工具按对冲比率抵消系统信用风险，因子保留分层Carry净收益。 |
-| 17 | 151策略：到期加权蝶式曲率因子 | 债券 / 利率 | `B^{28}_t=\frac{T_3-T_2}{T_3-T_1}y_{T_{1,t}}-y_{T_{2,t}}+\frac{T_2-T_1}{T_3-T_1}y_{T_{3,t}}` | 按期限距离加权两端收益率构造零一阶插值残差，因子直接测量中段相对到期结构的曲率偏离。 |
-| 18 | 151策略：可转债Delta对冲因子 | 债券 / 利率 | `B^{39}_t=V^{conv}_t-h_tS_t,\quad h_t=\Delta_t C` | 买入低估可转债并按Delta乘转换比率卖空股票，因子衡量转换价值与对冲后净敞口。 |
-| 19 | 151策略：可转债OAS收敛因子 | 债券 / 利率 | `B^{40}_t=OAS^{long}_t-OAS^{short}_t` | 同时买入高OAS可转债并卖出低OAS可转债，因子在同发行人利差收敛时获利。 |
-| 20 | 151策略：回归加权蝶式残差因子 | 债券 / 利率 | `B^{27}_t=y_{T_{2,t}}-\alpha-\beta y_{T_{1,t}}-\gamma y_{T_{3,t}}` | 用历史回归估计中段收益率由两端解释的部分，因子取实际中段与回归预测的残差以捕捉曲线回归。 |
-| 21 | 151策略：国债Barbell两端凸性因子 | 债券 / 利率 | `B^{24}_t=w_1D_1+w_3D_3-w_2D_2` | Barbell组合在短端和长端持仓并压低中段，因子以两端久期与中段久期差刻画曲率暴露。 |
-| 22 | 151策略：国债Bullet期限集中因子 | 债券 / 利率 | `B^{23}_t=\sum_i w_i y_i\mathbf{1}_{\{T_i\approx T^*\}}` | 将债券配置集中在单一目标到期点，因子提取期限暴露的集中度，便于与分散期限组合比较利率敏感度。 |
-| 23 | 151策略：宏观动量状态因子 | 通用 / 跨资产 | `B^{85}_t=\sum_{j=1}^{M}w_j\operatorname{sign}(\Delta X_{j,t-T:t})` | 聚合多个宏观变量在形成期内的变化方向，构造宏观动量状态并用于跨资产配置。 |
-| 24 | 151策略：掉期利差套利因子 | 债券 / 利率 | `B^{34}_t=r^{swap}_t-y^{Treasury}_t` | 以同期限利率掉期固定端减国债收益率构造掉期利差，因子捕捉两类利率工具的相对定价收敛。 |
-| 25 | 151策略：收益率曲线陡峭化价差因子 | 债券 / 利率 | `B^{32}_t=y_{T_{L,t}}-y_{T_{S,t}}` | 计算同一发行人长短期限收益率差，配合利率方向判断陡峭化或平坦化，形成曲线斜率信号。 |
-| 26 | 151策略：残差动量 | 通用 / 跨资产 | `R_i(t)=\alpha_i+\beta_i^{\mathsf T}F(t)+\epsilon_i(t),\\M_i=\sum_{t=S}^{S+T-1}\epsilon_i(t)` | 151策略：残差动量通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 27 | 151策略：美元利差Carry因子 | 通用 / 跨资产 | `B^{80}_t=\frac{1+r_dT}{1+r_fT}-1` | 以国内外利率差构造美元远期Carry，反映高息货币相对低息货币的预期收益。 |
-| 28 | 151策略：行业ETF动量轮动 | ETF / 基金 | `M_j(T)=\prod_{t=1}^{T}(1+R_j(t))-1` | 151策略：行业ETF动量轮动通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 29 | 151策略：隐含波动率选股 | 股指期货 / 期权 / 通用 / 跨资产 | `\Delta\sigma_{i,\mathrm{impl}}=\sigma_{i,\mathrm{impl}}(t)-\sigma_{i,\mathrm{impl}}(t-1)` | 151策略：隐含波动率选股通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 30 | 151策略：高级与次级分层Carry因子 | 债券 / 利率 | `B^{35}_t=s^{senior}_t-s^{mezz}_t` | 比较同一结构化信用产品高级与夹层的利差Carry，识别分层风险补偿的相对宽度。 |
+| 1 | 151策略：CDS基差均值回归因子 | 股指期货 / 期权 / 债券 / 利率 | `B^{33}_t=s^{CDS}_t-(y^{bond}_t-r^f_t)` | 当CDS利差显著偏离债券信用利差时，受流动性、融资或基差风险影响的相对错价具有回归倾向，可通过买入便宜保护并卖出昂贵保护获取收敛收益。 |
+| 2 | 151策略：CDS对冲分层Carry因子 | 债券 / 利率 | `B^{37}_t=c^{tranche}_t-h_t s^{CDS}_t` | 当低质量分层的Carry足以覆盖其Delta对冲所需的CDS利差成本时，净Carry应为正并在月度持有期产生超额收益，信用压力急升时则反转。 |
+| 3 | 151策略：ETF双动量 | ETF / 基金 | `M_{j,T}=\prod_{t=1}^{T}\left(1+R_j(t)\right)-1,\qquad \mathrm{Signal}_j=\mathbf{1}\left(M_{j,T}>0\right)` | 优先持有相对强势且自身累计收益为正的 ETF，可在趋势延续中获取横截面动量，并在市场整体走弱时通过绝对动量过滤减少多头暴露。 |
+| 4 | 151策略：FX动量Carry合成因子 | 通用 / 跨资产 | `B^{81}_t=\frac{1}{N}\sum_{i=1}^{N}\left(m_{i,t}+d_{i,t}\right)` | 当货币过去表现形成趋势且远期折价提供正Carry时，该货币的月度综合分数更高，持有高分货币组合有望同时获得趋势延续与利差补偿。 |
+| 5 | 151策略：MBS提前偿付凸性因子 | 债券 / 利率 | `B^{38}_t=\frac{\partial P^{MBS}_t}{\partial R^{swap}_t}+\lambda\frac{\partial^2P^{MBS}_t}{\partial (R^{swap}_t` | 利率下降时再融资诱发提前偿付并压缩MBS升值空间，利率上升时偿付速度放缓并延长久期，因此MBS相对掉期的利率敏感度呈现非线性变化。 |
+| 6 | 151策略：久期美元中性蝶式因子 | 债券 / 利率 | `B^{25}_t=P_1+P_3-P_2,\quad P_1D_1+P_3D_3-P_2D_2=0` | 在成本和久期美元均中性的条件下，收益主要来自曲线弯曲程度变化，短端与长端相对中段的非平行移动将决定蝶式组合盈亏。 |
+| 7 | 151策略：五五蝶式曲率因子 | 债券 / 利率 | `B^{26}_t=0.5y_{T_{1,t}}-y_{T_{2,t}}+0.5y_{T_{3,t}}` | 当中期限收益率相对短长两端均值出现偏离时，五五蝶式头寸可押注曲率修复，收益主要由中段相对变化驱动，无法保证美元金额中性。 |
+| 8 | 151策略：价值B/P | A股 / 股票 | `\mathrm{B/P}_i=\frac{\mathrm{Book}_i}{\mathrm{MarketCap}_i}` | 在同一截面中B/P较高的公司相对低B/P公司被低估，持有高B/P组合并做空低B/P组合可在数月至数年获得正相对收益。 |
+| 9 | 151策略：价格动量 | 通用 / 跨资产 | `R_i(t)=\frac{P_i(t+1)}{P_i(t)}-1,\qquad R_{i,\mathrm{acum}}=\prod_{t=S}^{S+T-1}\left(1+R_i(t)\right)-1` | 过去窗口累计收益较高的股票，其信息扩散与投资者追涨会在下一期延续，因而未来收益相对更高，信号主要作用于月度至中期持有周期。 |
+| 10 | 151策略：低波动异常 | A股 / 股票 | `\sigma_i=\sqrt{\frac{1}{T-1}\sum_{t=1}^{T}\left(R_i(t)-\bar R_i\right)^2}` | 过去收益波动率较低的股票组合未来平均收益高于高波动组合，低波动排序应产生正向选股收益，但其方向可能受杠杆约束与市场状态影响。 |
+| 11 | 151策略：债券Carry票息滚动因子 | 债券 / 利率 | `B^{31}_t=c_t-y_t\Delta t+\Delta P_{roll,t}` | 在收益率曲线保持相对稳定且债券向短期限滚动时，票息与滚动升值应推高持有期收益，收益率上行或曲线形态恶化则会抵消Carry。 |
+| 12 | 151策略：债券价值收益率倒数因子 | 债券 / 利率 | `B^{30}_t=\frac{1}{y_t}-\frac{1}{\bar y_t}` | 当当前收益率倒数显著偏离其历史均值倒数时，债券价格相对估值将向历史基准回归，信号方向取决于偏离的正负，持有周期为月度至中期。 |
+| 13 | 151策略：债券低风险波动因子 | 债券 / 利率 | `B^{29}_t=-\sqrt{\frac{1}{n-1}\sum_{j=1}^{n}(r_{t-j}-\bar r)^2}` | 历史收益率变动标准差较低的债券，其未来风险调整后收益应优于高波动债券，因子取波动率负值后应偏向低风险组合，持有周期为数月。 |
+| 14 | 151策略：全球固定收益Carry因子 | 债券 / 利率 | `B^{87}_t=\sum_{i=1}^{N}w_i\left(y_{i,t}-r^f_t\right)` | 在汇率与信用风险可控、收益率曲线稳定的阶段，高于基准无风险利率的国债提供正Carry，按权重聚合后应形成持续的全球固定收益超额收益。 |
+| 15 | 151策略：全球通胀对冲因子 | 通用 / 跨资产 | `B^{86}_t=R^{realasset}_t-\beta_\pi\pi_t` | 当商品价格冲击先推升总体通胀、再传导至核心通胀时，具有正通胀敏感度且实际收益较高的资产，其扣除通胀暴露后的残差应保持为正并提供月度保护。 |
+| 16 | 151策略：分层对冲Carry因子 | 债券 / 利率 | `B^{36}_t=c^{\mathrm{tranche}}_t-h_t c^{\mathrm{index}}_t` | 若分层产品Carry高于按 h_t 对冲后的指数Carry，信用系统风险被有效抵消后，价差应提供正向Carry；在信用跳升或相关性失稳时该优势会消失。 |
+| 17 | 151策略：到期加权蝶式曲率因子 | 债券 / 利率 | `B^{28}_t=\frac{T_3-T_2}{T_3-T_1}y_{T_{1,t}}-y_{T_{2,t}}+\frac{T_2-T_1}{T_3-T_1}y_{T_{3,t}}` | 当中期限收益率偏离由两端期限线性插值得到的水平时，做多低估端并做空高估端可交易曲线曲率回归，收益方向取决于偏离修复而非整体利率方向。 |
+| 18 | 151策略：可转债Delta对冲因子 | 债券 / 利率 | `B^{39}_t=V^{\mathrm{conv}}_t-h_tS_t,\quad h_t=\Delta_t C` | 若新发或交易中的可转债相对公允价值被低估，买入可转债并卖空 Delta 乘转换比率的股票，应在控制方向风险后获得正向价差与结构性Carry。 |
+| 19 | 151策略：可转债OAS收敛因子 | 债券 / 利率 | `B^{40}_t=OAS^{\mathrm{long}}_t-OAS^{\mathrm{short}}_t` | 同一发行人的两只可转债若 OAS 显著分离，则买入高 OAS 债券并卖出低 OAS 债券，随着信用、利率和转股期权估值重新一致而获得收敛收益。 |
+| 20 | 151策略：回归加权蝶式残差因子 | 债券 / 利率 | `B^{27}_t=y_{T_2,t}-\alpha-\beta y_{T_1,t}-\gamma y_{T_3,t}` | 当中段收益率偏离由长短端回归关系所预测的水平时，残差具有均值回归倾向，做空高估中段并买入低估中段可获得曲线收敛收益。 |
+| 21 | 151策略：国债Barbell两端凸性因子 | 债券 / 利率 | `B^{24}_t=w_1D_1+w_3D_3-w_2D_2` | 在总风险预算给定时，短长端Barbell相对中段配置越强，组合对较大幅度利率变动的二阶价格效应越敏感，收益方向取决于曲线移动幅度与形状。 |
+| 22 | 151策略：国债Bullet期限集中因子 | 债券 / 利率 | `B^{23}_t=\sum_i w_i y_i\mathbf{1}_{\{T_i\approx T^*\}}` | 若交易者对目标期限利率方向有明确判断，将债券集中于 T^* 可放大利率观点的收益，但收益曲线非平行移动会造成显著的期限错配与集中损失。 |
+| 23 | 151策略：宏观动量状态因子 | A股 / 股票 / 债券 / 利率 | `B^{85}_t=\sum_{j=1}^{M}w_j\operatorname{sign}(\Delta X_{j,t-T:t})` | 若多个宏观状态变量在形成窗口内呈现一致改善或恶化，市场对其资产影响存在低估，未来应买入受益资产并卖出受损资产，收益方向随状态变化而切换。 |
+| 24 | 151策略：掉期利差套利因子 | 债券 / 利率 | `B^{34}_t=r^{swap}_t-y^{Treasury}_t` | 同期限掉期利率与国债收益率的异常偏离通常具有均值回归倾向，建立相反方向的掉期与国债头寸可捕捉相对定价收敛，但需承担基差和融资风险。 |
+| 25 | 151策略：收益率曲线陡峭化价差因子 | 债券 / 利率 | `B^{32}_t=y_{T_L,t}-y_{T_S,t},\quad T_L>T_S` | 当长短端利率差扩大时，曲线陡峭化方向交易应获得正向价差收益，当利差收窄时则应反向配置；信号以月度曲线变动为主要持有周期。 |
+| 26 | 151策略：残差动量 | 通用 / 跨资产 | `R_i(t)=\alpha_i+\beta_i^{\mathsf T}F(t)+\epsilon_i(t),\quad M_i=\sum_{t=S}^{S+T-1}\epsilon_i(t)` | 控制市场或风格因子后，历史残差累计为正的股票，其未来残差收益仍倾向为正，残差为负者则倾向延续弱势。 |
+| 27 | 151策略：美元利差Carry因子 | 通用 / 跨资产 | `B^{80}_t=\frac{1+r_dT}{1+r_fT}-1` | 在汇率风险溢价和利率平价偏离持续存在时，国内利率高于外国利率会提高该远期头寸的预期Carry收益，但汇率逆向波动可完全抵消利差。 |
+| 28 | 151策略：行业ETF动量轮动 | ETF / 基金 | `M_j(T)=\prod_{t=1}^{T}\left(1+R_j(t)\right)-1` | 过去形成较高累计收益的行业ETF在随后数月仍将相对占优，原因是信息扩散、资金配置与行业趋势具有持续性，信号方向为追涨强势行业并回避弱势行业。 |
+| 29 | 151策略：隐含波动率选股 | 股指期货 / 期权 / 通用 / 跨资产 | `\Delta\sigma_{i,\mathrm{impl}}=\sigma_{i,\mathrm{impl}}(t)-\sigma_{i,\mathrm{impl}}(t-1)` | 前一月看涨期权隐含波动率上升幅度较大的股票，未来平均收益更高，因为期权市场先反映了尚未完全进入现货价格的上行信息。 |
+| 30 | 151策略：高级与次级分层Carry因子 | 债券 / 利率 | `B^{35}_t=s^{senior}_t-s^{mezz}_t` | 当高级层与夹层利差出现异常背离时，做多相对便宜层、做空相对昂贵层可捕捉利差回归，收益周期取决于信用风险重估与结构化产品再定价速度。 |
 | 31 | ETF持仓集中度因子 | A股 / 股票 / ETF / 基金 | `\text{HHI}_{i,t} = \sum_{f} \pi_{i,f,t}^2` | 高HHI值的个股主要由单一行业/主题ETF配置，资金集中，或更受益于主题/概念行情的演绎；低HHI值的个股被多个ETF共同覆盖，市场认可度高，机构共识强。 |
-| 32 | TREND趋势指标 | A股 / 股票 | `\text{TREND} = \sum_{i=1}^{12} \beta_i \cdot \frac{\text{MA}_{i}}{P_t} \quad \text{其中} \quad \beta_i = \text{回` | TREND趋势指标通过结合不同周期的移动平均线，并利用回归系数生成趋势信号，捕捉股票的长期趋势。 |
-| 33 | 房屋新开工面积累计同比 | 商品期货 / CTA | `\text{累计同比} = \frac{\text{本期房屋新开工面积} - \text{去年同期房屋新开工面积}}{\text{去年同期房屋新开工面积}} \times 100\%` | 房屋新开工面积累计同比因子捕捉螺纹钢等黑色金属的需求变化，当房屋新开工面积累计同比上升时，预期螺纹钢等黑色金属的需求将增加。 |
-| 34 | 期权择时收益风险比因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\frac{E[R_{88,t}^{opt}]}{\sqrt{E[(R_{88,t}^{opt}-\bar R_{88})^2]}+\epsilon_{88}}` | 期权择时收益风险比因子能够将来源文档中的期权收益均值、收益均值、平滑项信息转化为可回测信号。 |
-| 35 | 期货指数滚动换月成本因子 | 商品期货 / CTA | `\sum_{j=1}^{3}\frac{F_{71,t_j}^{roll}-F_{71,t_j}^{spot}}{F_{71,t_j}^{spot}}` | 期货指数滚动换月成本因子能够将来源文档中的换月价格、现货价、换月时点信息转化为可回测信号。 |
-| 36 | 联储流动性支持指标 | 通用 / 跨资产 | `\text{联储流动性支持指标} = \frac{\text{资产负债表规模变化}}{\text{总资产规模}}` | 当联储流动性支持指标上升时，表明央行流动性支持增强，市场流动性预期扩张；当联储流动性支持指标下降时，表明央行流动性支持减弱，市场流动性预期收缩。 |
+| 32 | PctTurn20换手率变化因子 | A股 / 股票 | `\mathrm{PctTurn20}_i=\operatorname{CSNeutralize}_{M_i}\left[\frac{1}{20}\sum_{d\in W_{20}}\left(\frac{T_{i,d}}` | 近期换手率相对此前40日基准放大越多，股票未来收益越弱。交易活跃度的突然上升代表拥挤、短期炒作或潜在兑现压力。 |
+| 33 | SSTR量稳换手率因子 | A股 / 股票 | `\mathrm{SSTR}_i=\operatorname{CSNeutralize}_{M_i}\left[\sqrt{\frac{1}{20}\sum_{d\in W_{20}}\left(T_{i,d}-\frac` | 过去20个交易日日换手率标准差越低，股票未来收益越高。稳定的成交节奏比换手率绝对水平或短期放大幅度更能识别可持续的选股机会。 |
+| 34 | TREND趋势指标 | A股 / 股票 | `\text{TREND} = \sum_{i=1}^{12} \beta_i \cdot \frac{\text{MA}_{i}}{P_t} \quad \text{其中} \quad \beta_i = \text{回` | TREND趋势指标通过结合不同周期的移动平均线，并利用回归系数生成趋势信号，捕捉股票的长期趋势。 |
+| 35 | Turn20传统换手率因子 | A股 / 股票 | `\mathrm{Turn20}_i=\frac{1}{20}\sum_{d\in W_{20}}T_{i,d}` | 过去20个交易日平均换手率越低，股票未来收益越高。高换手意味着交易过热与投机成分上升，低换手股票的潜在收益风险比更优。 |
+| 36 | 房屋新开工面积累计同比 | 商品期货 / CTA | `\text{累计同比}_t=\frac{\text{本期房屋新开工面积}_t-\text{去年同期房屋新开工面积}_t}{\text{去年同期房屋新开工面积}_t}\times100\%` | 当房屋新开工面积累计同比持续改善并超过历史中枢时，地产施工需求将改善，螺纹钢等黑色金属在随后数周至数月获得正向收益；反向恶化则压制价格。 |
+| 37 | 期权择时收益风险比因子 | 股指期货 / 期权 / 通用 / 跨资产 | `\frac{E[R_{88,t}^{opt}]}{\sqrt{E[(R_{88,t}^{opt}-\bar{R}_{88})^2]}+\epsilon_{88}}` | 当历史期权择时收益均值相对收益波动更高时，信号具有更稳定的风险补偿，下一阶段应提高配置权重或获得更高风险调整后收益，评价周期为月度。 |
+| 38 | 期货指数滚动换月成本因子 | 商品期货 / CTA | `\sum_{j=1}^{3}\frac{F_{71,t_j}^{roll}-F_{71,t_j}^{spot}}{F_{71,t_j}^{spot}}` | 连续换月价格相对现货的累计偏离越高，滚动持仓的隐含展期代价越重，未来指数收益越容易受到负向拖累，但供需紧张时该偏离也可能反映真实便利收益。 |
+| 39 | 联储流动性支持指标 | 通用 / 跨资产 | `\text{联储流动性支持指标} = \frac{\text{资产负债表规模变化}}{\text{总资产规模}}` | 当联储流动性支持指标上升时，表明央行流动性支持增强，市场流动性预期扩张；当联储流动性支持指标下降时，表明央行流动性支持减弱，市场流动性预期收缩。 |
 
-## 季频 / 事件 / 其他（6 条）
+## 季频 / 事件 / 其他（4 条）
 
 | # | 名称 | 资产范围 | 核心公式 (LaTeX) | 核心假设 |
 |---:|---|---|---|---|
-| 1 | 151策略：并购事件价差因子 | A股 / 股票 | `B^{61}_t=P^{deal}_t-P^{target}_t` | 以并购现金报价与目标公司市场价格的差额构造事件驱动的风险套利因子，捕捉交易完成概率与时间价值。 |
-| 2 | 151策略：盈利动量 | 通用 / 跨资产 | `\mathrm{SUE}_i=\frac{E_i-E_i^{\prime}}{\sigma_i}` | 151策略：盈利动量通过公式刻画151 Trading Strategies中的可观测市场现象，并用于检验其对未来收益或风险的解释能力。 |
-| 3 | 151策略：经济公告意外因子 | 通用 / 跨资产 | `B^{88}_t=\frac{A_t-E_t}{\sigma_{surprise,t}}` | 以公告实际值减调查预期并用历史意外波动标准化，形成事件驱动的宏观交易因子。 |
-| 4 | 保护区间宽度因子 | 通用 / 跨资产 | `\frac{K^{cap}_{43}-K^{floor}_{43}}{S_{43,0}}` | 保护区间宽度因子能够将来源文档中的上限执行价、下限执行价、初始价格信息转化为可回测信号。 |
-| 5 | 季度时钟开盘收益因子 | A股 / 股票 / 商品期货 / CTA | `L^{qret}_t=\operatorname{mean}(r_t\mid minute(t)\bmod 15=0)` | 该技术指标从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验季度时钟开盘收益因子对后续收益、波动或流动性状态的解释能力。 |
-| 6 | 股权永续除息事件补偿因子 | A股 / 股票 / 商品期货 / CTA | `P^{divatom}_t=\frac{-D_t}{P^{mark}_t-D_t}\mathbf{1}_{exdate}` | 该永续合约从文献明确描述的市场变量构造可复核的单一信号，保留时间窗口、方向性和异常处理约束，用于检验股权永续除息事件补偿因子对后续收益、波动或流动性状态的解释能力。 |
+| 1 | 151策略：并购事件价差因子 | A股 / 股票 | `B^{61}_t=P^{deal}_t-P^{target}_t` | 并购公告后，目标股价低于可兑现报价时形成正价差，若成交概率高于市场隐含水平，持有目标股票至交割或价差收敛可获得正收益，持有期由事件进度决定。 |
+| 2 | 151策略：盈利动量 | A股 / 股票 | `\mathrm{SUE}_i=\frac{E_i-E_i^{\prime}}{\sigma_i}` | 标准化意外盈利SUE显著为正的公司在随后数月更可能获得正超额收益，负SUE公司则表现相反，因为分析师和投资者对盈利信息的消化存在滞后。 |
+| 3 | 151策略：经济公告意外因子 | A股 / 股票 | `B^{88}_t=\frac{A_t-E_t}{\sigma_{surprise,t}}` | 公告实际值相对市场预期的标准化偏离越大，资产价格在公告后越可能沿意外方向延续，尤其在重大货币政策公告等信息密集事件中更明显。 |
+| 4 | 保护区间宽度因子 | A股 / 股票 / 股指期货 / 期权 | `\frac{K^{cap}_{43}-K^{floor}_{43}}{S_{43,0}}` | 保护区间相对初始价格越宽，策略可覆盖的非封顶价格区间越大，防守能力与收益参与范围更强，但通常伴随更低的上行封顶或更高的结构成本。 |

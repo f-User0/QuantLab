@@ -22,6 +22,7 @@ from typing import Any
 import pandas as pd
 
 from research_hub.common.config import load_config
+from research_hub.curated.quality_gates import compute_quality_tier
 from research_hub.raw_store.unified_db import (
     ASSET_CLASS_LABELS,
     FREQ_BUCKET_LABELS,
@@ -47,6 +48,18 @@ def _enrich_portable_record(rec: dict[str, Any]) -> dict[str, Any]:
         title=str(out.get("title") or ""),
         method_overview=str(out.get("method_overview") or ""),
     )
+    # Keep the portable snapshot's quality metadata in lockstep with SQLite.
+    try:
+        q = compute_quality_tier(out, katex_valid=True)
+        tier = str(q.get("quality_tier") or "")
+        tier = {"S": "tier_s_empirical", "A": "tier_a_verified", "B": "tier_b_basic"}.get(tier, tier)
+        out["quality_tier"] = tier
+        out["symbol_alignment_score"] = float(q.get("symbol_alignment_score") or 0.0)
+        out["has_empirical_metrics"] = bool(q.get("has_empirical_metrics"))
+    except Exception:
+        out.setdefault("quality_tier", "")
+        out.setdefault("symbol_alignment_score", 0.0)
+        out.setdefault("has_empirical_metrics", bool(out.get("empirical_metrics")))
     # Remove local-only filesystem hints if any
     out.pop("card_rel_path", None)
     return out
@@ -229,11 +242,19 @@ def export_knowledge_base() -> dict[str, Any]:
         for it in items:
             for ac in it.get("asset_classes") or []:
                 ac_counter[ac] += 1
+        quality_counts = collections.Counter(str(it.get("quality_tier") or "") for it in items)
+        empirical_count = sum(1 for it in items if bool(it.get("has_empirical_metrics")))
+        alignment_scores = [float(it.get("symbol_alignment_score") or 0.0) for it in items]
         return {
             "by_freq_bucket": dict(collections.Counter(it["freq_bucket"] for it in items).most_common()),
             "by_horizon_and_freq": dict(collections.Counter(str(it.get("horizon_and_freq") or "") for it in items).most_common()),
             "by_asset_class": dict(ac_counter.most_common()),
             "by_domain": dict(collections.Counter(str(it.get("domain") or "") for it in items).most_common()),
+            "quality_tier_counts": dict(quality_counts.most_common()),
+            "empirical_count": empirical_count,
+            "empirical_coverage": round(empirical_count / len(items), 6) if items else 0.0,
+            "empirical_coverage_rate": round(empirical_count / len(items), 6) if items else 0.0,
+            "avg_symbol_alignment_score": round(sum(alignment_scores) / len(alignment_scores), 6) if alignment_scores else 0.0,
             "formula_latex_count": sum(1 for it in items if str(it.get("formula_latex") or "").strip()),
         }
 
@@ -247,6 +268,10 @@ def export_knowledge_base() -> dict[str, Any]:
         },
         "factors_distribution": _dist(factors),
         "methodologies_distribution": _dist(methodologies),
+        "quality_tier_counts": dict(collections.Counter(str(it.get("quality_tier") or "") for it in main_rows).most_common()),
+        "empirical_coverage": round(sum(1 for it in main_rows if bool(it.get("has_empirical_metrics"))) / len(main_rows), 6) if main_rows else 0.0,
+        "empirical_coverage_rate": round(sum(1 for it in main_rows if bool(it.get("has_empirical_metrics"))) / len(main_rows), 6) if main_rows else 0.0,
+        "avg_symbol_alignment_score": round(sum(float(it.get("symbol_alignment_score") or 0.0) for it in main_rows) / len(main_rows), 6) if main_rows else 0.0,
         "key_fields": [
             "asset_id",
             "asset_category",
@@ -272,6 +297,9 @@ def export_knowledge_base() -> dict[str, Any]:
             "expected_direction",
             "evidence_quotes",
             "source_report_count",
+            "quality_tier",
+            "symbol_alignment_score",
+            "has_empirical_metrics",
         ],
     }
 

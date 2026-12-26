@@ -19,6 +19,7 @@ import pandas as pd
 from research_hub.common.config import HubConfig
 from research_hub.common.db_schema import ensure_unified_curated_tables
 from research_hub.common.utils import now_iso
+from research_hub.curated.quality_gates import compute_quality_tier
 from research_hub.curated.schemas import ResearchAsset
 
 
@@ -188,6 +189,11 @@ def sync_curated_to_unified_db(
                 json.dumps(d["backtest_refs"], ensure_ascii=False),
                 a.created_at,
                 a.updated_at,
+                *(lambda qt: (
+                    str(qt.get("quality_tier") or ""),
+                    float(qt.get("symbol_alignment_score") or 0.0),
+                    1 if qt.get("has_empirical_metrics") else 0,
+                ))(compute_quality_tier(d, katex_valid=(a.audit_status == "main"))),
             )
         )
 
@@ -224,6 +230,15 @@ def sync_curated_to_unified_db(
         conn.execute("PRAGMA journal_mode=WAL;")
         conn.execute("PRAGMA foreign_keys=ON;")
         ensure_unified_curated_tables(conn)
+        existing_cols = {str(r[1]) for r in conn.execute("PRAGMA table_info(research_assets)").fetchall()}
+        for col_name, col_ddl in (
+            ("quality_tier", "TEXT NOT NULL DEFAULT ''"),
+            ("symbol_alignment_score", "REAL NOT NULL DEFAULT 0.0"),
+            ("has_empirical_metrics", "INTEGER NOT NULL DEFAULT 0"),
+        ):
+            if col_name not in existing_cols:
+                conn.execute(f"ALTER TABLE research_assets ADD COLUMN {col_name} {col_ddl}")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_assets_quality_tier ON research_assets(quality_tier)")
 
         with conn:
             if doc_rows:
@@ -265,11 +280,12 @@ def sync_curated_to_unified_db(
                         prompt_version, model_name, verification_status, verification_note,
                         data_readiness_score, merged_from_ids_json, member_titles_json,
                         source_report_count, tags_json, backtest_refs_json,
-                        created_at, updated_at
+                        created_at, updated_at,
+                        quality_tier, symbol_alignment_score, has_empirical_metrics
                     ) VALUES (
                         ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
                         ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-                        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+                        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
                     )
                     """,
                     asset_rows,
