@@ -204,6 +204,9 @@ export const DIRECTION_CN = {
   bearish: '偏空信号',
   neutral: '中性 / 结构性关系',
   nonlinear: '非线性关系',
+  momentum: '动量延续（趋势顺势特征）',
+  mean_reverting: '均值回归（超买超卖反转特征）',
+  regime_dependent: '状态依赖（随市场环境切换）',
   bidirectional: '双向择时信号',
   long_short: '多空分组有效',
 };
