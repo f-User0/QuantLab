@@ -1,0 +1,36 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Secrets & local env
+.env
+.env.local
+.local/
+
+# Strict Code vs Data isolation (ALL operational data stays out of Git)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite*
+*.duckdb
+*.duckdb.wal
+
+# OS & editor junk
+.DS_Store
+__MACOSX/
+._*
+~$*
+.vscode/
+.idea/
+*.log

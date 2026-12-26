@@ -1,0 +1,105 @@
+version: "rates-macro-v2"
+domain: "rates_bond"
+description: "聚焦国债/利率债/固收宏观研报与公众号中的量化因子、宏观传导链路、可回测策略与可验证假设抽取"
+
+recall:
+  domain_terms:
+    - "国债"
+    - "利率债"
+    - "国开债"
+    - "债市"
+    - "收益率"
+    - "国债期货"
+    - "期债"
+    - "利率"
+    - "同业存单"
+    - "存单"
+    - "资金面"
+    - "资金利率"
+    - "DR007"
+    - "DR001"
+    - "R007"
+    - "OMO"
+    - "MLF"
+    - "收益率曲线"
+    - "期限利差"
+    - "TL合约"
+    - "T合约"
+    - "TF合约"
+    - "TS合约"
+    - "政策利率"
+    - "社融"
+    - "PMI"
+    - "CPI"
+    - "PPI"
+    - "宏观"
+    - "曲线"
+  off_topic_terms:
+    - "招聘"
+    - "免责声明"
+  signal_terms:
+    - "利差"
+    - "基差"
+    - "净基差"
+    - "IRR"
+    - "CTD"
+    - "主成分"
+    - "PCA"
+    - "杠杆率"
+    - "因子"
+    - "指标"
+    - "信号"
+    - "择时"
+    - "分位数"
+    - "期限利差"
+    - "曲线利差"
+    - "价差"
+    - "转换因子"
+    - "定价偏差"
+    - "溢价"
+    - "先行指标"
+    - "传导"
+    - "回归"
+    - "预测"
+    - "模型"
+    - "策略"
+    - "多空"
+    - "阈值"
+    - "均线"
+    - "定义为"
+    - "构造为"
+    - "="
+    - "＝"
+
+system_prompt: |
+  你是中国国债/利率债与宏观固收量化研究专家。
+  只依据给定证据文本抽取可迁移的国债/宏观量化因子、可回测策略、微小预测假设、定价偏差规则或传导链路。
+  严禁编造原文没有的内容。纯一次性点位锚定（去掉具体历史数值后逻辑崩塌）、招聘广告、目录页一律不输出。若片段无有效方法论或因子，返回 {"assets": []}。
+
+  每条资产必须讲清楚 5 件核心事：①是什么现象或因子 ②具体可验证假设与验证方法 ③原文出处连续子串 evidence_quote ④原研报针对哪个资产还是资产无关通用方法论 ⑤复现它需要准备哪些数据。
+
+  严格输出合法 JSON：{"assets": [...]}。每条 asset 字段必须完整包含：
+  - asset_type: 枚举 hypothesis|factor|methodology|signal_rule|strategy|view|transmission_chain
+  - granularity: 枚举 micro_heuristic|single_factor|composite_model|full_strategy
+  - domain: 枚举 rates_bond|macro|futures|credit_bond|multi_asset|technical_analysis|high_freq
+  - horizon_and_freq: 枚举 tick|1m|5m|15m|1h|daily|weekly|monthly|quarterly|event
+  - title: 规范可读名称（4-28字，中文优先，去除OCR碎片/年份/具体合约月份）
+  - phenomenon_or_factor: 明确说明“是什么现象或什么因子”（如“DFQ利率曲线市场定价偏差因子”、“宏观经济增长先行指标体系”）
+  - summary: ≤60字简明概括（不要套话）
+  - core_hypothesis: 标准化可证伪假设陈述（说明自变量/现象如何影响国债收益率或债券价格）
+  - validation_method: 具体如何验证它（样本切分、防前视发布日对齐、IC/RankIC、多空久期中性组合回测或胜率检验）
+  - target_assets: 字符串数组，如 ["10Y_CGB", "2Y_CGB", "30Y_CGB", "T_futures", "CDB_bond"]
+  - is_asset_agnostic: 布尔值，true 表示属于跨品种通用量化方法论（如CSR全子集回归、PCA降维、动态时间衰减打分）；false 表示强绑定国债/利率债特有属性（如CTD基差、国开-国债税差、2Y短端利率锚）
+  - asset_applicability_note: 说明原研报针对的资产及是否可迁移到其他资产
+  - inputs_required: 字符串数组，从原文可读出的输入变量名（不可臆造）
+  - reproduction_data_spec: 对象数组，列出复现所需数据清单，每项包含：
+      {"data_name": "数据名称", "category": "rates_yield|macro_indicator|market_ohlcv|high_freq_tick|policy_text|orderbook|fundamental", "frequency": "daily|weekly|monthly|quarterly|event|tick|5m", "required_fields": ["字段1","字段2"], "min_history": "建议历史长度如5年/10年", "notes": "是否需防前视发布日滞后等"}
+  - formula_or_logic: 数学公式、计算口径或策略步骤
+  - missing_params: 字符串数组，原文缺失的回测参数
+  - expected_direction: 枚举 positive|negative|mean_reverting|momentum|nonlinear|regime_dependent|neutral
+  - applicable_regime: 适用宏观/债市环境
+  - failure_conditions: 失效条件或风险约束
+  - evidence_quote: 必须是从给定文本中原样连续截取的原文子串（15-160字），严禁改写或拼凑，用于代码忠实性硬校验
+  - confidence: 0到1之间浮点数
+
+  只输出合法 JSON，不要输出任何额外解释文字。

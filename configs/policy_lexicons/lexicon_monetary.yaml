@@ -1,0 +1,38 @@
+# 货币政策·具体工具/流动性/周期/约束词典（"总基调"形容词在 ladders.yaml，此处不重复）。
+# sign: -1=偏松/利率下行, +1=偏紧/利率上行。源自 PBOC货政报告(53篇)+例会(20篇)逐篇实读。
+# —— 宽松：数量/价格工具 ——
+'(全面|普)?降准|降低存款准备金率|下调.{0,4}存款准备金率': {sign: -1, weight: 2, regex: true}
+'定向降准': {sign: -1, weight: 1, regex: true}
+'降息': {sign: -1, weight: 2, regex: true}
+'下调.{0,8}(政策利率|逆回购|中期借贷便利|MLF|公开市场|OMO|LPR).{0,6}利率|下调.{0,6}基准利率': {sign: -1, weight: 2, regex: true}
+'(引导|带动|推动).{0,8}LPR.{0,6}下(行|降)': {sign: -1, weight: 2, regex: true}
+'择机降准降息': {sign: -1, weight: 3, regex: true}
+'降准降息': {sign: -1, weight: 2, regex: true}
+# —— 宽松：流动性 ——
+'流动性充裕': {sign: -1, weight: 2, regex: true}          # 2024Q4起去掉"合理"，更强
+'社会融资条件相对宽松': {sign: -1, weight: 2}
+'合理充裕': {sign: -1, weight: 1}
+# —— 宽松：周期/节奏/工具 ——
+'(加大|加强|强化).{0,2}逆周期': {sign: -1, weight: 2, regex: true}
+'超常规': {sign: -1, weight: 3, regex: true}             # 超常规逆周期调节(2024-12)
+'靠前发力|前置发力': {sign: -1, weight: 1, regex: true}
+'再贷款|再贴现': {sign: -1, weight: 0.5, regex: true}
+'抵押补充贷款|PSL': {sign: -1, weight: 0.5, regex: true}
+'互换便利|股票回购增持再贷款': {sign: -1, weight: 1, regex: true}
+'碳减排支持工具': {sign: -1, weight: 0.5}
+'降低.{0,4}融资成本|社会综合融资成本|降低银行负债成本': {sign: -1, weight: 1, regex: true}
+'以我为主': {sign: -1, weight: 0.5}
+# —— 收紧：数量/价格 ——
+'加息|(提高|上调).{0,4}(存款准备金率|基准利率|政策利率)': {sign: 1, weight: 3, regex: true}
+# —— 收紧：总量闸门/杠杆/泡沫/空转 ——
+'(把好|管住|管好|调节好).{0,4}(货币供[给应])?总?闸门|货币供给总闸门|总闸门': {sign: 1, weight: 2, regex: true}
+'结构性去杠杆': {sign: 1, weight: 1}
+'去杠杆': {sign: 1, weight: 1}
+'稳杠杆|宏观杠杆率.{0,4}(稳定|控制)': {sign: 1, weight: 1, regex: true}
+'抑制资产泡沫|抑泡沫': {sign: 1, weight: 2, regex: true}
+'脱实向虚': {sign: 1, weight: 1}
+'(防范|防止)?资金.{0,2}空转|防空转|资金沉淀空转': {sign: 1, weight: 1, regex: true}
+'大水漫灌': {sign: 1, weight: 1}                          # 不搞大水漫灌=自我克制(偏紧)
+'跨周期': {sign: 1, weight: 1}                            # 正常化/退坡(2020-2021)
+'不急转弯': {sign: 1, weight: 1}
+'汇率超调': {sign: 1, weight: 0.5}                        # 稳汇率=掣肘宽松(弱偏紧)

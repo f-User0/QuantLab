@@ -1,0 +1,22 @@
+paths:
+  corpus_manifest: ../定向数据解读/results/manifest.jsonl   # 相对 宏观判断/ 上一级(兄弟项目)
+  target_csv: db_data/output/daily_output.csv
+  target_col: TB0YWI0C
+target:
+  range_bp: 15            # |Δ|<15bp 记震荡(0)
+signal:
+  lexicons: [monetary, fiscal, economy, price]   # 四维细粒度词典
+  w_ladder: 1.0           # 档位通道(货币/财政总基调)权重——最干净信号
+  w_lex: 0.4              # 词典通道(工具/约束/经济/物价净密度)权重
+  w_diff: 0.6             # 升降级通道(档位相对上一期变化)权重
+  norm_chars: 1000        # 词典分按每 1000 字归一
+predict:
+  theta: 0.15             # 绝对口径(center_mode=none)的语调分方向阈值
+  center_mode: zscore     # none=绝对语调 / zscore=相对历史均值的偏离(推荐,消除长期用词偏置)
+  z_band: 0.5             # zscore 口径：|z|>0.5σ 才给方向
+  min_history: 3          # zscore 口径：历史样本<3 时弃权(给 0)
+annual:
+  label_variants: [eoy, avg]
+  predict_anchor: cewc    # 年末 CEWC 发布后预测下一年
+quarterly:
+  anchors: [pboc_mpc, politburo]   # 两个时点锚都回测

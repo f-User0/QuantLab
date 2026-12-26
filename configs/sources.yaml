@@ -1,0 +1,721 @@
+# =============================================================================
+# Research Hub — Module 1 (Multi-Source Ingestion) Unified Configuration
+# =============================================================================
+# All connector knobs (proxy_mode, rate_limit, UA, backfill_since, filters,
+# enabled/blocked status) live here as Single Source of Truth.
+# =============================================================================
+
+global:
+  timezone: Asia/Shanghai
+  user_agent: >-
+    Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
+    (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36
+  bot_user_agent: "ResearchHubBot/0.1 (macro-bond-research; macOS)"
+  proxy_mode: inherit             # inherit | direct | custom
+  rate_limit_sec: 1.0
+  jitter_sec: 0.4
+  max_retries: 3
+  backoff_base_sec: 1.5
+  request_timeout_sec: 20
+  respect_robots: true
+  incremental_buffer_days: 3
+  default_backfill_since: "2020-01-01"
+
+shared:
+  economic_keywords: &econ_keywords
+    - 货币政策
+    - 财政政策
+    - 国债
+    - 地方债
+    - 专项债
+    - 特别国债
+    - 超长期特别国债
+    - 利率
+    - LPR
+    - 存款准备金
+    - 降准
+    - 降息
+    - 逆回购
+    - MLF
+    - 社会融资
+    - 信贷
+    - M2
+    - 化债
+    - 经济形势
+    - 经济工作
+    - 稳增长
+    - 逆周期
+    - 跨周期
+    - 扩大内需
+    - 房地产
+
+  exclude_noise: &exclude_noise "解读|图解|一图|问答|访谈|招聘|会议预告"
+
+  gov_economic_childtype: &gov_econ_childtype
+    - 国民经济管理、国有资产监管
+    - 财政、金融、审计
+    - 商贸、海关、旅游
+    - 工业、交通
+
+sources:
+  # ===========================================================================
+  # Tier 1-A: Official Policy & Think-Tank Documents (11 sources, no login)
+  # ===========================================================================
+  politburo:
+    name: 中共中央政治局会议（经济场次）
+    group: policy
+    connector: static_list_policy
+    enabled: true
+    entry: https://www.12371.cn/special/zzjhy/
+    article_url_pattern: 'https?://[\w.]*12371\.cn/(\d{4})/(\d{2})/(\d{2})/ARTI\w+\.shtml'
+    backfill_since: "2013-01-01"
+    filter:
+      mode: title_regex
+      title_include: "经济形势|经济工作|分析研究.*经济"
+      keep_non_matching: false
+
+  cewc:
+    name: 中央经济工作会议
+    group: policy
+    connector: static_list_policy
+    enabled: true
+    entry: https://www.12371.cn/special/lczyjjgzhy/
+    article_url_pattern: 'https?://[\w.]*12371\.cn/(\d{4})/(\d{2})/(\d{2})/ARTI\w+\.shtml'
+    event_date_from_title: true
+    backfill_since: "2012-01-01"
+    filter:
+      mode: none
+
+  gov_policy_lib:
+    name: 国务院政策文件库（经济类）
+    group: policy
+    connector: gov_json_api
+    enabled: true
+    endpoint: https://sousuo.www.gov.cn/search-gov/data
+    query_params:
+      t: zhengcelibrary
+      type: gwyzcwjk
+      sort: pubtime
+      sortType: 1
+      searchfield: ""
+      n: 20
+    result_path: searchVO.catMap.gongwen.listVO
+    backfill_since: "2013-01-01"
+    filter:
+      mode: childtype_or_keyword
+      childtype_prefix_whitelist: *gov_econ_childtype
+      keywords: *econ_keywords
+      title_exclude: *exclude_noise
+      keep_non_matching: false
+
+  gov_work_report:
+    name: 国务院政府工作报告（落实文件）
+    group: policy
+    connector: gov_json_api
+    enabled: true
+    endpoint: https://sousuo.www.gov.cn/search-gov/data
+    query_params:
+      t: zhengcelibrary
+      type: gwyzcwjk
+      searchfield: title
+      q: 政府工作报告
+      sort: pubtime
+      sortType: 1
+      n: 20
+    result_path: searchVO.catMap.gongwen.listVO
+    backfill_since: "2013-01-01"
+    filter:
+      mode: title_regex
+      title_include: 政府工作报告
+      title_exclude: *exclude_noise
+      keep_non_matching: false
+
+  gov_ministry_econ:
+    name: 部门经济政策文件（央行/财政部/发改委）
+    group: policy
+    connector: gov_json_api
+    enabled: true
+    endpoint: https://sousuo.www.gov.cn/search-gov/data
+    query_params:
+      t: zhengcelibrary
+      type: gwyzcwjk
+      searchfield: puborg
+      sort: pubtime
+      sortType: 1
+      n: 20
+    issuers: [中国人民银行, 财政部, 国家发展改革委]
+    incremental_mode: full_scan
+    result_path: searchVO.catMap.bumenfile.listVO
+    backfill_since: "2015-01-01"
+    filter:
+      mode: puborg
+      puborg_whitelist: [人民银行, 财政部, 发展改革委]
+      title_exclude: *exclude_noise
+      keep_non_matching: false
+
+  gov_work_report_full:
+    name: 政府工作报告（两会逐年原文·Wikisource）
+    group: policy
+    connector: wikisource_gwr
+    enabled: true
+    category_url: "https://zh.wikisource.org/wiki/Category:%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%9B%BD%E5%8A%A1%E9%99%A2%E6%94%BF%E5%BA%9C%E5%B7%A5%E4%BD%9C%E6%8A%A5%E5%91%8A"
+    use_bot_ua: true
+    incremental_mode: full_scan
+    backfill_since: "1954-01-01"
+
+  pboc_mpc:
+    name: 央行货币政策委员会例会通稿
+    group: policy
+    connector: pboc_policy
+    enabled: true
+    index: http://www.pbc.gov.cn/zhengcehuobisi/125207/3870933/3870936/index.html
+    link_keyword: 例会
+    respect_robots: false         # Authorized targeted exception (sparse quarterly index)
+    backfill_since: "2018-01-01"
+    filter:
+      mode: title_regex
+      title_include: "货币政策委员会.*例会"
+
+  pboc_mpr:
+    name: 央行货币政策执行报告（含PDF原件）
+    group: policy
+    connector: pboc_policy
+    enabled: true
+    index: http://www.pbc.gov.cn/zhengcehuobisi/125207/125227/index.html
+    link_keyword: 货币政策执行报告
+    two_level: true
+    follow_pdf: true
+    respect_robots: false         # Authorized targeted exception
+    backfill_since: "2013-01-01"
+    filter:
+      mode: title_regex
+      title_include: "货币政策执行报告"
+
+  cf40:
+    name: 中国金融四十人论坛（CF40）
+    group: policy
+    connector: cf40_policy
+    enabled: true
+    list_api: https://api.cf40.com/pc/api/main/products
+    detail_api: https://api.cf40.com/pc/api/main/product/detail
+    page_size: 30
+    rate_limit_sec: 1.0
+    backfill_since: "2020-01-01"
+    filter:
+      mode: keyword
+      keywords: [宏观, 经济, 货币, 财政, 利率, 汇率, 通胀, 增长, 债, 社融, 信贷, 流动性, 房地产, 金融, 央行, 人民币, 美联储, 政策]
+      title_exclude: *exclude_noise
+
+  nbs_releases:
+    name: 国家统计局最新数据发布通稿
+    group: policy
+    connector: static_list_policy
+    enabled: true
+    entry: https://www.stats.gov.cn/sj/zxfb/
+    article_url_pattern: 'https?://www\.stats\.gov\.cn/sj/zxfb/(\d{4})(\d{2})/t(\d{4})(\d{2})(\d{2})_\d+\.html'
+    proxy_mode: direct
+    backfill_since: "2023-01-01"
+    filter:
+      mode: none
+
+  mof_news:
+    name: 财政部政务新闻与财政政策
+    group: policy
+    connector: static_list_policy
+    enabled: true
+    entry: https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/
+    article_url_pattern: 'https?://[^/]*mof\.gov\.cn/[^\s"''<>]+/t(\d{4})(\d{2})(\d{2})_\d+\.htm'
+    proxy_mode: direct
+    backfill_since: "2023-01-01"
+    filter:
+      mode: none
+
+  # ===========================================================================
+  # Tier 1-B: Public Research Reports, Announcements & Global CB RSS (12 sources)
+  # ===========================================================================
+  em_macro_report:
+    name: 东方财富宏观研报（含PDF）
+    group: reports
+    connector: eastmoney_reports
+    enabled: true
+    endpoint: https://reportapi.eastmoney.com/report/jg
+    q_type: 3
+    category_tag: 宏观研报
+    download_pdf: true
+    page_size: 20
+
+  em_strategy_report:
+    name: 东方财富策略/固收/技术分析研报（含PDF）
+    group: reports
+    connector: eastmoney_reports
+    enabled: true
+    endpoint: https://reportapi.eastmoney.com/report/jg
+    q_type: 2
+    category_tag: 策略研报
+    download_pdf: true
+    page_size: 20
+
+  em_quant_tech_reports:
+    name: 东方财富高频/量价/技术分析/择时/量化因子专题研报（含PDF）
+    group: reports
+    connector: eastmoney_reports
+    enabled: true
+    incremental_mode: full_scan
+    download_pdf: true
+    page_size: 50
+    max_pages: 30
+    endpoints:
+      - {endpoint: "https://reportapi.eastmoney.com/report/jg", q_type: 2, category_tag: "策略量化"}
+      - {endpoint: "https://reportapi.eastmoney.com/report/jg", q_type: 3, category_tag: "宏观高频"}
+      - {endpoint: "https://reportapi.eastmoney.com/report/list", q_type: 1, category_tag: "行业量化"}
+    keywords:
+      - 高频量价
+      - 高频因子
+      - 微观结构
+      - 订单流
+      - 因子构造
+      - 因子挖掘
+      - 选股因子
+      - 多因子
+      - 量价特征
+      - 量价形态
+      - 动量反转
+      - 动量因子
+      - 反转因子
+      - 技术分析
+      - 缠论
+      - K线形态
+      - 形态识别
+      - 择时模型
+      - 择时策略
+      - 特征筛选
+      - 特征工程
+      - 机器学习
+      - 深度学习
+      - 量化选股
+      - 量化策略
+      - 量价
+      - 均线
+      - 波浪
+      - 拥挤度
+      - 订单簿
+      - 逐笔
+      - 资金流
+      - 集合竞价
+      - 筹码
+      - 波动率
+      - CTA
+      - 商品期货
+      - 股指期货
+      - 期权
+      - 国债期货
+      - 期限结构
+      - 可转债
+      - ETF择时
+      - 日内
+      - 隔夜
+    exclude_keywords:
+      - 就业形态
+      - 新就业
+      - 社会化用工
+      - 灵活用工
+      - 招聘
+      - 消费趋势
+      - 白皮书
+      - 职场
+      - 餐饮
+      - 零食
+      - 美妆
+      - 宠物
+      - 旅游
+      - 房地产
+      - 楼市
+      - 晶圆
+      - 白酒
+      - 新能源车
+      - 医药
+      - 煤炭
+      - 钢铁
+      - 养殖
+      - 生猪
+      - 猪周期
+      - 家电
+      - 纺织
+      - 服装
+      - 光伏
+      - 锂电
+      - 传媒
+      - 游戏
+      - 教育
+      - 轻量化
+      - 晨报
+      - 早评
+      - 日报
+      - 宏观周报
+      - 宏观日报
+      - 原油现货
+      - 玻璃
+      - 纯碱
+      - 铁矿石现货
+      - 量价齐升
+      - 高频数据跟踪
+      - 高频跟踪
+      - 高频数据周报
+      - 经济高频
+      - 中观高频
+      - 高频观察
+
+  em_broker_morning:
+    name: 东方财富券商晨报（含PDF）
+    group: reports
+    connector: eastmoney_reports
+    enabled: true
+    endpoint: https://reportapi.eastmoney.com/report/jg
+    q_type: 4
+    category_tag: 券商晨报
+    download_pdf: true
+    page_size: 20
+
+  em_industry_report:
+    name: 东方财富行业研报（含PDF）
+    group: reports
+    connector: eastmoney_reports
+    enabled: true
+    endpoint: https://reportapi.eastmoney.com/report/list
+    q_type: 1
+    category_tag: 行业研报
+    download_pdf: true
+    page_size: 20
+
+  em_stock_report:
+    name: 东方财富个股研报（含PDF）
+    group: reports
+    connector: eastmoney_reports
+    enabled: true
+    endpoint: https://reportapi.eastmoney.com/report/list
+    q_type: 0
+    category_tag: 个股研报
+    download_pdf: true
+    page_size: 20
+
+  cninfo_announcements:
+    name: 巨潮资讯网债券与公司公告（含PDF）
+    group: reports
+    connector: cninfo_announcements
+    enabled: true
+    endpoint: http://www.cninfo.com.cn/new/hisAnnouncement/query
+    column: szse
+    search_key: 债券
+    download_pdf: true
+    page_size: 20
+
+  sse_bonds:
+    name: 上交所债券公告
+    group: reports
+    connector: sse_bonds
+    enabled: true
+    endpoint: https://query.sse.com.cn/commonQuery.do
+    sql_id: COMMON_SSE_ZQ_ZQLB_GG_L
+    page_size: 20
+
+  fed_rss:
+    name: 美联储（Fed）新闻与货币政策 RSS
+    group: reports
+    connector: global_cb_rss
+    enabled: true
+    proxy_mode: inherit
+    feeds:
+      - https://www.federalreserve.gov/feeds/press_monetary.xml
+      - https://www.federalreserve.gov/feeds/press_all.xml
+    org_name: Federal Reserve
+
+  ecb_rss:
+    name: 欧洲央行（ECB）新闻稿 RSS
+    group: reports
+    connector: global_cb_rss
+    enabled: true
+    proxy_mode: inherit
+    feeds:
+      - https://www.ecb.europa.eu/rss/press.html
+    org_name: European Central Bank
+
+  bis_research_rss:
+    name: 国际清算银行（BIS）工作论文 RSS
+    group: reports
+    connector: global_cb_rss
+    enabled: true
+    proxy_mode: inherit
+    feeds:
+      - https://www.bis.org/doclist/wppubls.rss
+    org_name: Bank for International Settlements
+
+  bis_speeches_rss:
+    name: 国际清算银行（BIS）央行行长演讲 RSS
+    group: reports
+    connector: global_cb_rss
+    enabled: true
+    proxy_mode: inherit
+    feeds:
+      - https://www.bis.org/doclist/cbspeeches.rss
+    org_name: Bank for International Settlements
+
+  arxiv_microstructure:
+    name: arXiv 市场微结构与高频交易论文（q-fin.TR / q-fin.ST，含PDF）
+    group: reports
+    connector: arxiv_papers
+    enabled: true
+    proxy_mode: inherit
+    endpoint: https://export.arxiv.org/api/query
+    search_query: '(cat:q-fin.TR OR cat:q-fin.ST) AND (all:"order book" OR all:microstructure OR all:"high-frequency" OR all:intraday OR all:"order flow" OR all:volatility)'
+    download_pdf: true
+    max_results: 20
+    rate_limit_sec: 3.0
+
+  local_inbox:
+    name: 本地研报收件箱（PDF/MD/TXT/XLSX/CSV）
+    group: reports
+    connector: local_inbox
+    enabled: true
+    incremental_mode: full_scan
+    extensions: [pdf, md, txt, xlsx, csv]
+
+  # ===========================================================================
+  # Tier 1-C: 7x24 High-Frequency Financial News Flash (5 sources)
+  # ===========================================================================
+  cls_telegraph:
+    name: 财联社 7x24 电报
+    group: news
+    connector: cls_telegraph
+    enabled: true
+    endpoint: https://www.cls.cn/v1/roll/get_roll_list
+    page_size: 20
+    rate_limit_sec: 0.8
+
+  wscn_lives:
+    name: 华尔街见闻 7x24 快讯（全球/债券/A股）
+    group: news
+    connector: wscn_lives
+    enabled: true
+    endpoint: https://api-one-wscn.awtmt.com/apiv1/content/lives
+    proxy_mode: direct            # Avoids local proxy SSL EOF on global-channel
+    channels: [global-channel, bond-channel, a-stock-channel]
+    incremental_mode: full_scan
+    page_size: 20
+    rate_limit_sec: 0.8
+
+  jin10_flash:
+    name: 金十数据 7x24 快讯
+    group: news
+    connector: jin10_flash
+    enabled: true
+    endpoint: https://flash-api.jin10.com/get_flash_list
+    channel: "-8200"
+    rate_limit_sec: 0.8
+
+  eastmoney_724:
+    name: 东方财富 7x24 快讯
+    group: news
+    connector: eastmoney_724
+    enabled: true
+    endpoint: https://np-listapi.eastmoney.com/comm/web/getFastNewsList
+    fast_column: "102"
+    page_size: 20
+    rate_limit_sec: 0.8
+
+  sina_724:
+    name: 新浪财经 7x24 直播快讯
+    group: news
+    connector: sina_724
+    enabled: true
+    endpoint: https://zhibo.sina.com.cn/api/zhibo/feed
+    zhibo_id: 152
+    page_size: 20
+    rate_limit_sec: 0.8
+
+  # ===========================================================================
+  # Tier 1-D: High-Frequency Market & Macro Numerical Data (5 sources)
+  # ===========================================================================
+  eastmoney_kline:
+    name: 东方财富高频分钟与日频K线（国债期货/国债ETF/股指）
+    group: market
+    connector: eastmoney_kline
+    enabled: true
+    endpoint: https://push2his.eastmoney.com/api/qt/stock/kline/get
+    proxy_mode: inherit
+    incremental_mode: snapshot_replace
+    rate_limit_sec: 0.5
+    instruments:
+      - {secid: "220.TM", symbol: "T_MAIN", name: "10Y国债期货主连", freqs: ["1m", "5m", "1d"]}
+      - {secid: "220.TLM", symbol: "TL_MAIN", name: "30Y国债期货主连", freqs: ["5m", "1d"]}
+      - {secid: "220.TFM", symbol: "TF_MAIN", name: "5Y国债期货主连", freqs: ["5m", "1d"]}
+      - {secid: "220.TSM", symbol: "TS_MAIN", name: "2Y国债期货主连", freqs: ["5m", "1d"]}
+      - {secid: "1.511010", symbol: "511010", name: "国债ETF国泰", freqs: ["1m", "5m", "1d"]}
+      - {secid: "1.511090", symbol: "511090", name: "30年国债ETF鹏扬", freqs: ["5m", "1d"]}
+      - {secid: "1.000300", symbol: "CSI300", name: "沪深300", freqs: ["5m", "1d"]}
+
+  sina_futures:
+    name: 新浪财经国债期货 5 分钟线（冗余备份）
+    group: market
+    connector: sina_futures
+    enabled: true
+    endpoint: https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var=/InnerFuturesNewService.getFewMinLine
+    incremental_mode: snapshot_replace
+    symbols:
+      - {code: "T0", name: "10Y国债期货主连"}
+      - {code: "TL0", name: "30Y国债期货主连"}
+      - {code: "TF0", name: "5Y国债期货主连"}
+    bar_type: "5"
+
+  eastmoney_macro:
+    name: 东方财富中美国债收益率/LPR/宏观指标
+    group: market
+    connector: eastmoney_macro
+    enabled: true
+    endpoint: https://datacenter-web.eastmoney.com/api/data/v1/get
+    incremental_mode: snapshot_replace
+    datasets:
+      - {dataset: "treasury_yield_cn_us", report_name: "RPTA_WEB_TREASURYYIELD", sort_col: "SOLAR_DATE", title: "中美国债收益率曲线与利差", page_size: 250}
+      - {dataset: "lpr_rate", report_name: "RPTA_WEB_RATE", sort_col: "TRADE_DATE", title: "LPR贷款市场报价利率", page_size: 200}
+      - {dataset: "macro_cpi", report_name: "RPT_ECONOMY_CPI", sort_col: "REPORT_DATE", title: "中国居民消费价格指数CPI", page_size: 200}
+
+  cfets_rates:
+    name: 外汇交易中心 CFETS（Shibor / FRR 回购定盘利率）
+    group: market
+    connector: cfets_rates
+    enabled: true
+    incremental_mode: snapshot_replace
+    endpoints:
+      shibor: https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/shibor/shibor.json
+      frr: https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/currency/frr-chrt.json
+
+  chinabond_yield:
+    name: 中债信息网国债收益率曲线快照
+    group: market
+    connector: chinabond_yield
+    enabled: true
+    incremental_mode: snapshot_replace
+    endpoint: https://yield.chinabond.com.cn/cbweb-czb-web/czb/moreInfo?locale=cn_ZH&nameType=1
+
+  # ===========================================================================
+  # Tier 2: Authenticated / Interactive / Media Channels (5 sources)
+  # ===========================================================================
+  fxbaogao:
+    name: 发现报告 VIP 浏览器研报采集（CDP / 专属Profile / Downloads自动同步）
+    group: reports
+    connector: fxbaogao_browser
+    enabled: true
+    auth_mode: browser_sso
+    incremental_mode: full_scan
+    cdp_url: http://127.0.0.1:9222
+    rate_limit_sec: 1.5
+    fxbaogao_topics:
+      高频量价因子:
+        query: "高频 量价 因子"
+        limit: 6
+        tags: [高频, 量价, 因子构造]
+      微观结构订单流:
+        query: "微观结构 订单流 因子"
+        limit: 5
+        tags: [微观结构, 订单流, 因子构造]
+      技术分析形态择时:
+        query: "技术分析 择时 形态"
+        limit: 5
+        tags: [技术分析, 择时, K线形态]
+      机器学习特征筛选:
+        query: "机器学习 特征筛选 因子"
+        limit: 5
+        tags: [机器学习, 特征筛选, 因子构造]
+      量价动量反转:
+        query: "量价 动量 反转 因子"
+        limit: 5
+        tags: [量价, 动量反转, 因子构造]
+    notes: "支持三模式：① CDP 直连已登录 Chrome (`--cdp-url http://127.0.0.1:9222`)；② `rhub ingest fxbaogao login` 专属持久化 Chrome Profile；③ `rhub ingest fxbaogao sync-downloads` 无损同步 ~/Downloads/*发现报告*.pdf；支持 `--topic` 一键按预设主题批量采集"
+
+  wechat_weread:
+    name: 微信公众号（微信读书双通道重构版）
+    group: social
+    connector: wechat_weread
+    enabled: true
+    auth_mode: cookie
+    download_images: true
+    rate_limit_sec: 0.8
+    notes: "需运行 `rhub ingest login wechat` 扫码，并在手机微信读书App重关注目标号避免 -2041"
+
+  bilibili_media:
+    name: B站视频字幕与WBI元数据采集
+    group: media
+    connector: bilibili_media
+    enabled: true
+    auth_mode: cookie
+    preferred_languages: [ai-zh, zh-CN, zh, ai-en, en]
+    rate_limit_sec: 1.5
+    notes: "充电视频/完整AI字幕需配置 BILIBILI_COOKIE_FILE"
+
+  youtube_media:
+    name: YouTube 频道/视频字幕采集
+    group: media
+    connector: youtube_media
+    enabled: true
+    auth_mode: none
+    proxy_mode: inherit
+    preferred_languages: [zh-Hans, zh-CN, zh, en-US, en]
+    rate_limit_sec: 1.5
+    notes: "需保持代理可用；登录内容可选配 YTC_COOKIE_FILE"
+
+  dm_market:
+    name: DealingMatrix 债券同业市场数据（盘后8目标）
+    group: dm
+    connector: dm_market
+    enabled: true
+    auth_mode: browser_sso
+    incremental_mode: snapshot_replace
+    targets: [issuance, rate-daily, credit-daily, convertible-daily, matrix, bs-force, trade-stat, capital]
+    notes: "单点登录；需先运行 `rhub ingest login dm` 在本机 Chrome 登录并复用 Profile"
+
+  # ===========================================================================
+  # Tier 3: Blocked / Paywalled / Deprecated Sources (Transparent Registry)
+  # ===========================================================================
+  hibor:
+    name: 慧博投研资讯（hibor.com.cn）
+    group: reports
+    connector: disabled_stub
+    enabled: false
+    auth_mode: cookie
+    blocked_reason: "PDF 全文下载受账号登录与付费点数限制，无公开免鉴权接口"
+    alternative: "手工下载 PDF 放入 data/inbox/ 经 local_inbox 入库，或使用 eastmoney_reports"
+
+  datayes:
+    name: 萝卜投研（datayes.com）
+    group: reports
+    connector: disabled_stub
+    enabled: false
+    auth_mode: cookie
+    blocked_reason: "实测接口返回 {\"code\": -403, \"message\": \"Need login\"}，强依赖用户登录态"
+    alternative: "使用 eastmoney_reports 或通过 local_inbox 投喂 PDF"
+
+  imf_rss:
+    name: 国际货币基金组织（IMF）News RSS
+    group: reports
+    connector: disabled_stub
+    enabled: false
+    auth_mode: none
+    blocked_reason: "实测 https://www.imf.org/en/News/rss 返回 HTTP 403（Akamai WAF 拦截）"
+    alternative: "由已全通的 fed_rss、ecb_rss、bis_research_rss、bis_speeches_rss 覆盖海外央行与国际机构研究"
+
+  nbs_numeric_api:
+    name: 国家统计局数值查询接口（data.stats.gov.cn）
+    group: market
+    connector: disabled_stub
+    enabled: false
+    auth_mode: none
+    blocked_reason: "实测 easyquery.htm 返回 HTTP 403（站点 WAF 拦截）"
+    alternative: "宏观数值由 eastmoney_macro（HTTP 200）覆盖，统计局文本公报由 nbs_releases（HTTP 200）直采"
+
+  cfets_yield_json:
+    name: 外汇交易中心债券收益率旧 JSON（cbt-yld-crv.json）
+    group: market
+    connector: disabled_stub
+    enabled: false
+    auth_mode: none
+    blocked_reason: "实测返回 HTTP 404，接口路径已下线失效"
+    alternative: "由 eastmoney_macro（RPTA_WEB_TREASURYYIELD 中美2/5/10/30Y）与 chinabond_yield 完整替代"

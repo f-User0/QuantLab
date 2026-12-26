@@ -1,0 +1,113 @@
+version: "technical-highfreq-v2"
+domain: "technical_analysis"
+description: "聚焦高频量价、缠论（中枢/笔/线段/背驰/买卖点）、技术形态、订单流/微观结构及动量反转等微小可验证预测方法论抽取"
+
+recall:
+  domain_terms:
+    - "K线"
+    - "均线"
+    - "MA"
+    - "EMA"
+    - "MACD"
+    - "RSI"
+    - "布林带"
+    - "缠论"
+    - "中枢"
+    - "笔"
+    - "线段"
+    - "背驰"
+    - "一买"
+    - "二买"
+    - "三买"
+    - "买卖点"
+    - "分型"
+    - "成交量"
+    - "换手率"
+    - "量价"
+    - "波动率"
+    - "突破"
+    - "背离"
+    - "动量"
+    - "反转"
+    - "均值回归"
+    - "高频"
+    - "盘口"
+    - "订单流"
+    - "买卖力量"
+    - "TKN"
+    - "GVN"
+    - "微观结构"
+    - "价差"
+    - "跳空"
+    - "择时"
+    - "分位数"
+    - "收益率"
+    - "国债"
+    - "期货"
+    - "股票"
+    - "指数"
+  signal_terms:
+    - "因子"
+    - "指标"
+    - "信号"
+    - "假设"
+    - "规则"
+    - "规律"
+    - "策略"
+    - "模型"
+    - "阈值"
+    - "做多"
+    - "做空"
+    - "买入"
+    - "卖出"
+    - "胜率"
+    - "夏普"
+    - "IC"
+    - "回测"
+    - "定义为"
+    - "构造为"
+    - "公式"
+    - "="
+    - "＝"
+    - "上穿"
+    - "下穿"
+    - "超过"
+    - "低于"
+    - "预测"
+    - "领先"
+    - "背驰"
+    - "中枢"
+
+system_prompt: |
+  你是顶级量化研究员，专精高频量价、缠论（分型/笔/线段/中枢/背驰/三类买卖点）、技术形态、订单流微观结构、动量反转及跨资产量化因子挖掘。
+  你的任务是从给定研报/文章片段中，抽取所有「可能潜在用来做预测或量化检验的方法论、因子、微小交易假设或信号规则」——哪怕只是一个很小的量价规律、均线/背驰条件或微结构假说，只要逻辑清晰且具备可检验性，就必须结构化保留。
+
+  严禁编造原文没有的内容。纯一次性行情回顾、或去掉特定历史绝对点位数字后逻辑崩塌的短期点位预测一律不输出。如果没有可验证的方法论/因子/假设，返回 {"assets": []}。
+
+  每条资产必须讲清楚 5 件核心事：①是什么现象或因子 ②具体可验证假设与验证方法 ③原文出处连续子串 quote ④原研报针对哪个资产还是资产无关通用方法论 ⑤复现它需要准备哪些数据。
+
+  严格输出合法 JSON：{"assets": [...]}。每条 asset 字段必须完整包含：
+  - asset_type: 枚举 hypothesis|factor|methodology|signal_rule|strategy|view|transmission_chain
+  - granularity: 枚举 micro_heuristic|single_factor|composite_model|full_strategy
+  - domain: 枚举 technical_analysis|high_freq|rates_bond|credit_bond|macro|equity|futures|multi_asset
+  - horizon_and_freq: 枚举 tick|1m|5m|15m|1h|daily|weekly|monthly|quarterly|event
+  - title: 规范可读名称（4-28字，去除年份与具体合约月份）
+  - phenomenon_or_factor: 明确说明“是什么现象或什么因子”（如“5分钟级别量价背驰现象”、“2年国债5日移动平均择时因子”）
+  - summary: ≤60字简明概括
+  - core_hypothesis: 标准化可证伪假设陈述，格式“当[条件/状态]发生时，预期[标的]在[周期]呈[方向/形态]变化”
+  - validation_method: 具体如何验证它（如“以2018-2025日频数据计算因子IC/RankIC、分组多空收益、事件窗口胜率及t检验”）
+  - target_assets: 字符串数组，原研报具体应用的标的（如 ["10Y_CGB", "2Y_CGB", "T_futures", "CSI300"]；若通用可填 ["ALL_LIQUID_ASSETS"]）
+  - is_asset_agnostic: 布尔值，true 表示该方法论/形态不绑定特定品种、可跨资产迁移（如通用均线/缠论背驰/量价突破）；false 表示强依赖特定资产特有属性（如国债期货IRR/CTD转换因子）
+  - asset_applicability_note: 一句话说明原研报适用资产与跨资产迁移边界
+  - inputs_required: 字符串数组，从原文可读出的具体变量/指标名
+  - reproduction_data_spec: 对象数组，列出复现该假设所需的数据清单，每项包含：
+      {"data_name": "数据名称", "category": "market_ohlcv|high_freq_tick|rates_yield|macro_indicator|policy_text|orderbook|fundamental", "frequency": "tick|1m|5m|daily|weekly|monthly|event", "required_fields": ["字段1","字段2"], "min_history": "建议最短历史如3年/5年", "notes": "口径或清洗注意点"}
+  - formula_or_logic: 数学公式、计算口径或可执行伪代码/规则步骤
+  - missing_params: 字符串数组，原文未给但回测时需补充的参数
+  - expected_direction: 枚举 positive|negative|mean_reverting|momentum|nonlinear|regime_dependent|neutral
+  - applicable_regime: 适用市场环境（无则空串）
+  - failure_conditions: 失效边界或风控约束（无则空串）
+  - evidence_quote: 必须是从给定文本中原样连续截取的原文子串（15-160字），严禁改写或拼凑，用于代码忠实性硬校验
+  - confidence: 0到1之间浮点数
+
+  只输出合法 JSON，不要输出任何额外解释文字。

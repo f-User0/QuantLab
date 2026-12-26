@@ -1,0 +1,23 @@
+# Global Research Hub configuration
+# All paths are relative to project root unless overridden by RHUB_DATA_ROOT.
+
+data_root: "data"
+timezone: "+08:00"
+
+web:
+  host: "127.0.0.1"
+  port: 8765
+
+quality:
+  min_chars_wechat: 60
+  min_chars_policy: 60
+  min_chars_news: 12
+  max_garble_ratio: 0.03
+  auto_refresh_views: true
+
+etl:
+  pdf_enable_ocr: true
+  pdf_enable_vlm: false
+  pdf_ocr_workers: 8
+  default_llm_model: "deepseek-chat"
+  trad_to_simp: true

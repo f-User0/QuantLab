@@ -1,0 +1,2 @@
+annual: {cewc: 3.0, politburo: 2.0, pboc_mpr: 1.5, gov_work_report_full: 1.0}
+quarterly: {pboc_mpc: 3.0, politburo: 2.0, pboc_mpr: 1.5, gov_policy_lib: 0.5, gov_ministry_econ: 0.5, cf40: 0.5}

@@ -1,0 +1,75 @@
+# Module 2 Quality Gate rules (configs/quality_rules.yaml)
+# Non-compliant artifacts are routed to data/quarantine/ and logged in quarantine_log.
+
+junk_filenames:
+  - ".DS_Store"
+  - "Thumbs.db"
+  - "desktop.ini"
+
+junk_path_prefixes:
+  - "__MACOSX"
+  - "~$"
+  - "._"
+
+min_chars:
+  wechat: 60
+  policy: 60
+  news: 12
+  media: 10
+  report: 0
+  market_data: 0
+
+max_garble_ratio: 0.03
+max_control_char_ratio: 0.02
+
+# Known WeChat anti-crawl / mini-program stub markers (e.g., 158 historical 325-byte stubs)
+wechat_stub_markers:
+  - "微信扫一扫使用小程序"
+  - "轻点两下取消赞"
+  - "轻点两下取消在看"
+  - "微信扫一扫可打开此内容"
+
+wechat_stub_noise_tokens:
+  - "【正文】"
+  - "知道了"
+  - "微信扫一扫使用小程序"
+  - "取消"
+  - "允许"
+  - "×"
+  - "分析"
+  - "微信扫一扫可打开此内容，使用完整服务"
+  - "视频"
+  - "小程序"
+  - "赞"
+  - "轻点两下取消赞"
+  - "在看"
+  - "轻点两下取消在看"
+  - "分享"
+  - "留言"
+  - "收藏"
+  - "听过"
+
+wechat_stub_max_net_chars: 80
+
+generic_anti_crawl_markers:
+  - "环境异常"
+  - "请完成验证"
+  - "该内容已被发布者删除"
+  - "此内容因违规无法查看"
+  - "此内容因涉嫌违反相关法律法规"
+  - "403 Forbidden"
+  - "Access Denied"
+  - "Too Many Requests"
+  - "Just a moment..."
+
+generic_anti_crawl_max_net_chars: 120
+
+# Dirty download-site suffixes stripped from report titles/filenames
+dirty_title_patterns:
+  - "_?【发现报告[^】]*】"
+  - "_?\\[发现报告[^\\]]*\\]"
+  - "_?fxbaogao\\.com"
+  - "_?慧博投研资讯"
+  - "_?萝卜投研"
+  - "(?:_|\\s)+副本(?:\\(\\d+\\))?$"
+  - "\\(\\d+\\)$"

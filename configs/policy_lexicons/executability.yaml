@@ -1,0 +1,28 @@
+# 可执行性通道 E 与约束 K + 证据等级规则。度量"这份文件离现金流多近"，不含方向。
+# 依据《方法论》§3.1 动词确定性阶梯 / §2.5 官僚执行层 / §1.3 证据等级。
+verb_tiers:            # {tier: {regex, weight}}  weight 用于 E 的动词分量(只计 t4+)
+  t1: {pattern: '研究|探索|关注|跟踪|观察', weight: 0}
+  t2: {pattern: '谋划|制定|完善|优化|健全', weight: 0}
+  t3: {pattern: '推动|促进|引导|支持|鼓励', weight: 0}
+  t4: {pattern: '出台|印发|设立|批准|安排', weight: 1}
+  t5: {pattern: '实施|落实|落细|开展|执行', weight: 1.5}
+  t6: {pattern: '下达|拨付|发行|投放|净买入', weight: 2.5}
+funding:               # 资金确定性 F
+  amount: {pattern: '[0-9][0-9,\.]*\s*(亿|万亿)元?', weight: 2}     # 明确金额最强
+  ratio: {pattern: '赤字率|贴息|分担比例|风险补偿|资本金|奖补', weight: 1}
+  source: {pattern: '特别国债|专项债|再贷款|再贴现|中央财政|预算内投资|担保', weight: 1}
+time_hard:             # 时间确定性 T（硬时点；"适时/择机"是期权不计入）
+  deadline: {pattern: '(年|月)底前|年内完成|截止|期限为|实施期|有效期', weight: 2}
+  effective: {pattern: '自.{0,14}起(施行|实施|执行|生效)|之日起', weight: 2}
+  date: {pattern: '[0-9]{1,2}月[0-9]{1,2}日', weight: 1}
+owner:                 # 责任约束 R
+  words: {pattern: '牵头|会同|按职责分工|台账|督办|督查|问责|考核|报送|审计', weight: 1}
+constraint:            # 约束扣分 K
+  hard: {pattern: '不得|严禁', weight: 2}
+  guard: {pattern: '商业可持续|风险可控|隐性债务|资金.{0,2}空转|汇率超调', weight: 2}
+result_markers:        # 证据等级 A（已执行事实）
+  pattern: '已下达|已发行|已拨付|已投放|净买入|已完成|已到位|已出台|已印发'
+evidence:              # 分级规则（确定性）：D=研究源；A=已执行标记；B=资金+硬时点+(责任|部委)；C=其余
+  research_sources: [cf40]
+  b_min_funding: 2
+  b_min_time: 1
