@@ -33,6 +33,15 @@
 - **定向实采落地**：升级东财多页关键词筛选并新增 `em_quant_tech_reports`，首批实采 15 篇量化/择时/资金流/轮动/因子真研报 PDF，原始库总计 **8,566 条**。
 - **本机 MLX 大模型部署**：在 M3 Ultra 上部署 `mlx-lm 0.32.2` + `mlx-community/Qwen2.5-7B-Instruct-4bit`（GPU 加载 0.54–1.22s，生成 **80.7–101.0 tok/s**），并按五维迁移复用口径升级 `ResearchAsset`（现象/因子、可验证假设与验证方法、原研报出处与逐字核验、适用资产/是否通用无特定资产、复现所需数据清单与本地可用性标注）。当前已沉淀 **146 篇清洗文档 / 1,237 切片 / 155 条主表结构化研究资产（含 27 条 MLX 深度抽取资产、10 条 `ready_for_test`）**。
 
+### v9（已完成）：全库二次深度清洗 + 硬质量门禁锁死 + 四大缺口定向补齐，高纯度具体因子库突破 **1,031 条**，同步托管至 `QuantLab.git`
+- **铁律质量门禁永久锁死**：在 [`shard_merger.py`](../src/research_hub/curated/extractors/shard_merger.py) 固化分片内 ≥3 次克隆公式硬拦截、套话文案拦截、不足 2 步/2 符号薄卡片拦截、纯英文/截断/`... framework`/泛称大类标题拦截及正文裸 LaTeX 自动清理，全套单测扩充至 **107 / 107 全绿通过**。
+- **二次全量清洗与去重**：清退 50 条模板克隆因子与 7 条泛称冗余件至 `review_queue`，规整 146 条双语学术标题并补齐全部薄卡片，全库达成 14 项质检零瑕疵后精准定位 4 大缺口（`小时频 1h`、`期权波动率曲面/Skew/VRP`、`固收/国债期货微结构`、`Alpha158-360/Kalman·小波·Hurst/加密永续资金费率`）。
+- **第四轮定向补缺采集与 Wave-7/Wave-8 五路 `Codex 6.3 Astra High` 高纯冲刺**：
+  - 模块一定向新采并 100% 清洗 **114 份**缺口专项语料（`raw_items` 达 **9,441**、`curated_documents` 达 **1,814**）；
+  - Wave-7（7A/7B/7C）+ Wave-8（8A/8B）五路高纯分片（`0` 退审、`0` 克隆、`0` KaTeX 报错）合流后，主库正式突破：**1,031 条高纯度具体因子 + 234 条方法论 = 1,265 条主库资产**（**1,265 / 1,265 = 100.0% 真 Node KaTeX 零错通过**，**2,001 条**原文溯源、**21 组**跨报告无损融合）；
+  - 缺口全面补齐：**小时频 `1h`** 从 1 条跃升至 **95 条（87 因子 + 8 方法论）**，`tick` 达 **314 条（249 因子 + 65 方法论）**，`分钟频` 达 **284 条（198 因子 + 86 方法论）**，债券/信用达 **66 条因子**，期货/期权/跨资产达 **223 条因子**。
+- **Git 远程仓库托管**：已完成代码与数据严格隔离校验（`data/`、`.env`、`.venv/` 零入库），正式初始化并推送至 `https://github.com/f-User0/QuantLab.git`（`main` 分支）。
+
 ### v8（已完成）：`Codex 6.3 Astra High` + 本机 `MLX 14B` 双引擎无锁分片冲刺，高频具体因子库正式突破 632 条
 - **架构升级（无锁分片并发合流引擎）**：由 `Codex 6.3 Astra High` 构建 [`src/research_hub/curated/extractors/shard_merger.py`](../src/research_hub/curated/extractors/shard_merger.py) 与 `rhub curated merge-shards` / `hf-queue` / `synthesize --output-shard --max-factors-per-doc 15`（内置 fail-closed 真 Node KaTeX 校验与合流归档）；同时加固 `deduplicator.py` 对 `Alpha#001–#101` 编号因子、时间窗口及同源不同公式的防误合并保护，全库 **103 / 103** 单测全绿通过。
 - **模块一第三轮扩采与解析**：在 `ArxivPaperConnector` 新增 `id_list` 精准抓取与分页，新增入库并全量清洗 **154 份** 高频与公式化 Alpha 语料（含经典开源文献 `arXiv:1601.00991`《101 Formulaic Alphas》与 `arXiv:1912.04492`《151 Trading Strategies》、72 篇 OFI/队列反应/无滞后技术/跨资产高频 arXiv 论文、60 篇东财 2022+ 量化回溯 PDF、17 讲 B 站 Alpha191/L2/L3 冰山单实战字幕），`raw_items` 达 **9,327**、`curated_documents` 达 **1,700**。
