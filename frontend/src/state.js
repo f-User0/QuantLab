@@ -11,6 +11,7 @@ export const state = {
   assetFreq: '',
   assetDomain: '',
   assetStatusFilter: '',
+  assetQualityTier: '',
   assetOffset: 0,
   assetLimit: 40,
   assetTotal: 0,
@@ -55,15 +56,38 @@ export const DOMAIN_CN = {
   technical_analysis: '高频量价与技术分析',
   quant_methodology: '量化方法论',
   credit_bond: '信用债',
-  equity: '权益市场',
+  equity: '股票与权益',
+  a_share: 'A股市场',
+  hk_equity: '港股市场',
+  overseas_equity: '海外权益',
+  futures: '期货',
   commodity: '大宗商品',
+  commodity_futures: '商品期货',
+  cta: '商品期货与CTA',
+  options: '期权与波动率',
+  derivatives: '金融衍生品',
+  index_derivatives: '股指衍生品',
+  high_freq: '高频交易',
+  intraday: '日内高频',
+  microstructure: '高频微结构',
+  orderbook: '订单簿微结构',
   liquidity: '资金与流动性',
   policy: '货币与财政政策',
   multi_asset: '大类资产',
-  derivatives: '金融衍生品',
+  fixed_income: '固定收益',
+  bond: '债券市场',
+  etf: 'ETF与指数',
   fx: '汇率与跨境资金',
-  microstructure: '市场微观结构',
+  crypto: '加密资产',
+  quant: '量化策略',
+  statistical_arbitrage: '统计套利',
+  volatility: '波动率与衍生品',
   other: '综合投研',
+};
+
+export const QUALITY_TIER_CN = {
+  tier_s_empirical: 'S级 · 含原文实证',
+  tier_a_verified: 'A级 · 核验',
 };
 
 export const SUBTYPE_CN = {
@@ -255,6 +279,10 @@ function isRawMachineToken(str) {
   return /^[a-z0-9]+(?:_[a-z0-9]+)+$/i.test(String(str || '').trim());
 }
 
+function isPlainAsciiSlug(str) {
+  return /^[a-z][a-z0-9_-]*$/i.test(String(str || '').trim());
+}
+
 export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;',
@@ -268,7 +296,9 @@ export function esc(s) {
 export function cnDomain(d) {
   const k = String(d || '').trim();
   if (!k) return '综合投研';
-  return DOMAIN_CN[k] || DOMAIN_CN[k.toLowerCase()] || (isRawMachineToken(k) ? '综合投研' : k);
+  const hit = DOMAIN_CN[k] || DOMAIN_CN[k.toLowerCase()];
+  if (hit) return hit;
+  return isRawMachineToken(k) || isPlainAsciiSlug(k) ? '综合投研' : k;
 }
 
 export function cnSubtype(s, fallbackDomain = '') {
@@ -278,7 +308,12 @@ export function cnSubtype(s, fallbackDomain = '') {
   if (direct) return direct;
   const asDomain = DOMAIN_CN[k] || DOMAIN_CN[k.toLowerCase()];
   if (asDomain) return asDomain;
-  return isRawMachineToken(k) ? cnDomain(fallbackDomain) : k;
+  return isRawMachineToken(k) || isPlainAsciiSlug(k) ? cnDomain(fallbackDomain) : k;
+}
+
+export function cnQualityTier(tier) {
+  const k = String(tier || '').trim().toLowerCase();
+  return QUALITY_TIER_CN[k] || '';
 }
 
 export function cnAsset(code) {

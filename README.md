@@ -2,7 +2,7 @@
 
 统一的多源研报与财经资讯数据基建（Mac Studio Apple Silicon 优化，前后端彻底分离，数据统一入库）：
 
-- **直接可用的因子与方法论知识快照（已随 Git 同步）**：[`knowledge_base/`](knowledge_base/README.md) —— 直接提供经 100% KaTeX 校验与 5 并发 `Codex 6.3 Astra Medium` 全库深度精洗的 **1,090 条具体因子 + 287 条方法论（共 1,377 条主库资产，`Tier S + Tier A` 占比 99.3%，平均符号对齐率 97.5%，0 英文水话/0 通用假符号表）**（`factors.parquet` / `factors.jsonl`、`methodologies.parquet` / `methodologies.jsonl`、`FACTORS_INDEX.md`、`METHODOLOGIES_INDEX.md`），克隆本仓库后即可在任意外部项目直接 `pd.read_parquet` / DuckDB 使用，而原始 PDF、SQLite 与登录态继续严格隔离在 `.gitignore` 的 `data/` 中。
+- **直接可用的因子与方法论知识快照（已随 Git 同步）**：[`knowledge_base/`](knowledge_base/README.md) —— 直接提供经 100% KaTeX 校验与 5 并发 `Codex 6.3 Astra Medium` 全库深度精洗的 **1,181 条具体因子 + 323 条方法论（共 1,504 条主库资产，`Tier S + Tier A` 占比 100.0%，`0` 条 Tier B，平均符号对齐率 97.6%，0 英文水话/0 通用假符号表）**（`factors.parquet` / `factors.jsonl`、`methodologies.parquet` / `methodologies.jsonl`、`FACTORS_INDEX.md`、`METHODOLOGIES_INDEX.md`），克隆本仓库后即可在任意外部项目直接 `pd.read_parquet` / DuckDB 使用，而原始 PDF、SQLite 与登录态继续严格隔离在 `.gitignore` 的 `data/` 中。
 - **三阶段工程与研究质量方法论契约**：[`docs/PIPELINE_METHODOLOGY.md`](docs/PIPELINE_METHODOLOGY.md) —— 完整定义阶段一（采集与 Raw Zone 质检）、阶段二（分级解析与统一数据库）、阶段三（8 大 fail-closed 硬门禁、`tier_s_empirical / tier_a_verified / tier_b_basic` 质量分层、零杜撰实证核验与去重服务）。
 
 1. **模块一 · 多元采集基建 (`rhub ingest`)**：覆盖 44 个配置信源（含 **发现报告 `fxbaogao.com` 无头持久化 VIP 基建**、东财高频/量价/技术分析/择时/因子专题 `em_quant_tech_reports`、官方政策与智库 11/11、公开券商研报与公告 PDF、5 大 7×24 高频快讯、国债期货 1m/5m/日K 与中美宏观数值 5/5、本地收件箱、微信读书/B站/YouTube/DM）。

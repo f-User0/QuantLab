@@ -22,6 +22,7 @@ import {
   cnDirection,
   cnFreq,
   cnFreqBucket,
+  cnQualityTier,
   cnStatus,
   cnSubtype,
   esc,
@@ -59,7 +60,14 @@ export function initAssetsView(cbs = {}) {
     loadAssets(0);
   });
   document.getElementById('assetStatusFilter')?.addEventListener('change', (e) => {
-    state.assetStatusFilter = e.target.value;
+    const v = e.target.value;
+    if (v === 'tier_s_empirical') {
+      state.assetStatusFilter = '';
+      state.assetQualityTier = 'tier_s_empirical';
+    } else {
+      state.assetStatusFilter = v;
+      state.assetQualityTier = '';
+    }
     loadAssets(0);
   });
 
@@ -156,8 +164,17 @@ export function applyExternalFilter(filter = {}) {
   }
   if (typeof filter.verification_status === 'string') {
     state.assetStatusFilter = filter.verification_status;
+    state.assetQualityTier = '';
     const el = document.getElementById('assetStatusFilter');
     if (el) el.value = filter.verification_status;
+  }
+  if (typeof filter.quality_tier === 'string') {
+    state.assetQualityTier = filter.quality_tier;
+    if (filter.quality_tier === 'tier_s_empirical') {
+      state.assetStatusFilter = '';
+      const el = document.getElementById('assetStatusFilter');
+      if (el) el.value = 'tier_s_empirical';
+    }
   }
   if (typeof filter.q === 'string') {
     state.searchQuery = filter.q;
@@ -347,6 +364,7 @@ export async function loadAssets(offset = 0, preserveSelection = false, preferre
       freq: state.assetFreq,
       domain: state.assetDomain,
       verification_status: state.assetStatusFilter,
+      quality_tier: state.assetQualityTier,
       limit: state.assetLimit,
       offset: state.assetOffset,
     });
@@ -709,6 +727,10 @@ function renderAssetReading(a) {
     ? cnSubtype(a.methodology_subtype, a.domain)
     : cnSubtype(a.factor_subtype, a.domain);
   const kickerText = `${isMethod ? '研究方法论' : '具体因子'} · ${kickerSub}`;
+  const tierLabel = cnQualityTier(a.quality_tier);
+  const tierBadgeHtml = tierLabel
+    ? `<span class="quality-tier-tag ${a.quality_tier === 'tier_s_empirical' ? 'tier-s' : 'tier-a'}">${esc(tierLabel)}</span>`
+    : '';
   const switchCatTarget = isMethod ? 'factor' : 'methodology';
   const switchCatLabel = isMethod ? '转至具体因子' : '转至方法论';
 
@@ -732,7 +754,7 @@ function renderAssetReading(a) {
     <article class="reading-inner" id="academicArticle">
       <header class="paper-head">
         <div style="min-width:0">
-          <div class="paper-kicker">${esc(kickerText)}</div>
+          <div class="paper-kicker"><span>${esc(kickerText)}</span>${tierBadgeHtml}</div>
           <h1 class="paper-title">${esc(a.title)}</h1>
           ${a.subtitle ? `<p class="paper-subtitle">${esc(a.subtitle)}</p>` : ''}
         </div>

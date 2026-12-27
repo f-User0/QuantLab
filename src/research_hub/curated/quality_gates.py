@@ -451,7 +451,7 @@ def compute_quality_tier(asset: Any, katex_valid: bool = True) -> dict[str, Any]
     if explanations and explicit_rows == 0:
         score = 1.0
     title = str(_asset_value(asset, "title", "") or "")
-    generic = bool(re.search(r"(?:高频量价因子|高频订单簿/价量因子|量价因子|技术因子|动量反转因子|多因子组合|因子筛选)$", title.strip(), re.I))
+    generic = bool(re.fullmatch(r"(?:高频量价因子|高频订单簿/价量因子|量价因子|技术因子|动量反转因子|多因子组合|因子筛选)", title.strip(), re.I))
     method = str(_asset_value(asset, "method_overview", "") or "")
     summary = str(_asset_value(asset, "core_hypothesis", "") or "") or str(_asset_value(asset, "hypothesis_summary", "") or "") or str(_asset_value(asset, "summary", "") or "")
     chinese_ok, _ = check_chinese_prose_gate(method, summary)

@@ -2,10 +2,10 @@
 
 本目录为 QuantLab（Research Hub）经全量二次清洗、跨报告去重与 **100% 真 KaTeX 数学公式编译核验**后的结构化知识库快照，与本机原始数据湖 `data/`（原始 PDF、SQLite 与登录态）物理隔离，可直接随 Git 仓库同步并在任意下游回测工程、Notebook 或其他机器直接加载使用。
 
-- **最新快照时间**：`2026-12-26T17:11:59+08:00`
-- **具体因子（`factors`）**：**1090** 条（100% 含可渲染 LaTeX 公式、符号释义与构造步骤）
-- **研究方法论（`methodologies`）**：**287** 条（100% 含核心数学方程/优化目标/架构公式）
-- **合计主库资产**：**1377** 条
+- **最新快照时间**：`2026-12-27T15:15:49+08:00`
+- **具体因子（`factors`）**：**1181** 条（100% 含可渲染 LaTeX 公式、符号释义与构造步骤）
+- **研究方法论（`methodologies`）**：**323** 条（100% 含核心数学方程/优化目标/架构公式）
+- **合计主库资产**：**1504** 条
 
 ---
 
@@ -13,13 +13,13 @@
 
 | 文件 | 说明 | 推荐场景 |
 | :--- | :--- | :--- |
-| [`factors.parquet`](./factors.parquet) | 全部 1090 条具体因子列式表（含 `freq_bucket` 与 `asset_classes`） | `pandas` / `DuckDB` / 回测系统快速筛选加载 |
-| [`factors.jsonl`](./factors.jsonl) | 全部 1090 条具体因子标准 JSONL（保留完整嵌套结构） | Python / LLM Agent / 跨语言直接解析 |
-| [`methodologies.parquet`](./methodologies.parquet) | 全部 287 条研究与构造方法论列式表 | 建模/特征筛选/回测框架查阅 |
-| [`methodologies.jsonl`](./methodologies.jsonl) | 全部 287 条研究与构造方法论标准 JSONL | Python / LLM Agent 解析 |
-| [`research_assets.parquet`](./research_assets.parquet) / [`.jsonl`](./research_assets.jsonl) | 具体因子 + 方法论合并全量主库（1377 条） | 全库统一检索 |
-| [`FACTORS_INDEX.md`](./FACTORS_INDEX.md) | 按数据频率分组的全部 1090 条具体因子目录 | GitHub 网页端直接浏览与搜索 |
-| [`METHODOLOGIES_INDEX.md`](./METHODOLOGIES_INDEX.md) | 按数据频率分组的全部 287 条方法论目录 | GitHub 网页端直接浏览与搜索 |
+| [`factors.parquet`](./factors.parquet) | 全部 1181 条具体因子列式表（含 `freq_bucket` 与 `asset_classes`） | `pandas` / `DuckDB` / 回测系统快速筛选加载 |
+| [`factors.jsonl`](./factors.jsonl) | 全部 1181 条具体因子标准 JSONL（保留完整嵌套结构） | Python / LLM Agent / 跨语言直接解析 |
+| [`methodologies.parquet`](./methodologies.parquet) | 全部 323 条研究与构造方法论列式表 | 建模/特征筛选/回测框架查阅 |
+| [`methodologies.jsonl`](./methodologies.jsonl) | 全部 323 条研究与构造方法论标准 JSONL | Python / LLM Agent 解析 |
+| [`research_assets.parquet`](./research_assets.parquet) / [`.jsonl`](./research_assets.jsonl) | 具体因子 + 方法论合并全量主库（1504 条） | 全库统一检索 |
+| [`FACTORS_INDEX.md`](./FACTORS_INDEX.md) | 按数据频率分组的全部 1181 条具体因子目录 | GitHub 网页端直接浏览与搜索 |
+| [`METHODOLOGIES_INDEX.md`](./METHODOLOGIES_INDEX.md) | 按数据频率分组的全部 323 条方法论目录 | GitHub 网页端直接浏览与搜索 |
 | [`catalog_summary.json`](./catalog_summary.json) | 实时分类、频率、资产范围统计与字段说明 | 自动化元信息读取 |
 
 ---

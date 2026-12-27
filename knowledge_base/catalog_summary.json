@@ -1,120 +1,119 @@
 {
   "schema": "quantlab.knowledge_base_snapshot.v1",
-  "exported_at": "2026-12-26T17:11:59+08:00",
+  "exported_at": "2026-12-27T15:15:49+08:00",
   "counts": {
-    "total_main": 1377,
-    "factors": 1090,
-    "methodologies": 287
+    "total_main": 1504,
+    "factors": 1181,
+    "methodologies": 323
   },
   "factors_distribution": {
     "by_freq_bucket": {
-      "daily": 415,
-      "tick": 295,
-      "minute": 206,
-      "hourly": 87,
-      "weekly": 44,
-      "monthly": 39,
-      "other": 4
+      "daily": 439,
+      "tick": 340,
+      "minute": 220,
+      "hourly": 89,
+      "weekly": 46,
+      "monthly": 42,
+      "other": 5
     },
     "by_horizon_and_freq": {
-      "daily": 413,
-      "tick": 294,
-      "1m": 178,
-      "1h": 87,
-      "weekly": 44,
-      "monthly": 39,
-      "5m": 26,
-      "quarterly": 4,
+      "daily": 437,
+      "tick": 339,
+      "1m": 182,
+      "1h": 89,
+      "weekly": 46,
+      "monthly": 42,
+      "5m": 34,
+      "quarterly": 5,
       "event": 4,
-      "15m": 1
+      "15m": 3
     },
     "by_asset_class": {
-      "agnostic": 496,
-      "a_share": 492,
-      "commodity_futures": 260,
-      "overseas_equity": 128,
-      "rates_bond": 111,
-      "index_derivatives": 96,
-      "etf": 65,
+      "agnostic": 542,
+      "a_share": 535,
+      "commodity_futures": 273,
+      "overseas_equity": 139,
+      "rates_bond": 118,
+      "index_derivatives": 102,
+      "etf": 67,
       "hk_equity": 8
     },
     "by_domain": {
-      "high_freq": 422,
-      "technical_analysis": 225,
-      "futures": 151,
-      "equity": 143,
-      "multi_asset": 75,
+      "high_freq": 480,
+      "technical_analysis": 226,
+      "equity": 163,
+      "futures": 157,
+      "multi_asset": 81,
       "rates_bond": 51,
       "credit_bond": 15,
       "macro": 8
     },
     "quality_tier_counts": {
-      "tier_a_verified": 692,
-      "tier_s_empirical": 390,
-      "tier_b_basic": 8
+      "tier_a_verified": 734,
+      "tier_s_empirical": 447
     },
-    "empirical_count": 411,
-    "empirical_coverage": 0.377064,
-    "empirical_coverage_rate": 0.377064,
-    "avg_symbol_alignment_score": 0.970771,
-    "formula_latex_count": 1090
+    "empirical_count": 466,
+    "empirical_coverage": 0.394581,
+    "empirical_coverage_rate": 0.394581,
+    "avg_symbol_alignment_score": 0.972515,
+    "formula_latex_count": 1181
   },
   "methodologies_distribution": {
     "by_freq_bucket": {
-      "tick": 102,
-      "minute": 89,
-      "daily": 75,
+      "tick": 117,
+      "minute": 93,
+      "daily": 86,
+      "hourly": 12,
       "weekly": 9,
-      "hourly": 9,
-      "monthly": 3
+      "monthly": 4,
+      "other": 2
     },
     "by_horizon_and_freq": {
-      "tick": 102,
-      "1m": 85,
-      "daily": 75,
+      "tick": 117,
+      "1m": 86,
+      "daily": 86,
+      "1h": 12,
       "weekly": 9,
-      "1h": 9,
-      "5m": 4,
-      "monthly": 3
+      "5m": 7,
+      "monthly": 4,
+      "quarterly": 2
     },
     "by_asset_class": {
-      "a_share": 155,
-      "agnostic": 124,
-      "commodity_futures": 64,
-      "overseas_equity": 29,
-      "rates_bond": 27,
-      "etf": 24,
-      "index_derivatives": 17,
+      "a_share": 170,
+      "agnostic": 145,
+      "commodity_futures": 71,
+      "overseas_equity": 35,
+      "rates_bond": 30,
+      "etf": 25,
+      "index_derivatives": 20,
       "hk_equity": 5
     },
     "by_domain": {
-      "high_freq": 114,
-      "equity": 65,
+      "high_freq": 129,
+      "equity": 76,
       "technical_analysis": 48,
-      "futures": 24,
-      "multi_asset": 23,
+      "multi_asset": 29,
+      "futures": 28,
       "rates_bond": 12,
       "credit_bond": 1
     },
     "quality_tier_counts": {
-      "tier_s_empirical": 175,
-      "tier_a_verified": 110,
-      "tier_b_basic": 2
+      "tier_s_empirical": 202,
+      "tier_a_verified": 121
     },
-    "empirical_count": 178,
-    "empirical_coverage": 0.620209,
-    "empirical_coverage_rate": 0.620209,
-    "avg_symbol_alignment_score": 0.988779,
-    "formula_latex_count": 287
+    "empirical_count": 203,
+    "empirical_coverage": 0.628483,
+    "empirical_coverage_rate": 0.628483,
+    "avg_symbol_alignment_score": 0.989642,
+    "formula_latex_count": 323
   },
   "quality_tier_counts": {
-    "tier_a_verified": 802,
-    "tier_s_empirical": 565,
-    "tier_b_basic": 10
+    "tier_a_verified": 855,
+    "tier_s_empirical": 649
   },
-  "empirical_coverage": 0.427741,
-  "empirical_coverage_rate": 0.427741,
-  "avg_symbol_alignment_score": 0.974524,
+  "empirical_coverage": 0.444814,
+  "empirical_coverage_rate": 0.444814,
+  "avg_symbol_alignment_score": 0.976193,
   "key_fields": [
     "asset_id",
     "asset_category",
